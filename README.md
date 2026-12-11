@@ -23,7 +23,7 @@
 - 基于 cosmo 主题的自定义 SCSS（亮色/暗色双主题）
 - Font Awesome 图标（页脚 ORCID / GitHub / Creative Commons 等）
 - 可变章节标题（`[3]{.chapter-number}`）、自定义 callout 样式
-- 侧边栏导航、页面搜索
+- 侧边栏导航、页面搜索；当前章下显示正文二级标题（与 Prob-SEU 一致），支持锚点跳转和滚动高亮，并保留独立小节页面导航
 
 ### 双格式公用
 
@@ -40,6 +40,7 @@ quarto-elegantbook-pdf/
 ├── _variables.yml                       # 模板变量（ORCID, GitHub, PGP 等）
 ├── references.bib                       # 参考文献数据库
 ├── styles.css                           # HTML 布局 CSS
+├── sidebar-sections.html                # 章/独立小节页面导航与当前页二级标题
 ├── theme.scss / theme-dark.scss         # HTML 亮色/暗色主题
 ├── div-environments.lua                 # Lua 过滤器（环境映射 + 页码控制）
 ├── scripts/
