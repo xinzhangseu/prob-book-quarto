@@ -1,3 +1,7 @@
+/* Page style baseline: xinzhangseu/quarto-elegantbook-pdf-r1 (6062b03).
+ * Keep the current-page navigation and Giscus integration below.
+ */
+
 /* ========== Sidebar fixes ========== */
 
 /* Hide sidebar title text (book title below logo), keep tools visible */
@@ -221,7 +225,7 @@ main.content pre {
 #quarto-sidebar .current-chapter-sections {
     display: block !important;
     margin: 0.25rem 0 0.55rem 0 !important;
-    padding: 0 0 0 1.35rem !important;
+    padding: 0 0 0 1.15rem !important;
     list-style: none !important;
 }
 
@@ -244,7 +248,7 @@ main.content pre {
     padding: 0.18rem 0.35rem;
     border-left: 1px solid rgba(128, 128, 128, 0.25);
     color: var(--bs-body-color);
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     font-weight: 400;
     line-height: 1.4;
     text-decoration: none;
@@ -365,7 +369,7 @@ main.content pre {
 }
 
 #quarto-sidebar li.book-section-item > .current-chapter-sections {
-    padding-left: 2.25rem !important;
+    padding-left: 2.05rem !important;
 }
 
 #quarto-sidebar li.book-section-item[hidden] {
