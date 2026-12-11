@@ -2,7 +2,7 @@
 number-sections: false
 ---
 
-# 积分、求和与极限的交换 {#sec-ch3-integration-limits .unnumbered .book-section}
+# 概率积分的极限定理 {#sec-ch3-integration-limits .unnumbered .book-section}
 
 ## 交换次序为什么需要条件
 
@@ -46,7 +46,7 @@ $$
 
 若右边有限，则 $\sum_nY_n<\infty$ 几乎处处。因为一个非负变量在正概率集合上等于无穷，会使它的期望为无穷。这个结论常用来把可求和的平均估计转化为逐样本点的结论。
 
-## Fatou 引理和控制收敛定理
+## Fatou 引理
 
 ::: {#thm-ch3-011}
 ## Fatou 引理
@@ -55,16 +55,21 @@ $$
 $$
 E\left(\liminf_{n\to\infty}X_n\right)\le\liminf_{n\to\infty}EX_n.
 $$
-若存在共同的可积下界 $Y$，即 $X_n\ge Y$，同一不等式仍成立。
+若存在共同的可积下界 $Y$，即 $X_n\ge Y$，同一不等式仍成立。若反过来有共同可积上界 $Y$，即 $X_n\le Y$，则
+$$
+E\left(\limsup_{n\to\infty}X_n\right)\ge\limsup_{n\to\infty}EX_n.
+$$
 :::
 
 **证明。** 先考虑非负情形。令 $Z_n=\inf_{k\ge n}X_k$，则 $0\le Z_n\uparrow\liminf_kX_k$。由单调收敛定理及 $Z_n\le X_k$（$k\ge n$），
 $$
 E\liminf_kX_k=\lim_nEZ_n\le\lim_n\inf_{k\ge n}EX_k.
 $$
-有可积下界时对 $X_n-Y$ 使用上述结论，再消去有限数 $EY$。证毕。
+有可积下界时对 $X_n-Y$ 使用上述结论，再消去有限数 $EY$。有可积上界时，对 $-X_n$ 应用有共同下界的情形，乘以 $-1$ 后得到上极限不等式。证毕。
 
 Fatou 引理给出的通常是不等式。开头的尖峰例子中，左边为 $0$，右边为 $1$，恰好出现严格不等式。
+
+## 控制收敛定理
 
 ::: {#thm-ch3-012}
 ## 控制收敛定理
@@ -93,7 +98,9 @@ $$
 证明可积变量的性质时，可以先对有界变量处理，再用这个结论去掉截断。与之相对，若 $X\ge0$ 不一定可积，$X\wedge m\uparrow X$ 仍可用单调收敛定理处理。
 :::
 
-对于有正有负的级数，一个方便的充分条件是
+## 期望与无穷级数的交换
+
+前面的非负级数结论使用的是单调收敛。对于有正有负的级数，一个方便的充分条件是
 $$
 \sum_nE|Y_n|<\infty.
 $$
@@ -103,7 +110,7 @@ E\left|\sum_{n>m}Y_n\right|\le\sum_{n>m}E|Y_n|\to0.
 $$
 因而 $E\sum_nY_n=\sum_nEY_n$。注意这里使用的是绝对可积性，不只是 $\sum_nEY_n$ 在形式上收敛。
 
-## 乘积积分与独立性
+## 进阶：乘积空间上的积分交换
 
 ::: {#thm-ch3-tonelli-fubini}
 ## Tonelli 与 Fubini 定理
@@ -122,35 +129,6 @@ $$
 
 **证明思路。** 对矩形的示性函数，等式是乘积测度的定义。用单调类定理把它推广到乘积可测集合的示性函数，再推广到简单函数；非负一般情形由单调收敛定理得到。对有正负的 $h$，分别处理 $h^+,h^-$，绝对可积性排除了无穷减无穷。一般乘积测度与单调类定理的细节属于测度论；这里明确把这一基础积分定理作为工具使用。离散求和与有密度的二重积分是它最常见的两个具体版本。
 
-::: {#thm-ch3-008}
-## 独立变量乘积的期望
-
-若 $X,Y$ 独立且可积，则 $XY$ 可积，并且
-$$
-E(XY)=EX\,EY.
-$$
-更一般地，对独立的有限个可积变量，乘积的期望等于期望的乘积。
-:::
-
-**证明。** 独立性给出 $P_{(X,Y)}=P_X\otimes P_Y$。先对非负函数 $|xy|$ 使用 Tonelli 定理：
-$$
-E|XY|=\int|x|\,P_X(dx)\int|y|\,P_Y(dy)=E|X|E|Y|<\infty.
-$$
-再对 $xy$ 使用 Fubini 定理即可。多变量情形用归纳法。证毕。
-
-这里必须把线性与乘法区别开。线性从来不要求独立；乘法公式通常需要独立。即使偶然有 $E(XY)=EXEY$，也不能反过来断言独立。
-
-::: {#thm-ch3-009}
-## 用期望刻画独立
-
-$X,Y$ 独立，当且仅当对任意有界 Borel 函数 $f,g$ 都有
-$$
-E[f(X)g(Y)]=E[f(X)]E[g(Y)].
-$$
-:::
-
-**证明。** 独立时由上一结论成立。反过来，取 $f=\mathbf1_A$、$g=\mathbf1_B$，便得到所有 Borel 集合 $A,B$ 上的独立性定义。证毕。
-
 ::: {.callout-warning appearance="simple" icon="false"}
 ## 只看到两个迭代积分存在还不够
 
@@ -161,49 +139,16 @@ $$
 对固定 $x>0$，先对 $y$ 积分得到 $1/(1+x^2)$；先对 $x$ 积分则得到 $-1/(1+y^2)$。两个迭代积分分别为 $\pi/4$ 和 $-\pi/4$。原因是 $E|h(U,V)|=\infty$，所以 Fubini 的绝对可积条件不成立。迭代计算各自有结果，并不能赋予不存在的二维期望一个确定值。
 :::
 
-## 尾积分公式与矩的存在条件
+## 选择极限定理
 
-::: {#thm-ch3-theorem-4-2-5}
-## 尾积分公式
+| 已验证的条件 | 可用结论 |
+|---|---|
+| $0\le X_n\uparrow X$ 几乎处处 | $EX_n\uparrow EX$，允许 $EX=+\infty$ |
+| $X_n$ 有共同可积下界 | $E(\liminf X_n)\le\liminf EX_n$ |
+| $X_n$ 有共同可积上界 | $E(\limsup X_n)\ge\limsup EX_n$ |
+| $X_n\to X$ 几乎处处，且 $|X_n|\le Y\in L^1$ | $E|X_n-X|\to0$，从而 $EX_n\to EX$ |
 
-若 $X\ge0$，则
-$$
-EX=\int_0^\infty P(X>t)\,dt.
-$$
-对一般实随机变量，
-$$
-EX^+=\int_0^\infty P(X>t)\,dt,\qquad
-EX^-=\int_0^\infty P(X<-t)\,dt.
-$$
-只有当右边两个积分不同时无穷时，才能相减得到 $EX$。
-:::
-
-**证明。** 逐点有 $X=\int_0^\infty\mathbf1_{\{X>t\}}dt$。被积函数非负，Tonelli 定理允许交换期望与积分。对 $X^+$、$X^-$ 分别应用即可。证毕。
-
-用 $P(X\le -t)$ 代替 $P(X<-t)$ 不改变最后一个积分，因为分布的原子至多可数，改变可数个 $t$ 上的函数值不影响 Lebesgue 积分。
-
-同理，对任意 $p>0$，由 $x^p=\int_0^xp t^{p-1}dt$ 得到
-$$
-E|X|^p=p\int_0^\infty t^{p-1}P(|X|>t)\,dt.
-$$
-它把“某阶矩是否有限”转化为尾概率衰减是否足够快的问题。
-
-::: {#exm-ch3-pareto}
-## 幂尾分布
-
-设 $X$ 的密度为 $f(x)=\alpha x^{-\alpha-1}\mathbf1_{\{x\ge1\}}$，$\alpha>0$。于是 $P(X>t)=t^{-\alpha}$（$t\ge1$）。对 $p>0$，
-$$
-EX^p=1+p\int_1^\infty t^{p-\alpha-1}\,dt
-=\frac{\alpha}{\alpha-p},\qquad p<\alpha,
-$$
-而 $p\ge\alpha$ 时该矩为无穷。因此 $1<\alpha\le2$ 时均值有限、二阶矩却无穷；有限均值并不保证有限方差。
-:::
-
-若 $N$ 取非负整数值，尾积分还可写成
-$$
-EN=\sum_{k=1}^\infty P(N\ge k).
-$$
-因为逐点有 $N=\sum_{k\ge1}\mathbf1_{\{N\ge k\}}$。例如，$N$ 是成功概率 $p$ 的首次成功次数，取值 $1,2,\ldots$，则 $P(N\ge k)=(1-p)^{k-1}$，从而 $EN=1/p$。
+例如，若 $0\le X_n\downarrow X$ 并且 $EX_1<\infty$，则 $X_1$ 本身就是可积控制量，故 $EX_n\downarrow EX$。如果去掉 $EX_1<\infty$，以 $U$ 在 $(0,1)$ 上均匀、$X_n=U^{-1}\mathbf1_{\{U<1/n\}}$ 为例，$X_n\downarrow0$，但每个 $EX_n=+\infty$。
 
 ## 本节习题
 

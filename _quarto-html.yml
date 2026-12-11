@@ -23,6 +23,7 @@ book:
     - chapter/P2/review.qmd
     - chapter/P3.qmd
     - chapter/P3/01.qmd
+    - chapter/P3/02-properties.qmd
     - chapter/P3/02.qmd
     - chapter/P3/03.qmd
     - chapter/P3/04.qmd
@@ -56,3 +57,9 @@ book:
     - chapter/chapter3/01.qmd
     - chapter/template_references.qmd
     - chapter/ref.qmd
+
+format:
+  html:
+    toc-depth: 3
+    filters:
+      - html-section-headings.lua

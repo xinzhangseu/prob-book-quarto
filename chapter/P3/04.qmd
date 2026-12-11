@@ -48,7 +48,7 @@ $$
 ::: {#exm-ch3-probability-bound}
 ## 平均值估计的可靠程度
 
-设独立同分布的 $X_1,\ldots,X_n$ 具有均值 $\mu$、方差 $\sigma^2<\infty$，令 $\overline X_n=n^{-1}\sum_jX_j$。由独立性与第 3.5 节的方差加法公式，
+设独立同分布的 $X_1,\ldots,X_n$ 具有均值 $\mu$、方差 $\sigma^2<\infty$，令 $\overline X_n=n^{-1}\sum_jX_j$。由独立性与第 3.6 节的方差加法公式，
 $$
 \operatorname{Var}(\overline X_n)=\frac{\sigma^2}{n},\qquad
 P(|\overline X_n-\mu|\ge\varepsilon)\le\frac{\sigma^2}{n\varepsilon^2}.
