@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>条件化方法及其应用 – ElegantBook PDF Template</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapter/P1/08.html" rel="next">
+<link href="../../chapter/P1/06.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-64e51333f6d9473dcc55902b4338a43d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0deb28f13bdbab933e65b3d526af809d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-64e51333f6d9473dcc55902b4338a43d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="工具栏">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P1/07.html">条件化方法及其应用</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="网站">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../images/openscapes_hex.png" alt="Openscapes hex logo" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../images/openscapes_hex.png" alt="Openscapes hex logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">ElegantBook PDF Template</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://yourwebsite.com" title="Your Website" class="quarto-navigation-tool px-1" aria-label="Your Website"><i class="bi bi-globe"></i></a>
+    <a href="https://github.com/yourusername/yourrepo" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+    <a href="https://twitter.com/yourusername" title="My Twitter" class="quarto-navigation-tool px-1" aria-label="My Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="../../ElegantBook-PDF-Template.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+    <div class="dropdown">
+      <a href="" title="Share" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
+              <i class="bi bi-twitter pe-1"></i>
+            Twitter
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://www.facebook.com/sharer/sharer.php?u=|url|">
+              <i class="bi bi-facebook pe-1"></i>
+            Facebook
+            </a>
+          </li>
+      </ul>
+    </div>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="切换深色模式" aria-label="切换深色模式"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">测度与概率</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机现象与概率论</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">样本空间,事件及其运算</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">古典概型与几何概型</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">从积分到测度</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">概率空间与概率测度</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件概率,全概率公式与贝叶斯公式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/07.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">条件化方法及其应用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">独立性与独立试验</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">随机变量</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量与可测映射</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">分布函数与分布类型</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">常见离散型分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">常见连续型分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">多维随机变量与联合分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件分布与随机变量的独立性</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量函数的分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">随机变量的数字特征</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学期望</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">方差,矩与常用不等式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">协方差与相关系数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件数学期望与母函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">特征函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">随机变量的收敛性</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量的收敛方式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">大数定律</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">中心极限定理</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/template_chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">ElegantBook PDF 扩展测试文档</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">简介</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">定理环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">其他环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">列表环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学公式测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">图表测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">章后习题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">高级主题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机控制理论初步</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">金融保险应用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">习题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chap1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">测试</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter2/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter2/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test for cosmo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chap2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Test</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter3/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">This is chapter 2</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/template_references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">参考文献</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">参考文献</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul class="collapse">
+  <li><a href="#条件概率的应用" id="toc-条件概率的应用" class="nav-link active" data-scroll-target="#条件概率的应用">条件概率的应用</a></li>
+  <li><a href="#全概率公式的应用" id="toc-全概率公式的应用" class="nav-link" data-scroll-target="#全概率公式的应用">全概率公式的应用</a></li>
+  <li><a href="#bayes-公式的应用" id="toc-bayes-公式的应用" class="nav-link" data-scroll-target="#bayes-公式的应用">Bayes 公式的应用</a></li>
+  <li><a href="#条件化及计算概率的递推方法" id="toc-条件化及计算概率的递推方法" class="nav-link" data-scroll-target="#条件化及计算概率的递推方法">条件化及计算概率的递推方法</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch1-lecture-7" class="quarto-section-identifier">条件化方法及其应用</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>本节导读
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>复杂问题往往可以通过先固定一部分信息,再对所有情形加权来化简.本节在医学诊断,可靠性,递推计算和敏感问题调查等场景中练习条件化方法,重点是识别恰当的完备事件组,而不是机械套用公式.</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>理论主线
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>条件化是一种问题分解方法.面对复杂随机过程,可以先固定第一步结果,隐藏状态或某个分类变量,使剩余问题变得简单,再对条件结果加权.一步分析,递推概率,Pólya 罐模型和秘书问题都体现了这一思路.</p>
+<p>建立递推关系时,需要验证状态是否包含决定未来演化所需的全部信息,并写出正确的边界条件.一个形式上成立的递推式,只有在状态定义,条件划分和终止条件均明确时,才构成完整的概率论证明.</p>
+</div>
+</div>
+<section id="条件概率的应用" class="level2">
+<h2 class="anchored" data-anchor-id="条件概率的应用">条件概率的应用</h2>
+<section id="条件概率的例子男孩女孩概率问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="条件概率的例子男孩女孩概率问题">条件概率的例子:男孩女孩概率问题</h3>
+<div id="exm-ch1-038" class="theorem example">
+<p><span class="theorem-title"><strong>例 1</strong></span> (年长的是女孩 vs 至少一个女孩) 某家庭有两个孩子,已知至少有一个是女孩.两个孩子都是女孩的概率是多少?如果条件改为年长的孩子是女孩,那么两个都是女孩的概率又是多少?</p>
+</div>
+<div id="sol-ch1-006" class="proof solution">
+<p><span class="proof-title"><em>解 1</em>. </span>假设每个孩子都是女孩和男孩的可能性相同且不相关,那么</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;P (\text{都是女孩 | 至少有一个是女孩})
+            \\
+            &amp;=\frac{P (\text{都是女孩,至少有一个是女孩})}{P (\text{至少有一个是女孩})}=\frac{1/4}{3/4}=1/3\\
+            &amp; P (\text{都是女孩 | 年长的是女孩})\\
+            &amp;=\frac{P (\text{都是女孩,年长的是女孩})}{P (\text{年长的是女孩})}=\frac{1/4}{1/2}=1/2
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="男孩女孩概率问题续随机的一个孩子是女孩" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="男孩女孩概率问题续随机的一个孩子是女孩">男孩女孩概率问题续:随机的一个孩子是女孩</h3>
+<div id="exm-ch1-039" class="theorem example">
+<p><span class="theorem-title"><strong>例 2</strong></span> 某家庭有两个孩子.随机遇到其中的一个,发现是女孩.给定这个信息后,两个孩子都是女孩的概率是多少?假设随机遇到两个孩子的可能性相同,且与性别无关.</p>
+</div>
+<div id="sol-ch1-007" class="proof solution">
+<p><span class="proof-title"><em>解 2</em>. </span>直观来看,结果应为 1/2. 令 <span class="math inline">G_{1}</span>, <span class="math inline">G_{2}</span>, <span class="math inline">G_{3}</span> 分别表示年长, 年幼, 随机的孩子是女孩这三个事件.由对称性可得: <span class="math inline">P (G_{1})=P (G_{2})=P (G_{3})=1/2</span>. 根据朴素概率的定义,或者独立性,可得: <span class="math inline">P (G_{1}\cap G_{2})=1/4</span>. 因此,<span class="math inline">P (G_{1}\cap G_{2}|G_{3})=P (G_{1}\cap G_{2}\cap G_{3})/P (G_{3})=1/2</span>. 相应地,又因为 <span class="math inline">G_{1}\cap G_{2}\cap G_{3}=G_{1}\cap G_{2}</span>, 所以概率为 <span class="math inline">1/2</span>.</p>
+</div>
+<div id="rem-ch1-008" class="proof remark">
+<p><span class="proof-title"><em>注记 1</em>. </span>假设一个强制性法律规定:如果一个男孩有姐妹则禁止他走出家门.那么这时 随机遇到的孩子是女孩 就等价于 至少有一个孩子是女孩</p>
+</div>
+</section>
+<section id="男孩女孩概率问题续冬天出生的女孩" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="男孩女孩概率问题续冬天出生的女孩">男孩女孩概率问题续:冬天出生的女孩</h3>
+<div id="exm-ch1-040" class="theorem example">
+<p><span class="theorem-title"><strong>例 3</strong></span> 某家庭有两个孩子,给定条件至少一个是女孩且在冬天出生,求两个孩子都是女孩的概率.假设四个季节出生的可能性相同且性别和季节是相互独立的.</p>
+</div>
+<div id="sol-ch1-008" class="proof solution">
+<p><span class="proof-title"><em>解 3</em>. </span>由条件概率的定义,可得:</p>
+<p><span class="math display">
+\begin{aligned}
+\ P (\text{两个都是女孩 | 至少有一个是冬天出生的女孩})\\
+            =\frac{P (\text{两个都是女孩,至少有一个是冬天出生的女孩})}{P (\text{至少有一个是冬天出生的女孩})}
+\end{aligned}
+</span></p>
+<p>由于指定的孩子是在冬天出生的女孩的概率为 <span class="math inline">1/8</span>, 所以,<span class="math display">P (\text{至少有一个是在冬天出生的女孩}) = 1 - (7/8)^2.</span></p>
+</div>
+</section>
+<section id="男孩女孩概率问题续冬天出生的女孩-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="男孩女孩概率问题续冬天出生的女孩-1">男孩女孩概率问题续:冬天出生的女孩</h3>
+<p>利用性别和季节是相互独立的假设,得到:</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;P (\text{两个都是女孩,至少有一个是冬天出生的女孩})\\
+            &amp;=P (\text{两个都是女孩,至少有一个是冬天出生的})\\
+            &amp;=(1/4) P (\text{至少有一个是冬天出生的女孩})\\
+            &amp;=(1/4) (1-P (\text{所有孩子都不是在冬天出生的})
+\end{aligned}
+</span></p>
+<p>合在一起得到,<span class="math display">P (\text{两个都是女孩 | 至少有一个是冬天出生的女孩})=7/15</span></p>
+</section>
+<section id="结绳问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="结绳问题">结绳问题</h3>
+<div id="exm-ch1-041" class="theorem example">
+<p><span class="theorem-title"><strong>例 4</strong></span> &nbsp;<span class="math inline">n</span>根绳<span class="math inline">2n</span>个头两两相接, 求<span class="math inline">A=\{\text{恰好结成} n\text{个圈}\}</span>的概率.</p>
+</div>
+<p>设想 <span class="math inline">2n</span> 个头排成一行,规定将第 <span class="math inline">2k-1</span> 个头与第 <span class="math inline">2k</span> 个端头相接; 令 <span class="math inline">B_i</span> 表示第 <span class="math inline">i</span> 根绳的头与尾恰好相接,则 <span class="math inline">A=B_1B_2\cdots B_n</span>; 若以 <span class="math inline">n (A)</span> 表示事件 <span class="math inline">A</span> 所包含的样本点个数,则易知</p>
+<p><span class="math display">
+\begin{aligned}
+n(\Omega)=(2n)!,  n(B_1)=2n(2n-2)! \Rightarrow P(B_1)=\dfrac{n(B_1)}{n(\Omega)}=\dfrac{1}{2n-1};
+\end{aligned}
+</span></p>
+<p>相应地,<span class="math inline">P (B_2|B_1)</span> 可看作 <span class="math inline">n-1</span> 根绳某根绳头尾相接的概率,类比 <span class="math inline">n</span> 根绳情形可得 <span class="math inline">P (B_2|B_1)=\dfrac{1}{2 (n-1)-1}=\dfrac{1}{2n-3};</span>. 相应地,同理可得 <span class="math inline">P (B_k|B_1B_2\cdots B_{k-1})=\dfrac{1}{2[n-(k-1)]-1}=\dfrac{1}{2n-2k+1}, 3\leq k\leq n;</span>. 利用乘法公式可得</p>
+<p><span class="math display">
+\begin{aligned}
+P(A)&amp;= P(B_1B_2\cdots B_n)= P(B_1)P(B_2|B_1)\cdots P(B_n|B_1\cdots B_{n-1})\\
+            &amp;=\dfrac{1}{(2n-1)!}
+\end{aligned}
+</span></p>
+</section>
+<section id="取球问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="取球问题">取球问题</h3>
+<div id="exm-ch1-042" class="theorem example">
+<p><span class="theorem-title"><strong>例 5</strong></span> 在计算机中输入程序,让它自动完成如下操作:</p>
+<p>在 <span class="math inline">1-\dfrac{1}{2^n}</span> 时刻,往盒中放入标号 <span class="math inline">10 (n-1)+1\sim 10n</span> 的 <span class="math inline">10</span> 个球,同时取出标号为 <span class="math inline">10 (n-1)+1</span> 的球,<span class="math inline">n\geq 1</span>; 同时,在 <span class="math inline">1-\dfrac{1}{2^n}</span> 时刻,往盒中放入标号 <span class="math inline">10 (n-1)+1\sim 10n</span> 的 <span class="math inline">10</span> 个球,同时取出标号为 <span class="math inline">n</span> 的球,<span class="math inline">n\geq 1</span>; 此外,在 <span class="math inline">1-\dfrac{1}{2^n}</span> 时刻,往盒中放入标号 <span class="math inline">10 (n-1)+1\sim 10n</span> 的 <span class="math inline">10</span> 个球,同时随机地从盒中取出一个球,<span class="math inline">n\geq 1</span>.</p>
+<p>则在时刻 <span class="math inline">1</span>, 盒中的球数结果如下</p>
+<p>盒子中有无穷多个球; 同时,盒子变为空的; 此外,盒子变为空的概率等于 <span class="math inline">1</span>?</p>
+</div>
+</section>
+<section id="取球问题-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="取球问题-1">取球问题</h3>
+<p><strong>解.</strong>&nbsp;&nbsp;</p>
+<p>记 <span class="math inline">E</span>={在时刻 <span class="math inline">1</span> 时盒子变空 }; 同时,<span class="math inline">\overline{E}</span>={在时刻 <span class="math inline">1</span> 时盒中有球未被取出 }; 此外,记 <span class="math inline">A_k</span>={在时刻 <span class="math inline">1</span> 时 <span class="math inline">k</span> 号球仍在盒中未被取出 }, 则 <span class="math inline">\overline{E}=\bigcup\limits_{k=1}^{\infty} A_k</span>; 由概率的次可加性知 <span class="math display">P( \overline{E})= P\big(\bigcup_{k=1}^{\infty}A_k\big)\leq\sum_{k=1}^{\infty} P(A_k);</span> 相应地,为证 <span class="math inline">P (\overline{E})=0</span>,只需证明 <span class="math inline">P (A_k)=0,\,k\geq 1</span>; 由于证法类似,仅以证明 <span class="math inline">P (A_1)=0</span> 为例;</p>
+</section>
+<section id="取球问题-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="取球问题-2">取球问题</h3>
+<p>记 <span class="math inline">B_n</span>={在 <span class="math inline">1-\dfrac{1}{2^n}</span> 时刻 <span class="math inline">1</span> 号球未被取出 }, 易知 <span class="math inline">A_1=\bigcap\limits_{n=1}^{\infty} B_n</span>; 令 <span class="math inline">C_m=\bigcap\limits_{n=1}^{m} B_n</span>, 则有 <span class="math display">C_m=\bigcap\limits_{n=1}^{m} B_n\supset\bigcap\limits_{n=1}^{m+1} B_n=C_{m+1},\text{ 且 } \lim_{m\rightarrow\infty} C_m=A_1;</span> 由概率的上连续性知 <span class="math display">P (A_1)= P\big (\lim_{m\rightarrow\infty} C_m\big)=\lim_{m\rightarrow\infty} P\big (C_m\big);</span> 相应地,下面求 <span class="math inline">P (C_m)</span>, 即 <span class="math inline">P\big (\bigcap_{n=1}^{m} B_n\big)=\prod_{n=1}^{m}\frac{9n}{9n+1}=\prod_{n=1}^{m}\left (1-\frac{1}{9n+1}\right)</span>; 其中,<span class="math inline">B_1</span>: 在 <span class="math inline">1/2</span> 时刻,盒中 <span class="math inline">10</span> 个球,<span class="math inline">1</span> 号球未被取出,故 <span class="math inline">P (B_1)=\frac{9}{10}</span>; <span class="math inline">B_2</span>: 在 <span class="math inline">3/4</span> 时刻,盒中 <span class="math inline">19</span> 个球,<span class="math inline">1</span> 号球未被取出,故 <span class="math inline">P (B_2|B_1)=\frac{18}{19}</span>; <span class="math inline">B_n</span>: <span class="math inline">P(B_n|B_1B_2\cdots B_{n-1})=\frac{9n}{9n+1}.</span>. 相应地,<span class="math inline">P (A_1)=\prod_{n=1}^{\infty}\big (1-\frac{1}{9n+1}\big)=0.</span> 同理可证 <span class="math inline">P (A_k)=0,\,k=2,3,\cdots</span>.</p>
+</section>
+<section id="罐子模型波利亚模型" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="罐子模型波利亚模型">罐子模型(波利亚模型)</h3>
+<div id="exm-ch1-043" class="theorem example">
+<p><span class="theorem-title"><strong>例 6</strong></span> 设罐中有 <span class="math inline">b</span> 个黑球,<span class="math inline">r</span> 个红球,每次随机的取出一球,取出后将原球放回,还加进 <span class="math inline">c</span> 个同色球和 <span class="math inline">d</span> 个异色球.记 <span class="math inline">B_i:=\{\text{第} i\text{次取出的是黑球}\}, R_j:=\{\text{第} j\text{次取出的是红球}\}</span>. 若连续从罐子中取出三个球,其中有两个红球,一个黑球,则由乘法公式可得</p>
+<p><span class="math display">
+\begin{aligned}
+P(B_1R_2R_3)&amp;=&amp;P(B_1)P(R_2|B_1)P(R_3|B_1R_2)\\
+            &amp;=&amp;\frac{b}{b+r}\cdot\frac{r+d}{b+r+c+d}\cdot\frac{r+d+c}{b+r+2c+2d}\\
+            P(R_1B_2R_3)&amp;=&amp;P(R_1)P(B_2|R_1)P(R_3|R_1B_2)\\
+            &amp;=&amp;\frac{r}{b+r}\cdot\frac{b+d}{b+r+c+d}\cdot\frac{r+d+c}{b+r+2c+2d}\\
+            P(R_1R_2B_3)&amp;=&amp;P(R_1)P(R_2|R_1)P(B_3|R_1R_2)\\
+            &amp;=&amp;\frac{r}{b+r}\cdot\frac{r+c}{b+r+c+d}\cdot\frac{b+2d}{b+r+2c+2d}
+\end{aligned}
+</span></p>
+<p>显然以上概率与黑球在第几次抽取有关.</p>
+</div>
+</section>
+<section id="罐子模型波利亚模型-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="罐子模型波利亚模型-1">罐子模型(波利亚模型)</h3>
+<p>当 <span class="math inline">c=-1, d=0</span> 时,即为不返回抽样.此时前次抽取结果会影响后次抽取结果,但只要抽取的黑球与红球个数确定,则概率不依赖其抽出球的次序,都是一样的.</p>
+<p><span class="math display">
+\begin{aligned}
+P(B_1R_2R_3)= P(R_1B_2R_3)=P(R_1R_2B_3)=\frac{br(r-1)}{(b+r)(b+r-1)(b+r-2)}.
+\end{aligned}
+</span></p>
+<p>同时,当 <span class="math inline">c=0,d=0</span> 时,即为返回抽样.此时前次抽取结果不会影响后次抽取结果,故上述三个概率相等且都等于</p>
+<p><span class="math display">
+\begin{aligned}
+P(B_1R_2R_3)= P(R_1B_2R_3)=P(R_1R_2B_3)=\frac{br^2}{(b+r)^3}.
+\end{aligned}
+</span></p>
+<p>此外,当 <span class="math inline">c&gt;0,d=0</span> 时,称为传染病模型.此时每次取出球后会增加下一次取出同色球的概率,或换言之,每发现一个传染病患者,以后都会增加再传染的概率.与前两种情况一样,三个概率都等于</p>
+<p><span class="math display">
+\begin{aligned}
+P(B_1R_2R_3)= P(R_1B_2R_3)=P(R_1R_2B_3)=\frac{br(r+c)}{(b+r)(b+r+c)(b+r+2c)}.
+\end{aligned}
+</span></p>
+</section>
+<section id="罐子模型波利亚模型-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="罐子模型波利亚模型-2">罐子模型(波利亚模型)</h3>
+<p>从上面的结果可以看出,只要 <span class="math inline">d=0</span>,以上三个概率都相等,即只要抽取的黑球与红球的个数确定,则概率不依赖于抽出黑红球的次序. 同时,当 <span class="math inline">c=0,d&gt;0</span> 时,称为安全模型.此模型可解释为:每当事故发生了 (当红球被取出),安全工作就抓紧一些,下次再发生事故的概率就会减少,而当事故没有发生时 (黑球被取出),安全工作就放松一些,下次再发生事故的概率就会增大,此时,上述三个概率分别为</p>
+<p><span class="math display">
+\begin{aligned}
+P(B_1R_2R_3) &amp;=&amp;\frac{b}{b+r}\cdot\frac{r+d}{b+r+d}\cdot\frac{r+d}{b+r+2d}\\
+                P(R_1B_2R_3)&amp;=&amp;\frac{r}{b+r}\cdot\frac{b+d}{b+r+d}\cdot\frac{r+d}{b+r+2d}\\
+                P(R_1R_2B_3) &amp;=&amp;\frac{r}{b+r}\cdot\frac{r}{b+r+d}\cdot\frac{b+2d}{b+r+2d}
+\end{aligned}
+</span></p>
+</section>
+<section id="罐子模型波利亚模型-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="罐子模型波利亚模型-3">罐子模型(波利亚模型)</h3>
+<div id="exm-ch1-044" class="theorem example">
+<p><span class="theorem-title"><strong>例 7</strong></span> 设罐中有 <span class="math inline">b</span> 个黑球,<span class="math inline">r</span> 个红球,每次随机取出一球后将原球放回并加进 <span class="math inline">c</span> 个同色球,如此反复进行.试证明:在前 <span class="math inline">n=n_1+n_2</span> 次取球中,取出了 <span class="math inline">n_1</span> 个红球和 <span class="math inline">n_2</span> 个黑球的概率为 <span class="math display">C_n^{n_1}\frac{a(a+c)(a+2c)\cdots(a+n_1c-c)b(b+c)(b+2c)\cdots(b+n_2c-c)}{(a+b)(a+b+c)(a+b+2c)\cdots(a+b+nc-c)}.</span></p>
+</div>
+</section>
+</section>
+<section id="全概率公式的应用" class="level2">
+<h2 class="anchored" data-anchor-id="全概率公式的应用">全概率公式的应用</h2>
+<section id="摸球问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="摸球问题">摸球问题</h3>
+<div id="exm-ch1-045" class="theorem example">
+<p><span class="theorem-title"><strong>例 8</strong></span> 有三个罐子, 各装有两个球, 分别为两个白球,一白一黑和两个黑球. 任意取出一个罐子, 摸出一球, 发现是白球. (1)求该罐中另一个球也是白球的概率; (2)把摸出的球放回罐中, 再从该罐中随机摸出一球, 求该球也是白球的概率.</p>
+</div>
+<div id="sol-ch1-009" class="proof solution">
+<p><span class="proof-title"><em>解 4</em>. </span>首先,<span class="math inline">A_k, k=1,2</span>:表示第<span class="math inline">k</span>次取球取出的是白球的事件; 接着,<span class="math inline">B_k, k=1,2,3</span>:表示取出的是装有两白,一白一黑和两黑球的罐子; 另一方面,问题(1)要求的是该白球取自两白的罐子的概率, 即<span class="math inline">P(B_1|A_1)</span>; 由条件概率公式, 得<span class="math inline">P(B_1|A_1)=\frac{P(A_1B_1)}{P(A_1)}=\frac{P(B_1)P(A_1|B_1)}{P(A_1)};</span> 其中,<span class="math inline">P(B_1)=1/3</span>, <span class="math inline">P(A_1|B_1)=1</span>; <span class="math inline">P(A_1)=\sum\limits_{k=1}^{3}P(B_k)P(A_1|B_k)=\dfrac{1}{3}\cdot 1+\dfrac{1}{3}\cdot\dfrac{1}{2}+\dfrac{1}{3}\cdot 0=\dfrac{1}{2}.</span>. 最后,<span class="math inline">P(B_1|A_1)=\dfrac{1/3\cdot 1}{1/2}=2/3</span>.</p>
+</div>
+</section>
+<section id="摸球问题-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="摸球问题-1">摸球问题</h3>
+<p>首先,问题(2)是在同一个罐子两次有放回的取球, 要求的是在第一次取出白球的条件下, 第二次取出的还是白球的条件概率, 即<span class="math inline">P(A_2|A_1)</span>. 由条件概率的定义, 知 <span class="math inline">P(A_2|A_1)=\frac{P(A_1A_2)}{P(A_1)}</span>; 其中,<span class="math inline">P(A_1)=\sum\limits_{k=1}^{3}P(B_k)P(A_1|B_k)=\dfrac{1}{3}\cdot 1+\dfrac{1}{3}\cdot \dfrac{1}{2}+\dfrac{1}{3}\cdot 0=\dfrac{1}{2}.</span>; <span class="math inline">P(A_1A_2)=\sum\limits_{k=1}^{3}P(B_k)P(A_1A_2|B_k)=\dfrac{1}{3}\cdot 1+\dfrac{1}{3}\cdot \dfrac{1}{4}+\dfrac{1}{3}\cdot 0=\dfrac{5}{12}.</span>. 最后,<span class="math inline">P(A_2|A_1)=\frac{P(A_1A_2)}{P(A_1)}=\dfrac{5/12}{1/2}=\dfrac{5}{6}.</span>.</p>
+</section>
+<section id="摸球问题-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="摸球问题-2">摸球问题</h3>
+<div id="exm-ch1-046" class="theorem example">
+<p><span class="theorem-title"><strong>例 9</strong></span> 甲盒中有球<span class="math inline">5</span>红<span class="math inline">1</span>黑, 乙盒中有球<span class="math inline">5</span>红<span class="math inline">3</span>黑. 随机取出一个盒子, 从中无放回地相继取出两个球, 试求在第一个球是红球的条件下, 第二个球也是红球的概率.</p>
+</div>
+<div id="sol-ch1-010" class="proof solution">
+<p><span class="proof-title"><em>解 5</em>. </span><span class="math inline">B:=</span>{第一个球是红球}, <span class="math inline">C:=</span>{第二个球是红球}. 同时,<span class="math inline">P(C|B)= \dfrac{P(BC)}{P(B)}</span> 其中,<span class="math inline">A:=</span>{取出的是甲盒}; <span class="math inline">P(BC)= P(A)P(BC|A)+P(\overline{A})P(BC|\overline{A})= \dfrac{1}{2}\cdot \dfrac{5}{6}\cdot \dfrac{4}{5}+\dfrac{1}{2}\cdot \dfrac{5}{8}\cdot \dfrac{4}{7}=\dfrac{43}{84}</span>; <span class="math inline">P(B)= P(A)P(B|A)+P(\overline{A})P(B|\overline{A})= \dfrac{1}{2}\cdot \dfrac{5}{6}+\dfrac{1}{2}\cdot \dfrac{5}{8}=\dfrac{35}{48}</span></p>
+<p>此外,<span class="math inline">P(C|B)=\dfrac{43}{84}/\dfrac{35}{48}=\dfrac{172}{245}</span>.</p>
+</div>
+</section>
+<section id="一般摸球模型" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="一般摸球模型">一般摸球模型</h3>
+<div id="exm-ch1-047" class="theorem example">
+<p><span class="theorem-title"><strong>例 10</strong></span> 袋中有<span class="math inline">r</span>个红球与<span class="math inline">b</span>个黑球. 每次从袋中任摸出 1 球并连同<span class="math inline">s</span>个同色球一起放回. 以<span class="math inline">R_n</span>表示第<span class="math inline">n</span>次摸出红球, 试证<span class="math inline">P(R_n)=\dfrac{r}{r+b}</span>.</p>
+</div>
+<p><strong>证明.</strong>&nbsp;利用归纳法来证明:<span class="math inline">n=1</span>时, <span class="math inline">P(R_1)=\dfrac{r}{r+b}</span>显然成立.</p>
+<p>假设<span class="math inline">n-1</span>时命题成立. 为求<span class="math inline">P(R_n)</span>, 我们以第 1 次取球的可能结果<span class="math inline">R_1</span>与<span class="math inline">\bar{R}_1</span>作为<span class="math inline">\Omega</span>的分割, 用全概率公式可得:</p>
+<p><span class="math display">
+\begin{aligned}
+P(R_n)&amp;= P(R_1)P(R_n|R_1)+P(\bar{R}_1)P(R_n|\bar{R}_1)\\
+        &amp;= \dfrac{r}{r+b}\cdot \dfrac{r+s}{r+s+b}+\dfrac{b}{r+b}\cdot \dfrac{r}{r+b+s}\\
+        &amp;=\dfrac{r}{r+b}
+\end{aligned}
+</span></p>
+<div id="rem-ch1-009" class="proof remark">
+<p><span class="proof-title"><em>注记 2</em>. </span>当<span class="math inline">s=0</span>时相当于放回摸球, 而<span class="math inline">s=-1</span>相当于不放回摸球.</p>
+</div>
+</section>
+<section id="掷硬币问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="掷硬币问题">掷硬币问题</h3>
+<div id="exm-ch1-048" class="theorem example">
+<p><span class="theorem-title"><strong>例 11</strong></span> 甲,乙二人抛掷一枚均匀的硬币, 甲抛了<span class="math inline">100</span>次, 乙抛了<span class="math inline">101</span>次. 求事件<span class="math inline">E:=</span>{乙抛出的正面次数比甲多}的概率.</p>
+</div>
+<div id="sol-ch1-011" class="proof solution">
+<p><span class="proof-title"><em>解 6</em>. </span>首先,如果甲和乙都抛掷这枚均匀的硬币<span class="math inline">100</span>次, 那么当然会有三种不同的可能结果 其中,<span class="math inline">A_0</span>: 甲乙抛出的正面次数一样多; <span class="math inline">A_1</span>: 甲抛出的正面次数比乙多; <span class="math inline">A_2</span>: 乙抛出的正面次数比甲多; <span class="math inline">P(A_0)+P(A_1)+P(A_2)=1</span> 且 <span class="math inline">P(A_1)=P(A_2)</span>. 接着,以乙第一次抛出的硬币结果对样本空间进行分割: 若<span class="math inline">B=</span>{乙第一次时抛出的是正面}发生, 则 乙只要在接下来的<span class="math inline">100</span>次抛掷中, 抛出的正面次数不比甲少即可, 即 <span class="math display">P(E|B)=P(A_0)+P(A_1)</span> 若<span class="math inline">\overline{B}:=</span>{乙第一次时抛出的是反面}发生, 则 乙只要在接下来的<span class="math inline">100</span>次抛掷中, 抛出的正面次数比甲多即可, 即<span class="math inline">P(E|\overline{B})=P(A_1)=P(A_2)</span>. 最后,<span class="math inline">P(E)=P(B)P(E|B)+P(\overline{B})P(E|\overline{B})=\frac{1}{2}\left(P(A_0)+P(A_1)+P(A_2)\right)=\frac{1}{2}.</span>.</p>
+</div>
+</section>
+<section id="对战获胜概率问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="对战获胜概率问题">对战获胜概率问题</h3>
+<div id="exm-ch1-049" class="theorem example">
+<p><span class="theorem-title"><strong>例 12</strong></span> 甲,乙进行某项对战比赛, 每回合胜者得<span class="math inline">1</span>分, 败者不得分. 比赛进行到有 1 人比另外 1 人多<span class="math inline">2</span>分终止, 多<span class="math inline">2</span>分者获胜. 现知每回合甲胜的概率为<span class="math inline">p\in (0,1)</span>. 试求<span class="math inline">A:=</span>{甲最终获胜}的概率.</p>
+</div>
+<div id="sol-ch1-012" class="proof solution">
+<p><span class="proof-title"><em>解 7</em>. </span><span style="color: red">法一(经典解法)</span></p>
+<p>首先,显然甲只能在偶数个回合后获胜. 接着,记<span class="math inline">A_{2n}</span>={甲在<span class="math inline">2n</span>个回合后获胜}, 则<span class="math inline">A=\cup_{n=1}^\infty A_{2n}</span>. 另一方面,<span class="math inline">A_{2n}, n\geq 1</span>两两互不相容且 <span class="math inline">P(A_{2n})=(2p(1-p))^{n-1}p^2</span>. 最后,甲最终获胜的概率</p>
+<p><span class="math display">
+\begin{aligned}
+P(A)&amp;=\sum_{n=1}^{\infty}P(A_{2n})=p^2\sum_{n=1}^{\infty}(2p(1-p))^{n-1}\\
+                &amp;=p^2\sum_{n=0}^{\infty}(2p(1-p))^{n}=\dfrac{p^2}{1-2p(1-p)}.
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="对战获胜概率问题-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="对战获胜概率问题-1">对战获胜概率问题</h3>
+<div id="sol-ch1-013" class="proof solution">
+<p><span class="proof-title"><em>解 8</em>. </span><span style="color: red">法二(全概率公式)</span></p>
+<p>以前两个回合的战绩对样本空间进行分割. 同时,分别以<span class="math inline">B_1,B_2,B_3</span>表示甲二胜,一胜一败,二败事件. 此外,<span class="math inline">P(B_1)=p^2,\,P(B_2)=2p(1-p),\,P(B_3)=(1-p)^2</span>. 相应地,<span class="math inline">P(A|B_1)=1,\,P(A|B_2)=P(A),\,P(A|B_3)=0</span>. 由全概率公式得<span class="math inline">P(A)=\sum\limits_{i=1}^{3}P(B_i)P(A|B_i)=p^2+2p(1-p)P(A)</span>. 相应地,<span class="math inline">P(A)=\dfrac{p^2}{1-2p(1-p)}</span>.</p>
+</div>
+</section>
+<section id="对战获胜概率问题-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="对战获胜概率问题-2">对战获胜概率问题</h3>
+<div id="sol-ch1-014" class="proof solution">
+<p><span class="proof-title"><em>解 9</em>. </span><span style="color: red">法三(随机游动)</span></p>
+<p>考察质点在数轴整数点上的随机游动:在整数点<span class="math inline">x=n</span> 其中,以概率<span class="math inline">p</span>向右移动到整数点<span class="math inline">x=n+1</span>,; 以概率<span class="math inline">1-p</span>向左移动到整数点<span class="math inline">x=n-1</span>. 同时,以<span class="math inline">p_n</span>表示质点由<span class="math inline">x=n</span>出发, 未达<span class="math inline">-2</span>前先到达<span class="math inline">2</span>的概率. 此外,显然, <span class="math inline">p_{-2}=0,p_2=1</span>. 相应地,甲获胜的概率即为: <span class="math inline">p_0</span>.</p>
+<p>由全概率公式易得</p>
+<p><span class="math display">
+\left\{
+                \begin{aligned}
+                    &amp;p_0=pp_1+(1-p)p_{-1},  \\ \notag
+                    &amp;p_1=pp_2+(1-p)p_0=p+(1-p)p_0,  \\
+                    &amp;p_{-1}=pp_0+(1-p)p_{-2}=pp_0.
+                \end{aligned}
+                \right.
+</span></p>
+<p>同时,<span class="math inline">p_0=p(p+(1-p)p_0)+(1-p)(pp_0) =p^2+2p(1-p)p_0</span>. 故 <span class="math display">p_0=\dfrac{p^2}{1-2p(1-p)}.</span></p>
+</div>
+</section>
+</section>
+<section id="bayes-公式的应用" class="level2">
+<h2 class="anchored" data-anchor-id="bayes-公式的应用">Bayes 公式的应用</h2>
+<section id="随机抛硬币问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机抛硬币问题">随机抛硬币问题</h3>
+<div id="exm-ch1-050" class="theorem example">
+<p><span class="theorem-title"><strong>例 13</strong></span> (随机抛硬币) 假设有一枚均匀的硬币和一枚以概率<span class="math inline">3/4</span>正面朝上的不均匀硬币. 随机选取一枚硬币掷<span class="math inline">3</span>次, <span class="math inline">3</span>次都是正面朝上. 试问:</p>
+<ol type="1">
+<li><p>给定上述信息后, 选取的硬币是均匀硬币的概率有多大?</p></li>
+<li><p>接下去掷第四次时, 仍是正面朝上的概率是多少?</p></li>
+</ol>
+</div>
+<div id="sol-ch1-015" class="proof solution">
+<p><span class="proof-title"><em>解 10</em>. </span>令</p>
+<p><span class="math display">
+\begin{aligned}
+A &amp;:=\{\text{选取的硬币掷 3 次均正面朝上}\}\\
+    F &amp; :=\{\text{选取的硬币是均匀的}\},\quad
+    H :=\{\text{第 4 次正面朝上} \}
+\end{aligned}
+</span></p>
+<p>则</p>
+<p><span class="math display">
+\begin{aligned}
+P(F|A)  &amp;=\frac{P(A|F)P(F)}{P(A)} =\frac{P(A|F)P(F)}{P(A|F)P(F)+P(A|F^c)P(F^c)} \\
+     &amp;=\frac{(1/2)^3 \cdot 1/2}{(1/2)^3 \cdot 1/2 +(3/4)^3 \cdot  1/2} \approx 0.23\\
+    P(H\mid A) &amp; =P(\left.H\mid F,A\right)P(\left.F\mid A\right)+P(\left.H\mid F^{\mathrm{c}},A\right)P(\left.F^{\mathrm{c}}\mid A\right)  \\
+     &amp;=\frac{1}{2}\cdot0.23+\frac{3}{4}\cdot(1-0.23)  \approx 0.69.
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="罕见病检测诊断问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="罕见病检测诊断问题">罕见病检测诊断问题</h3>
+<div id="exm-ch1-051" class="theorem example">
+<p><span class="theorem-title"><strong>例 14</strong></span> 考虑以验血结果诊断某种罕见病的患病概率:</p>
+<p>某罕见病的发病率为<span class="math inline">1\%</span>. 同时,通过验血诊断该病的误诊率为<span class="math inline">5\%</span>, 即非患者中有<span class="math inline">5\%</span>的人验血结果为阳性, 患者中有<span class="math inline">5\%</span>的人验血结果为阴性. 此外,现已知某人验血结果为阳性, 试求他患有此病的概率.</p>
+</div>
+<div id="sol-ch1-016" class="proof solution">
+<p><span class="proof-title"><em>解 11</em>. </span>记<span class="math inline">D:=</span>{患有此病}, <span class="math inline">T_{1}:=</span>{第一次验血结果为阳性}. 同时,要求的概率是: <span class="math inline">P(D|T_{1})=\dfrac{P(DT_{1})}{P(T_{1})}=\dfrac{P(D)P(T_{1}|D)}{P(T_{1})}</span>. 由题意可知</p>
+<p><span class="math display">
+\begin{aligned}
+P(D)&amp;=1\%,\,P(\overline{D})=99\%, \, P(T_{1}|D)=95\%,\,P(T_{1}|\overline{D})=5\% \\
+                P(T_{1})&amp;=P(D)P(T_{1}|D)+P(\overline{D})P(T_{1}|\overline{D})=1\%\cdot 95\%+99\%\cdot 5\%  \\
+        &amp;=0.0685
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="罕见病检测诊断问题-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="罕见病检测诊断问题-1">罕见病检测诊断问题</h3>
+<p><span class="math inline">P(D|T_{1})=\dfrac{P(D)P(T_{1}|D)}{P(T_{1})}=\dfrac{1\%\cdot 95\%}{0.0685}\approx 0.16.</span>. 同时,几率方法: <span class="math display">\frac{P(D|T_1)}{P(D^c|T_1)}=\frac{P(D)}{P(D^c)}\frac{P(T_1|D)}{P(T_1|D^c)}=\frac{1}{99}\cdot\frac{0.95}{0.05}\approx 0.19</span></p>
+<p>由几率与概率之间的关系可知 <span class="math display">P(D|T_1)=0.19/(1+0.19)\approx 0.16,</span> 与上述结果一致. 此外,用几率形式的贝叶斯准则计算更迅速的原因是此时不需要计算普通贝叶斯准则的分母.</p>
+</section>
+<section id="罕见病检测诊断问题图示" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="罕见病检测诊断问题图示">罕见病检测诊断问题图示</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch1-img-039.png" class="img-fluid figure-img" style="width:10.5cm"></p>
+<figcaption>ch1 bayes disease.png</figcaption>
+</figure>
+</div>
+</section>
+<section id="罕见病检测诊断问题-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="罕见病检测诊断问题-2">罕见病检测诊断问题</h3>
+<div id="exm-ch1-052" class="theorem example">
+<p><span class="theorem-title"><strong>例 15</strong></span> 接上例, 检测结果为阳性的某人, 决定进行第二次检测. 假设新的检测结果与之前的结果相互独立, 且有相同的敏感性和特异性. 若第二次检测结果也为阳性, 试求此人患有此病的概率.</p>
+</div>
+<div id="sol-ch1-017" class="proof solution">
+<p><span class="proof-title"><em>解 12</em>. </span>记 <span class="math inline">T_{2}:=</span>{第二次验血结果为阳性}. 同时,要求的概率是: <span class="math inline">P(D|T_{1}T_{2})</span> 此外,一步法: 将两个检测结果一次性都考虑在内以进行概率更新, 其中,计算几率 <span class="math display">\frac{P(D|T_1\cap T_2)}{P(D^c|T_1\cap T_2)}=\frac{P(D)}{P(D^c)}\frac{P(T_1\cap T_2|D)}{P(T_1\cap T_2|D^c)}=\frac{1}{99}\cdot \frac{0.95^2}{0.05^2}=\frac{361}{99}\approx 3.646</span> <span class="math inline">P(D|T_{1}T_{2})=\frac{3.646}{1+3.646}\approx 0.78</span>.</p>
+</div>
+</section>
+<section id="罕见病检测诊断问题-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="罕见病检测诊断问题-3">罕见病检测诊断问题</h3>
+<p>两步法: 在完成第一次检测后, 某人患有此病的后验几率为 <span class="math display">\frac{P(D|T_1)}{P(D^c|T_1)}=\frac{1}{99}\cdot\frac{0.95}{0.05}\approx 0.19</span> 将后验几率作为新的先验几率, 然后基于第二次检测结果更新后验几率</p>
+<p><span class="math display">
+\begin{aligned}
+\frac{P(D|T_1\cap T_2)}{P(D^c|T_1\cap T_2)}
+                &amp;=\frac{P(D|T_1)}{P(D^c|T_1)}\frac{P(T_2|D,T_1)}{P(T_2|D^c,T_1)}\\
+                &amp;=(\frac{1}{99}\cdot\frac{0.95}{0.05})\frac{0.95}{0.05}\\
+                &amp;=\frac{361}{99}\approx 3.646
+\end{aligned}
+</span></p>
+<p><span class="math inline">P(D|T_{1}T_{2})=\dfrac{3.646}{1+3.646}\approx 0.78</span>.</p>
+</section>
+<section id="电邮问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="电邮问题">电邮问题</h3>
+<div id="exm-ch1-053" class="theorem example">
+<p><span class="theorem-title"><strong>例 16</strong></span> 甲,乙二人之间经常用 E-mail 相互联系, 他们约定在收到对方信件的当天即给 E-mail 回复. 由于线路问题, 每<span class="math inline">n</span>份 E-mail 中会有<span class="math inline">1</span>份不能在当天送达收件人. 甲在某日发了<span class="math inline">1</span>份 E-mail 给乙, 但未在当天收到乙的回音. 试求乙在当天收到了甲发给他的 E-mail 的概率.</p>
+</div>
+<div id="sol-ch1-018" class="proof solution">
+<p><span class="proof-title"><em>解 13</em>. </span>在这个问题中, 包含了两个不确定的环节: 甲发给乙的 E-mail 不一定在当天到达乙处; 乙回给甲的 E-mail 不一定在当天到达甲处. 同时,<span class="math inline">A</span>={乙在当天收到甲的 E-mail}, <span class="math inline">B</span>={甲在当天收到乙回的 E-mail}. 此外,<span class="math inline">P(A|\overline{B})=\dfrac{P(A)P(\overline{B}|A)}{P(A)P(\overline{B}|A)+P(\overline{A})P(\overline{B}|\overline{A})}</span>. 相应地, 由题中条件知 <span class="math display">P(A)=\frac{n-1}{n},\, P(\overline{A})=\frac{1}{n}, \,P(\overline{B}|A)=\frac{1}{n},\,P(\overline{B}|\overline{A})=1.</span> 相应地,<span class="math inline">P(A|\overline{B})=\dfrac{\frac{n-1}{n}\cdot \frac{1}{n}}{\frac{n-1}{n}\cdot \frac{1}{n}+\frac{1}{n}\cdot 1}=\dfrac{n-1}{2n-1}&lt;1/2</span>.</p>
+</div>
+</section>
+</section>
+<section id="条件化及计算概率的递推方法" class="level2">
+<h2 class="anchored" data-anchor-id="条件化及计算概率的递推方法">条件化及计算概率的递推方法</h2>
+<section id="计算概率的递推方法-一步分析" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="计算概率的递推方法-一步分析">计算概率的递推方法: 一步分析</h3>
+<div id="exm-ch1-054" class="theorem example">
+<p><span class="theorem-title"><strong>例 17</strong></span> (分支过程) 池塘里只有一只变形虫叫作 Bobo.</p>
+<p>首先,每过<span class="math inline">1</span>分钟, Bobo 有三种结果: 死去,分裂成两个或保持原状. 接着,三种结果出现的概率相同. 另一方面,此后所有活着的 Bobo 都将继续以这种方式相互独立地进行下去. 最后,那么这个变形虫种族最终灭亡的概率是多少?</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch1-img-040.png" class="img-fluid figure-img" style="width:6cm"></p>
+<figcaption>分支过程.png</figcaption>
+</figure>
+</div>
+</section>
+<section id="分支过程续" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="分支过程续">分支过程(续)</h3>
+<div id="sol-ch1-019" class="proof solution">
+<p><span class="proof-title"><em>解 14</em>. </span>令<span class="math inline">D:=\{\text{最终种族灭绝}\}</span>, 本题希望求出<span class="math inline">P(D)</span>. 接着,我们在第一步结果的基础上即以<span class="math inline">1</span>分钟后的结果进行分析: 令<span class="math inline">B_i:=\{1\text{分钟后}{\rm Bobo}\text{变成的变形虫个数}  \}(i=0,1,2)</span>; 易知 <span class="math inline">P(D|B_0)=1</span>和<span class="math inline">P(D|B_1)=P(D)</span>, <span class="math inline">P(D|B_2)=P(D)^2</span>. 利用全概率公式有</p>
+<p><span class="math display">
+\begin{aligned}
+    P(D)&amp;=P(D|B_0)\cdot\frac{1}{3}+P(D|B_1)\cdot\frac{1}{3}+P(D|B_2)\cdot\frac{1}{3}\\
+&amp;=1\cdot\frac{1}{3}+P(D)\cdot\frac{1}{3}+P(D)^2\cdot\frac{1}{3}.
+\end{aligned}
+</span></p>
+<p>由上式可解得<span class="math inline">P(D)=1</span>, 即变形虫种族最终会以概率<span class="math inline">1</span>灭绝.</p>
+</div>
+</section>
+<section id="对战相遇概率问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="对战相遇概率问题">对战相遇概率问题</h3>
+<div id="exm-ch1-055" class="theorem example">
+<p><span class="theorem-title"><strong>例 18</strong></span> 包括甲,乙二人在内的<span class="math inline">2^n</span>名乒乓球运动员参加一场淘汰赛.</p>
+<p>第一轮任意两两配对比赛, 然后<span class="math inline">2^{n-1}</span>名胜者再任意两两配对进行第二轮比赛, 如此下去, 直至第<span class="math inline">n</span>轮决出一名冠军为止. 同时,假定每一名运动员在各轮比赛中胜负都是等可能的. 此外,求<span class="math inline">B:=</span>{甲,乙二人在淘汰赛中相遇}的概率.</p>
+</div>
+</section>
+<section id="对战相遇概率问题-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="对战相遇概率问题-1">对战相遇概率问题</h3>
+<div id="sol-ch1-020" class="proof solution">
+<p><span class="proof-title"><em>解 15</em>. </span>记<span class="math inline">p_n:=P(B)</span>, 即甲,乙二人在<span class="math inline">2^n</span>人参赛的比赛中相遇的概率</p>
+<p>以甲,乙二人是否在第一轮比赛相遇对样本空间进行分割. 同时,<span class="math inline">A:=</span>{甲,乙二人在第一轮比赛中相遇}. 由全概率公式</p>
+<p><span class="math display">
+\begin{aligned}
+p_{n+1} &amp;=P(A)P(B|A)+P(\overline{A})P(B|\overline{A})= P(A)+ (1-P(A))\cdot \dfrac{1}{4}p_n
+\end{aligned}
+</span></p>
+<p>相应地,<span class="math inline">P(A)</span>: 甲,乙二人在第一轮比赛中相遇的概率 其中,采用无编号分组模式考虑; <span class="math inline">2^{n+1}</span>个人两两配对的方式一共有<span class="math inline">\dfrac{(2^{n+1})!}{2^{2^n}(2^n)!}</span>种; 甲,乙二人配为一对的配对方式有<span class="math inline">\dfrac{(2^{n+1}-2)!}{2^{2^n-1}(2^n-1)!}</span>种; 将上述两式相除, 即得<span class="math inline">P(A)=\dfrac{1}{2^{n+1}-1}</span> 相应地,<span class="math inline">p_{n+1}=\frac{1}{2^{n+1}-1}+\frac{1}{4}(1-\frac{1}{2^{n+1}-1})p_n</span>. 相应地,<span class="math inline">p_{n+1}=\frac{1}{2^n}</span>.</p>
+</div>
+</section>
+<section id="掷骰子问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="掷骰子问题">掷骰子问题</h3>
+<div id="exm-ch1-056" class="theorem example">
+<p><span class="theorem-title"><strong>例 19</strong></span> 甲乙轮流掷一均匀骰子. 甲先掷,以后每当某人掷出 1 点后则交给对方掷, 否则此人继续掷. 试求事件<span class="math inline">A_n=\{\text{第}n\text{次由甲掷}\}</span>的概率.</p>
+</div>
+<p><strong>解.</strong>&nbsp;记<span class="math inline">p_n=P(A_n)</span>, 则以<span class="math inline">A_{n-}</span>与<span class="math inline">\bar{A}_{n-1}</span>为分割用全概率公式可得:</p>
+<p><span class="math display">
+\begin{aligned}
+p_n=P(A_n)&amp;= P(A_{n-1})P(A_n|A_{n-1})+P(\bar{A}_{n-1})P(A_n|\bar{A}_{n-1})\\
+            &amp;= p_{n-1}\dfrac{5}{6}+(1-p_{n-1})\dfrac{1}{6}= \dfrac{2}{3}p_{n-1}+\dfrac{1}{6}
+\end{aligned}
+</span></p>
+<p>经过整理, 可将上式化为以下递推的形式 <span class="math display">p_n-\frac{1}{2}=\frac{2}{3}\left(p_{n-1}-\frac{1}{2}\right),\,n=2,3,\cdots.</span> 由<span class="math inline">p_1=1</span>可得<span class="math inline">p_n-\frac{1}{2}=\left(\frac{2}{3}\right)^{n-1}\left(p_1-\frac{1}{2}\right)=\frac{1}{2}\left(\frac{2}{3}\right)^{n-1}.</span> 因此, 我们有</p>
+<p><span class="math display">
+\begin{aligned}
+p_n=P(A_n)=\dfrac{1}{2}\bigg[1+\bigg(\dfrac{2}{3}\bigg)^{n-1}\bigg], n=1,2, \cdots,
+\end{aligned}
+</span></p>
+</section>
+<section id="结绳问题续" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="结绳问题续">结绳问题续</h3>
+<div id="exm-ch1-057" class="theorem example">
+<p><span class="theorem-title"><strong>例 20</strong></span> <span class="math inline">n</span>根绳<span class="math inline">2n</span>个头两两相接,求<span class="math inline">A_n=\{\text{恰好结成}n\text{个圈}\}</span>的概率.</p>
+</div>
+<div id="sol-ch1-021" class="proof solution">
+<p><span class="proof-title"><em>解 16</em>. </span>此前曾用条件概率解过本题, 现利用全概率公式给出一个解答.</p>
+<p>首先,将<span class="math inline">n</span>根短绳作编号并记<span class="math inline">p_n=P(A_n)</span>. 接着,记<span class="math inline">B</span>={<span class="math inline">1</span>号绳连成<span class="math inline">1</span>个圈}并用<span class="math inline">B</span>和<span class="math inline">\overline{B}</span>作为对<span class="math inline">\Omega</span>的分划. 由全概率公式可知 <span class="math display">p_n=P(A_n)=P(B)P(A_n|B)+P(\overline{B})P(A_n|\overline{B})</span> 于是,<span class="math inline">P(B)=\dfrac{1}{2n-1}, P(A_n|\overline{B})=0, P(A_n|B)=P(A_{n-1})=p_{n-1}</span>. 于是,<span class="math inline">p_n=P(A_n)=\frac{1}{2n-1}p_{n-1},\,n=2,3,\cdots.</span>. 最后,反复利用上式, 并由<span class="math inline">p_1=1</span>可得 <span class="math display">p_n=\frac{1}{(2n-1)!},\,n=1,2,\cdots.</span></p>
+</div>
+</section>
+<section id="秘书问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="秘书问题">秘书问题</h3>
+<div id="exm-ch1-058" class="theorem example">
+<p><span class="theorem-title"><strong>例 21</strong></span> 某公司需招收秘书一名, 共有<span class="math inline">n</span>个人报名应聘, 公司面试规则与录取策略如下:</p>
+<p>面试规则: 逐个面试, 并在面试当时对应聘者表态是否录用, 一旦对应聘者表态不录用, 不可改变决定. 同时,录用策略: 不录用前<span class="math inline">k(1\leq k&lt;n)</span>个面试者; 自第<span class="math inline">k+1</span>个开始, 只要发现某人比他前面的所有面试者都好, 就录用他, 否则就录用最后一个. 此外,试对该公司的策略作概率分析.</p>
+</div>
+</section>
+<section id="秘书问题-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="秘书问题-1">秘书问题</h3>
+<p><span class="math inline">A:=</span>{最佳人选被录用} 同时,<span class="math inline">B_j:=</span>{最佳人选在面试顺序中排在第<span class="math inline">j</span>位}. 此外,全概率公式: <span class="math inline">P(A)=\sum\limits_{j=1}^{n}P(A|B_j)P(B_j)</span> 其中,<span class="math inline">P(B_j)=\frac{(n-1)!}{n!}=\frac{1}{n},\,j=1,\cdots,n</span>; 当<span class="math inline">1\leq j\leq k</span>时, <span class="math inline">P(A|B_j)=0</span> (最佳人选位于前<span class="math inline">k</span>个面试者, 不会被录用); 当<span class="math inline">k+1\leq j\leq n</span>时, <span class="math inline">P(A|B_j)=\dfrac{k}{j-1}</span> (最佳人选被录用当且仅当前<span class="math inline">j-1</span>个面试者中的最佳者在前<span class="math inline">k</span>个人中). 相应地,<span class="math inline">P(A)=\dfrac{1}{n}\sum\limits_{j=k+1}^{n}\dfrac{k}{j-1}=\dfrac{k}{n}\sum\limits_{j=k}^{n-1}\dfrac{1}{j}\sim\dfrac{k}{n}\ln\dfrac{n}{k}</span>.</p>
+<p>令<span class="math inline">g(x)=\dfrac{x}{n}\ln\dfrac{n}{x},\,x&gt;0</span>, 则<span class="math inline">g'(x)=\dfrac{1}{n}\ln\dfrac{n}{x}-\dfrac{1}{n}=0\Longleftrightarrow x=\dfrac{n}{e}</span>. 若要<span class="math inline">P(A)</span>达到最大, 只需<span class="math inline">k</span>取最靠近<span class="math inline">\frac{n}{e}</span>的正整数. 此外,最大概率值为<span class="math inline">g\left(\frac{n}{e}\right)=\frac{1}{e}\approx 0.36788</span>与<span class="math inline">n</span>无关</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function stripSectionNumber(text) {
+    return text.trim().replace(/^\d+\.\d+\s+/, "");
+  }
+
+  function initializeCurrentChapterSidebar() {
+    const sidebar = document.querySelector("#quarto-sidebar");
+    if (!sidebar) return;
+
+    const list = sidebar.querySelector(".sidebar-menu-container > ul") ||
+      sidebar.querySelector("ul.list-unstyled");
+    if (!list) return;
+
+    const items = Array.from(list.children).filter(function (item) {
+      return item.matches("li.sidebar-item");
+    });
+
+    const groups = [];
+    const pageLabels = new Map();
+    let currentGroup = null;
+    let currentSectionLabel = null;
+
+    items.forEach(function (item) {
+      const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
+      if (!link) {
+        currentGroup = null;
+        return;
+      }
+
+      const chapterNumber = link.querySelector(".chapter-number");
+      if (chapterNumber) {
+        currentGroup = {
+          chapter: item,
+          number: chapterNumber.textContent.trim(),
+          sections: [],
+          sectionNumber: 0
+        };
+        groups.push(currentGroup);
+        item.classList.add("book-chapter-item");
+        const chapterTitle = link.querySelector(".chapter-title");
+        const chapterPath = new URL(link.href, window.location.href).pathname;
+        pageLabels.set(chapterPath, currentGroup.number + " " +
+          (chapterTitle ? chapterTitle.textContent.trim() : stripSectionNumber(link.textContent)));
+        return;
+      }
+
+      const path = new URL(link.href, window.location.href).pathname;
+      const pathParts = path.split("/");
+      const chapterDirectory = pathParts.lastIndexOf("chapter");
+      const isSectionPage = chapterDirectory >= 0 && pathParts.length === chapterDirectory + 3;
+      if (currentGroup && isSectionPage) {
+        const menuText = link.querySelector(".menu-text") || link;
+        const title = stripSectionNumber(menuText.textContent);
+        const isReview = pathParts[pathParts.length - 1] === "review.html";
+        if (!isReview) currentGroup.sectionNumber += 1;
+        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+
+        menuText.textContent = label;
+        pageLabels.set(path, label);
+        currentGroup.sections.push(item);
+        item.classList.add("book-section-item");
+
+        if (link.matches(".active, [aria-current='page']")) {
+          currentSectionLabel = label;
+        }
+      } else {
+        currentGroup = null;
+      }
+    });
+
+    groups.forEach(function (group) {
+      const isCurrent =
+        !!group.chapter.querySelector("a.sidebar-link.active, a[aria-current='page']") ||
+        group.sections.some(function (item) {
+          return !!item.querySelector("a.sidebar-link.active, a[aria-current='page']");
+        });
+
+      group.chapter.classList.toggle("current-book-chapter", isCurrent);
+      group.chapter.classList.toggle("has-section-pages", group.sections.length > 0);
+      const chapterLink = group.chapter.querySelector("a.sidebar-link");
+      if (chapterLink) chapterLink.setAttribute("aria-expanded", String(isCurrent));
+
+      group.sections.forEach(function (item) {
+        item.hidden = !isCurrent;
+      });
+    });
+
+    if (currentSectionLabel) {
+      const titleBlock = document.querySelector("header#title-block-header");
+      if (titleBlock) {
+        titleBlock.classList.add("section-title-block");
+        titleBlock.style.setProperty("display", "block", "important");
+        titleBlock.style.setProperty("width", "100%", "important");
+        titleBlock.style.setProperty("text-align", "left", "important");
+      }
+
+      const heading =
+        (titleBlock && titleBlock.querySelector("h1.title")) ||
+        document.querySelector("main.content h1");
+      if (heading) {
+        heading.textContent = currentSectionLabel;
+        heading.style.setProperty("width", "100%", "important");
+        heading.style.setProperty("text-align", "left", "important");
+      }
+
+      const titleParts = document.title.split("–");
+      titleParts[0] = currentSectionLabel + " ";
+      document.title = titleParts.join("–");
+    }
+
+    document.querySelectorAll("nav.page-navigation a.pagination-link").forEach(function (link) {
+      const path = new URL(link.href, window.location.href).pathname;
+      const label = pageLabels.get(path);
+      const text = link.querySelector(".nav-page-text");
+      if (label && text) text.textContent = label;
+    });
+  }
+
+  // Match Prob-SEU: show the current page's section headings below its link.
+  // This also supports the standalone section pages in the HTML profile.
+  function initializeCurrentChapterSections() {
+    const sidebar = document.querySelector("#quarto-sidebar");
+    const activeLink = sidebar && sidebar.querySelector(
+      "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
+    );
+    if (!activeLink) return;
+
+    const activeItem = activeLink.closest("li.sidebar-item");
+    if (!activeItem || activeItem.querySelector(":scope > ul.current-chapter-sections")) return;
+    if (!activeItem.matches(".book-chapter-item, .book-section-item")) return;
+    if (activeItem.classList.contains("has-section-pages")) return;
+
+    const headings = Array.from(document.querySelectorAll(
+      "main.content > section.level2 > h2, " +
+      "main.content > section.level1 > section.level2 > h2"
+    )).filter(function (heading) {
+      const section = heading.closest("section.level2");
+      return !!(heading.id || (section && section.id));
+    });
+    if (!headings.length) return;
+
+    const list = document.createElement("ul");
+    list.className = "current-chapter-sections";
+    list.setAttribute("aria-label", "当前页小节");
+    const links = new Map();
+
+    function sectionId(heading) {
+      return heading.id || heading.closest("section.level2").id;
+    }
+
+    headings.forEach(function (heading) {
+      const id = sectionId(heading);
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      const label = heading.cloneNode(true);
+      label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
+        anchor.remove();
+      });
+
+      link.href = "#" + encodeURIComponent(id);
+      link.textContent = label.textContent.trim();
+      link.dataset.sectionId = id;
+      item.appendChild(link);
+      list.appendChild(item);
+      links.set(id, link);
+    });
+
+    activeItem.classList.add("current-chapter");
+    activeItem.appendChild(list);
+
+    function setActiveSection(id) {
+      links.forEach(function (link, key) {
+        const isActive = key === id;
+        link.classList.toggle("active", isActive);
+        if (isActive) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function updateFromHash() {
+      let id;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch (error) {
+        return;
+      }
+      if (links.has(id)) setActiveSection(id);
+    }
+
+    updateFromHash();
+    window.addEventListener("hashchange", updateFromHash);
+
+    function updateFromScroll() {
+      // Read all headings so jumping past several sections stays in sync.
+      const boundary = window.innerHeight * 0.3;
+      let current = null;
+      headings.forEach(function (heading) {
+        if (heading.getBoundingClientRect().top <= boundary) current = heading;
+      });
+      setActiveSection(current ? sectionId(current) : null);
+    }
+
+    let updatePending = false;
+    function scheduleUpdate() {
+      if (updatePending) return;
+      updatePending = true;
+      window.requestAnimationFrame(function () {
+        updatePending = false;
+        updateFromScroll();
+      });
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("load", scheduleUpdate);
+    scheduleUpdate();
+  }
+
+  function initializeSidebar() {
+    initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeSidebar);
+  } else {
+    initializeSidebar();
+  }
+})();
+</script>
+<div id="comments" class="comments-wrapper">
+  <div class="giscus"></div>
+</div>
+
+<script>
+(function () {
+  function currentGiscusTheme() {
+    const htmlTheme = document.documentElement.getAttribute("data-bs-theme");
+    const body = document.body;
+    const isDark =
+      htmlTheme === "dark" ||
+      body.classList.contains("quarto-dark");
+    return isDark ? "dark" : "light";
+  }
+
+  function updateGiscusTheme() {
+    const frame = document.querySelector(".giscus-frame");
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: currentGiscusTheme() } } },
+      "https://giscus.app"
+    );
+  }
+
+  function initializeComments() {
+    const comments = document.querySelector("#comments");
+    const navigation = document.querySelector("nav.page-navigation");
+    const container = comments && comments.querySelector(".giscus");
+
+    if (!comments || !container) return;
+
+    // Place the discussion below the previous/next section navigation.
+    if (navigation) {
+      navigation.insertAdjacentElement("afterend", comments);
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.setAttribute("data-repo", "xinzhangseu/prob-book-quarto");
+    script.setAttribute("data-repo-id", "R_kgDOTdREOQ");
+    script.setAttribute("data-category", "Comments");
+    script.setAttribute("data-category-id", "DIC_kwDOTdREOc4DBkQP");
+    script.setAttribute("data-mapping", "pathname");
+    script.setAttribute("data-strict", "0");
+    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-emit-metadata", "0");
+    script.setAttribute("data-input-position", "top");
+    script.setAttribute("data-theme", currentGiscusTheme());
+    script.setAttribute("data-lang", "zh-CN");
+    script.setAttribute("data-loading", "lazy");
+    container.appendChild(script);
+
+    // Keep Giscus synchronized with Quarto's own light/dark mode.
+    const themeObserver = new MutationObserver(updateGiscusTheme);
+    themeObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-bs-theme"]
+    });
+
+    const frameObserver = new MutationObserver(function () {
+      const frame = container.querySelector(".giscus-frame");
+      if (!frame) return;
+      frame.addEventListener("load", updateGiscusTheme, { once: true });
+      updateGiscusTheme();
+      frameObserver.disconnect();
+    });
+    frameObserver.observe(container, { childList: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeComments);
+  } else {
+    initializeComments();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "切换深色模式");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "切换深色模式");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/your-site\.example\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
+  </script>
+<nav class="page-navigation" aria-label="页面">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapter/P1/06.html" class="pagination-link" aria-label="条件概率,全概率公式与贝叶斯公式">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">条件概率,全概率公式与贝叶斯公式</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapter/P1/08.html" class="pagination-link" aria-label="独立性与独立试验">
+        <span class="nav-page-text">独立性与独立试验</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><span class="faux-block"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> 2024-2025 Your Name</span> <span class="faux-block">All content licensed under<br><a href="https://creativecommons.org/licenses/by-sa/4.0/"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> <i class="fa-brands fa-creative-commons-by" aria-label="creative-commons-by"></i> <i class="fa-brands fa-creative-commons-sa" aria-label="creative-commons-sa"></i> Creative Commons CC BY-SA 4.0</a></span></p>
+</div>   
+    <div class="nav-footer-center">
+<p><span class="faux-block"><i class="fa-brands fa-orcid" aria-label="orcid"></i> <strong>ORCID</strong> <a href="https://orcid.org/0000-0000-0000-0001">0000-0000-0000-0001</a></span> <span class="faux-block"><i class="fa-solid fa-key" aria-label="key"></i> <a href="pgp_placeholder.asc.txt">PGP public key</a>   <i class="fa-solid fa-fingerprint" aria-label="fingerprint"></i> Fingerprint:<br><span class="fingerprint">XXXX XXXX XXXX XXXX XXXX</span></span></p>
+</div>
+    <div class="nav-footer-right">
+<p><span class="faux-block">Made with <i class="fa-brands fa-r-project" aria-label="r-project"></i> and <a href="https://quarto.org/">Quarto</a></span> <span class="faux-block"><a href="https://github.com/yourusername/yourrepo">View the source at <i class="fa-brands fa-github" aria-label="github"></i> GitHub</a></span></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

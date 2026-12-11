@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>从积分到测度 – ElegantBook PDF Template</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapter/P1/05.html" rel="next">
+<link href="../../chapter/P1/03.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-64e51333f6d9473dcc55902b4338a43d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0deb28f13bdbab933e65b3d526af809d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-64e51333f6d9473dcc55902b4338a43d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="工具栏">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P1/04.html">从积分到测度</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="网站">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../images/openscapes_hex.png" alt="Openscapes hex logo" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../images/openscapes_hex.png" alt="Openscapes hex logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">ElegantBook PDF Template</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://yourwebsite.com" title="Your Website" class="quarto-navigation-tool px-1" aria-label="Your Website"><i class="bi bi-globe"></i></a>
+    <a href="https://github.com/yourusername/yourrepo" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+    <a href="https://twitter.com/yourusername" title="My Twitter" class="quarto-navigation-tool px-1" aria-label="My Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="../../ElegantBook-PDF-Template.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+    <div class="dropdown">
+      <a href="" title="Share" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
+              <i class="bi bi-twitter pe-1"></i>
+            Twitter
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://www.facebook.com/sharer/sharer.php?u=|url|">
+              <i class="bi bi-facebook pe-1"></i>
+            Facebook
+            </a>
+          </li>
+      </ul>
+    </div>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="切换深色模式" aria-label="切换深色模式"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">测度与概率</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机现象与概率论</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">样本空间,事件及其运算</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">古典概型与几何概型</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/04.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">从积分到测度</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">概率空间与概率测度</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件概率,全概率公式与贝叶斯公式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件化方法及其应用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">独立性与独立试验</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">随机变量</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量与可测映射</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">分布函数与分布类型</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">常见离散型分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">常见连续型分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">多维随机变量与联合分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件分布与随机变量的独立性</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量函数的分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">随机变量的数字特征</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学期望</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">方差,矩与常用不等式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">协方差与相关系数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件数学期望与母函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">特征函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">随机变量的收敛性</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量的收敛方式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">大数定律</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">中心极限定理</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/template_chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">ElegantBook PDF 扩展测试文档</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">简介</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">定理环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">其他环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">列表环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学公式测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">图表测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">章后习题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">高级主题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机控制理论初步</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">金融保险应用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">习题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chap1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">测试</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter2/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter2/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test for cosmo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chap2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Test</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter3/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">This is chapter 2</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/template_references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">参考文献</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">参考文献</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul class="collapse">
+  <li><a href="#黎曼积分" id="toc-黎曼积分" class="nav-link active" data-scroll-target="#黎曼积分">黎曼积分</a></li>
+  <li><a href="#lebesgue-积分" id="toc-lebesgue-积分" class="nav-link" data-scroll-target="#lebesgue-积分">Lebesgue 积分</a></li>
+  <li><a href="#集合的测度" id="toc-集合的测度" class="nav-link" data-scroll-target="#集合的测度">集合的测度</a></li>
+  <li><a href="#测度的构造" id="toc-测度的构造" class="nav-link" data-scroll-target="#测度的构造">测度的构造</a></li>
+  <li><a href="#概率与测度" id="toc-概率与测度" class="nav-link" data-scroll-target="#概率与测度">概率与测度</a></li>
+  <li><a href="#可测空间与测度空间" id="toc-可测空间与测度空间" class="nav-link" data-scroll-target="#可测空间与测度空间">可测空间与测度空间</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch1-lecture-4" class="quarto-section-identifier">从积分到测度</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>本节导读
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>有限模型不足以容纳连续分布和无穷事件运算.为此需要用测度统一描述长度,面积,体积与概率,并用可测性排除集合论中的病态对象.本节从黎曼积分与 Lebesgue 积分的比较出发,解释现代概率公理化所需的分析基础.</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>理论主线
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>从黎曼积分过渡到 Lebesgue 积分,实质上是从按定义域分割函数图像,转向先测量函数取值层集的大小.概率论需要处理极限,可数并和随机变量的积分,因此以可列运算为核心的测度论语言比有限分割更自然.</p>
+<p>测度的构造遵循从简单集合到一般集合的路线:先在区间或矩形上规定长度与体积,再借助外测度和可测性准则扩张定义域.<span class="math inline">\sigma</span>-代数的作用是规定哪些集合能够稳定地参与可数次集合运算,同时保证测度的可列可加性可以成立.</p>
+</div>
+</div>
+<section id="黎曼积分" class="level2">
+<h2 class="anchored" data-anchor-id="黎曼积分">黎曼积分</h2>
+<section id="黎曼积分-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="黎曼积分-1">黎曼积分</h3>
+<p>函数 <span class="math inline">f:[a,b]\mapsto \mathbb{R}</span>; 同时,分割 <span class="math inline">\Delta</span>: <span class="math inline">a=x_0&lt;x_1&lt;\cdots&lt;x_n=b</span>; 此外,黎曼和: <span class="math display">I(f,\Delta):=\sum_{i=0}^{n-1}f(\xi_i)(x_{i+1}-x_i), \ \text{其中} \xi_i\in[x_i,x_{i+1}];</span> 令<span class="math inline">|\Delta|:=\max_{1\leq i\leq n}|x_i-x_{i-1}|</span>, 则若 <span class="math display">\lim_{|\Delta|\rightarrow 0}I(f,\Delta)=\lim_{|\Delta|\rightarrow 0}\sum_{i=0}^{n-1}f(\xi_i)(x_{i+1}-x_i)=L:=\int_a^bf(x)dx,</span> 则称 <span class="math inline">L</span> 为函数 <span class="math inline">f</span> 在区间 <span class="math inline">[a,b]</span> 的积分, 并称函数 <span class="math inline">f</span> 是黎曼可积的.</p>
+</section>
+<section id="黎曼积分示意图" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="黎曼积分示意图">黎曼积分示意图</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch1-img-031.png" class="img-fluid figure-img" style="width:9cm"></p>
+<figcaption>Riemanintegral.png</figcaption>
+</figure>
+</div>
+</section>
+<section id="黎曼积分的缺点" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="黎曼积分的缺点">黎曼积分的缺点</h3>
+<p>一些很简单的函数不是黎曼可积的, 如Dirichlet 函数: <span class="math display">D(x):=\left\{\begin{array}{ll}
+            1, &amp; x \text{是有理数},\\
+            0, &amp; x \text{是无理数}.
+        \end{array}\right.</span> 同时,需要一致收敛条件来保证函数积分与极限运算的次序交换, 即若 <span class="math inline">f_n(x)</span> 一致收敛且黎曼可积, 则 <span class="math display">\lim_{n\rightarrow\infty}\int_a^bf_n(x)dx=\int_a^b\lim_{n\rightarrow\infty}f_n(x)dx</span> 此外,黎曼可积函数空间不完备, 即存在黎曼可积函数列 <span class="math inline">f_n(x)</span> 逐点收敛到函数 <span class="math inline">f(x)</span>, 但 <span class="math inline">f(x)</span> 不是黎曼可积.</p>
+</section>
+<section id="黎曼积分的等价定义i" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="黎曼积分的等价定义i">黎曼积分的等价定义(I)</h3>
+<p>考虑函数 <span class="math inline">f:[a,b]\mapsto \mathbb{R}</span> 及分割 <span class="math inline">\Delta</span>: <span class="math inline">a=x_0&lt;x_1&lt;\cdots&lt;x_n=b</span>, 并令 <span class="math inline">|\Delta|:=\max_{1\leq i\leq n}|x_i-x_{i-1}|</span> 以及</p>
+<p><span class="math display">
+\begin{aligned}
+M_i(\Delta)&amp;:=\sup_{x_{i-1}\leq x\leq x_i}f(x), \  m_i(\Delta):=\inf_{x_{i-1}\leq x\leq x_i}f(x),\\
+            M(\Delta)&amp;:=\sum_{i=0}^{n-1}M_i(x_{i+1}-x_i), \ m(\Delta):=\sum_{i=0}^{n-1}m_i(x_{i+1}-x_i).
+\end{aligned}
+</span></p>
+<p>同时,上下积分:</p>
+<p><span class="math display">
+\begin{aligned}
+\overline{\int_a^bf(x)dx}&amp;:=\lim_{|\Delta|\rightarrow 0}M(\Delta)=\inf_{\Delta} M(\Delta), \\
+            \underline{\int_a^bf(x)dx}&amp;:=\lim_{|\Delta|\rightarrow 0}m(\Delta)=\sup_{\Delta} m(\Delta)
+\end{aligned}
+</span></p>
+<p>此外,<span class="math inline">f(x)</span> 黎曼可积当且仅当上下积分相等, 即 <span class="math inline">\overline{\int_a^bf(x)dx}=\underline{\int_a^bf(x)dx}</span>.</p>
+</section>
+<section id="黎曼积分的等价定义ii" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="黎曼积分的等价定义ii">黎曼积分的等价定义(II)</h3>
+<div id="def-ch1-013" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 1</strong></span> (分段常值函数或阶梯函数) 函数 <span class="math inline">f:[a,b]\mapsto \mathbb{R}</span> 称为分段常值函数或阶梯函数, 如果区间 <span class="math inline">[a,b]</span> 存在一个有限区间分割 <span class="math inline">I_1, I_2,\cdots, I_n</span> 使得 <span class="math inline">f(x)</span> 在每个区间上 <span class="math inline">I_i</span> 上恒为常数 <span class="math inline">c_i</span>, 即 <span class="math display">f(x)=\sum_{i=1}^{n}c_i1_{I_i}(x)</span></p>
+</div>
+<div id="rem-ch1-004" class="proof remark">
+<p><span class="proof-title"><em>注记 1</em>. </span>容易验证, <span class="math inline">\sum_{i=1}^nc_i|I_i|</span> 与分段常值函数或阶梯函数 <span class="math inline">f(x)</span> 表达形式中所选择的区间分割无关. 我们记 <span class="math display">p.c.\int_a^bf(x)dx:=\sum_{i=1}^nc_i|I_i|</span> 并将其称为分段常值函数或阶梯函数 <span class="math inline">f(x)</span> 在 <span class="math inline">[a,b]</span> 上的积分.</p>
+</div>
+</section>
+<section id="黎曼积分的等价定义ii-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="黎曼积分的等价定义ii-1">黎曼积分的等价定义(II)</h3>
+<div id="def-ch1-014" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 2</strong></span> (Darboux integral 达布积分) 设函数 <span class="math inline">f:[a,b]\mapsto \mathbb{R}</span> 为有界函数, 则</p>
+<p>称<span class="math display">\underline{\int_a^b}f(x)dx:=\sup_{g\leq f,\  g\text{为阶梯函数}}p.c.\int_a^bg(x)dx</span> 为函数 <span class="math inline">f(x)</span> 在 <span class="math inline">[a,b]</span> 上的达布下积分; 称<span class="math display">\overline{\int_a^b}f(x)dx:=\inf_{h\geq f,\  h\text{为阶梯函数}}p.c.\int_a^bh(x)dx</span> 为函数 <span class="math inline">f(x)</span> 在 <span class="math inline">[a,b]</span> 上的达布上积分; 显然, <span class="math inline">\underline{\int_a^b}f(x)dx\leq \overline{\int_a^b}f(x)dx</span>. 如果 <span class="math display">\underline{\int_a^b}f(x)dx=\overline{\int_a^b}f(x)dx,</span> 则称函数 <span class="math inline">f(x)</span> 在 <span class="math inline">[a,b]</span> 上达布可积.</p>
+</div>
+</section>
+<section id="黎曼积分的等价定义ii-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="黎曼积分的等价定义ii-2">黎曼积分的等价定义(II)</h3>
+<div id="thm-ch1-002" class="theorem">
+<p><span class="theorem-title"><strong>定理 1</strong></span> 设函数 <span class="math inline">f:[a,b]\mapsto \mathbb{R}</span> 为有界函数, 则函数 <span class="math inline">f(x)</span> 黎曼可积当且仅当函数 <span class="math inline">f(x)</span> 达布可积.</p>
+</div>
+</section>
+<section id="黎曼积分的本质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="黎曼积分的本质">黎曼积分的本质</h3>
+<p>黎曼积分思想源于古希腊的穷竭法. 其中,求圆的面积: 通过圆外切正 <span class="math inline">n</span> 边形和内接正 <span class="math inline">n</span> 边形, 来得到圆面积的上下界, 然后取极限发现上下界都相等, 从而得到圆的面积.; 求函数 <span class="math inline">f(x)</span> 围成的面积: 把 <span class="math inline">f(x)</span> 与坐标轴围成的区域通过对定义域 <span class="math inline">[a,b]</span> 进行有限分割并利用分割小区间上函数 <span class="math inline">f(x)</span> 的最大最小值构造函数外接与函数内接长方形, 然后取分割的极限得到函数 <span class="math inline">f(x)</span> 围成的面积.; 黎曼积分整个过程就是: 有限分割-近似求和-取极限. 同时,对函数<span style="color: cyan">定义域进行有限区间分割</span>后近似求和取极限, 适用于连续函数, 即函数在小区间内振荡不明显, 但对然而对于振荡很厉害的函数, 哪怕分割很细, 在很细的区间内振荡依然很厉害(典型的例子是狄利克雷函数).</p>
+</section>
+</section>
+<section id="lebesgue-积分" class="level2">
+<h2 class="anchored" data-anchor-id="lebesgue-积分">Lebesgue 积分</h2>
+<section id="lebesgue-积分基本思想" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lebesgue-积分基本思想">Lebesgue 积分基本思想</h3>
+<p>黎曼积分是对函数的定义域 <span class="math inline">[a,b]</span> 进行分割, 而Lebesgue 积分则是对函数 <span class="math inline">f(x)</span> 的值域进行分割. 令 <span class="math inline">l&lt;L</span> 分别为 <span class="math inline">f(x)</span> 在区间 <span class="math inline">[a,b]</span> 上的下确界与上确界, 考虑 <span class="math inline">[l,L]</span> 的分割 <span class="math inline">\Delta_y</span>: <span class="math display">l=l_0&lt;l_1&lt;l_2&lt;\cdots&lt;l_n=L</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch1-img-032.png" class="img-fluid figure-img" style="width:9cm"></p>
+<figcaption>Lebesgueintegral.png</figcaption>
+</figure>
+</div>
+</section>
+<section id="lebesgue-积分基本思想-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lebesgue-积分基本思想-1">Lebesgue 积分基本思想</h3>
+<p>令</p>
+<p><span class="math display">
+\begin{aligned}
+|\Delta_y|&amp;:=\max_{1\leq k\leq n}|l_k-l_{k-1}|, \\
+            E_k&amp;:=\{x:l_k\leq f(x)&lt;l_{k+1}\}, k=0,1,\cdots, n-1,
+\end{aligned}
+</span></p>
+<p>同时,显然</p>
+<p><span class="math display">
+\begin{aligned}
+\sum_{k=0}^{n-1}l_k1_{E_k}(x)\leq f(x)&lt;\sum_{k=0}^{n-1}l_{k+1}1_{E_k}(x), \forall x\in [a,b].
+\end{aligned}
+</span></p>
+<p>因此, 相应的积分应保持上述不等关系, 即</p>
+<p><span class="math display">
+\begin{aligned}
+\sum_{k=0}^{n-1}l_k\int_{a}^{b} 1_{E_k}(x)dx\leq \int_{a}^{b}f(x)dx&lt;\sum_{k=0}^{n-1}l_{k+1}\int_{a}^{b}1_{E_k}(x)dx.
+\end{aligned}
+</span></p>
+<p>此外,类似于黎曼积分的想法, 我们希望当值域分割<span class="math inline">|\Delta_y|\to 0</span>时, 上述左右两端的极限存在且相等.</p>
+</section>
+<section id="lebesgue-积分基本思想-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lebesgue-积分基本思想-2">Lebesgue 积分基本思想</h3>
+<p>若对每一个<span class="math inline">E_k, k=0, \cdots, n-1</span>, 示性函数<span class="math inline">1_{E_k}(x)</span>黎曼可积, 且<span class="math inline">|\Delta_y|&lt;\epsilon</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+\sum_{k=0}^{n-1}(l_{k+1}-l_k)\int_{a}^{b} 1_{E_k}(x)dx\leq \epsilon \sum_{k=0}^{n-1}\int_{a}^{b}1_{E_k}(x)dx=\epsilon (b-a).
+\end{aligned}
+</span></p>
+<p>若示性函数<span class="math inline">1_{E_k}(x)</span>不是黎曼可积的, 如何定义:</p>
+<p><span class="math display">
+\begin{aligned}
+m(E_k):=\int_{a}^{b}1_{E_k}(x)dx,
+\end{aligned}
+</span></p>
+<p>也即集合<span class="math inline">E_k</span>的测度<span class="math inline">m(E_k)</span>如何定义? 若我们可以定义<span class="math inline">m(E_k)</span>, 则我们可以类似于黎曼和一样, 我们构造勒贝格和, 用面积已知的一些区域逼近曲线下方的区域: <span class="math display">\int_a^bf(x)dm:=\lim_{|\Delta_y|\rightarrow 0}\Big[\sum_{k=0}^{n-1}l_k\cdot m(E_k)\Big].</span></p>
+</section>
+<section id="黎曼积与与lebesgue-积分的直观解释" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="黎曼积与与lebesgue-积分的直观解释">黎曼积与与Lebesgue 积分的直观解释</h3>
+<p>想像一位零售商,在一天结束营业时汇总今天的营业收入. 其中,黎曼积分法: 从钱箱中依次取出现金累加计算获得总的营业收入; Lebesgue 积分法: 先将钱箱中的现金按面值进行分类, 用面值乘以该面值现金的数量并累加求和获得总的营业收入.</p>
+</section>
+</section>
+<section id="集合的测度" class="level2">
+<h2 class="anchored" data-anchor-id="集合的测度">集合的测度</h2>
+<section id="如何测量集合大小" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="如何测量集合大小">如何测量集合大小</h3>
+<p>基数或势(Cardinality): 集合元素的个数; 同时,称两个集合的基数相等, 如果两个集合之间存在一一映射; 此外,<span class="math inline">A=\{2,4,6,\cdots,\}</span>与<span class="math inline">B=\{1,2,3,4,\cdots\}</span>的基数是相等的; 相应地,基数或势的优缺点: 在有限集上,基数还是很有用处的; 但对于无限集情形,这个度量显得过于粗糙,例如,实数集上任意两个区间的基数都是相同的; 相应地,对于连续的集合,我们又有自然的体积的概念:<br>
+一维空间:长度; 二维空间:面积; 三维空间:传统的体积;</p>
+</section>
+<section id="可数集与不可数集" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="可数集与不可数集">可数集与不可数集</h3>
+<p>称集合是可数(countable)的, 如果该集合和自然数集<span class="math inline">{\mathbf{N}}</span>的子集之间存在一一映射, 否则称该集合是不可数(uncountable)集. 同时,可数集包括有限可数集和无穷可数集. 此外,有限个可数集的并仍然是可数集,可数个可数集的并仍然是可数集. 相应地,两个可数集的笛卡尔积是可数集. 相应地,实数区间 <span class="math inline">{(0,1)}</span> 是典型的不可数集.</p>
+<p>假设 <span class="math inline">{(0,1)}</span> 可数, 其元素可以排列为 <span class="math inline">{a_{1}, a_{2}, a_{3}, \cdots}</span>. 注意到 <span class="math inline">{(0,1)}</span> 中的元素 <span class="math inline">{a_{n}}</span> 可以表示为 <span class="math display">a_{n}=0. a_{n}^{(1)} a_{n}^{(2)} a_{n}^{(3)} \cdots=\sum_{k=1}^{\infty} a_{n}^{(k)} 10^{-k}</span></p>
+<p>构造 <span class="math inline">{x=0.x_{1} x_{2} x_{3} \cdots}</span>, 其中, 对任意的 <span class="math inline">{k}</span>, 取 <span class="math inline">{x_{k} \neq a_{k}^{(k)}}</span>. 显然, <span class="math inline">x \neq a_{k}</span>, <span class="math inline">\forall k \in \mathbf{N}</span>,矛盾.故 <span class="math inline">{(0,1)}</span> 是不可数集合. 由于 <span class="math display">f(x)=-\cot (\pi x):(0,1) \rightarrow(-\infty, \infty)</span></p>
+<p>是一一映射, 立刻得到 <span class="math inline">{\mathbf{R}}</span> 也是不可数集.</p>
+</section>
+<section id="集合的测度-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="集合的测度-1">集合的测度</h3>
+<p>对于集合大小, 我们希望定义另外的度量标准:测度. 其中,希望定义一个测度来测量集合的大小,能够处理各种情况,包括有限集,无限集甚至是各种抽象的集合; 希望在某些特定的情况下,和我们熟知的度量相容:比如区间的长度,区域的面积,空间的体积等度量相容; 希望具有常见度量的一些性质:可加性. 同时,如此一来, 设计一个测度就好像变成了制造一把尺子(或者量筒:多维情形). 此外,尺子有其适用范围:用一个普通米尺来测量地球的半径估计会很有困难,或者用它去测量原子的半径也是不可能的. 相应地,测度的适用范围在测度论里同样重要:在定义一个测度的时候,我们需要同时定义哪些集合是可测的(measurable) - 也就是可以用这个测度来衡量.</p>
+</section>
+</section>
+<section id="测度的构造" class="level2">
+<h2 class="anchored" data-anchor-id="测度的构造">测度的构造</h2>
+<section id="区间矩形基本集及其测度" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="区间矩形基本集及其测度">区间,矩形,基本集及其测度</h3>
+<p>区间 <span class="math inline">I\subset\mathbb{R}</span> : <span class="math inline">[a,b],\  [a,b),\  (a,b), \cdots</span>;</p>
+<p>同时,矩形 <span class="math inline">B\subset\mathbb{R}^d</span>: <span class="math inline">B:=I_1\times \cdots\times I_d</span>, 其中<span class="math inline">I_i</span> 为区间; 此外,矩形的测度: <span class="math inline">|B|:=|I_1|\times|I_2|\times\cdots\times|I_d|</span>. 相应地,基本集 <span class="math inline">E\subset\mathbb{R}^d</span>: 能够表示为有限个矩形的并的集合; 其中,更进一步, 可以证明基本集一定可以表示为有限个不相交矩形的并, 即 <span class="math display">E=\cup_{i=1}^kB_i, \text{其中} B_i, i=1,\cdots, k, \text{为矩形且互不相交};</span> 我们将 <span class="math inline">m(E):=|B_1|+|B_2|+\cdots+|B_k|</span> 称为基本集 <span class="math inline">E</span> 的基本测度.</p>
+</section>
+<section id="约当测度jordan-measure" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="约当测度jordan-measure">约当测度(Jordan Measure)</h3>
+<div id="def-ch1-015" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 3</strong></span> (约当测度) 令 <span class="math inline">E</span> 为 <span class="math inline">\mathbb{R}^d</span> 的有界子集.</p>
+<p>称 <span class="math display">m_{*,J}(E):=\sup_{A\subset E, A\text{为基本集}}m(A)</span> 为约当内测度; 同时,称 <span class="math display">m^{*,J}(E):=\inf_{A\supset E, A\text{为基本集}}m(A)</span> 为约当外测度; 此外,称 <span class="math inline">E</span> 为约当可测的, 如果 <span class="math display">m_{*,J}(E)=m^{*,J}(E).</span>此 时称 <span class="math inline">m(E):=m_{*,J}(E)=m^{*,J}(E)</span> 为集合 <span class="math inline">E</span> 的约当测度.</p>
+</div>
+</section>
+<section id="如何理解约当可测集的定义以一维情形为例" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="如何理解约当可测集的定义以一维情形为例">如何理解约当可测集的定义:以一维情形为例</h3>
+<p>假设 <span class="math inline">E\subset [a,b]</span>. 注意到</p>
+<p><span class="math display">
+\begin{aligned}
+m_{*,J}(E)&amp;=\sup_{A\subset E, A\text{为基本集}}m(A)\\
+  &amp;=\sup_{A\subset E, A\text{为基本集}}\big((b-a)-m([a,b]-A)\big)\\
+            &amp;=\sup_{K\supset [a,b]-E, K\text{为基本集}}\big((b-a)-m(K)\big)\\
+            &amp;=(b-a)-\inf_{K\supset [a,b]-E, K\text{为基本集}}m(K)\\
+            &amp;=(b-a)-m^{*,J}([a,b]-E).
+\end{aligned}
+</span></p>
+<p>因此, <span class="math inline">E</span> 约当可测的定义<span class="math inline">m_{*,J}(E)=m^{*,J}(E)</span>等价于</p>
+<p><span class="math display">
+\begin{aligned}
+m^{*,J}([a,b]-E)&amp;=(b-a)-m^{*,J}(E)=m^{*,J}([a,b])-m^{*,J}(E)\\
+    \iff m^{*,J}([a,b])&amp;=m^{*,J}(E)+m^{*,J}([a,b]-E)\\
+    &amp;=m^{*,J}([a,b]\cap E)+m^{*,J}([a,b]\cap \bar{E})
+\end{aligned}
+</span></p>
+</section>
+<section id="约当测度的优缺点" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="约当测度的优缺点">约当测度的优缺点</h3>
+<p>设 <span class="math inline">E,\  F\subset\mathbb{R}^d</span> 为约当可测集, 则</p>
+<p><span class="math inline">E\cup F,\  E\cap F,\  E\backslash F,\  E\Delta F</span> 均为约当可测集; 同时,非负性: <span class="math inline">m(E)\geq 0</span>; 此外,有限可加性: 如果 <span class="math inline">E, F</span> 不相交, 则 <span class="math inline">m(E\cup F)=m(E)+m(F)</span>; 相应地,平称不变性: <span class="math inline">m(x+E)=m(E)</span>; 相应地,<span class="math inline">E_i, i=1,2,\cdots</span> 约当可测, 但 <span class="math inline">\cup_{i=1}^\infty E_i, \  \cap_{i=1}^\infty E_i</span> 不一定约当可测.</p>
+</section>
+<section id="riemann-积分与jordan-测度之间的联系" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="riemann-积分与jordan-测度之间的联系">Riemann 积分与Jordan 测度之间的联系</h3>
+<div id="thm-ch1-003" class="theorem">
+<p><span class="theorem-title"><strong>定理 2</strong></span> (Riemann 积分与Jordan 测度之间的联系)</p>
+<p>如果 <span class="math inline">E</span> 是区间 <span class="math inline">[a,b]</span> 上的Jordan 可测集, 则示性函数</p>
+<p><span class="math display">
+\begin{aligned}
+1_{E}(x):=\left\{\begin{array}{ll}
+                1, &amp; x\in E \\ 0, &amp; x\notin E \end{array}\right.
+\end{aligned}
+</span></p>
+<p>是Riemann 可积的且 <span class="math inline">\int_{a}^b{1}_{E}(x) \, dx=m(E)</span>. 设 <span class="math inline">[a,b]</span> 为一区间, <span class="math inline">f:[a,b]\rightarrow \mathbb{R}</span> 为一有界函数, 则 <span class="math inline">f</span> 是Riemann 可积当且仅当</p>
+<p><span class="math display">
+\begin{aligned}
+E_+ &amp;:=\{(x,t):x\in[a,b], 0\leq f(x)\leq t\}\\ E_-&amp;:=\{(x,t):x\in[a,b], f(x)\leq t\leq 0\}
+\end{aligned}
+</span></p>
+<p>在 <span class="math inline">\mathbb{R}^2</span> 上是Jordan 可测的, 且有 <span class="math display">\int_{a}^b f(x)  \, dx=m_{2}(E_{+})-m_{2}(E_{-})</span> 此处的 <span class="math inline">m_{2}</span> 表示二维Jordan 测度.</p>
+</div>
+</section>
+<section id="lebesgue外测度" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lebesgue外测度">Lebesgue外测度</h3>
+<p>外测度<span class="math inline">m^*(E)</span>: <span class="math display">m^*(E):=\inf_{\cup_{i=1}^\infty B_i\supset E, B_i, i\geq 1, \text{为矩形}}\sum_{i=1}^\infty |B_i|</span> 同时,显然, <span class="math inline">m^*(E)\leq m^{*,J}(E)</span>, 且存在<span class="math inline">E\subset\mathbb{R}^d</span>使得不等号严格成立; 此外,外测度具有次可加性, 即对任意的<span class="math inline">E_i, i\geq 1</span>,均有 <span class="math display">m^*(\cup_{i=1}^\infty E_i)\leq \sum_{i=1}^\infty m^*(E_i).</span></p>
+</section>
+<section id="lebesgue内测度及可测集如何定义" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lebesgue内测度及可测集如何定义">Lebesgue内测度及可测集如何定义</h3>
+<p>内测度<span class="math inline">m_*(E)</span>如何定义? 其中,如果定义 <span class="math display">m_*(E):=\sup_{\cup_{i=1}^\infty B_i\subset E, B_i, i\geq 1, \text{为矩形}}\sum_{i=1}^\infty |B_i|.</span> 可以证明 <span class="math display">m_*(E)=m_{*,J}(E).</span> 由于可数矩形并的余集不一定是可数矩形的并, 因此, 若以此处定义的内外测度相等定义Lebesgue可测集, 我们无法像约当可测集那样得到外测度的可加性.; 若<span class="math inline">E\subset [a,b]</span>, 则由外测度的次可加性可知 <span class="math display">m^*(E)\geq (b-a)-m^*([a,b]-E).</span> 因此, 若定义<span class="math inline">m_*(E)=(b-a)-m^*([a,b]-E)</span>为Lebesgue内测度,并由内外测度相等定义Lebesgue可测集, 则可以得到Lebesgue外测度的可加性, 即 <span class="math display">m^*([a,b])=m^*(E)+m^*([a,b]-E)=m^*([a,b]\cap E)+m^*([a,b]\cap \bar{E}).</span></p>
+</section>
+<section id="lebesgue内外测度的等价定义" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lebesgue内外测度的等价定义">Lebesgue内外测度的等价定义</h3>
+<p>外测度: <span class="math display">m^*(E):=\inf_{U\supset E, U\text{为开集}}m^*(U).</span> 同时,Lebesgue内测度: <span class="math display">m_*(E):=\sup_{U\subset E, U\text{为闭集}}m^*(U).</span> 若 <span class="math display">m_*(E)=m^*(E),</span> 则称<span class="math inline">E</span>为Lebesgue可测集.</p>
+</section>
+<section id="lebesgue可测集的卡拉西奥多里准则" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lebesgue可测集的卡拉西奥多里准则">Lebesgue可测集的卡拉西奥多里准则</h3>
+<p>可测集的卡拉西奥多里(Carathéodory)准则:</p>
+<p>称<span class="math inline">E\subset\mathbb{R}^d</span>为Lebesgue可测集, 如果对任意的<span class="math inline">S\subset\mathbb{R}^d</span>均有 <span class="math display">m^*(S)=m^*(S\cap E)+m^*(S\cap \bar{E}),</span> 并称<span class="math inline">m(E):=m^*(E)</span>为集合<span class="math inline">E</span>的<span style="color: cyan">Lebesgue测度</span>.</p>
+</section>
+<section id="lebesgue可测集的代数结构" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lebesgue可测集的代数结构">Lebesgue可测集的代数结构</h3>
+<div id="prp-ch1-001" class="theorem proposition">
+<p><span class="theorem-title"><strong>命题 1</strong></span> 在<span class="math inline">\mathbb{R}^d</span>上的Lebesgue可测集具有以下性质:</p>
+<p>若<span class="math inline">E,\  F\subset\mathbb{R}^d</span> Lebesgue可测, 则<span class="math inline">\overline{E}:=\mathbb{R}^d-E</span> 也Lebesgue可测; 若<span class="math inline">E,\  F\subset\mathbb{R}^d</span> Lebesgue可测, 则<span class="math inline">E\cup F,\  E\cap F,\  E\backslash F,\  E\Delta F</span> 均Lebesgue可测; 若<span class="math inline">E_i, i\geq 1</span>,Lebesgue可测, 则<span class="math inline">\cup_{i=1}^\infty E_i, \  \cap_{i=1}^\infty E_i</span> 也Lebesgue可测.</p>
+</div>
+</section>
+<section id="lebesgue测度的性质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lebesgue测度的性质">Lebesgue测度的性质</h3>
+<p>非负性: <span class="math inline">m(E)\geq 0</span>; 同时,所有的区间均Lebesgue可测, 且<span class="math display">m((a,b))=m([a,b])=m([a,b))=m((a,b])=b-a;</span> 此外,<span class="math inline">m(\emptyset)=0</span>; 相应地,可列可加性: 如果 <span class="math inline">E_i, i\geq 1</span> 互不相交且Lebesgue可测, 则 <span class="math display">m(\cup_{i=1}^\infty E_i)=\sum_{i=1}^\infty m(E_i);</span> 相应地,平移不变性: <span class="math inline">m(x+E)=m(E)</span>; 相应地,存在<span class="math inline">F\subset\mathbb{R}^d</span>不Lebesgue可测.</p>
+</section>
+<section id="不可测集" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="不可测集">不可测集</h3>
+<p><span style="color: cyan">巴拿赫-塔斯基分球悖论(Banach-Tarski Paradox)</span></p>
+<p>将一个三维的半径为 <span class="math inline">1</span> 的实心球用某种巧妙方法分成五等分(五等分的意思是,把其中一份旋转平移后可以和另外一份重合), 然后把这五个分块旋转平移后,可以组合成两个半径为 <span class="math inline">1</span> 的实心球.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch1-img-033.jpg" class="img-fluid figure-img" style="width:9cm"></p>
+<figcaption>fenqiu.jpg</figcaption>
+</figure>
+</div>
+<p><span style="color: cyan">选择公理(Axiom of Choice)</span>: 任意一组(可能有不可数无限个)非空集合,我们都可以从每个集合挑出一个元素.</p>
+</section>
+<section id="巴拿赫-塔斯基分球悖论的启示" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="巴拿赫-塔斯基分球悖论的启示">巴拿赫-塔斯基分球悖论的启示</h3>
+<p>在<span class="math inline">\Omega=\mathbb{R}^3</span>时, 无法构造出一个测度既与常见的体积度量相容且具有平移不变性,又可以度量<span class="math inline">\mathbb{R}^3</span>的任一子集; 同时,类似的, 在<span class="math inline">\Omega=\mathbb{R}</span> 时,同样无法构造出一个测度既与常见的长度度量相容且具有平移不变性,又可以度量<span class="math inline">\mathbb{R}</span>的任一子集; 因此,对于可测空间<span class="math inline">(\Omega,\mathcal{F})</span>中的<span class="math inline">\mathcal{F}</span>通常为<span class="math inline">\Omega</span>的某些子集构成的<span class="math inline">\sigma</span>代数,而不一定是<span class="math inline">\Omega</span>的所有子集构成的集类.</p>
+</section>
+<section id="由lebesgue测度到一般抽象测度" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="由lebesgue测度到一般抽象测度">由Lebesgue测度到一般抽象测度</h3>
+<ul>
+<li><p>要度量集合元素的全体: <span class="math inline">\Omega</span></p></li>
+<li><p>测度的适用范围(定义域): <span class="math inline">\mathcal{F}:=\{A\subset \Omega:A\text{可测}\}</span>, 通常要求<span class="math inline">\mathcal{F}</span>为<span class="math inline">\sigma</span>-代数</p></li>
+<li><p>通常称<span class="math inline">(\Omega, \mathcal{F})</span>为可测空间</p></li>
+<li><p>测度的定义: 称定义在<span class="math inline">\mathcal{F}</span>的集函数<span class="math inline">\mu(\cdot)</span>为测度, 如果</p>
+<ol type="1">
+<li><p><span class="math inline">\mu(A)\ge 0, \forall A\in \mathcal{F}</span>;</p></li>
+<li><p><span class="math inline">\mu(\emptyset)=0</span>;</p></li>
+<li><p><span class="math inline">\mu</span>具有可列可加性: 若<span class="math inline">A=\cup_{i=1}^{\infty}A_i</span>, 其中<span class="math inline">A, A_i\in \mathcal{F}</span>, 且<span class="math inline">i\neq j</span>时, <span class="math inline">A_i\cap A_j=\emptyset</span>, 则</p></li>
+</ol></li>
+</ul>
+<p><span class="math display">
+\begin{aligned}
+\mu(\cup_{i=1}^{\infty}A_i)=\sum_{i=1}^{\infty}\mu(A_i)
+\end{aligned}
+</span></p>
+<ul>
+<li>称<span class="math inline">(\Omega,\mathcal{F},\mu)</span>为测度空间.</li>
+</ul>
+</section>
+</section>
+<section id="概率与测度" class="level2">
+<h2 class="anchored" data-anchor-id="概率与测度">概率与测度</h2>
+<section id="概率与测度-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="概率与测度-1">概率与测度</h3>
+<p><span style="color: red"><span class="math inline">\Omega</span>:</span> <span style="color: cyan">概率论中的样本空间对应于测度中要度量的集合所包含元素的全体</span>. 同时,<span style="color: red"><span class="math inline">\mathcal{F}</span>:</span> 事件域, 即某些随机事件组成的集合, 通常要求其为<span class="math inline">\sigma</span>-代数; 其中,注意到随机事件是随机试验中我们所关心的可能出现的结果, 它由一个或若干个基本事件组成, 因此事件是样本空间的子集, 从而事件域为样本空间的某些子集构成的集合; <span style="color: cyan">概率论中的事件域对应于测度中要度量的集合全体即可测集的概念</span>. 此外,<span style="color: red"><span class="math inline">(\Omega,\mathcal{F})</span>:</span>可测空间.</p>
+</section>
+<section id="概率的公理化定义" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="概率的公理化定义">概率的公理化定义</h3>
+<div id="def-ch1-016" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 4</strong></span> <span style="color: cyan">(概率的公理化定义)</span> 设<span class="math inline">\Omega</span>为样本空间, <span class="math inline">\mathcal{F}</span>为<span class="math inline">\Omega</span>的某些子集组成的<span class="math inline">\sigma</span>-代数(事件域), 若定义在<span class="math inline">\mathcal{F}</span>上的集函数<span class="math inline">P(\cdot)</span>满足</p>
+<ol type="1">
+<li><p>非负性: <span class="math inline">P(A)\geq 0</span>;</p></li>
+<li><p>正则性: <span class="math inline">P(\Omega)=1\textcolor{red}{\Rightarrow P(\emptyset)=0 (\text{结合可列可加性})}</span>;</p></li>
+<li><p>可列可加性: 若<span class="math inline">A_i,i=1,2,\cdots</span> 互不相交, 则 <span class="math display">P(\cup_{i=1}^\infty A_i)=\sum_{i=1}^\infty P(A_i).</span></p></li>
+</ol>
+<p>则称<span class="math inline">P</span>为<span class="math inline">(\Omega,\mathcal{F})</span>上的概率测度,简称概率,称<span class="math inline">(\Omega,\mathcal{F},P)</span>为概率空间.</p>
+</div>
+</section>
+<section id="关于概率的几个注记" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="关于概率的几个注记">关于概率的几个注记</h3>
+<p>从概率的定义可以看出, 概率是全集度量为 <span class="math inline">1</span> 的测度; 同时,,只不过概率是用来衡量随机事件发生可能性大小的一种度量, 其在全集上的度量为 <span class="math inline">1</span>; 此外,同一随机试验得到的可测空间<span class="math inline">(\Omega,\mathcal{F})</span>, 可定义不同的概率. 其中,对于抛一枚硬币这一随机试验,</p>
+<p><span class="math display">
+\begin{aligned}
+\Omega=\{\text{正,反}\}, \text{ 选取} \mathcal{F}=\{\emptyset, \{\text{正}\}, \{\text{反}\}, \Omega\};
+\end{aligned}
+</span></p>
+<p>我们可以构造概率<span class="math inline">P_1(\cdot)</span>: <span class="math display">P_1(\emptyset)=0, P_1(\{\text{正}\})=1/2,  P_1(\{\text{反}\})=1/2,  P_1(\Omega)=1;</span> 也可以构造概率<span class="math inline">P_2(\cdot)</span>: 其中<span class="math inline">p+q=1</span>, <span class="math display">P_2(\emptyset)=0, P_2(\{\text{正}\})=p,  P_2(\{\text{反}\})=q,  P_1(\Omega)=1.</span></p>
+</section>
+</section>
+<section id="可测空间与测度空间" class="level2">
+<h2 class="anchored" data-anchor-id="可测空间与测度空间">可测空间与测度空间</h2>
+<section id="集代数algebra或域field" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="集代数algebra或域field">(集)代数(algebra)或域(field)</h3>
+<div id="def-ch1-017" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 5</strong></span> <span style="color: cyan">(集代数)</span> 设 <span class="math inline">\Omega</span> 为非空集,<span class="math inline">\mathcal{F}</span> 为 <span class="math inline">\Omega</span> 的某些子集构成的集类.称 <span class="math inline">\mathcal{F}</span> 为 <span class="math inline">\Omega</span> 上的(集)代数, 如果</p>
+<ol type="1">
+<li><p><span class="math inline">\Omega \in \mathcal{F}</span>;</p></li>
+<li><p>若 <span class="math inline">A \in \mathcal{F}</span>, 则 <span class="math inline">\overline{A}\in \mathcal{F}</span>;</p></li>
+<li><p>若 <span class="math inline">A, B \in \mathcal{F}</span>,则 <span class="math inline">A \cup B \in \mathcal{F}</span>.</p></li>
+</ol>
+</div>
+<div id="rem-ch1-005" class="proof remark">
+<p><span class="proof-title"><em>注记 2</em>. </span>代数是集合的集合,即其本身是集合, 其中的元素仍然是集合. 同时,代数对于集合的求补,有限交和有限并运算封闭. 由于代数仅对集合的有限交并封闭,若样本空间 <span class="math inline">{\Omega}</span> 是无限集, 将会导致它将无法包含一些重要的集合 (特别是无限集合). 相应地,有必要对代数定义进行延伸, 加强其表达能力.</p>
+</div>
+</section>
+<section id="sigma-代数及其性质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="sigma-代数及其性质"><span class="math inline">\sigma</span>-代数及其性质</h3>
+<div id="def-ch1-018" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 6</strong></span> <span style="color: cyan">(<span class="math inline">\sigma-</span>代数)</span> 设 <span class="math inline">\Omega</span> 为非空集, <span class="math inline">\mathcal{F}</span> 为 <span class="math inline">\Omega</span> 的某些子集构成的集类.称<span class="math inline">\mathcal{F}</span>为 <span class="math inline">\Omega</span>上的<span class="math inline">\sigma</span>-代数, 如果</p>
+<ol type="1">
+<li><p><span class="math inline">\Omega\in \mathcal{F}</span>;</p></li>
+<li><p>若<span class="math inline">A\in \mathcal{F}</span>, 则 <span class="math inline">\overline{A}:=\Omega-A\in \mathcal{F}</span>;</p></li>
+<li><p>若<span class="math inline">A_i\in \mathcal{F}, i=1, 2,\cdots</span>, 则<span class="math inline">\cup_{i=1}^{\infty}A_i\in \mathcal{F}</span>.</p></li>
+</ol>
+<p>此时, 我们称<span class="math inline">(\Omega, \mathcal{F})</span>为可测空间, <span class="math inline">\mathcal{F}</span>中的元素为可测集.</p>
+</div>
+<div id="thm-ch1-004" class="theorem">
+<p><span class="theorem-title"><strong>定理 3</strong></span> 若 <span class="math inline">\mathcal{F}</span> 为 <span class="math inline">\Omega</span> 上的 <span class="math inline">\sigma</span>-代数,则</p>
+<p><span class="math inline">\emptyset\in \mathcal{F}</span>; 若 <span class="math inline">E_k\in \mathcal{F}, k=1,2,\cdots,</span> 则 <span class="math inline">\cap_{k=1}^\infty E_k\in \mathcal{F}</span>; 若 <span class="math inline">E_1,\cdots, E_n\in \mathcal{F}</span>, 则 <span class="math inline">\cap_{k=1}^nE_k\in \mathcal{F}</span> 且 <span class="math inline">\cup_{k=1}^nE_k\in \mathcal{F}</span>; 若 <span class="math inline">E_1,E_2\in\mathcal{F}</span>, 则 <span class="math inline">E_1-E_2\in \mathcal{F}</span>.</p>
+</div>
+<div id="thm-ch1-005" class="theorem">
+<p><span class="theorem-title"><strong>定理 4</strong></span> 设 <span class="math inline">\left\{\mathcal{F}_{\alpha}: \alpha \in I\right\}</span> 是 <span class="math inline">\Omega</span> 上的一族 <span class="math inline">\sigma</span> 代数,其中 <span class="math inline">I</span> 为指标集, 则 <span class="math inline">\mathcal{F}:= \bigcap_{\alpha \in I} \mathcal{F}_{\alpha}</span> 也是 <span class="math inline">\Omega</span> 上的 <span class="math inline">\sigma</span> 代数.</p>
+</div>
+</section>
+<section id="几个例子" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="几个例子">几个例子</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch1-img-034.png" class="img-fluid figure-img" style="width:11.5cm"></p>
+<figcaption>sigma algebra.png</figcaption>
+</figure>
+</div>
+</section>
+<section id="几个例子-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="几个例子-1">几个例子</h3>
+<div id="exm-ch1-022" class="theorem example">
+<p><span class="theorem-title"><strong>例 1</strong></span> <span style="color: cyan">(代数而非 <span class="math inline">{\sigma}</span>-代数)</span> 设 <span class="math inline">{\Omega}</span> 是无限集合, 集族 <span class="math inline">{\mathcal{A} \subset 2^{\Omega}}</span> ,满足 <span class="math display">A \in \mathcal{A} \Longleftrightarrow \# A&lt;\infty \text { 或  }  \# \overline{A}&lt;\infty \text {, }</span></p>
+<p>即 <span class="math inline">{\mathcal{A}}</span> 中的集合或者自身是有限集,或者其补集是有限集. 容易验证, <span class="math inline">{\mathcal{A}}</span> 是代数, 但不是 <span class="math inline">{\sigma}</span>-代数.</p>
+</div>
+<div id="exm-ch1-023" class="theorem example">
+<p><span class="theorem-title"><strong>例 2</strong></span> <span style="color: cyan">(可数集上 <span class="math inline">{\sigma}</span>-代数)</span> 设样本空间<span class="math inline">{\Omega}</span>为可数集, <span class="math inline">{\mathcal{F}}</span> 为其上的 <span class="math inline">{\sigma}</span>-代数, 且 <span class="math inline">{\forall a \in \Omega}</span>, 有 <span class="math inline">{\{a\} \in \mathcal{F}}</span>, 则<span class="math inline">{\forall A \subset \Omega}</span>, 有<span class="math inline">{A \in \mathcal{F}}</span>.</p>
+</div>
+</section>
+<section id="几个例子-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="几个例子-2">几个例子</h3>
+<div id="exm-ch1-024" class="theorem example">
+<p><span class="theorem-title"><strong>例 3</strong></span> 设<span class="math inline">{\mathcal{F}}</span>为实数集<span class="math inline">{\mathbf{R}}</span>上的<span class="math inline">{\sigma}</span>-代数. 若对<span class="math inline">{\forall x\in\mathbf{R}}</span>,都有<span class="math inline">{(-\infty,x]\in\mathcal{F}}</span>, 则<span class="math inline">{\mathcal{F}}</span>包含<span class="math inline">{\mathbf{R}}</span>上的任意区间.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>证明</em>. </span><em>Proof.</em> 仅以<span class="math inline">{[a,b)}</span>为例. 注意到:</p>
+<p><span class="math display">
+\begin{aligned}
+(-\infty, a)&amp;=\bigcup_{k=1}^{\infty}\left(-\infty, a-\frac{1}{k}\right] \in \mathcal{F},   \quad (x, \infty)=\overline{(-\infty, x]} \in \mathcal{F},  \forall x  \\
+        [b, \infty)&amp;=\bigcap_{k=1}^{\infty}\left(b-\frac{1}{k}, \infty\right) \in \mathcal{F}   \quad       [a, b)=\overline{(-\infty, a) \cup [b, \infty)} \in \mathcal{F}
+\end{aligned}
+</span></p>
+<p>&nbsp;◻</p>
+</div>
+</section>
+<section id="最小生成sigma-代数" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="最小生成sigma-代数">最小(生成)<span class="math inline">\sigma</span>-代数</h3>
+<div id="thm-ch1-006" class="theorem">
+<p><span class="theorem-title"><strong>定理 5</strong></span> 假设 <span class="math inline">\mathcal{C}</span> 为 <span class="math inline">\Omega</span> 的子集组成的非空集类,则存在唯一 <span class="math inline">\sigma</span>-代数 <span class="math inline">\mathcal{C}_0</span> 使得:</p>
+<ol type="1">
+<li><p><span class="math inline">\mathcal{C}\subset \mathcal{C}_0</span>;</p></li>
+<li><p>若 <span class="math inline">\mathcal{G}</span> 为任一 <span class="math inline">\sigma</span>-代数,且 <span class="math inline">\mathcal{C}\subset \mathcal{G}</span>, 则 <span class="math inline">\mathcal{C}_0\subset \mathcal{G}</span>.</p></li>
+</ol>
+</div>
+<p><strong>证明.</strong>&nbsp;</p>
+<p>若 <span class="math inline">\mathcal{F}_t, t\in T</span> 为一族 <span class="math inline">\sigma</span>-代数,则 <span class="math inline">\cap_{t\in T}\mathcal{F}_t</span> 仍为 <span class="math inline">\sigma</span>-代数; 令 <span class="math inline">C^{\#}:=\{\mathcal{B}:\mathcal{B}\text{为}\sigma-\text{代数}, \mathcal{C}\subset \mathcal{B}\}</span>; 令 <span class="math inline">\mathcal{C}_0:=\cap_{\mathcal{B}\in C^{\#}}\mathcal{B}</span>, 则易证 <span class="math inline">\mathcal{C}_0</span> 即为定理所求之 <span class="math inline">\sigma</span>-代数.</p>
+<div id="rem-ch1-006" class="proof remark">
+<p><span class="proof-title"><em>注记 3</em>. </span>首先,<span class="math inline">\mathcal{C}_0:=\cap_{\mathcal{B}\in C^{\#}}\mathcal{B}</span> 是包含集类 <span class="math inline">\mathcal{C}</span> 的最小 <span class="math inline">\sigma</span>-代数; 最后,一般也称 <span class="math inline">\mathcal{C}_0</span> 为集类 <span class="math inline">\mathcal{C}</span> 的生成 <span class="math inline">\sigma</span>-代数,后面我们常用 <span class="math inline">\sigma (\mathcal{C})</span> 表示 <span class="math inline">\mathcal{C}_0</span>.</p>
+</div>
+</section>
+<section id="生成-sigma-代数的性质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="生成-sigma-代数的性质">生成 <span class="math inline">\sigma</span>-代数的性质</h3>
+<div id="prp-ch1-002" class="theorem proposition">
+<p><span class="theorem-title"><strong>命题 2</strong></span> 设 <span class="math inline">\mathcal{E}</span> 和 <span class="math inline">\mathcal{G}</span> 是 <span class="math inline">\Omega</span> 上的集类且 <span class="math inline">\mathcal{E} \subseteq \mathcal{G}</span>, 则 <span class="math inline">\sigma(\mathcal{E}) \subseteq \sigma(\mathcal{G})</span> .</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>证明</em>. </span><em>Proof.</em> 因为 <span class="math inline">\mathcal{E} \subseteq \mathcal{G}</span>, 故有 <span class="math display">\{\mathcal{F}: \mathcal{F} \text{为} \Omega \text{上的} \sigma \text{代数且 } \mathcal{F} \supseteq \mathcal{E}\} \supseteq\{\mathcal{F}: \mathcal{F}\text{为} \Omega \text{上的} \sigma \text{代数且} \mathcal{F} \supseteq \mathcal{G}\}.</span></p>
+<p>从而 <span class="math inline">\sigma(\mathcal{E}) \subseteq \sigma(\mathcal{G})</span> .&nbsp;◻</p>
+</div>
+</section>
+<section id="一个例子" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="一个例子">一个例子</h3>
+<div id="def-ch1-019" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 7</strong></span> 称<span class="math inline">\Omega</span> 的子集<span class="math inline">B_{1}, B_{2}, \cdots</span>为<span class="math inline">\Omega</span>的一个可数划分, 如果<span class="math inline">B_{i}, i\geq 1</span> 两两不交且 <span class="math inline">\bigcup_{n=1}^{\infty} B_{n}=\Omega</span>.</p>
+</div>
+<div id="exm-ch1-025" class="theorem example">
+<p><span class="theorem-title"><strong>例 4</strong></span> 设 <span class="math inline">\mathcal{G}:=\left\{B_{1}, B_{2}, \cdots\right\}</span> 是 <span class="math inline">\Omega</span> 的可数划分, 则 <span class="math inline">\sigma(\mathcal{G})</span> 是由 <span class="math inline">\mathcal{G}</span> 中的集合的所有可能的并构成的集类(规定零个集合的并为空集).</p>
+</div>
+</section>
+<section id="mathbbr上的-sigma-代数" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="mathbbr上的-sigma-代数"><span class="math inline">\mathbb{R}</span>上的 <span class="math inline">\sigma</span>-代数</h3>
+<div id="exm-ch1-026" class="theorem example">
+<p><span class="theorem-title"><strong>例 5</strong></span> 令 <span class="math inline">\Omega:=\mathbb{R}</span>, 考虑 <span class="math display">\mathcal{A}_1=\{(-\infty, x)|x\in\mathbb{R}\}, \  \mathcal{A}_2=\{(a, b)|-\infty&lt;a&lt;b&lt;\infty\},</span> 则 <span class="math inline">\sigma (\mathcal{A}_1)=\sigma (\mathcal{A}_2)</span></p>
+</div>
+<p><strong>解.</strong>&nbsp;注意到,对任意实数 <span class="math inline">x</span>, 均有 <span class="math display">(-\infty, x)=\cup_{n=1}^\infty(x-n,x).</span> 因此 <span class="math inline">(-\infty, x)\in\sigma (\mathcal{A}_2)</span>, 从而 <span class="math inline">\mathcal{A}_1\subset \sigma (\mathcal{A}_2)</span>, 进而可得 <span class="math inline">\sigma (\mathcal{A}_1)\subset\sigma (\mathcal{A}_2)</span>.</p>
+<p>反之,注意到 <span class="math inline">[a,b)=(-\infty, b)-(-\infty,a)\in\sigma (\mathcal{A}_1)</span> 以及 <span class="math display">\{a\}=\cap_{n=1}^\infty[a,a+\dfrac{1}{n})\in\sigma(\mathcal{A}_1),</span> 因此,<span class="math inline">(a,b)=[a,b)-\{a\}\in\sigma (\mathcal{A}_1)</span>, 即 <span class="math inline">\mathcal{A}_2\subset\sigma (\mathcal{A}_1)</span>, 从而 <span class="math display">\sigma(\mathcal{A}_2)\subset \sigma(\mathcal{A}_1).</span></p>
+</section>
+<section id="mathbbrd上的borel集" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="mathbbrd上的borel集"><span class="math inline">\mathbb{R}^d</span>上的Borel集</h3>
+<div id="def-ch1-020" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 8</strong></span> 设 <span class="math inline">\mathcal{O}^d</span> 为 <span class="math inline">\mathbb{R}^d</span> 上所有开集构成的集类.</p>
+<p>称 <span class="math inline">\mathcal{B}^d:=\sigma(\mathcal{O}^d)</span> 为 <span class="math inline">\mathbb{R}^d</span> 的 Borel <span class="math inline">\sigma</span>-代数; 同时,称 <span class="math inline">\mathcal{B}^d</span> 中的集合为 Borel 可测集,简称 Borel 集; 此外,称 <span class="math inline">(\mathbb{R}^d, \mathcal{B}^d)</span> 为欧氏可测空间或 Borel 可测空间; 相应地,我们也常用 <span class="math inline">\mathcal{B}(\mathbb{R}^d)</span> 表示 <span class="math inline">\mathcal{B}^d</span>.</p>
+</div>
+</section>
+<section id="mathbbr上的-borel-集" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="mathbbr上的-borel-集"><span class="math inline">\mathbb{R}</span>上的 Borel 集</h3>
+<div id="exm-ch1-027" class="theorem example">
+<p><span class="theorem-title"><strong>例 6</strong></span> 设 <span class="math inline">\Omega=\mathbb{R}</span>, 令</p>
+<p><span class="math display">
+\begin{aligned}
+\mathcal{C}_1&amp;=&amp;\{(-\infty,x):-\infty&lt;x&lt;+\infty\}\\
+            \mathcal{C}_2&amp;=&amp;\{(a,b]:-\infty\leq a\leq b&lt;+\infty\}\\
+            \mathcal{C}_3&amp;=&amp;\{[a,b]:-\infty&lt; a\leq b&lt;+\infty\}\\
+            \mathcal{C}_4&amp;=&amp;\{[a,b):-\infty&lt; a\leq b\leq+\infty\}\\
+            \mathcal{C}_5&amp;=&amp;\{(a,b):-\infty\leq a\leq b\leq+\infty\}\\
+            \mathcal{C}_6&amp;=&amp;\{A\subset\mathbb{R}:A\text{为开集}\}\\
+            \mathcal{C}_7&amp;=&amp;\{A\subset\mathbb{R}:A\text{为闭集}\}
+\end{aligned}
+</span></p>
+<p>则以上 7 个集类的生成 <span class="math inline">\sigma</span>-代数均相同,即</p>
+<p><span class="math display">
+\begin{aligned}
+\sigma(\mathcal{C}_1)=\cdots=\sigma(\mathcal{C}_7):=\mathcal{B}(\mathbb{R}).
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="mathbbrd上的borel集-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="mathbbrd上的borel集-1"><span class="math inline">\mathbb{R}^d</span>上的Borel集</h3>
+<div id="prp-ch1-003" class="theorem proposition">
+<p><span class="theorem-title"><strong>命题 3</strong></span> 设 <span class="math inline">\Omega=\mathbb{R}</span>, 令</p>
+<p><span class="math display">
+\begin{aligned}
+\mathcal{S}_1&amp;=&amp;\{(-\infty,x_1)\times\cdots\times(-\infty,x_d):-\infty&lt;x_i&lt;+\infty, 1\leq i\leq d\}\\
+            \mathcal{S}_2&amp;=&amp;\{(a_1,b_1]\times\cdots\times(a_d,b_d]:-\infty\leq a_i\leq b_i&lt;+\infty, 1\leq i\leq d\}\\
+            \mathcal{S}_3&amp;=&amp;\{[a_1,b_1]\times\cdots\times[a_d,b_d]:-\infty&lt; a_i\leq b_i&lt;+\infty, 1\leq i\leq d\}\\
+            \mathcal{S}_4&amp;=&amp;\{[a_1,b_1)\times\cdots\times [a_d,b_d):-\infty&lt; a_i\leq b_i\leq+\infty, 1\leq i\leq d\}\\
+            \mathcal{S}_5&amp;=&amp;\{(a_1,b_1)\times\cdots\times(a_d,b_d):-\infty\leq a_i\leq b_i\leq+\infty, 1\leq i\leq d\}\\
+            \mathcal{S}_6&amp;=&amp;\{A\subset\mathbb{R}^d:A\text{为开集}\}\\
+            \mathcal{S}_7&amp;=&amp;\{A\subset\mathbb{R}^d:A\text{为闭集}\}
+\end{aligned}
+</span></p>
+<p>则以上 7 个集类的生成 <span class="math inline">\sigma</span>-代数均相同,即</p>
+<p><span class="math display">
+\begin{aligned}
+\sigma(\mathcal{S}_1)=\cdots=\sigma(\mathcal{S}_7):=\mathcal{B}(\mathbb{R}^d).
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="其他集类" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="其他集类">其他集类</h3>
+<div id="def-ch1-021" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 9</strong></span> 设<span class="math inline">\mathcal{C}</span>为<span class="math inline">\Omega</span>的某些子集构成的非空集类,</p>
+<p>称<span class="math inline">\mathcal{C}</span>为<span class="math inline">\pi</span>类, 如果<span class="math inline">\mathcal{C}</span>关于有限交运算封闭, 即</p>
+<p><span class="math display">
+\begin{aligned}
+A,B\in \mathcal{C}\Rightarrow A\cap B\in \mathcal{C};
+\end{aligned}
+</span></p>
+<p>同时,称<span class="math inline">\mathcal{C}</span>为代数, 如果<span class="math inline">\mathcal{C}</span>关于有限交与取余运算封闭, 即</p>
+<p><span class="math display">
+\begin{aligned}
+A,B\in \mathcal{C}\Rightarrow A\cap B\in \mathcal{C}, \bar{A}\in \mathcal{C};
+\end{aligned}
+</span></p>
+<p>此外,称<span class="math inline">\mathcal{C}</span>为单调类, 如果<span class="math inline">\mathcal{C}</span>关于单调极限运算封闭, 即</p>
+<p><span class="math display">
+\begin{aligned}
+A_n\in \mathcal{C}, A_n\uparrow A \text{ 或 } A_n\downarrow A \Rightarrow A\in \mathcal{C}
+\end{aligned}
+</span></p>
+<p>相应地,称<span class="math inline">\mathcal{C}</span>为<span class="math inline">\lambda</span>类, 如果<span class="math inline">\Omega\in \mathcal{C}</span>并且<span class="math inline">\mathcal{C}</span>对真差运算及上升极限运算封闭, 即 其中,<span class="math inline">\Omega\in \mathcal{C}</span>; <span class="math inline">A, B\in \mathcal{C}, B\subset A\Rightarrow A-B\in \mathcal{C}</span>; <span class="math inline">A_n\in \mathcal{C}, n\geq 1, A_n\uparrow A\Rightarrow A\in \mathcal{C}</span>.</p>
+</div>
+</section>
+<section id="集类之间的关系" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="集类之间的关系">集类之间的关系</h3>
+<div id="thm-ch1-007" class="theorem">
+<p><span class="theorem-title"><strong>定理 6</strong></span> 设<span class="math inline">\mathcal{C}</span>为<span class="math inline">\Omega</span>的某些子集构成的非空集类,则</p>
+<ol type="1">
+<li><p>若<span class="math inline">\mathcal{C}</span>为<span class="math inline">\sigma-</span>代数,则<span class="math inline">\mathcal{C}</span>一定是:<span class="math inline">\pi</span>类,代数,<span class="math inline">\lambda</span>类,单调类;</p></li>
+<li><p>若<span class="math inline">\mathcal{C}</span>既是代数又是单调类,则<span class="math inline">\mathcal{C}</span>一定是<span class="math inline">\sigma-</span>代数;</p></li>
+<li><p>若<span class="math inline">\mathcal{C}</span>既是<span class="math inline">\pi</span>类又是<span class="math inline">\lambda</span>类,则<span class="math inline">\mathcal{C}</span>一定是<span class="math inline">\sigma-</span>代数.</p></li>
+</ol>
+</div>
+</section>
+<section id="单调类定理" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="单调类定理">单调类定理</h3>
+<div id="def-ch1-022" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 10</strong></span> 与生成<span class="math inline">\sigma-</span>代数类似, 我们可以定义包含集类<span class="math inline">\mathcal{C}</span>的最小单调类<span class="math inline">m(\mathcal{C})</span>及最小<span class="math inline">\lambda</span>类<span class="math inline">\lambda(\mathcal{C})</span>, 分别称为由集类<span class="math inline">\mathcal{C}</span>生成的单调类与<span class="math inline">\lambda</span>类.</p>
+</div>
+<div id="thm-ch1-008" class="theorem">
+<p><span class="theorem-title"><strong>定理 7</strong></span> (单调类定理) 设<span class="math inline">\mathcal{C},\mathcal{G}</span>为<span class="math inline">\Omega</span>中的集类且<span class="math inline">\mathcal{C}\subset \mathcal{G}</span>,则</p>
+<ol type="1">
+<li><p>若<span class="math inline">\mathcal{C}</span>为一代数,则<span class="math inline">m(\mathcal{C})=\sigma(\mathcal{C})</span>;</p></li>
+<li><p>若<span class="math inline">\mathcal{C}</span>为一<span class="math inline">\pi</span>类,则<span class="math inline">\lambda(\mathcal{C})=\sigma(\mathcal{\mathcal{C}})</span>;</p></li>
+<li><p>若<span class="math inline">\mathcal{C}</span>为代数而<span class="math inline">\mathcal{G}</span>为单调类, 则<span class="math inline">\sigma(\mathcal{C})\subset \mathcal{G}</span>;</p></li>
+<li><p>若<span class="math inline">\mathcal{C}</span>为<span class="math inline">\pi</span>类而<span class="math inline">\mathcal{G}</span>为<span class="math inline">\lambda</span>类,则<span class="math inline">\sigma(\mathcal{C})\subset \mathcal{G}</span>.</p></li>
+</ol>
+</div>
+</section>
+<section id="如何应用单调类定理" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="如何应用单调类定理">如何应用单调类定理</h3>
+<p>问题: 如何证明某<span class="math inline">\sigma-</span>代数<span class="math inline">\mathcal{F}</span>中的所有元素都具有某种性质(<span class="math inline">P</span>)? 同时,步骤: <span class="math inline">\mathcal{G}:=\{A\in \mathcal{F}: A\text{具有性质}(P)\}</span>; 找到某一集类<span class="math inline">\mathcal{C}</span>为代数或<span class="math inline">\pi</span>类且具有以下性质:</p>
+<p><span class="math display">
+\begin{aligned}
+\mathcal{C}\subset \mathcal{G}, \quad  \sigma(\mathcal{C})=\mathcal{F};
+\end{aligned}
+</span></p>
+<p>证明<span class="math inline">\mathcal{G}</span>为单调类或<span class="math inline">\lambda</span>类; 由单调类定理可知:</p>
+<p><span class="math display">
+\begin{aligned}
+\mathcal{F}=\sigma(\mathcal{C})\subset \mathcal{G}\subset \mathcal{F}
+\end{aligned}
+</span></p>
+<p>即</p>
+<p><span class="math display">
+\begin{aligned}
+\mathcal{G}=\mathcal{F}
+\end{aligned}
+</span></p>
+<p>从而<span class="math inline">\mathcal{F}</span>中所有的元素都具有某种性质(P).</p>
+</section>
+<section id="单调类定理应用举例" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="单调类定理应用举例">单调类定理应用举例</h3>
+<div id="exm-ch1-028" class="theorem example">
+<p><span class="theorem-title"><strong>例 7</strong></span> 设<span class="math inline">\mathcal{C}</span>为<span class="math inline">\Omega</span>上的一<span class="math inline">\pi</span>类,<span class="math inline">\mu_1</span>及<span class="math inline">\mu_2</span>为<span class="math inline">\sigma(\mathcal{C})</span>上的两个概率测度. 若<span class="math inline">\mu_1</span>与<span class="math inline">\mu_2</span>限于<span class="math inline">\mathcal{C}</span>一致, 则对任意的<span class="math inline">A\in \sigma(\mathcal{C})</span>均有<span class="math inline">\mu_1(A)=\mu_2(A)</span>.</p>
+</div>
+<p><strong>证明.</strong>&nbsp;证明思路如下:</p>
+<p>令<span class="math inline">\mathcal{G}:=\{A\in \sigma(\mathcal{C}):\mu_1(A)=\mu_2(A)\}</span>; 注意到<span class="math inline">\mathcal{C}</span>为<span class="math inline">\pi</span>类且<span class="math inline">\mathcal{C}\subset \mathcal{G}</span>,故只需证明<span class="math inline">\mathcal{G}</span>为<span class="math inline">\lambda</span>类即验证即 其中,<span class="math inline">\Omega\in \mathcal{G}</span>; <span class="math inline">A, B\in \mathcal{G}, B\subset A\Rightarrow A-B\in \mathcal{G}</span>; <span class="math inline">A_n\in \mathcal{G}, n\geq 1, A_n\uparrow A\Rightarrow A\in \mathcal{G}</span>. 利用单调类定理可知<span class="math inline">\mathcal{G}=\sigma(\mathcal{C})</span>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function stripSectionNumber(text) {
+    return text.trim().replace(/^\d+\.\d+\s+/, "");
+  }
+
+  function initializeCurrentChapterSidebar() {
+    const sidebar = document.querySelector("#quarto-sidebar");
+    if (!sidebar) return;
+
+    const list = sidebar.querySelector(".sidebar-menu-container > ul") ||
+      sidebar.querySelector("ul.list-unstyled");
+    if (!list) return;
+
+    const items = Array.from(list.children).filter(function (item) {
+      return item.matches("li.sidebar-item");
+    });
+
+    const groups = [];
+    const pageLabels = new Map();
+    let currentGroup = null;
+    let currentSectionLabel = null;
+
+    items.forEach(function (item) {
+      const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
+      if (!link) {
+        currentGroup = null;
+        return;
+      }
+
+      const chapterNumber = link.querySelector(".chapter-number");
+      if (chapterNumber) {
+        currentGroup = {
+          chapter: item,
+          number: chapterNumber.textContent.trim(),
+          sections: [],
+          sectionNumber: 0
+        };
+        groups.push(currentGroup);
+        item.classList.add("book-chapter-item");
+        const chapterTitle = link.querySelector(".chapter-title");
+        const chapterPath = new URL(link.href, window.location.href).pathname;
+        pageLabels.set(chapterPath, currentGroup.number + " " +
+          (chapterTitle ? chapterTitle.textContent.trim() : stripSectionNumber(link.textContent)));
+        return;
+      }
+
+      const path = new URL(link.href, window.location.href).pathname;
+      const pathParts = path.split("/");
+      const chapterDirectory = pathParts.lastIndexOf("chapter");
+      const isSectionPage = chapterDirectory >= 0 && pathParts.length === chapterDirectory + 3;
+      if (currentGroup && isSectionPage) {
+        const menuText = link.querySelector(".menu-text") || link;
+        const title = stripSectionNumber(menuText.textContent);
+        const isReview = pathParts[pathParts.length - 1] === "review.html";
+        if (!isReview) currentGroup.sectionNumber += 1;
+        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+
+        menuText.textContent = label;
+        pageLabels.set(path, label);
+        currentGroup.sections.push(item);
+        item.classList.add("book-section-item");
+
+        if (link.matches(".active, [aria-current='page']")) {
+          currentSectionLabel = label;
+        }
+      } else {
+        currentGroup = null;
+      }
+    });
+
+    groups.forEach(function (group) {
+      const isCurrent =
+        !!group.chapter.querySelector("a.sidebar-link.active, a[aria-current='page']") ||
+        group.sections.some(function (item) {
+          return !!item.querySelector("a.sidebar-link.active, a[aria-current='page']");
+        });
+
+      group.chapter.classList.toggle("current-book-chapter", isCurrent);
+      group.chapter.classList.toggle("has-section-pages", group.sections.length > 0);
+      const chapterLink = group.chapter.querySelector("a.sidebar-link");
+      if (chapterLink) chapterLink.setAttribute("aria-expanded", String(isCurrent));
+
+      group.sections.forEach(function (item) {
+        item.hidden = !isCurrent;
+      });
+    });
+
+    if (currentSectionLabel) {
+      const titleBlock = document.querySelector("header#title-block-header");
+      if (titleBlock) {
+        titleBlock.classList.add("section-title-block");
+        titleBlock.style.setProperty("display", "block", "important");
+        titleBlock.style.setProperty("width", "100%", "important");
+        titleBlock.style.setProperty("text-align", "left", "important");
+      }
+
+      const heading =
+        (titleBlock && titleBlock.querySelector("h1.title")) ||
+        document.querySelector("main.content h1");
+      if (heading) {
+        heading.textContent = currentSectionLabel;
+        heading.style.setProperty("width", "100%", "important");
+        heading.style.setProperty("text-align", "left", "important");
+      }
+
+      const titleParts = document.title.split("–");
+      titleParts[0] = currentSectionLabel + " ";
+      document.title = titleParts.join("–");
+    }
+
+    document.querySelectorAll("nav.page-navigation a.pagination-link").forEach(function (link) {
+      const path = new URL(link.href, window.location.href).pathname;
+      const label = pageLabels.get(path);
+      const text = link.querySelector(".nav-page-text");
+      if (label && text) text.textContent = label;
+    });
+  }
+
+  // Match Prob-SEU: show the current page's section headings below its link.
+  // This also supports the standalone section pages in the HTML profile.
+  function initializeCurrentChapterSections() {
+    const sidebar = document.querySelector("#quarto-sidebar");
+    const activeLink = sidebar && sidebar.querySelector(
+      "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
+    );
+    if (!activeLink) return;
+
+    const activeItem = activeLink.closest("li.sidebar-item");
+    if (!activeItem || activeItem.querySelector(":scope > ul.current-chapter-sections")) return;
+    if (!activeItem.matches(".book-chapter-item, .book-section-item")) return;
+    if (activeItem.classList.contains("has-section-pages")) return;
+
+    const headings = Array.from(document.querySelectorAll(
+      "main.content > section.level2 > h2, " +
+      "main.content > section.level1 > section.level2 > h2"
+    )).filter(function (heading) {
+      const section = heading.closest("section.level2");
+      return !!(heading.id || (section && section.id));
+    });
+    if (!headings.length) return;
+
+    const list = document.createElement("ul");
+    list.className = "current-chapter-sections";
+    list.setAttribute("aria-label", "当前页小节");
+    const links = new Map();
+
+    function sectionId(heading) {
+      return heading.id || heading.closest("section.level2").id;
+    }
+
+    headings.forEach(function (heading) {
+      const id = sectionId(heading);
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      const label = heading.cloneNode(true);
+      label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
+        anchor.remove();
+      });
+
+      link.href = "#" + encodeURIComponent(id);
+      link.textContent = label.textContent.trim();
+      link.dataset.sectionId = id;
+      item.appendChild(link);
+      list.appendChild(item);
+      links.set(id, link);
+    });
+
+    activeItem.classList.add("current-chapter");
+    activeItem.appendChild(list);
+
+    function setActiveSection(id) {
+      links.forEach(function (link, key) {
+        const isActive = key === id;
+        link.classList.toggle("active", isActive);
+        if (isActive) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function updateFromHash() {
+      let id;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch (error) {
+        return;
+      }
+      if (links.has(id)) setActiveSection(id);
+    }
+
+    updateFromHash();
+    window.addEventListener("hashchange", updateFromHash);
+
+    function updateFromScroll() {
+      // Read all headings so jumping past several sections stays in sync.
+      const boundary = window.innerHeight * 0.3;
+      let current = null;
+      headings.forEach(function (heading) {
+        if (heading.getBoundingClientRect().top <= boundary) current = heading;
+      });
+      setActiveSection(current ? sectionId(current) : null);
+    }
+
+    let updatePending = false;
+    function scheduleUpdate() {
+      if (updatePending) return;
+      updatePending = true;
+      window.requestAnimationFrame(function () {
+        updatePending = false;
+        updateFromScroll();
+      });
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("load", scheduleUpdate);
+    scheduleUpdate();
+  }
+
+  function initializeSidebar() {
+    initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeSidebar);
+  } else {
+    initializeSidebar();
+  }
+})();
+</script>
+<div id="comments" class="comments-wrapper">
+  <div class="giscus"></div>
+</div>
+
+<script>
+(function () {
+  function currentGiscusTheme() {
+    const htmlTheme = document.documentElement.getAttribute("data-bs-theme");
+    const body = document.body;
+    const isDark =
+      htmlTheme === "dark" ||
+      body.classList.contains("quarto-dark");
+    return isDark ? "dark" : "light";
+  }
+
+  function updateGiscusTheme() {
+    const frame = document.querySelector(".giscus-frame");
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: currentGiscusTheme() } } },
+      "https://giscus.app"
+    );
+  }
+
+  function initializeComments() {
+    const comments = document.querySelector("#comments");
+    const navigation = document.querySelector("nav.page-navigation");
+    const container = comments && comments.querySelector(".giscus");
+
+    if (!comments || !container) return;
+
+    // Place the discussion below the previous/next section navigation.
+    if (navigation) {
+      navigation.insertAdjacentElement("afterend", comments);
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.setAttribute("data-repo", "xinzhangseu/prob-book-quarto");
+    script.setAttribute("data-repo-id", "R_kgDOTdREOQ");
+    script.setAttribute("data-category", "Comments");
+    script.setAttribute("data-category-id", "DIC_kwDOTdREOc4DBkQP");
+    script.setAttribute("data-mapping", "pathname");
+    script.setAttribute("data-strict", "0");
+    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-emit-metadata", "0");
+    script.setAttribute("data-input-position", "top");
+    script.setAttribute("data-theme", currentGiscusTheme());
+    script.setAttribute("data-lang", "zh-CN");
+    script.setAttribute("data-loading", "lazy");
+    container.appendChild(script);
+
+    // Keep Giscus synchronized with Quarto's own light/dark mode.
+    const themeObserver = new MutationObserver(updateGiscusTheme);
+    themeObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-bs-theme"]
+    });
+
+    const frameObserver = new MutationObserver(function () {
+      const frame = container.querySelector(".giscus-frame");
+      if (!frame) return;
+      frame.addEventListener("load", updateGiscusTheme, { once: true });
+      updateGiscusTheme();
+      frameObserver.disconnect();
+    });
+    frameObserver.observe(container, { childList: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeComments);
+  } else {
+    initializeComments();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "切换深色模式");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "切换深色模式");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/your-site\.example\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
+  </script>
+<nav class="page-navigation" aria-label="页面">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapter/P1/03.html" class="pagination-link" aria-label="古典概型与几何概型">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">古典概型与几何概型</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapter/P1/05.html" class="pagination-link" aria-label="概率空间与概率测度">
+        <span class="nav-page-text">概率空间与概率测度</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><span class="faux-block"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> 2024-2025 Your Name</span> <span class="faux-block">All content licensed under<br><a href="https://creativecommons.org/licenses/by-sa/4.0/"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> <i class="fa-brands fa-creative-commons-by" aria-label="creative-commons-by"></i> <i class="fa-brands fa-creative-commons-sa" aria-label="creative-commons-sa"></i> Creative Commons CC BY-SA 4.0</a></span></p>
+</div>   
+    <div class="nav-footer-center">
+<p><span class="faux-block"><i class="fa-brands fa-orcid" aria-label="orcid"></i> <strong>ORCID</strong> <a href="https://orcid.org/0000-0000-0000-0001">0000-0000-0000-0001</a></span> <span class="faux-block"><i class="fa-solid fa-key" aria-label="key"></i> <a href="pgp_placeholder.asc.txt">PGP public key</a>   <i class="fa-solid fa-fingerprint" aria-label="fingerprint"></i> Fingerprint:<br><span class="fingerprint">XXXX XXXX XXXX XXXX XXXX</span></span></p>
+</div>
+    <div class="nav-footer-right">
+<p><span class="faux-block">Made with <i class="fa-brands fa-r-project" aria-label="r-project"></i> and <a href="https://quarto.org/">Quarto</a></span> <span class="faux-block"><a href="https://github.com/yourusername/yourrepo">View the source at <i class="fa-brands fa-github" aria-label="github"></i> GitHub</a></span></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

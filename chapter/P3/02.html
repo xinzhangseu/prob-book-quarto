@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>方差,矩与常用不等式 – ElegantBook PDF Template</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapter/P3/03.html" rel="next">
+<link href="../../chapter/P3/01.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-64e51333f6d9473dcc55902b4338a43d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0deb28f13bdbab933e65b3d526af809d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-64e51333f6d9473dcc55902b4338a43d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="工具栏">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P3/02.html">方差,矩与常用不等式</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="网站">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../images/openscapes_hex.png" alt="Openscapes hex logo" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../images/openscapes_hex.png" alt="Openscapes hex logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">ElegantBook PDF Template</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://yourwebsite.com" title="Your Website" class="quarto-navigation-tool px-1" aria-label="Your Website"><i class="bi bi-globe"></i></a>
+    <a href="https://github.com/yourusername/yourrepo" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+    <a href="https://twitter.com/yourusername" title="My Twitter" class="quarto-navigation-tool px-1" aria-label="My Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="../../ElegantBook-PDF-Template.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+    <div class="dropdown">
+      <a href="" title="Share" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
+              <i class="bi bi-twitter pe-1"></i>
+            Twitter
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://www.facebook.com/sharer/sharer.php?u=|url|">
+              <i class="bi bi-facebook pe-1"></i>
+            Facebook
+            </a>
+          </li>
+      </ul>
+    </div>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="切换深色模式" aria-label="切换深色模式"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">测度与概率</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机现象与概率论</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">样本空间,事件及其运算</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">古典概型与几何概型</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">从积分到测度</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">概率空间与概率测度</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件概率,全概率公式与贝叶斯公式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件化方法及其应用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">独立性与独立试验</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">随机变量</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量与可测映射</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">分布函数与分布类型</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">常见离散型分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">常见连续型分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">多维随机变量与联合分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件分布与随机变量的独立性</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量函数的分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">随机变量的数字特征</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学期望</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">方差,矩与常用不等式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">协方差与相关系数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件数学期望与母函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">特征函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">随机变量的收敛性</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量的收敛方式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">大数定律</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">中心极限定理</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/template_chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">ElegantBook PDF 扩展测试文档</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">简介</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">定理环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">其他环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">列表环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学公式测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">图表测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">章后习题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">高级主题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机控制理论初步</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">金融保险应用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">习题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chap1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">测试</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter2/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter2/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test for cosmo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chap2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Test</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter3/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">This is chapter 2</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/template_references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">参考文献</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">参考文献</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul class="collapse">
+  <li><a href="#期望的进一步性质" id="toc-期望的进一步性质" class="nav-link active" data-scroll-target="#期望的进一步性质">期望的进一步性质</a></li>
+  <li><a href="#方差的定义与性质" id="toc-方差的定义与性质" class="nav-link" data-scroll-target="#方差的定义与性质">方差的定义与性质</a></li>
+  <li><a href="#常见随机变量的期望与方差" id="toc-常见随机变量的期望与方差" class="nav-link" data-scroll-target="#常见随机变量的期望与方差">常见随机变量的期望与方差</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch3-lecture-17" class="quarto-section-identifier">方差,矩与常用不等式</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>本节导读
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>相同均值的随机变量可能具有完全不同的波动程度.方差和标准差刻画随机变量围绕均值的离散程度,高阶矩进一步描述分布的形状;Markov 与 Chebyshev 不等式则在分布信息有限时给出尾概率的普适上界.</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>理论主线
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>方差 <span class="math inline">\operatorname{Var}(X)=E[(X-EX)^2]</span> 只有在二阶矩有限时才是有限数.恒等式 <span class="math inline">\operatorname{Var}(X)=E(X^2)-(EX)^2</span> 便于计算,但其使用前提同样是相应矩存在.标准差与原变量具有相同量纲,高阶中心矩,偏度和峰度则提供分布形状的进一步信息.</p>
+<p>Markov 不等式从非负随机变量的期望控制尾概率,Chebyshev 不等式是其对平方偏差的应用.这些不等式通常不给出精确概率,而是在缺乏完整分布时提供普适保证.使用时应检查非负性,矩的存在性以及阈值的尺度,并理解所得上界可能较为保守.</p>
+</div>
+</div>
+<section id="期望的进一步性质" class="level2">
+<h2 class="anchored" data-anchor-id="期望的进一步性质">期望的进一步性质</h2>
+<section id="随机变量关于概率测度的积分" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量关于概率测度的积分">随机变量关于概率测度的积分</h3>
+<p>若 <span class="math inline">X (\omega)=\sum_{i=1}^{n} a_{i} I_{A_{i}}(\omega), A_1,\cdots, A_n\in\mathcal{F}</span>, 即 <span class="math inline">X</span> 为简单随机变量时,定义</p>
+<p><span class="math display">
+\begin{aligned}
+\int_\Omega X(\omega)P(d\omega):=\sum_{i=1}^na_iP(A_i)
+\end{aligned}
+</span></p>
+<p>若 <span class="math inline">X (\omega)</span> 为非负随机变量,则由之前随机变量的结构易知:</p>
+<p><span class="math display">
+\begin{aligned}
+\text{存在简单随机变量序列} X_n (\omega)\uparrow X (\omega)
+\end{aligned}
+</span></p>
+<p>故可定义</p>
+<p><span class="math display">
+\begin{aligned}
+\int_\Omega X(\omega)P(d\omega):=\lim_{n\rightarrow\infty}\int_\Omega X_n(\omega)P(d\omega)
+\end{aligned}
+</span></p>
+<p>若 <span class="math inline">X (\omega)</span> 为任一随机变量,则由于 <span class="math inline">X (\omega)=X^+(\omega)-X^-(\omega)</span>, 故定义</p>
+<p><span class="math display">
+\begin{aligned}
+\int_\Omega X(\omega)P(d\omega):=\int_\Omega X^+(\omega)P(d\omega)-\int_\Omega X^-(\omega)P(d\omega)
+\end{aligned}
+</span></p>
+</section>
+<section id="随机变量可积与积分存在的定义" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量可积与积分存在的定义">随机变量可积与积分存在的定义</h3>
+<div id="def-ch3-004" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 1</strong></span> 称随机变量 <span class="math inline">X (\omega)</span> 关于概率测度 <span class="math inline">P</span> 的积分存在,如果 <span class="math display">\int_\Omega X^+(\omega) P (d\omega) \text{ 与 }\int_\Omega X^-(\omega) P (d\omega) \text{不同时为}\infty</span> 称随机变量 <span class="math inline">X (\omega)</span> 关于概率测度 <span class="math inline">P</span> 可积,如果 <span class="math inline">\int_\Omega X (\omega) P (d\omega)&lt;\infty</span>, 即 <span class="math display">\int_\Omega X^+(\omega) P (d\omega)&lt;\infty \text{ 且 }\int_\Omega X^-(\omega) P (d\omega)&lt;\infty.</span></p>
+</div>
+<div id="def-ch3-005" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 2</strong></span> 若 <span class="math inline">X (\omega)</span> 是概率空间 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的可积随机变量,则称</p>
+<p><span class="math display">
+\begin{aligned}
+E(X):=\int_\Omega X(\omega)P(d\omega)
+\end{aligned}
+</span></p>
+<p>为随机变量 <span class="math inline">X (\omega)</span> 的数学期望.</p>
+</div>
+</section>
+<section id="随机变量期望的性质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量期望的性质">随机变量期望的性质</h3>
+<ol type="1">
+<li><p>若 <span class="math inline">c</span> 为常数,则 <span class="math inline">E (c)=c</span>;</p></li>
+<li><p>若 <span class="math inline">X\ge 0</span>, 则 <span class="math inline">E (X)\ge 0</span>, 且<span class="math inline">E(X)=0</span> 当且仅当 <span class="math inline">X=0</span> 几乎处处成立;</p></li>
+<li><p>对任意的常数 <span class="math inline">a</span>, 有 <span class="math inline">E (aX)=aE (X)</span>;</p></li>
+<li><p>对任意两个函数 <span class="math inline">g_1 (x),g_2 (x)</span> 有</p></li>
+</ol>
+<p><span class="math display">
+\begin{aligned}
+E(g_1(X)\pm g_2(X))=E(g_1(X))\pm E(g_2(X))
+\end{aligned}
+</span></p>
+<ol start="5" type="1">
+<li><p>对任意两个随机变量 <span class="math inline">X,Y</span>, 有 <span class="math inline">E (X+Y)=E (X)+E (Y)</span>;</p></li>
+<li><p>一般的,对任意两个随机变量 <span class="math inline">X,Y</span> 及任给两个常数 <span class="math inline">a,b</span>, 有</p></li>
+</ol>
+<p><span class="math display">
+\begin{aligned}
+E(aX+bY)=aE(X)+bE(Y);
+\end{aligned}
+</span></p>
+<ol start="7" type="1">
+<li>更一般的有</li>
+</ol>
+<p><span class="math display">
+\begin{aligned}
+E(\sum_{i=1}^na_iX_i+b)=\sum_{i=1}^na_iEX_i+b
+\end{aligned}
+</span></p>
+</section>
+<section id="期望的性质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="期望的性质">期望的性质</h3>
+<div id="thm-ch3-001" class="theorem">
+<p><span class="theorem-title"><strong>定理 1</strong></span> 设 <span class="math inline">X</span> 为非负随机变量.则 <span class="math inline">E X \geqslant 0</span>,且 <span class="math inline">E X=0</span> 当且仅当 <span class="math inline">P(X=0)=1</span>,即 <span class="math inline">X=0, a.s.</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;</p>
+<p>首先,因 <span class="math inline">X</span> 是非负随机变量,当 <span class="math inline">x&lt;0</span> 有 <span class="math inline">F_{X}(x)=0</span>. 由斯蒂尔切斯积分的定义和性质易知 <span class="math display">E X=\int_{0}^{\infty} x \mathrm{d} F_{X}(x) \geqslant 0.</span> 若 <span class="math inline">X=0,  a.s.</span>,则 <span class="math inline">F_{X}(x)=1_{\{x \geqslant 0\}}</span>. 故 <span class="math inline">E(X)=\int_{-\infty}^{\infty}xdF_X(x)=0</span>. 于是,反之,若 <span class="math inline">E X=0</span> ,则对任意的 <span class="math inline">a&gt;0</span> 有 <span class="math display">0=\int_{0}^{\infty} x \mathrm{d} F_{X}(x) \geqslant \int_{a}^{\infty} x \mathrm{d} F_{X}(x) \geqslant a \int_{a}^{\infty} \mathrm{d} F_{X}(x)=a\left[1-F_{X}(a)\right]</span> 故 <span class="math inline">F_{X}(a)=1</span> ,再由右连续性得 <span class="math inline">F_{X}(0)=1</span> ,从而 <span class="math inline">X=0, a.s.</span>.</p>
+</section>
+<section id="期望的性质-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="期望的性质-1">期望的性质</h3>
+<div id="thm-ch3-002" class="theorem">
+<p><span class="theorem-title"><strong>定理 2</strong></span> 给定随机变量 <span class="math inline">X</span> ,令 <span class="math inline">X^{+}=0 \vee X</span> 和 <span class="math inline">X^{-}=0 \vee(-X)</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+E X^{+}&amp;=\int_{0}^{\infty} x \mathrm{d} F_{X}(x)=\int_{0}^{\infty}\left[1-F_{X}(t)\right] \mathrm{d} t\\
+E X^{-}&amp;=-\int_{-\infty}^{0} x \mathrm{d} F_{X}(x)=\int_{-\infty}^{0} F_{X}(t) \mathrm{d} t
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="期望的性质-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="期望的性质-2">期望的性质</h3>
+<p><strong>证明.</strong>&nbsp;</p>
+<p>首先,因 <span class="math inline">X^{+}, X^{-}</span>为非负随机变量, 故 其中,对 <span class="math inline">x&lt;0</span> 有 <span class="math inline">F_{X^{+}}(x)=F_{X^{-}}(x)=0</span>.; 对 <span class="math inline">x \geqslant 0</span>, 有 <span class="math display">F_{X^{+}}(x)=F_{X}(x), \quad F_{X^{-}}(x)=P(X\geq -x)=1-P(X&lt;-x).</span> 从而</p>
+<p><span class="math display">
+\begin{aligned}
+E X^{+} &amp; =\int_{0}^{\infty} x \mathrm{d} F_{X}(x)=\int_{0}^{\infty} \mathrm{d} F_{X}(x) \int_{0}^{x} \mathrm{d} t \\
+&amp;=\int_{0}^{\infty} \mathrm{d} t \int_{t}^{\infty} \mathrm{d} F_{X}(x)=\int_{0}^{\infty}\left[1-F_{X}(t)\right] \mathrm{d} t\\
+E X^{-}  &amp; =\int_{0}^{\infty} [1-F_{X^-}(x)]dx=\int_{-\infty}^{0} [1-F_{X^{-}}(-x)] dx\\
+&amp;=\int_{-\infty}^{0} P(X&lt;x)\mathrm{d} x=\int_{-\infty}^{0} F_X(x)dx
+\end{aligned}
+</span></p>
+<p>最后一个等号是因为改变可数个点上的函数值不影响黎曼积分值.</p>
+</section>
+<section id="期望的性质-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="期望的性质-3">期望的性质</h3>
+<div id="thm-ch3-theorem-4-2-5" class="theorem">
+<p><span class="theorem-title"><strong>定理 3</strong></span> 若随机变量 <span class="math inline">X</span> 的数学期望存在,则有</p>
+<p><span class="math display">
+\begin{aligned}
+E X&amp;=\int_{0}^{\infty} P(X&gt;t) \mathrm{d} t-\int_{-\infty}^{0} P(X \leqslant t) \mathrm{d} t\\
+E|X|&amp;=\int_{0}^{\infty} P(X&gt;t) \mathrm{d} t+\int_{-\infty}^{0} P(X \leqslant t) \mathrm{d} t
+\end{aligned}
+</span></p>
+</div>
+<div id="exm-ch3-001" class="theorem example">
+<p><span class="theorem-title"><strong>例 1</strong></span> 设 <span class="math inline">X</span> 为取值于数集 <span class="math inline">\{0,1,2, \cdots\}</span> 的离散型随机变量.则</p>
+<p><span class="math display">
+\begin{aligned}
+E X  &amp;=\int_{0}^{\infty} P(X&gt;t) \mathrm{d} t=\sum_{n=1}^{\infty} \int_{n-1}^{n} P(X&gt;t) \mathrm{d} t\\
+&amp;=\sum_{n=1}^{\infty} \int_{n-1}^{n} P(X \geqslant n) \mathrm{d} t=\sum_{n=1}^{\infty} P(X \geqslant n)
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="随机变量函数的期望" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量函数的期望">随机变量函数的期望</h3>
+<div id="thm-ch3-004" class="theorem">
+<p><span class="theorem-title"><strong>定理 4</strong></span> 设随机变量 <span class="math inline">X</span> 有分布函数 <span class="math inline">F_{X}</span> ,而 <span class="math inline">f</span> 为 <span class="math inline">\mathbb{R}</span> 上的可测函数, 则随机变量 <span class="math inline">f(X)</span> 的数学期望存在当且仅当 <span class="math inline">f</span> 的 <span class="math inline">F_{X}</span> 积分存在,且此时 <span class="math display">E f(X)=\int_{-\infty}^{\infty} f(x) \mathrm{d} F_{X}(x)</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;</p>
+<p>由 <a href="#thm-ch3-theorem-4-2-5" class="quarto-xref">定理&nbsp;<span>3</span></a> 可知:</p>
+<p><span class="math display">
+\begin{aligned}
+E f(X)  &amp;=\int_{0}^{\infty} P(f(X)&gt;t) \mathrm{d} t-\int_{-\infty}^{0} P(f(X) \leqslant t) \mathrm{d} t \\
+&amp;=\int_{0}^{\infty} \mathrm{d} t \int_{-\infty}^{\infty} 1_{\{f(x)&gt;t\}} \mathrm{d} F_{X}(x)-\int_{-\infty}^{0} \mathrm{d} t \int_{-\infty}^{\infty} 1_{\{f(x) \leqslant t\}} \mathrm{d} F_{X}(x)\\
+&amp;=\int_{-\infty}^{\infty} \mathrm{d} F_{X}(x) \int_{0}^{\infty} 1_{\{f(x)&gt;t\}} \mathrm{d} t-\int_{-\infty}^{\infty} \mathrm{d} F_{X}(x) \int_{-\infty}^{0} 1_{\{f(x) \leqslant t\}} \mathrm{d} t \\
+&amp;
+=\int_{-\infty}^{\infty} f^{+}(x) \mathrm{d} F_{X}(x)-\int_{-\infty}^{\infty} f^{-}(x) \mathrm{d} F_{X}(x)=\int_{-\infty}^{\infty} f(x) \mathrm{d} F_{X}(x)
+\end{aligned}
+</span></p>
+</section>
+<section id="随机变量函数的期望-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量函数的期望-1">随机变量函数的期望</h3>
+<div id="thm-ch3-005" class="theorem">
+<p><span class="theorem-title"><strong>定理 5</strong></span> 若随机变量 <span class="math inline">X</span> 的分布函数为 <span class="math inline">F (x)</span>, 则 <span class="math inline">X</span> 的某一函数 <span class="math inline">g (X)</span> 的期望为</p>
+<p><span class="math display">
+\begin{aligned}
+E[g(X)]&amp;=&amp;\int_{-\infty}^{+\infty}g(x)dF(x)\\
+                &amp;=&amp; \left\{
+                \begin{array}{l}
+                    \sum_{i}g(x_i)[F(x_i)-F(x_{i-1})]=\sum_{i}g(x_i)P(X=x_i),\\
+                    \\
+                    \int_{-\infty}^{+\infty}g(x)p(x)dx.
+                \end{array}
+                \right.
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="积分变换定理" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="积分变换定理">积分变换定理</h3>
+<div id="thm-ch3-006" class="theorem">
+<p><span class="theorem-title"><strong>定理 6</strong></span> 设 <span class="math inline">X</span> 为概率空间 <span class="math inline">(\Omega,\mathcal{F}, P)</span> 上的随机变量,<span class="math inline">\mathbf{F}</span> 为随机变量 <span class="math inline">X</span> 的分布,则对任意的 Borel 函数 <span class="math inline">f (x)</span> 有</p>
+<p><span class="math display">
+\begin{aligned}
+\int_\Omega f(X(\omega))P(d\omega)= \int_{\mathbb{R}}f(x)\mathbf{F}(dx)  \left(\textcolor{red}{= \int_{\mathbb{R}}f(x)dF(x)}\right).
+\end{aligned}
+</span></p>
+<p>特别的,若 <span class="math inline">f (x)=x</span>, 则有</p>
+<p><span class="math display">
+\begin{aligned}
+E(X)=\int_\Omega X(\omega)P(d\omega)=\int_{\mathbb{R}}x \mathbf{F}(dx)=\int_{\mathbb{R}} xdF(x)
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="随机变量函数的期望多维情形" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量函数的期望多维情形">随机变量函数的期望:多维情形</h3>
+<div id="thm-ch3-007" class="theorem">
+<p><span class="theorem-title"><strong>定理 7</strong></span> 若随机向量 <span class="math inline">(X_1,\cdots, X_n)</span> 的分布函数为 <span class="math inline">F (x_1,\cdots,x_n)</span>, <span class="math inline">g (x_1,\cdots, x_n)</span> 为 <span class="math inline">n</span> 元 Borel 函数,则</p>
+<p><span class="math display">
+\begin{aligned}
+E[g(X_1,\cdots, X_n)]&amp;=&amp;\int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}g(x_1,\cdots,x_n)dF(x_1,\cdots,x_n).
+\end{aligned}
+</span></p>
+<p>特别的,</p>
+<p><span class="math display">
+\begin{aligned}
+E(X_i)=\int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}x_idF(x_1,\cdots,x_n)=\int_{-\infty}^{+\infty}x_idF_i(x_i)
+\end{aligned}
+</span></p>
+<p>其中 <span class="math inline">F_i (x_i)</span> 为 <span class="math inline">X_i</span> 的分布函数. 更进一步,如果 <span class="math inline">(X_1,\cdots,X_n)</span> 为连续型随机向量即具有联合分布密度 <span class="math inline">p (x_1,\cdots,x_n)</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;&amp;E[g(X_1,\cdots, X_n)]=\int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}g(x_1,\cdots,x_n)p(x_1,\cdots,x_n)dx_1\cdots dx_n;\\
+                &amp;&amp; E(X_i)=\int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}x_ip(x_1,\cdots,x_n)dx_1\cdots dx_n=\int_{-\infty}^{+\infty}x_ip_{X_i}(x_i)dx_i
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="随机向量的数学期望" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机向量的数学期望">随机向量的数学期望</h3>
+<div id="def-ch3-006" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 3</strong></span> 假设随机向量 <span class="math inline">(X_1,\cdots, X_n)</span> 的每个分量 <span class="math inline">X_i</span> 的数学期望都存在,则称</p>
+<p><span class="math display">
+\begin{aligned}
+E(X)=(EX_1,EX_2,\cdots,EX_n)
+\end{aligned}
+</span></p>
+<p>为随机向量 <span class="math inline">X</span> 的数学期望向量,简称为 <span class="math inline">X</span> 的数学期望.这里</p>
+<p><span class="math display">
+\begin{aligned}
+E(X_i)=\int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}x_idF(x_1,\cdots,x_n)=\int_{-\infty}^{+\infty}x_idF_i(x_i)
+\end{aligned}
+</span></p>
+<p>这里 <span class="math inline">F_i (x_i)</span> 为 <span class="math inline">X_i</span> 的分布函数.</p>
+</div>
+</section>
+<section id="随机变量的期望与独立性" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量的期望与独立性">随机变量的期望与独立性</h3>
+<div id="thm-ch3-008" class="theorem">
+<p><span class="theorem-title"><strong>定理 8</strong></span> 设 <span class="math inline">X, Y</span> 为概率空间 <span class="math inline">(\Omega,\mathcal{F}, P)</span> 上两个相互独立的随机变量,且 <span class="math inline">X, Y</span> 均可积,则乘积 <span class="math inline">XY</span> 也可积,且</p>
+<p><span class="math display">
+\begin{aligned}
+E(XY)=E(X)E(Y)
+\end{aligned}
+</span></p>
+</div>
+<div id="thm-ch3-009" class="theorem">
+<p><span class="theorem-title"><strong>定理 9</strong></span> 概率空间 <span class="math inline">(\Omega,\mathcal{F}, P)</span> 上两个随机变量 <span class="math inline">X, Y</span> 相互独立的充要条件是,对于使得 <span class="math inline">f (X)</span> 与 <span class="math inline">g (Y)</span> 均可积的任何 Borel 函数 <span class="math inline">f,g</span> 均有</p>
+<p><span class="math display">
+\begin{aligned}
+E[f(X)g(Y)]=E[f(X)]E[g(Y)].
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="期望的极限性质单调收敛定理" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="期望的极限性质单调收敛定理">期望的极限性质:单调收敛定理</h3>
+<div id="thm-ch3-010" class="theorem">
+<p><span class="theorem-title"><strong>定理 10</strong></span> (单调收敛定理) 若随机变量序列 <span class="math inline">\{X_n\}</span> 满足条件</p>
+<p><span class="math display">
+\begin{aligned}
+0\leq X_1(\omega)\leq X_2(\omega)\leq \cdots \leq X_n(\omega)\uparrow X(\omega), \omega\in \Omega,
+\end{aligned}
+</span></p>
+<p>则</p>
+<p><span class="math display">
+\begin{aligned}
+\int_{\Omega}\lim_{n\rightarrow\infty}X_n(\omega)P(d\omega)&amp;=&amp; \lim_{n\rightarrow\infty}\int_\Omega X_n(\omega)P(d\omega), \\
+                {\rm i.e.} \quad    E(\lim_{n\rightarrow\infty}X_n)&amp;=&amp;\lim_{n\rightarrow\infty}E(X_n).
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="单调收敛定理的证明" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="单调收敛定理的证明">单调收敛定理的证明</h3>
+<p>设 <span class="math inline">\left\{X_{n k}\right\}_{k \geqslant 1}</span> 为定义 <span class="math inline">E\left(X_{n}\right)</span> 的简单随机变量列,且满足</p>
+<p><span class="math display">0 \leqslant X_{11} \leqslant X_{12} \leqslant \cdots \leqslant X_{1 k} \uparrow X_{1}</span> <span class="math display">0 \leqslant X_{21} \leqslant X_{22} \leqslant \cdots \leqslant X_{2 k} \uparrow X_{2}</span> <span class="math display">\vdots</span> <span class="math display">0 \leqslant X_{n 1} \leqslant X_{n 2} \leqslant \cdots \leqslant X_{n k} \uparrow X_{n}</span> <span class="math display">\lim _{k \rightarrow \infty} E\left(X_{n k}\right)=E\left(X_{n}\right)</span> 令 <span class="math inline">\widetilde{X}_{k}=\max _{1 \leqslant i \leqslant k} X_{i k}</span> ,则 <span class="math inline">\widetilde{X}_{k}</span> 为非降简单随机变量序列, <span class="math display">X_{n k} \leqslant \widetilde{X}_{k} \leqslant X_{k}, \quad  E\left(X_{n k}\right) \leq E\left(\widetilde{X}_{k}\right) \leq E\left(X_{k}\right)</span></p>
+<p>. 另一方面,下证<span class="math inline">\lim _{k \rightarrow \infty} \widetilde{X}_{k}=X</span>, <span class="math inline">\lim _{k \rightarrow \infty}E(\widetilde{X}_{k})=\lim_{n\rightarrow\infty}E(X_n)</span></p>
+<p>其中,固定 <span class="math inline">n</span> ,令 <span class="math inline">k \rightarrow+\infty</span>可得 <span class="math display">X_{n} \leq \lim _{k \rightarrow+\infty} \widetilde{X}_{k} \leq X, \qquad   E\left(X_{n}\right) \leq \lim _{k \rightarrow+\infty} E\left(\widetilde{X}_{k}\right) \leq \lim _{k \rightarrow+\infty}E{(X_k)}</span> 再令 <span class="math inline">n \rightarrow+\infty</span> 可得 <span class="math display">\lim _{k \rightarrow \infty} \widetilde{X}_{k}=X, \qquad  \lim _{k \rightarrow \infty}E(\widetilde{X}_{k})=\lim_{n\rightarrow\infty}E(X_n)</span> 最后,结合 <span class="math inline">E(\lim_{n\rightarrow\infty}X_n)=E(X):=\lim_{k\rightarrow\infty}E(\widetilde{X}_k)=\lim_{n\rightarrow\infty}E(X_n)</span>可知定理得证.</p>
+</section>
+<section id="期望的极限性质fatou-引理" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="期望的极限性质fatou-引理">期望的极限性质:Fatou 引理</h3>
+<div id="thm-ch3-011" class="theorem">
+<p><span class="theorem-title"><strong>定理 11</strong></span> (Fatou 引理) 若 <span class="math inline">\{X_n\}</span> 是一随机变量序列,</p>
+<p>首先,如果存在可积随机变量 <span class="math inline">\underline{Y}</span> 使得 <span class="math inline">X_n\geq \underline{Y}</span>, 则有</p>
+<p><span class="math display">
+\begin{aligned}
+\int_{\Omega}\liminf_{n\rightarrow\infty}X_n(\omega)P(d\omega)&amp;\leq&amp; \liminf_{n\rightarrow\infty}\int_\Omega X_n(\omega)P(d\omega),  \\
+                    {\rm i.e. }\quad  E(\liminf_{n\rightarrow\infty}X_n)&amp;\leq&amp; \liminf_{n\rightarrow\infty}E(X_n).
+\end{aligned}
+</span></p>
+<p>最后,如果存在可积随机变量 <span class="math inline">\overline{Y}</span> 使得 <span class="math inline">X_n\leq \overline{Y}</span>, 则有</p>
+<p><span class="math display">
+\begin{aligned}
+\int_{\Omega}\limsup_{n\rightarrow\infty} X_n (\omega)) P (d\omega)&amp;\geq&amp; \limsup_{n\rightarrow\infty}\int_\Omega X_n (\omega)) P (d\omega), \\
+                    {\rm i.e.} \quad    E(\limsup_{n\rightarrow\infty}X_n)&amp;\geq&amp; \limsup_{n\rightarrow\infty}E(X_n).
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="fatou引理证明" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="fatou引理证明">Fatou引理证明</h3>
+<p>首先,如果 <span class="math inline">\liminf_{n\rightarrow\infty}E\left(X_n\right)=+\infty</span>, 则不等式显然成立.以下设 <span class="math inline">\liminf_{n\rightarrow\infty}E\left(X_n\right)</span> 有限. 令<span class="math inline">Y_{n}=\inf_{k\geq n}\left(X_{k}-\underline{Y}\right),  n \geq 1</span>, 则 <span class="math inline">\left\{Y_{n}\right\}</span> 为非负随机变量的上升序列,且以 <span class="math inline">\liminf_{n\rightarrow\infty}\left(X_n-\underline{Y}\right)</span> 为极限. 由单调收敛定理可得: <span class="math display">E\left[\liminf_{\rightarrow\infty}\left(X_n-\underline{Y}\right)\right]=\lim_{n\rightarrow\infty} E\left[\inf_{k\geq n}\left(X_{k}-\underline{Y}\right)\right] \leq \liminf_{n\rightarrow\infty}E\left(X_n-\underline{Y}\right) .</span> 于是,消去有限的 <span class="math inline">E(\underline{Y})</span> 可证得结论. 最后,对 <span class="math inline">\left\{-X_n\right\}</span> 用下确界的结论可证得上确界的结论.</p>
+</section>
+<section id="期望的极限性质控制收敛定理" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="期望的极限性质控制收敛定理">期望的极限性质:控制收敛定理</h3>
+<div id="thm-ch3-012" class="theorem">
+<p><span class="theorem-title"><strong>定理 12</strong></span> (控制收敛定理) 设 <span class="math inline">\{X_n\}</span> 是一随机变量序列.如果存在可积随机变量 <span class="math inline">Y</span> 使得 <span class="math inline">|X_n|\leq Y</span>, 且 <span class="math inline">\lim_{n\rightarrow\infty} X_n (\omega)=X (\omega)</span>, 则随机变量 <span class="math inline">X (\omega)</span> 可积,且有</p>
+<p><span class="math display">
+\begin{aligned}
+\int_{\Omega}\lim_{n\rightarrow\infty}X_n(\omega)P(d\omega)&amp;=&amp; \lim_{n\rightarrow\infty}\int_\Omega X_n(\omega)P(d\omega),\\
+                \quad{\rm i.e.} \quad    E(X)=E(\lim_{n\rightarrow\infty}X_n)&amp;=&amp;\lim_{n\rightarrow\infty}E(X_n).
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="控制收敛定理的证明" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="控制收敛定理的证明">控制收敛定理的证明</h3>
+<p>首先,<span class="math inline">\left|X_{n}\right| \leq Y</span> 蕴含 <span class="math inline">|X| \leq Y</span>, 故 <span class="math inline">X</span> 可积. 接着,取 <span class="math inline">\underline{Y}=-Y</span> 与 <span class="math inline">\overline{Y}=Y</span>, 用Fatou引理便得到 <span class="math display">E(X) \leq \liminf_{n\rightarrow\infty} E\left(X_{n}\right) \leq \limsup_{n\rightarrow\infty} E\left(X_{n}\right) \leq E(X)</span> 故 <span class="math inline">\lim _{n} E\left(X_{n}\right)</span> 存在且等于 <span class="math inline">E(X)</span>, 定理至此得证.</p>
+</section>
+</section>
+<section id="方差的定义与性质" class="level2">
+<h2 class="anchored" data-anchor-id="方差的定义与性质">方差的定义与性质</h2>
+<section id="平方可积随机变量集l2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="平方可积随机变量集l2">平方可积随机变量集<span class="math inline">L^2</span></h3>
+<div id="def-ch3-007" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 4</strong></span> 设 <span class="math inline">(\Omega, \mathcal{F}, P)</span> 是一个概率空间, 称随机变量 <span class="math inline">X</span> 平方可积, 如果 <span class="math display">E\left(X^{2}\right)&lt;\infty.</span></p>
+</div>
+<div id="rem-ch3-001" class="proof remark">
+<p><span class="proof-title"><em>注记 1</em>. </span>首先,<span class="math inline">(\Omega, \mathcal{F}, P)</span> 上的所有平方可积随机变量构成的集合记为 <span class="math inline">L^{2}(\Omega, \mathcal{F}, P)</span> 或简记为 <span class="math inline">L^{2}</span>. 接着,类似的, 对 <span class="math inline">p \geq 1</span>, 也可以定义 <span class="math inline">L^{p}</span> 空间, 即所有满足 <span class="math inline">E(|X|^p) &lt; \infty</span> 的随机变量组成的集合. 若 <span class="math inline">X\in L^2</span>, 则由 <span class="math inline">E|X|&lt;E\left(1+X^{2}\right)&lt;\infty</span> 知 <span class="math inline">X</span> 可积.</p>
+</div>
+</section>
+<section id="柯西---施瓦兹-cauchy-schwarz-不等式" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="柯西---施瓦兹-cauchy-schwarz-不等式">柯西 - 施瓦兹 (Cauchy-Schwarz) 不等式</h3>
+<div id="thm-ch3-013" class="theorem">
+<p><span class="theorem-title"><strong>定理 13</strong></span> 对任意的随机变量 <span class="math inline">X</span> 与 <span class="math inline">Y</span> 都有</p>
+<p><span class="math display">
+\begin{aligned}
+[E(XY)]^2\le E(X^2)E(Y^2)
+\end{aligned}
+</span></p>
+<p>等式成立当且仅当存在常数 <span class="math inline">t_0</span> 使得</p>
+<p><span class="math display">
+\begin{aligned}
+P(Y=t_0X)=1
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="cauchy-schwarz-不等式的证明e-xy2le-e-x2-e-y2" class="level3">
+<h3 class="anchored" data-anchor-id="cauchy-schwarz-不等式的证明e-xy2le-e-x2-e-y2">Cauchy-Schwarz 不等式的证明:<span class="math inline">[E (XY)]^2\le E (X^2) E (Y^2)</span></h3>
+<p><strong>证明.</strong>&nbsp;对任意的实数 <span class="math inline">t</span>, 定义</p>
+<p><span class="math display">
+\begin{aligned}
+u(t):=E(tX-Y)^2=t^2E(X^2)-2tE(XY)+E(Y^2).
+\end{aligned}
+</span></p>
+<p>显然,对一切的 <span class="math inline">t\in R</span>, <span class="math inline">u (t)\ge 0</span>, 故方程 <span class="math inline">u (t)=0</span> 或者没有实根或者有重根,从而</p>
+<p><span class="math display">
+\begin{aligned}
+\Delta=[2E(XY)]^2-4E(X^2)E(Y^2)\le 0
+\end{aligned}
+</span></p>
+<p>即</p>
+<p><span class="math display">
+\begin{aligned}
+[E(XY)]^2\le E(X^2)E(Y^2)
+\end{aligned}
+</span></p>
+<p>上述不等式等号成立,当且仅当 <span class="math inline">\Delta=0</span> 即 <span class="math inline">u (t)=0</span> 存在一个重根 <span class="math inline">t_0</span>, 这时</p>
+<p><span class="math display">
+\begin{aligned}
+u(t_0)=E(t_0X-Y)^2=0
+\end{aligned}
+</span></p>
+<p>从而由可知</p>
+<p><span class="math display">
+\begin{aligned}
+P(t_0X-Y=0)=1 \Leftrightarrow P(Y=t_0X)=1.
+\end{aligned}
+</span></p>
+</section>
+<section id="l2是一个线性空间" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="l2是一个线性空间"><span class="math inline">L^2</span>是一个线性空间</h3>
+<div id="prp-ch3-001" class="theorem proposition">
+<p><span class="theorem-title"><strong>命题 1</strong></span> 平方可积随机变量集 <span class="math inline">L^{2}</span> 是一个线性空间.</p>
+</div>
+<p><strong>证明.</strong>&nbsp;假设 <span class="math inline">X, Y \in L^{2}</span>, 则对任何 <span class="math inline">\alpha, \beta \in \mathbb{R}</span>, 由柯西-施瓦茨不等式有</p>
+<p><span class="math display">
+\begin{aligned}
+E\left[(\alpha X+\beta Y)^{2}\right]  &amp;=\alpha^{2} E\left(X^{2}\right)+2 \alpha \beta E(X Y)+\beta^{2} E\left(Y^{2}\right) \\
+&amp;\leqslant \alpha^{2} E\left(X^{2}\right)+2|\alpha \beta|\left[E\left(X^{2}\right) E\left(Y^{2}\right)\right]^{1 / 2}+\beta^{2} E\left(Y^{2}\right)\\
+&amp;&lt;\infty
+\end{aligned}
+</span></p>
+<p>所以 <span class="math inline">L^{2}</span> 是一个线性空间.</p>
+</section>
+<section id="赫尔德h-textquotedblolder不等式" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="赫尔德h-textquotedblolder不等式">赫尔德(H textquotedblolder)不等式</h3>
+<div id="thm-ch3-014" class="theorem">
+<p><span class="theorem-title"><strong>定理 14</strong></span> 设 <span class="math inline">p, q&gt;1</span> 满足 <span class="math inline">1 / p+1 / q=1</span>. 若 <span class="math inline">X \in L^{p}</span> 和 <span class="math inline">Y \in L^{q}</span>,则 <span class="math display">X Y \in L^{1}, \text{ 且 } E(|X Y|) \leqslant\left[E\left(|X|^{p}\right)\right]^{1 / p}\left[E\left(|Y|^{q}\right)\right]^{1 / q}.</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;</p>
+<p>若 <span class="math inline">E(|X Y|)=0</span>,欲证不等式显然成立. 若 <span class="math inline">E(|X Y|)&gt;0</span>,则必有 <span class="math inline">E(|X|)&gt;0</span> 和 <span class="math inline">E(|Y|)&gt;0</span>. 另一方面,如若不然, 则 <span class="math inline">P(X=0)=1</span> 或 <span class="math inline">P(Y=0)=1</span>,从而 <span class="math inline">P(X Y=0)=1</span>,与 <span class="math inline">E(|X Y|)&gt;0</span> 矛盾. 根据对数函数的凹性,对 <span class="math inline">x, y&gt;0</span> 有: <span class="math inline">\dfrac{1}{p} \ln x+\dfrac{1}{q} \ln y \leqslant \ln \left(\dfrac{x}{p}+\dfrac{y}{q}\right).</span>. 因此,对任何 <span class="math inline">x, y \geqslant 0</span> 有: <span class="math inline">x^{1 / p} y^{1 / q} \leqslant \dfrac{x}{p}+\dfrac{y}{q}</span>. 最后,在上式中令 <span class="math inline">x=|X|^{p} / E\left(|X|^{p}\right)</span> 和 <span class="math inline">y=|Y|^{q} / E\left(|Y|^{q}\right)</span>, 并对所得不等式取期望即得结论.</p>
+</section>
+<section id="一个推论" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="一个推论">一个推论</h3>
+<div id="prp-ch3-002" class="theorem proposition">
+<p><span class="theorem-title"><strong>命题 2</strong></span> 对任何随机变量 <span class="math inline">X</span> ,函数 <span class="math inline">r \mapsto\left[\mathrm{E}\left(|X|^{r}\right)\right]^{1 / r}</span> 在 <span class="math inline">(0, \infty)</span> 上不降.</p>
+</div>
+<p><strong>证明.</strong>&nbsp;</p>
+<p>首先,取 <span class="math inline">r&gt;q&gt;0</span> 并注意 <span class="math display">\dfrac{1}{\frac{r}{q}}+\dfrac{1}{\frac{r}{r-q}}=q / r+(r-q) / r=1.</span> 接着,对 <span class="math inline">X=|X|^{q}</span> 和 <span class="math inline">Y=1</span> 应用上面定理即知 <span class="math display">E\left(|X|^{q}\right)=E(|X|^{q} Y) \leqslant\left[E\left((|X|^q)^{\frac{r}{q}}\right)\right]^{q / r}\left[E\left(1^{\frac{r}{r-q}}\right)\right]^{(r-q) / r}=\left[E\left(|X|^{r}\right)\right]^{q / r}.</span> 故 <span class="math display">\left[E\left(|X|^{q}\right)\right]^{1 / q} \leqslant\left[E\left(|X|^{r}\right)\right]^{1 / r}.</span></p>
+</section>
+<section id="随机变量方差的定义" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量方差的定义">随机变量方差的定义</h3>
+<div id="def-ch3-008" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 5</strong></span> 若 <span class="math inline">X\in L^2</span>, 则称</p>
+<p><span class="math display">
+\begin{aligned}
+D(X):=E\big[(X-EX)^2\big]
+\end{aligned}
+</span></p>
+<p>为随机变量 <span class="math inline">X</span> 的方差, 有时我们也用 <span class="math inline">Var (X)</span> 来表示 <span class="math inline">X</span> 的方差. 称方差 <span class="math inline">D (X)</span> 的正平方根 <span class="math inline">\sqrt{D (X)}</span> 为随机变量 <span class="math inline">X</span> 的标准差,记为 <span class="math inline">\sigma (X)</span> 或 <span class="math inline">\sigma_X</span>.</p>
+</div>
+<div id="thm-ch3-015" class="theorem">
+<p><span class="theorem-title"><strong>定理 15</strong></span> 假设随机变量 <span class="math inline">X</span> 的方差存在,则</p>
+<p><span class="math display">
+\begin{aligned}
+D(X)&amp;=&amp;E[(X-EX)^2]= \int_{-\infty}^{+\infty}(x-EX)^2dF(x)\\
+                &amp;=&amp; \left\{
+                \begin{array}{l}
+                    \sum_{i}(x_i-EX)^2[F(x_i)-F(x_{i-1})]=\sum_{i}(x_i-EX)^2P(X=x_i)\\
+                    \\
+                    \int_{-\infty}^{+\infty}(x-EX)^2p(x)dx  \end{array}
+                \right.
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="方差的性质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="方差的性质">方差的性质</h3>
+<ol type="1">
+<li><p><span class="math inline">D (X)=E[(X-EX)^2]\ge 0</span>, <span class="math inline">D (X)=0</span> 当且仅当 <span class="math inline">P (X=EX)=1</span>;</p></li>
+<li><p>常数的方差为 <span class="math inline">0</span> 即 <span class="math inline">D (c)=0</span>, 其中 <span class="math inline">c</span> 为常数;</p></li>
+<li><p><span class="math inline">D (X)=E (X^2)-(EX)^2</span>: 事实上,根据方差的定义及期望的线性性质,我们有</p></li>
+</ol>
+<p><span class="math display">
+\begin{aligned}
+D(X)&amp;=&amp; E[(X-EX)^2]= E[X^2-2X\cdot EX+(EX)^2]\\
+                    &amp;=&amp; E(X^2)-2EX\cdot EX+(EX)^2\\
+                    &amp;=&amp; E(X^2)-(EX)^2
+\end{aligned}
+</span></p>
+</section>
+<section id="方差的性质-续" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="方差的性质-续">方差的性质 (续)</h3>
+<ol type="1">
+<li>若 <span class="math inline">E (X^2)=0</span>, 则 <span class="math inline">E (X)=0, D (X)=0</span>. 事实上</li>
+</ol>
+<p><span class="math display">
+\begin{aligned}
+0\le D(X)=E(X^2)-(EX)^2=-(EX)^2\le 0
+\end{aligned}
+</span></p>
+<ol start="2" type="1">
+<li>若 <span class="math inline">a,b</span> 为常数,则 <span class="math inline">D (aX+b)=a^2D (X)</span>, 事实上,</li>
+</ol>
+<p><span class="math display">
+\begin{aligned}
+D(aX+b)&amp;=&amp;E(aX+b-E(aX+b))^2=E(aX-aEX)^2
+                    \\ &amp;=&amp; E[a^2(X-EX)^2]= a^2E[(X-EX)^2]=a^2D(X)
+\end{aligned}
+</span></p>
+<ol start="3" type="1">
+<li><span class="math inline">f (c):=E (X-c)^2</span> 当且仅当 <span class="math inline">c=E (X)</span> 时取到最小值: 由</li>
+</ol>
+<p><span class="math display">
+\begin{aligned}
+f(c)=E(X-EX+EX-c)^2=E(X-EX)^2+[EX-c]^2
+\end{aligned}
+</span></p>
+<p>可得.</p>
+</section>
+<section id="切比雪夫-chebyshev-不等式" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="切比雪夫-chebyshev-不等式">切比雪夫 (Chebyshev) 不等式</h3>
+<div id="thm-ch3-016" class="theorem">
+<p><span class="theorem-title"><strong>定理 16</strong></span> 设随机变量 <span class="math inline">X</span> 的期望与方差均存在,则对任意的 <span class="math inline">\epsilon&gt;0</span> 有</p>
+<p><span class="math display">
+\begin{aligned}
+P(|X-EX|\ge \epsilon)\le \dfrac{D(X)}{\epsilon^2}
+\end{aligned}
+</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;记 <span class="math inline">a=EX</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+P(|X-a|\ge \epsilon)&amp;=&amp;\int_{\{x:|x-a|\ge \epsilon\}}dF(x)\le \int_{\{x:|x-a|\ge \epsilon\}}\dfrac{(x-a)^2}{\epsilon^2}dF(x)\\
+            &amp;\le&amp; \dfrac{1}{\epsilon^2}\int_{-\infty}^{+\infty}(x-a)^2dF(x)= \dfrac{D(X)}{\epsilon^2}
+\end{aligned}
+</span></p>
+</section>
+<section id="dx0leftrightarrow-pxex1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="dx0leftrightarrow-pxex1"><span class="math inline">D(X)=0\Leftrightarrow P(X=EX)=1</span></h3>
+<div id="thm-sec-ch3-var0" class="theorem">
+<p><span class="theorem-title"><strong>定理 17</strong></span> 若随机变量 <span class="math inline">X</span> 的方差存在,则</p>
+<p><span class="math display">
+\begin{aligned}
+D(X)=0\Leftrightarrow P(X=EX)=1.
+\end{aligned}
+</span></p>
+<p>特别的,如果 <span class="math inline">E (X^2)=0</span>, 则 <span class="math inline">E (X)=0,D (X)=0</span>, 从而 <span class="math inline">P (X=0)=1</span>.</p>
+</div>
+<p><strong>证明.</strong>&nbsp;充分性显然,下面证必要性.设 <span class="math inline">D (X)=0</span>, 此时 <span class="math inline">EX</span> 存在.注意到</p>
+<p><span class="math display">
+\begin{aligned}
+\{|X-EX|&gt;0\}= \cup_{n=1}^\infty \{|X-EX|\ge \dfrac{1}{n}\}
+\end{aligned}
+</span></p>
+<p>故</p>
+<p><span class="math display">
+\begin{aligned}
+P(|X-EX|&gt;0)&amp;=&amp; P(\cup_{n=1}^\infty \{|X-EX|\ge \dfrac{1}{n}\})\\
+            &amp;\le &amp; \sum_{n=1}^{\infty}P(|X-EX|\ge \dfrac{1}{n})\le  \sum_{n=1}^{\infty}\dfrac{D(X)}{(1/n)^2}=0
+\end{aligned}
+</span></p>
+<p>从而</p>
+<p><span class="math display">
+\begin{aligned}
+P(X=EX)=1-P(|X-EX|&gt;0)=1-0=1
+\end{aligned}
+</span></p>
+</section>
+</section>
+<section id="常见随机变量的期望与方差" class="level2">
+<h2 class="anchored" data-anchor-id="常见随机变量的期望与方差">常见随机变量的期望与方差</h2>
+<section id="二项分布-b-np-的期望p-xkc_nkpk-1-pn-k" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="二项分布-b-np-的期望p-xkc_nkpk-1-pn-k">二项分布 <span class="math inline">B (n,p)</span> 的期望:<span class="math inline">P (X=k)=C_n^kp^k (1-p)^{n-k}</span></h3>
+<p><span class="math display">
+\begin{aligned}
+E(X)&amp;=&amp; \sum_{k=0}^nkP(X=k)= \sum_{k=0}^n\dfrac{k\cdot n!}{k!(n-k)!}p^k(1-p)^{n-k}\\
+                &amp;=&amp; \sum_{k=1}^{n}\dfrac{n!}{(k-1)!(n-k)!}p^k(1-p)^{n-k}\\
+                &amp;=&amp; \sum_{k=1}^{n}\dfrac{n\cdot \textcolor{red}{(n-1)!}}{\textcolor{red}{(k-1)!(n-1-(k-1))!}}p \textcolor{red}{p^{k-1}(1-p)^{n-1-(k-1)}}\\
+                &amp;=&amp; np\sum_{k=1}^nC_{n-1}^{k-1}p^{k-1}(1-p)^{n-1-(k-1)}\\
+                &amp;=&amp; np
+\end{aligned}
+</span></p>
+<p>特别的,对于两点分布 (<span class="math inline">B (1,p)</span>) 随机变量 <span class="math inline">X</span>, 有 <span class="math inline">E (X)=p</span>. 事实上对于两点分布其期望为: <span class="math inline">E (X)=0\cdot P (X=0)+1\cdot P (X=1)=p</span>.</p>
+</section>
+<section id="计算二项分布期望的另一方法" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="计算二项分布期望的另一方法">计算二项分布期望的另一方法</h3>
+<p>前面在讲二项分布时,我们知道:</p>
+<p><span class="math display">
+\begin{aligned}
+X=X_1+X_2+\cdots+X_n
+\end{aligned}
+</span></p>
+<p>其中 <span class="math inline">X_k, k=1,\cdots, n</span> 为第 k 次伯努利试验成功的次数,显然服从两点分布.故</p>
+<p><span class="math display">
+\begin{aligned}
+EX_i&amp;=&amp;0\cdot P(X_i=0)+1\cdot P(X_i=1)=p\\
+            EX_i^2&amp;=&amp;0^2\cdot P(X_i=0)+1^2\cdot P(X_i=1)=p\\
+            D(X_i)&amp;=&amp;EX_i^2-(EX_i)^2=p-p^2=p(1-p)
+\end{aligned}
+</span></p>
+<p>再由期望的线性性知</p>
+<p><span class="math display">
+\begin{aligned}
+E(X)= E(X_1+X_2+\cdots+X_n)= E(X_1)+E(X_2)+\cdots +E(X_n)= np
+\end{aligned}
+</span></p>
+</section>
+<section id="二项分布的方差-d-x" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="二项分布的方差-d-x">二项分布的方差 <span class="math inline">D (X)</span></h3>
+<p><span class="math display">
+\begin{aligned}
+E(X^2)&amp;=&amp; \sum_{k=0}^nk^2P(X=k)= \sum_{k=1}^nk(k-1+1)C_n^kp^k(1-p)^{n-k}\\
+            &amp;=&amp; \sum_{k=1}^{n}k(k-1)C_n^kp^k(1-p)^{n-k}+\sum_{k=1}^{n}kC_n^kp^k(1-p)^{n-k}\\
+            &amp;=&amp; \sum_{k=2}^{n}k(k-1)C_n^kp^k(1-p)^{n-k}+np\\
+            &amp;=&amp; n(n-1)p^2\sum_{k=2}^nC_{n-2}^{k-2}p^{k-2}(1-p)^{(n-2)-(k-2)}+np\\
+            &amp;=&amp; n(n-1)p^2+np
+\end{aligned}
+</span></p>
+<p>故</p>
+<p><span class="math display">
+\begin{aligned}
+D(X)=E(X^2)-(EX)^2=n(n-1)p^2+np-(np)^2=np(1-p)
+\end{aligned}
+</span></p>
+<p>特别的,两点分布的方差为 <span class="math inline">p (1-p)</span>.</p>
+</section>
+<section id="泊松分布的期望与方差-p-xkdfraclambdakk-e-lambda" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="泊松分布的期望与方差-p-xkdfraclambdakk-e-lambda">泊松分布的期望与方差: <span class="math inline">P (X=k)=\dfrac{\lambda^k}{k!} e^{-\lambda}</span></h3>
+<p><span class="math display">
+\begin{aligned}
+E(X)&amp;=&amp; \sum_{k=0}^\infty k P(X=k)=\sum_{k=0}^\infty k \dfrac{\lambda^k}{k!}e^{-\lambda}= \sum_{k=1}^\infty  \lambda\dfrac{\lambda^{k-1}}{(k-1)!}e^{-\lambda}= \lambda\\
+            E(X^2)&amp;=&amp; \sum_{k=0}^\infty k^2 P(X=k)=\sum_{k=1}^\infty k^2 \dfrac{\lambda^k}{k!}e^{-\lambda}= \sum_{k=1}^\infty[(k-1)+1]\dfrac{\lambda^{k}}{(k-1)!}e^{-\lambda}\\
+            &amp;=&amp; \lambda^2e^{-\lambda}\sum_{k=2}^\infty \dfrac{\lambda^{k-2}}{(k-2)!}+\lambda e^{-\lambda}\sum_{k=1}^\infty  \dfrac{\lambda^{k-1}}{(k-1)!}= \lambda^2+\lambda\\
+            D(X)&amp;=&amp; E(X^2)-(EX)^2=\lambda^2+\lambda-\lambda^2=\lambda
+\end{aligned}
+</span></p>
+</section>
+<section id="几何分布的期望与方差p-xk1-pk-1-p" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="几何分布的期望与方差p-xk1-pk-1-p">几何分布的期望与方差:<span class="math inline">P (X=k)=(1-p)^{k-1} p</span></h3>
+<p><span class="math display">
+\begin{aligned}
+E(X)&amp;=&amp; \sum_{k=1}^\infty k (1-p)^{k-1}p= p\sum_{k=1}^\infty \sum_{n=1}^k(1-p)^{k-1}= p\sum_{n=1}^\infty\sum_{k=n}^\infty (1-p)^{k-1}\\
+                &amp;=&amp; p\sum_{n=1}^\infty (1-p)^{n-1}\dfrac{1}{1-(1-p)}=\sum_{n=1}^\infty (1-p)^{n-1}=  \dfrac{1}{p}\\
+                E(X^2)&amp;=&amp; \sum_{k=1}^\infty k^2 (1-p)^{k-1}p= p\bigg[\sum_{k=1}^\infty k(k+1)(1-p)^{k-1}-\sum_{k=1}^\infty k(1-p)^{k-1}\bigg]\\
+                &amp;=&amp; 2p\sum_{k=1}^\infty\sum_{n=1}^kn (1-p)^{k-1}-p\sum_{k=1}^\infty k (1-p)^{k-1}\\
+                &amp;=&amp; 2p\sum_{n=1}^\infty n\sum_{k=n}^\infty (1-p)^{k-1}-\dfrac{1}{p}= 2p\sum_{n=1}^\infty n(1-p)^{n-1}/p-\dfrac{1}{p}\\
+                &amp;=&amp; \dfrac{2}{p^2}-\dfrac{1}{p}\\
+                D(X)&amp;=&amp; E(X^2)-(EX)^2= \dfrac{2}{p^2}-\dfrac{1}{p}-\dfrac{1}{p^2}= \dfrac{1-p}{p^2}
+\end{aligned}
+</span></p>
+</section>
+<section id="负二项分布的期望与方差-p-xkc_k-1r-1-pr-1-pk-r" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="负二项分布的期望与方差-p-xkc_k-1r-1-pr-1-pk-r">负二项分布的期望与方差: <span class="math inline">P (X=k)=C_{k-1}^{r-1} p^r (1-p)^{k-r}</span></h3>
+<p><span class="math display">
+\begin{aligned}
+E(X)&amp;=&amp; \sum_{k=r}^\infty k C_{k-1}^{r-1}p^r(1-p)^{k-r}= \sum_{k=r}^\infty\dfrac{r}{p} \dfrac{k\cdot (k-1)!}{r\cdot (r-1)!(k-r)!}p^{r+1}(1-p)^{k-r}\\
+                &amp;=&amp;\sum_{k=r}^\infty\dfrac{r}{p} C_{k+1-1}^{r+1-1}p^{r+1}(1-p)^{k-r}= \dfrac{r}{p}\sum_{l=r+1}^\infty C_{l-1}^{r+1-1}p^{r+1}(1-p)^{l-(r+1)}= \dfrac{r}{p}\\
+                E(X^2)&amp;=&amp; \sum_{k=r}^\infty k^2 C_{k-1}^{r-1}p^r(1-p)^{k-r}= \sum_{k=r}^\infty k(k+1-1) C_{k-1}^{r-1}p^r(1-p)^{k-r}\\
+                &amp;=&amp;\sum_{k=r}^\infty k(k+1) C_{k-1}^{r-1}p^r(1-p)^{k-r}-\sum_{k=r}^\infty k C_{k-1}^{r-1}p^r(1-p)^{k-r}\\
+                &amp;=&amp;\sum_{k=r}^\infty\dfrac{r(r+1)}{p^2} C_{k+2-1}^{r+2-1}p^{r+2}(1-p)^{(k+2)-(r+2)}-\dfrac{r}{p}\\
+                &amp;=&amp; \dfrac{r(r+1)}{p^2}-\dfrac{r}{p}\\
+                D(X)&amp;=&amp; E(X^2)-(EX)^2= \dfrac{r(r+1)}{p^2}-\dfrac{r}{p}-\big(\dfrac{r}{p}\big)^2= \dfrac{r(1-p)}{p^2}
+\end{aligned}
+</span></p>
+</section>
+<section id="均匀分布的期望与方差xsim-u-ab" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="均匀分布的期望与方差xsim-u-ab">均匀分布的期望与方差:<span class="math inline">X\sim U (a,b)</span></h3>
+<p>若 <span class="math inline">X\sim U (a,b)</span>, 即 <span class="math inline">p (x)=\left\{\begin{array}{ll}
+                \dfrac{1}{b-a}, &amp; x\in (a,b)\\
+                \\
+                0, &amp; \text{其他}
+            \end{array}\right.</span>, 故</p>
+<p><span class="math display">
+\begin{aligned}
+E(X)&amp;=&amp; \int_{-\infty}^{+\infty}xp(x)dx= \int_a^bx\dfrac{1}{b-a}dx= \dfrac{a+b}{2}\\
+                E(X^2)&amp;=&amp; \int_{-\infty}^{+\infty}x^2p(x)dx= \int_a^bx^2\dfrac{1}{b-a}dx= \dfrac{a^2+ab+b^2}{3}\\
+                D(X)&amp;=&amp; E(X^2)-(EX)^2= \dfrac{a^2+ab+b^2}{3}-\dfrac{(a+b)^2}{4}= \dfrac{(b-a)^2}{12}
+\end{aligned}
+</span></p>
+</section>
+<section id="标准正态分布的期望与方差xsim-n-01" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="标准正态分布的期望与方差xsim-n-01">标准正态分布的期望与方差:<span class="math inline">X\sim N (0,1)</span></h3>
+<p>若 <span class="math inline">X\sim N (0,1)</span> 即 <span class="math inline">p (x)=\dfrac{1}{\sqrt{2\pi}} e^{-\dfrac{x^2}{2}}</span> 则</p>
+<p><span class="math display">
+\begin{aligned}
+E(X)&amp;=&amp; \int_{-\infty}^{+\infty}xp(x)dx= \int_{-\infty}^{+\infty}x\dfrac{1}{\sqrt{2\pi}}e^{-\dfrac{x^2}{2}}dx= 0\\
+                D(X)&amp;=&amp; E[(X-EX)^2]= E(X^2)= \int_{-\infty}^{+\infty}x^2p(x)dx\\
+                &amp;=&amp; \int_{-\infty}^{+\infty}x^2\dfrac{1}{\sqrt{2\pi}}e^{-\dfrac{x^2}{2}}dx= \dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}xd(-e^{-\frac{x^2}{2}})\\
+                &amp;=&amp;\dfrac{1}{\sqrt{2\pi}}\left(-xe^{-\frac{x^2}{2}}\bigg|_{-\infty}^{+\infty}+\int_{-\infty}^{+\infty}e^{-\frac{x^2}{2}}dx\right)\\
+                &amp;=&amp; 1
+\end{aligned}
+</span></p>
+</section>
+<section id="正态分布的期望与方差xsim-n-musigma2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="正态分布的期望与方差xsim-n-musigma2">正态分布的期望与方差:<span class="math inline">X\sim N (\mu,\sigma^2)</span></h3>
+<p>若 <span class="math inline">X\sim N (\mu,\sigma^2)</span>, 则易知 <span class="math inline">\dfrac{X-\mu}{\sigma}\sim N (0,1)</span>, 故</p>
+<p><span class="math display">
+\begin{aligned}
+E(X)&amp;=&amp; E(\sigma \cdot \dfrac{X-\mu}{\sigma}+\mu )= \sigma E(\dfrac{X-\mu}{\sigma})+\mu= \mu\\
+                D(X)&amp;=&amp; D(\sigma \cdot \dfrac{X-\mu}{\sigma}+\mu )= \sigma^2 D(\dfrac{X-\mu}{\sigma})= \sigma^2
+\end{aligned}
+</span></p>
+</section>
+<section id="gamma-分布的期望" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gamma-分布的期望">Gamma 分布的期望</h3>
+<p>若 <span class="math inline">X\sim \Gamma (\alpha,\lambda)</span> 即 <span class="math inline">p (x)=\left\{\begin{array}{ll}
+                \dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}, &amp; x\ge 0\\
+                \\
+                0, &amp;x&lt;0
+            \end{array}\right.</span>, 故</p>
+<p><span class="math display">
+\begin{aligned}
+E(X)&amp;=&amp; \int_{-\infty}^{+\infty}xp(x)dx= \int_0^{+\infty}x\dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}dx\\
+                    &amp;=&amp; \int_0^{+\infty}\dfrac{\Gamma(\alpha+1)}{\lambda\Gamma(\alpha)}\dfrac{\lambda^{\alpha+1}}{\Gamma(\alpha+1)}x^{\alpha+1-1}e^{-\lambda x}dx= \dfrac{\Gamma(\alpha+1)}{\lambda\Gamma(\alpha)}=\dfrac{\alpha}{\lambda};\\
+                    E(X^2)&amp;=&amp; \int_{-\infty}^{+\infty}x^2p(x)dx= \int_0^{+\infty}x^2\dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}dx\\
+                    &amp;=&amp; \int_0^{+\infty}\dfrac{\Gamma(\alpha+2)}{\lambda^2\Gamma(\alpha)}\dfrac{\lambda^{\alpha+2}}{\Gamma(\alpha+2)}x^{\alpha+2-1}e^{-\lambda x}dx= \dfrac{\Gamma(\alpha+2)}{\lambda^2\Gamma(\alpha)}= \dfrac{\alpha(\alpha+1)}{\lambda^2}\\
+                    D(X)&amp;=&amp; E(X^2)-(EX)^2= \dfrac{\alpha(\alpha+1)}{\lambda^2}-\big(\dfrac{\alpha}{\lambda}\big)^2= \dfrac{\alpha}{\lambda^2}
+\end{aligned}
+</span></p>
+</section>
+<section id="指数分布与-chi2-分布的期望与方差" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="指数分布与-chi2-分布的期望与方差">指数分布与 <span class="math inline">\chi^2</span> 分布的期望与方差</h3>
+<p>若 <span class="math inline">X\sim \Gamma (1,\lambda)</span> 分布即 <span class="math inline">X</span> 服从指数分布,此时 <span class="math inline">\alpha=1</span></p>
+<p><span class="math display">
+\begin{aligned}
+E(X)&amp;=&amp; \dfrac{\alpha}{\lambda}= \dfrac{1}{\lambda}\\
+                E(X^2)&amp;=&amp; \dfrac{\alpha(\alpha+1)}{\lambda^2}= \dfrac{2}{\lambda^2}\\
+                D(X)&amp;=&amp; \dfrac{\alpha}{\lambda^2}= \dfrac{1}{\lambda^2}
+\end{aligned}
+</span></p>
+<p>若 <span class="math inline">X\sim \Gamma (\frac{n}{2},\frac{1}{2})</span> 即 <span class="math inline">X</span> 服从 <span class="math inline">\chi^2 (n)</span> 分布,此时 <span class="math inline">\alpha=n/2, \lambda=1/2</span></p>
+<p><span class="math display">
+\begin{aligned}
+E(X)&amp;=&amp; \dfrac{\alpha}{\lambda}= n\\
+                E(X^2)&amp;=&amp; \dfrac{\alpha(\alpha+1)}{\lambda^2}= n(n+2)\\
+                D(X)&amp;=&amp; \dfrac{\alpha}{\lambda^2}= 2n
+\end{aligned}
+</span></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function stripSectionNumber(text) {
+    return text.trim().replace(/^\d+\.\d+\s+/, "");
+  }
+
+  function initializeCurrentChapterSidebar() {
+    const sidebar = document.querySelector("#quarto-sidebar");
+    if (!sidebar) return;
+
+    const list = sidebar.querySelector(".sidebar-menu-container > ul") ||
+      sidebar.querySelector("ul.list-unstyled");
+    if (!list) return;
+
+    const items = Array.from(list.children).filter(function (item) {
+      return item.matches("li.sidebar-item");
+    });
+
+    const groups = [];
+    const pageLabels = new Map();
+    let currentGroup = null;
+    let currentSectionLabel = null;
+
+    items.forEach(function (item) {
+      const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
+      if (!link) {
+        currentGroup = null;
+        return;
+      }
+
+      const chapterNumber = link.querySelector(".chapter-number");
+      if (chapterNumber) {
+        currentGroup = {
+          chapter: item,
+          number: chapterNumber.textContent.trim(),
+          sections: [],
+          sectionNumber: 0
+        };
+        groups.push(currentGroup);
+        item.classList.add("book-chapter-item");
+        const chapterTitle = link.querySelector(".chapter-title");
+        const chapterPath = new URL(link.href, window.location.href).pathname;
+        pageLabels.set(chapterPath, currentGroup.number + " " +
+          (chapterTitle ? chapterTitle.textContent.trim() : stripSectionNumber(link.textContent)));
+        return;
+      }
+
+      const path = new URL(link.href, window.location.href).pathname;
+      const pathParts = path.split("/");
+      const chapterDirectory = pathParts.lastIndexOf("chapter");
+      const isSectionPage = chapterDirectory >= 0 && pathParts.length === chapterDirectory + 3;
+      if (currentGroup && isSectionPage) {
+        const menuText = link.querySelector(".menu-text") || link;
+        const title = stripSectionNumber(menuText.textContent);
+        const isReview = pathParts[pathParts.length - 1] === "review.html";
+        if (!isReview) currentGroup.sectionNumber += 1;
+        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+
+        menuText.textContent = label;
+        pageLabels.set(path, label);
+        currentGroup.sections.push(item);
+        item.classList.add("book-section-item");
+
+        if (link.matches(".active, [aria-current='page']")) {
+          currentSectionLabel = label;
+        }
+      } else {
+        currentGroup = null;
+      }
+    });
+
+    groups.forEach(function (group) {
+      const isCurrent =
+        !!group.chapter.querySelector("a.sidebar-link.active, a[aria-current='page']") ||
+        group.sections.some(function (item) {
+          return !!item.querySelector("a.sidebar-link.active, a[aria-current='page']");
+        });
+
+      group.chapter.classList.toggle("current-book-chapter", isCurrent);
+      group.chapter.classList.toggle("has-section-pages", group.sections.length > 0);
+      const chapterLink = group.chapter.querySelector("a.sidebar-link");
+      if (chapterLink) chapterLink.setAttribute("aria-expanded", String(isCurrent));
+
+      group.sections.forEach(function (item) {
+        item.hidden = !isCurrent;
+      });
+    });
+
+    if (currentSectionLabel) {
+      const titleBlock = document.querySelector("header#title-block-header");
+      if (titleBlock) {
+        titleBlock.classList.add("section-title-block");
+        titleBlock.style.setProperty("display", "block", "important");
+        titleBlock.style.setProperty("width", "100%", "important");
+        titleBlock.style.setProperty("text-align", "left", "important");
+      }
+
+      const heading =
+        (titleBlock && titleBlock.querySelector("h1.title")) ||
+        document.querySelector("main.content h1");
+      if (heading) {
+        heading.textContent = currentSectionLabel;
+        heading.style.setProperty("width", "100%", "important");
+        heading.style.setProperty("text-align", "left", "important");
+      }
+
+      const titleParts = document.title.split("–");
+      titleParts[0] = currentSectionLabel + " ";
+      document.title = titleParts.join("–");
+    }
+
+    document.querySelectorAll("nav.page-navigation a.pagination-link").forEach(function (link) {
+      const path = new URL(link.href, window.location.href).pathname;
+      const label = pageLabels.get(path);
+      const text = link.querySelector(".nav-page-text");
+      if (label && text) text.textContent = label;
+    });
+  }
+
+  // Match Prob-SEU: show the current page's section headings below its link.
+  // This also supports the standalone section pages in the HTML profile.
+  function initializeCurrentChapterSections() {
+    const sidebar = document.querySelector("#quarto-sidebar");
+    const activeLink = sidebar && sidebar.querySelector(
+      "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
+    );
+    if (!activeLink) return;
+
+    const activeItem = activeLink.closest("li.sidebar-item");
+    if (!activeItem || activeItem.querySelector(":scope > ul.current-chapter-sections")) return;
+    if (!activeItem.matches(".book-chapter-item, .book-section-item")) return;
+    if (activeItem.classList.contains("has-section-pages")) return;
+
+    const headings = Array.from(document.querySelectorAll(
+      "main.content > section.level2 > h2, " +
+      "main.content > section.level1 > section.level2 > h2"
+    )).filter(function (heading) {
+      const section = heading.closest("section.level2");
+      return !!(heading.id || (section && section.id));
+    });
+    if (!headings.length) return;
+
+    const list = document.createElement("ul");
+    list.className = "current-chapter-sections";
+    list.setAttribute("aria-label", "当前页小节");
+    const links = new Map();
+
+    function sectionId(heading) {
+      return heading.id || heading.closest("section.level2").id;
+    }
+
+    headings.forEach(function (heading) {
+      const id = sectionId(heading);
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      const label = heading.cloneNode(true);
+      label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
+        anchor.remove();
+      });
+
+      link.href = "#" + encodeURIComponent(id);
+      link.textContent = label.textContent.trim();
+      link.dataset.sectionId = id;
+      item.appendChild(link);
+      list.appendChild(item);
+      links.set(id, link);
+    });
+
+    activeItem.classList.add("current-chapter");
+    activeItem.appendChild(list);
+
+    function setActiveSection(id) {
+      links.forEach(function (link, key) {
+        const isActive = key === id;
+        link.classList.toggle("active", isActive);
+        if (isActive) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function updateFromHash() {
+      let id;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch (error) {
+        return;
+      }
+      if (links.has(id)) setActiveSection(id);
+    }
+
+    updateFromHash();
+    window.addEventListener("hashchange", updateFromHash);
+
+    function updateFromScroll() {
+      // Read all headings so jumping past several sections stays in sync.
+      const boundary = window.innerHeight * 0.3;
+      let current = null;
+      headings.forEach(function (heading) {
+        if (heading.getBoundingClientRect().top <= boundary) current = heading;
+      });
+      setActiveSection(current ? sectionId(current) : null);
+    }
+
+    let updatePending = false;
+    function scheduleUpdate() {
+      if (updatePending) return;
+      updatePending = true;
+      window.requestAnimationFrame(function () {
+        updatePending = false;
+        updateFromScroll();
+      });
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("load", scheduleUpdate);
+    scheduleUpdate();
+  }
+
+  function initializeSidebar() {
+    initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeSidebar);
+  } else {
+    initializeSidebar();
+  }
+})();
+</script>
+<div id="comments" class="comments-wrapper">
+  <div class="giscus"></div>
+</div>
+
+<script>
+(function () {
+  function currentGiscusTheme() {
+    const htmlTheme = document.documentElement.getAttribute("data-bs-theme");
+    const body = document.body;
+    const isDark =
+      htmlTheme === "dark" ||
+      body.classList.contains("quarto-dark");
+    return isDark ? "dark" : "light";
+  }
+
+  function updateGiscusTheme() {
+    const frame = document.querySelector(".giscus-frame");
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: currentGiscusTheme() } } },
+      "https://giscus.app"
+    );
+  }
+
+  function initializeComments() {
+    const comments = document.querySelector("#comments");
+    const navigation = document.querySelector("nav.page-navigation");
+    const container = comments && comments.querySelector(".giscus");
+
+    if (!comments || !container) return;
+
+    // Place the discussion below the previous/next section navigation.
+    if (navigation) {
+      navigation.insertAdjacentElement("afterend", comments);
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.setAttribute("data-repo", "xinzhangseu/prob-book-quarto");
+    script.setAttribute("data-repo-id", "R_kgDOTdREOQ");
+    script.setAttribute("data-category", "Comments");
+    script.setAttribute("data-category-id", "DIC_kwDOTdREOc4DBkQP");
+    script.setAttribute("data-mapping", "pathname");
+    script.setAttribute("data-strict", "0");
+    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-emit-metadata", "0");
+    script.setAttribute("data-input-position", "top");
+    script.setAttribute("data-theme", currentGiscusTheme());
+    script.setAttribute("data-lang", "zh-CN");
+    script.setAttribute("data-loading", "lazy");
+    container.appendChild(script);
+
+    // Keep Giscus synchronized with Quarto's own light/dark mode.
+    const themeObserver = new MutationObserver(updateGiscusTheme);
+    themeObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-bs-theme"]
+    });
+
+    const frameObserver = new MutationObserver(function () {
+      const frame = container.querySelector(".giscus-frame");
+      if (!frame) return;
+      frame.addEventListener("load", updateGiscusTheme, { once: true });
+      updateGiscusTheme();
+      frameObserver.disconnect();
+    });
+    frameObserver.observe(container, { childList: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeComments);
+  } else {
+    initializeComments();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "切换深色模式");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "切换深色模式");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/your-site\.example\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
+  </script>
+<nav class="page-navigation" aria-label="页面">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapter/P3/01.html" class="pagination-link" aria-label="数学期望">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">数学期望</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapter/P3/03.html" class="pagination-link" aria-label="协方差与相关系数">
+        <span class="nav-page-text">协方差与相关系数</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><span class="faux-block"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> 2024-2025 Your Name</span> <span class="faux-block">All content licensed under<br><a href="https://creativecommons.org/licenses/by-sa/4.0/"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> <i class="fa-brands fa-creative-commons-by" aria-label="creative-commons-by"></i> <i class="fa-brands fa-creative-commons-sa" aria-label="creative-commons-sa"></i> Creative Commons CC BY-SA 4.0</a></span></p>
+</div>   
+    <div class="nav-footer-center">
+<p><span class="faux-block"><i class="fa-brands fa-orcid" aria-label="orcid"></i> <strong>ORCID</strong> <a href="https://orcid.org/0000-0000-0000-0001">0000-0000-0000-0001</a></span> <span class="faux-block"><i class="fa-solid fa-key" aria-label="key"></i> <a href="pgp_placeholder.asc.txt">PGP public key</a>   <i class="fa-solid fa-fingerprint" aria-label="fingerprint"></i> Fingerprint:<br><span class="fingerprint">XXXX XXXX XXXX XXXX XXXX</span></span></p>
+</div>
+    <div class="nav-footer-right">
+<p><span class="faux-block">Made with <i class="fa-brands fa-r-project" aria-label="r-project"></i> and <a href="https://quarto.org/">Quarto</a></span> <span class="faux-block"><a href="https://github.com/yourusername/yourrepo">View the source at <i class="fa-brands fa-github" aria-label="github"></i> GitHub</a></span></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

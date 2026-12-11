@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>多维随机变量与联合分布 – ElegantBook PDF Template</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapter/P2/06.html" rel="next">
+<link href="../../chapter/P2/04.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-64e51333f6d9473dcc55902b4338a43d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0deb28f13bdbab933e65b3d526af809d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-64e51333f6d9473dcc55902b4338a43d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="工具栏">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P2/05.html">多维随机变量与联合分布</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="网站">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../images/openscapes_hex.png" alt="Openscapes hex logo" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../images/openscapes_hex.png" alt="Openscapes hex logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">ElegantBook PDF Template</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://yourwebsite.com" title="Your Website" class="quarto-navigation-tool px-1" aria-label="Your Website"><i class="bi bi-globe"></i></a>
+    <a href="https://github.com/yourusername/yourrepo" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+    <a href="https://twitter.com/yourusername" title="My Twitter" class="quarto-navigation-tool px-1" aria-label="My Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="../../ElegantBook-PDF-Template.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+    <div class="dropdown">
+      <a href="" title="Share" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
+              <i class="bi bi-twitter pe-1"></i>
+            Twitter
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://www.facebook.com/sharer/sharer.php?u=|url|">
+              <i class="bi bi-facebook pe-1"></i>
+            Facebook
+            </a>
+          </li>
+      </ul>
+    </div>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="切换深色模式" aria-label="切换深色模式"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">测度与概率</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机现象与概率论</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">样本空间,事件及其运算</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">古典概型与几何概型</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">从积分到测度</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">概率空间与概率测度</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件概率,全概率公式与贝叶斯公式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件化方法及其应用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">独立性与独立试验</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">随机变量</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量与可测映射</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">分布函数与分布类型</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">常见离散型分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">常见连续型分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/05.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">多维随机变量与联合分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件分布与随机变量的独立性</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量函数的分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">随机变量的数字特征</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学期望</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">方差,矩与常用不等式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">协方差与相关系数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件数学期望与母函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">特征函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">随机变量的收敛性</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量的收敛方式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">大数定律</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">中心极限定理</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/template_chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">ElegantBook PDF 扩展测试文档</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">简介</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">定理环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">其他环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">列表环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学公式测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">图表测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">章后习题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">高级主题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机控制理论初步</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">金融保险应用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">习题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chap1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">测试</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter2/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter2/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test for cosmo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chap2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Test</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter3/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">This is chapter 2</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/template_references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">参考文献</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">参考文献</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul class="collapse">
+  <li><a href="#随机向量与联合分布" id="toc-随机向量与联合分布" class="nav-link active" data-scroll-target="#随机向量与联合分布">随机向量与联合分布</a></li>
+  <li><a href="#联合分布函数及其性质" id="toc-联合分布函数及其性质" class="nav-link" data-scroll-target="#联合分布函数及其性质">联合分布函数及其性质</a></li>
+  <li><a href="#二维离散及连续型分布" id="toc-二维离散及连续型分布" class="nav-link" data-scroll-target="#二维离散及连续型分布">二维离散及连续型分布</a></li>
+  <li><a href="#边缘分布" id="toc-边缘分布" class="nav-link" data-scroll-target="#边缘分布">边缘分布</a></li>
+  <li><a href="#常见的多维分布" id="toc-常见的多维分布" class="nav-link" data-scroll-target="#常见的多维分布">常见的多维分布</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch2-lecture-13" class="quarto-section-identifier">多维随机变量与联合分布</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>本节导读
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>现实问题往往同时观察多个量.联合分布描述分量的整体规律,边缘分布只保留其中一个分量的信息;从联合分布可以得到边缘分布,反向却通常不唯一.本节建立联合分布函数,联合密度和联合质量函数的统一框架.</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>理论主线
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>联合分布刻画随机向量各分量的整体行为.二维分布函数 <span class="math inline">F_{X,Y}(x,y)=P(X\leq x,Y\leq y)</span> 不仅要分别单调,还必须满足矩形增量非负;该矩形增量正是随机向量落在相应半开矩形中的概率.这一条件是多维分布函数区别于两个一维分布函数简单并列之处.</p>
+<p>边缘分布可由联合分布对其余变量求和或积分得到,但边缘分布通常不能恢复联合分布,因为依赖结构已经被消去.处理多维问题时,应明确当前使用的是联合,边缘还是条件信息,并注意联合密度的支撑区域往往不是直角矩形,积分限必须由几何区域决定.</p>
+</div>
+</div>
+<section id="随机向量与联合分布" class="level2">
+<h2 class="anchored" data-anchor-id="随机向量与联合分布">随机向量与联合分布</h2>
+<section id="n-维随机向量的定义" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="n-维随机向量的定义"><span class="math inline">n</span> 维随机向量的定义</h3>
+<div id="def-ch2-023" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 1</strong></span> 如果 <span class="math inline">X_1,\cdots, X_n</span> 是定义在同一个概率空间 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的 <span class="math inline">n</span> 个随机变量,即</p>
+<p><span class="math display">
+\begin{aligned}
+\{\omega:X_i (\omega)\in B_i\}\in \mathcal{F}, \quad \text{任意的} B_i\in \mathcal{B},
+\end{aligned}
+</span></p>
+<p>则称 <span class="math inline">X (\omega):=(X_1 (\omega),\cdots,X_n (\omega))</span> 为概率空间 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的 <span class="math inline">n</span> 维随机向量或 <span class="math inline">n</span> 维随机变量.</p>
+</div>
+<div id="rem-ch2-008" class="proof remark">
+<p><span class="proof-title"><em>注记 1</em>. </span>如果 <span class="math inline">\left (X_1,\cdots ,X_n \right)</span> 是一个 <span class="math inline">n</span> 维随机向量,则对任何不超过 <span class="math inline">n</span> 的正整数 <span class="math inline">k</span> 和 <span class="math inline">1\leqslant j_1&lt;\cdots &lt;j_k\leqslant n</span>, <span class="math inline">\left ( X_{j_1},\cdots ,X_{j_k} \right)</span> 都是一个 <span class="math inline">k</span> 维随机向量; 同时,特别地,当 <span class="math inline">k=1</span> 时就是随机变量.</p>
+</div>
+</section>
+<section id="n-维随机向量的定义-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="n-维随机向量的定义-1"><span class="math inline">n</span> 维随机向量的定义</h3>
+<div id="thm-ch2-018" class="theorem">
+<p><span class="theorem-title"><strong>定理 1</strong></span> <span class="math inline">X (\omega)=(X_1 (\omega),\cdots,X_n (\omega))</span> 是定义在某个概率空间 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的 <span class="math inline">n</span> 维随机向量当且仅当对任意的 <span class="math inline">(x_1,\cdots, x_n)\in \mathbb{R}^ n</span> 均有 <span class="math display">\{\omega: X_1(\omega)\leq x_1,\cdots, X_n(\omega)\leq x_n\}=\{X_1\leq x_1,\cdots, X_n\leq x_n\}\in\mathcal{F},</span> 或等价的有对任意的 <span class="math inline">B\in\mathcal{B}(\mathbb{R}^ n)</span> <span class="math display">\{\omega: X(\omega)\in B\}=\{\omega: (X_1(\omega),\cdots,X_n(\omega))\in B\}\in\mathcal{F}.</span></p>
+</div>
+</section>
+<section id="博雷尔函数与随机向量的复合" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="博雷尔函数与随机向量的复合">博雷尔函数与随机向量的复合</h3>
+<div id="thm-ch2-019" class="theorem">
+<p><span class="theorem-title"><strong>定理 2</strong></span> 设 <span class="math inline">X=\left(X_{1}, X_{2}, \cdots, X_{d}\right)</span> 为 <span class="math inline">\Omega</span> 上的 <span class="math inline">n</span> 维向量值函数, <span class="math inline">f</span> 为 <span class="math inline">\mathbb{R}^{n}</span> 上的博雷尔可测函数, 则 <span class="math inline">Y:=f(X)</span> 关于 <span class="math inline">\Omega</span> 上的 <span class="math inline">\sigma</span> 代数 <span class="math inline">\sigma\left(X_{1}, X_{2}, \cdots, X_{n}\right)</span> 可测. 特别地,若 <span class="math inline">X</span> 为 <span class="math inline">(\Omega, \mathcal{F}, P)</span> 上的 <span class="math inline">n</span> 维随机向量,则 <span class="math inline">Y</span> 为 <span class="math inline">(\Omega, \mathcal{F}, P)</span> 上的随机变量.</p>
+</div>
+</section>
+</section>
+<section id="联合分布函数及其性质" class="level2">
+<h2 class="anchored" data-anchor-id="联合分布函数及其性质">联合分布函数及其性质</h2>
+<section id="多维分布及联合分布函数" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="多维分布及联合分布函数">多维分布及联合分布函数</h3>
+<div id="def-ch2-024" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 2</strong></span> 设 <span class="math inline">X=\left (X_1,\cdots ,X_n \right)</span> 是定义在某个概率空间 <span class="math inline">\left ( \varOmega ,\mathcal{F},P   \right)</span> 上的 <span class="math inline">n</span> 维随机向量,则对任意的 <span class="math inline">B\in\mathcal{B}(\mathbb{R}^n)</span>, 称 <span class="math display">\mu(B):=P(X\in B)=P((X_1,\cdots, X_n)\in B)</span> 为 <span class="math inline">n</span> 维随机向量 <span class="math inline">X=\left (X_1,\cdots ,X_n \right)</span> 的分布.</p>
+</div>
+<div id="def-ch2-025" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 3</strong></span> 设 <span class="math inline">X=\left (X_1,\cdots ,X_n \right)</span> 是定义在某个概率空间 <span class="math inline">\left ( \varOmega ,\mathcal{F},P \right)</span> 上的 <span class="math inline">n</span> 维随机向量,称 <span class="math display">F\left( x_1,\cdots ,x_n \right) =P\left( X_1\leqslant x_1,\cdots ,X_n\leqslant x_n \right) ,\quad \forall \left( x_1,\cdots ,x_n \right) \in \mathbb{R}^n</span> 为随机向量 <span class="math inline">X</span> 的分布函数,也称为随机变量 <span class="math inline">X_1,\cdots,X_n</span> 的联合分布函数.</p>
+</div>
+<div id="rem-ch2-009" class="proof remark">
+<p><span class="proof-title"><em>注记 2</em>. </span><span class="math inline">n</span> 维随机向量的分布函数 <span class="math inline">F (x_1,\cdots,x_n)</span> 是定义在 <span class="math inline">\mathbb{R}^n</span> 上的 <span class="math inline">n</span> 元函数; 同时,称一个 <span class="math inline">n</span> 元函数 <span class="math inline">F (x_1,\cdots,x_n)</span> 为 <span class="math inline">n</span> 维分布函数,如果存在某个随机向量以它作为分布函数.</p>
+</div>
+</section>
+<section id="差分算子" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="差分算子">差分算子</h3>
+<p>对于 <span class="math inline">\mathbb{R}^{n}</span> 上的函数 <span class="math inline">F(x_1,\cdots,x_n)</span>, 定义如下差分算子 <span class="math inline">\Delta_{\alpha_{i}, b_{i}}</span>:</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;\Delta_{a_{i}, b_{i}}F(x_{1}, \cdots, x_{n})\\
+   &amp;=F\left(x_{1}, \cdots, x_{i-1}, b_{i}, x_{i+1}, \cdots, x_{n}\right)-F\left(x_{1}, \cdots, x_{i-1}, a_{i}, x_{i+1}, \cdots, x_{n}\right),
+\end{aligned}
+</span></p>
+<p>同时,<span class="math inline">\Delta_{a_{i}, b_{i}}</span> 差分算子可以通过复合来形成更加丰富的差分操作: <span class="math display">\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)}F\left(x_{1}, \cdots, x_{n}\right) :=\Delta_{a_{1}, b_{1}} \Delta_{a_{2}, b_{2}} \cdots \Delta_{a_{n}, b_{n}} F\left(x_{1}, \cdots, x_{n}\right).</span> 此外,以二元及三元情况为例,</p>
+<p><span class="math display">
+\begin{aligned}
+\Delta_{\left(a_{1}, a_{2}\right)}^{\left(b_{1}, b_{2}\right)} F&amp;= \Delta_{a_{1}, b_{1}} \Delta_{a_{2}, b_{2}} F(x,y)=\Delta_{a_{1}, b_{1}} (F(x, b_2)-F(x,a_2)) \\
+    &amp;=F\left(b_{1}, b_{2}\right)-F\left(a_{1}, b_{2}\right)-F\left(b_{1}, a_{2}\right)+F\left(a_{1}, a_{2}\right)  \\
+    \Delta_{\left(a_{1}, a_{2}, a_{3}\right)}^{\left(b_{1}, b_{2}, b_{3}\right)} F&amp;= F\left(b_{1}, b_{2}, b_{3}\right)-F\left(a_{1}, b_{2}, b_{3}\right)-F\left(b_{1}, a_{2}, b_{3}\right)\\
+    &amp;\quad -F\left(b_{1}, b_{2}, a_{3}\right) +F\left(a_{1}, a_{2}, b_{3}\right)+F\left(a_{1}, b_{2}, a_{3}\right)\\
+    &amp;\quad +F\left(b_{1}, a_{2}, a_{3}\right)-F\left(a_{1}, a_{2}, a_{3}\right)
+\end{aligned}
+</span></p>
+</section>
+<section id="复合差分算子的表达式" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="复合差分算子的表达式">复合差分算子的表达式</h3>
+<div id="thm-ch2-020" class="theorem">
+<p><span class="theorem-title"><strong>定理 3</strong></span> 对于复合差分算子 <span class="math inline">\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)}</span>,有如下表达式: <span class="math display">\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)} F(x_1,\cdots,x_n)=\sum_{\boldsymbol{x}=(x_1,\cdots, x_n)\in\mathcal{O}} \operatorname{sgn}(\boldsymbol{x}) F(\boldsymbol{x}),</span> 其中</p>
+<p><span class="math display">
+\begin{aligned}
+\mathcal{O}&amp;:=\{(x_1,\cdots,x_n): x_j=a_j\text{或} b_j, 1\leq j\leq n\},\\
+                \operatorname{sgn}(\boldsymbol{x})&amp;=\left\{
+                \begin{array}{ll}
+                    1,&amp; |\{j:x_j=a_j\}|\text{为偶数},\\
+                    -1, &amp;|\{j:x_j=a_j\}|\text{为奇数}.
+                    \end{array}\right.
+\end{aligned}
+</span></p>
+</div>
+<p>为后面叙述方便, 我们引入以下记号:</p>
+<p><span class="math display">
+\begin{aligned}
+I(x_1,\cdots,x_n)&amp;:= (-\infty, x_1]\times\cdots\times (-\infty, x_n]\\
+\end{aligned}
+</span></p>
+</section>
+<section id="复合差分算子与随机变量取值概率之间的联系" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="复合差分算子与随机变量取值概率之间的联系">复合差分算子与随机变量取值概率之间的联系</h3>
+<div id="thm-ch2-021" class="theorem">
+<p><span class="theorem-title"><strong>定理 4</strong></span> 令 <span class="math inline">F(x_1,\cdots,x_n)</span> 是随机向量 <span class="math inline">X:=\left (X_1,\cdots ,X_n \right)</span> 的分布函数, 即 <span class="math display">F\left( x_1,\cdots ,x_n \right) =P\big( X\in I(x_1,\cdots,x_n) \big),</span> 则我们有:</p>
+<p><span class="math display">
+\begin{aligned}
+\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)} F(x_1,\cdots,x_n) &amp;:=\Delta_{a_{1}, b_{1}} \Delta_{a_{2}, b_{2}} \cdots \Delta_{a_{n}, b_{n}} F\left(x_{1}, \cdots, x_{n}\right) \\
+  &amp;=P\big( X\in (a_1,b_1]\times\cdots\times (a_n,b_n]\big)\\
+  &amp; \geq 0.
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="复合差分算子与随机变量取值概率之间的联系-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="复合差分算子与随机变量取值概率之间的联系-1">复合差分算子与随机变量取值概率之间的联系</h3>
+<p><strong>证明.</strong>&nbsp;注意到</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;I(x_1,\cdots,x_{n-1})\times (a_n,b_n] = I(x_1,\cdots,x_{n-1}, b_n) - I(x_1,\cdots,x_{n-1}, a_n)
+\end{aligned}
+</span></p>
+<p>因此,</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;P(X\in I(x_1,\cdots,x_{n-1})\times (a_n,b_n]) \\
+  =&amp;P\big( X\in I(x_1,\cdots,x_{n-1}, b_n)\big) - P\big(X\in I(x_1,\cdots,x_{n-1}, a_n)\big)\\
+  =&amp; F(x_1,\cdots,x_{n-1}, b_n) - F(x_1,\cdots,x_{n-1}, a_n)=\Delta_{a_{n},b_n} F(x_1,\cdots,x_n)
+\end{aligned}
+</span></p>
+<p>类似的, 由于</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;I(x_1,\cdots,x_{n-2})\times (a_{n-1}, b_{n-1}]\times (a_n,b_n] \\
+  =&amp; I(x_1,\cdots,x_{n-2}, b_{n-1})\times (a_n, b_n] - I(x_1,\cdots,x_{n-2}, a_{n-1})\times (a_n, b_n]
+\end{aligned}
+</span></p>
+</section>
+<section id="复合差分算子与随机变量取值概率之间的联系-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="复合差分算子与随机变量取值概率之间的联系-2">复合差分算子与随机变量取值概率之间的联系</h3>
+<p>故</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;P(X\in I(x_1,\cdots, x_{n-2})\times (a_{n-1}, b_{n-1}]\times (a_n,b_n])\\
+  =&amp;P(X\in I(x_1,\cdots,x_{n-2},b_{n-1})\times (a_n,b_n])\\
+  &amp;-P(X\in I(x_1,\cdots,x_{n-2},a_{n-1})\times (a_n,b_n])\\
+  =&amp;\Delta_{a_n,b_n}F(x_1,\cdots,x_{n-2},b_{n-1}, x_n)-\Delta_{a_n,b_n}F(x_1,\cdots,x_{n-2},a_{n-1}, x_n)\\
+  =&amp;\Delta_{a_{n-1},b_{n-1}}\Delta_{a_n,b_n}F(x_1,\cdots,x_n)
+\end{aligned}
+</span></p>
+<p>依此类推, 可得</p>
+<p><span class="math display">
+\begin{aligned}
+\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)} F(x_1,\cdots,x_n) &amp;=\Delta_{a_{1}, b_{1}} \Delta_{a_{2}, b_{2}} \cdots \Delta_{a_{n}, b_{n}} F\left(x_{1}, \cdots, x_{n}\right) \\
+  &amp;=P\big( X\in (a_1,b_1]\times\cdots\times (a_n,b_n]\big)\\
+  &amp;\geq 0.
+\end{aligned}
+</span></p>
+</section>
+<section id="联合分布函数与边缘分布函数" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="联合分布函数与边缘分布函数">联合分布(函数)与边缘分布(函数)</h3>
+<p>首先,随机向量 <span class="math inline">X</span> 的 第 <span class="math inline">k</span> (<span class="math inline">1\leq k\leq n</span>) 个分量 <span class="math inline">X_k</span> 的分布称之为边缘分布: <span class="math display">\mu_{k}(B):=P\left(X_{k} \in B\right)=\mu(\mathbb{R} \times \cdots \times \mathbb{R} \times B \times \mathbb{R} \times \cdots \times \mathbb{R}), \quad  B \in \mathcal{B}(\mathbb{R})</span> 接着,随机向量 <span class="math inline">X</span> 的 第 <span class="math inline">k</span> (<span class="math inline">1\leq k\leq n</span>) 个分量 <span class="math inline">X_k</span> 的分布函数称之为边缘分布函数: <span class="math display">F_{k}(x):=P\left(X_{k} \leqslant x\right)=F(\infty, \cdots, \infty, x, \infty, \cdots, \infty), \quad x \in \mathbb{R}.</span> 最后,显然联合分布函数可以确定边缘分布函数,反之是否成立? 即是否存在边缘分布函数相同但联合分布函数不同的情况?</p>
+</section>
+<section id="n-维随机向量分布函数的性质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="n-维随机向量分布函数的性质"><span class="math inline">n</span> 维随机向量分布函数的性质</h3>
+<div id="thm-ch2-022" class="theorem">
+<p><span class="theorem-title"><strong>定理 5</strong></span> <span class="math inline">n</span> 维随机向量 <span class="math inline">X=\left (X_1,\cdots ,X_n \right)</span> 的分布函数 <span class="math inline">F\left ( x_1,\cdots ,x_n \right)</span> 具有下述性质:</p>
+<ol type="1">
+<li><p><span class="math inline">F\left (x_1,\cdots ,x_n \right)</span> 对每个变元非降;</p></li>
+<li><p><span class="math inline">F\left (x_1,\cdots ,x_n \right)</span> 对每个变元右连续;</p></li>
+<li><p>对任意的 <span class="math inline">1\leq j\leq n</span>, <span class="math display">\begin{aligned}
+                &amp;\lim_{x_j\rightarrow -\infty} F\left( x_1,\cdots, x_j,\cdots,x_n \right) =0,\\
+                &amp;\lim_{x_1\rightarrow \infty ,\cdots ,x_n\rightarrow \infty} F\left( x_1,\cdots ,x_n \right) =1\\
+            \end{aligned}</span></p></li>
+<li><p><span class="math inline">F\left (x_1,\cdots ,x_n\right)</span> 具有增量非负性:对任意的 <span class="math inline">1\leq j\leq n</span> 及 <span class="math inline">a_j\leqslant b_j</span> 均有 <span class="math display">\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)} F(x_1,\cdots,x_n)\geq 0.</span></p></li>
+</ol>
+</div>
+</section>
+<section id="二维-联合-分布函数" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="二维-联合-分布函数">二维 (联合) 分布函数</h3>
+<div id="def-ch2-026" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 4</strong></span> 设 <span class="math inline">(X,Y)</span> 为 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的随机向量,称</p>
+<p><span class="math display">
+\begin{aligned}
+F(x,y):=P(X\le x, Y\le y)
+\end{aligned}
+</span></p>
+<p>为 <span class="math inline">(X,Y)</span> 的二维 (联合) 分布函数.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch2-img-006.jpg" class="img-fluid figure-img" style="width:7cm"></p>
+<figcaption>fxy.jpg</figcaption>
+</figure>
+</div>
+</section>
+<section id="二维-联合-分布函数的性质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="二维-联合-分布函数的性质">二维 (联合) 分布函数的性质</h3>
+<div id="thm-ch2-023" class="theorem">
+<p><span class="theorem-title"><strong>定理 6</strong></span> <span class="math inline">F (x,y)</span> 具有性质</p>
+<ol type="1">
+<li><p><span class="math inline">F (x,y)</span> 对每个自变量是单调不减的;</p></li>
+<li><p><span class="math inline">F (x,y)</span> 对每个自变量都是右连续的;</p></li>
+<li><p><span class="math inline">\lim_{x\rightarrow -\infty}F(x,y)=\lim_{y\rightarrow -\infty}F(x,y)=1-\lim_{x\rightarrow +\infty, y\rightarrow +\infty }F(x,y)=0</span>;</p></li>
+<li><p><span class="math inline">F (x,y)</span> 在任一矩形 <span class="math inline">(a_1,b_1]\times (a_2,b_2]</span> 上具有非负增量,即有</p></li>
+</ol>
+<p><span class="math display">
+\begin{aligned}
+\Delta F=F(b_1,b_2)-F(a_1,b_2)-F(b_1,a_2)+F(a_1,a_2)\ge 0.
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="二维离散型分布" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="二维离散型分布">二维离散型分布</h3>
+<div id="def-ch2-027" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 5</strong></span> 若随机向量 <span class="math inline">(X,Y)</span> 有至多可列对可能值 <span class="math inline">(x_i,y_i), i,j=1,2,\cdots,</span>, 则称随机向量及其联合分布是离散型的,而</p>
+<p><span class="math display">
+\begin{aligned}
+p_{ij}:=p(x_i,y_j)=P(X=x_i,Y=y_j), \quad i, j=1,2,\cdots,
+\end{aligned}
+</span></p>
+<p>称为 <span class="math inline">(X,Y)</span> 的联合分布列 (律). 我们常用下表来表示 <span class="math inline">(X,Y)</span> 的分布列</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch2-img-007.jpg" class="img-fluid figure-img" style="width:6cm"></p>
+<figcaption>pij.jpg</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="二维离散及连续型分布" class="level2">
+<h2 class="anchored" data-anchor-id="二维离散及连续型分布">二维离散及连续型分布</h2>
+<section id="二维离散型分布列的基本性质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="二维离散型分布列的基本性质">二维离散型分布列的基本性质</h3>
+<p>非负性: <span class="math inline">p_{ij}\ge 0, i,j=1,2,\cdots</span>; 同时,正则性: <span class="math inline">\sum_i\sum_jp_{ij}=1</span>; 此外,与一维情形类似,对任意的 <span class="math inline">B\in \mathcal{B}^2</span>,</p>
+<p><span class="math display">
+\begin{aligned}
+P((X,Y)\in B)=\sum_{i, j: (x_i,y_j)\in B}p_{ij}.
+\end{aligned}
+</span></p>
+<p>相应地,特别的, <span class="math display">F(x, y)=P(X\leqslant x, Y \leqslant y)=\sum_{x_{i} \leqslant x} \sum_{y_{j} \leqslant y} p\left(x_{i}, y_{j}\right)=\sum_{x_{i} \leqslant x} \sum_{y_{j} \leqslant y} p_{ij}, (x, y) \in \mathbb{R}^{2}.</span></p>
+</section>
+<section id="计算联合分布列的方法" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="计算联合分布列的方法">计算联合分布列的方法</h3>
+<p>确定随机变量 <span class="math inline">(X, Y)</span> 的所有取值数对; 同时,计算取每个数值对的概率; 此外,列出表格.</p>
+<div id="exm-ch2-019" class="theorem example">
+<p><span class="theorem-title"><strong>例 1</strong></span> 从 <span class="math inline">1,2,3,4</span> 中任取一数记为 <span class="math inline">X</span>, 再从 <span class="math inline">1,\cdots,X</span> 中任取一数记作 <span class="math inline">Y</span>, 求 <span class="math inline">(X,Y)</span> 的联合分布列及 <span class="math inline">P (X=Y)</span>.</p>
+</div>
+</section>
+<section id="二维连续型分布" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="二维连续型分布">二维连续型分布</h3>
+<div id="def-ch2-028" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 6</strong></span> 若存在二元非负可积函数 <span class="math inline">p (x,y)</span> 使得 <span class="math inline">(X,Y)</span> 的二维 (联合) 分布函数</p>
+<p><span class="math display">
+\begin{aligned}
+F(x,y)=\int_{-\infty}^x\int_{-\infty}^yp(u,v)dudv, \forall (x,y)\in\mathbb{R}^2
+\end{aligned}
+</span></p>
+<p>则称 <span class="math inline">(X,Y)</span> 及其概率分布为连续型的,称 <span class="math inline">p (x,y)</span> 为其联合分布密度.</p>
+</div>
+<p>易知,联合分布密度具有以下两个基本性质:</p>
+<ol type="1">
+<li><p>非负性: <span class="math inline">p (x,y)\ge 0</span>;</p></li>
+<li><p>正则性: <span class="math inline">\int_{-\infty}^\infty\int_{-\infty}^\infty p (x,y) dxdy=1</span>.</p></li>
+</ol>
+</section>
+<section id="联合分布密度与概率分布之间的关系" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="联合分布密度与概率分布之间的关系">联合分布密度与概率分布之间的关系</h3>
+<p><span class="math inline">p(x,y)=\dfrac{\partial^2F(x,y)}{\partial x\partial y}</span>. 同时,对于连续型随机变量,对任意的 <span class="math inline">B\in \mathcal{B}^2</span> 有</p>
+<p><span class="math display">
+\begin{aligned}
+P((X,Y)\in B)=\iint_Bp(x,y)dxdy
+\end{aligned}
+</span></p>
+<p>此外,如何证明上述等式?</p>
+<div id="exm-ch2-020" class="theorem example">
+<p><span class="theorem-title"><strong>例 2</strong></span> 设 <span class="math inline">(X,Y)</span> 的联合密度函数为</p>
+<p><span class="math display">
+\begin{aligned}
+p(x,y)=\left\{
+      \begin{array}{ll}
+        Ae^{-2x-3y},&amp; x&gt;0,y&gt;0\\
+        0,&amp;\text{其他}
+      \end{array}\right.
+\end{aligned}
+</span></p>
+<p>试确定常数 <span class="math inline">A</span>, 并求概率 <span class="math inline">P (X&lt;2,Y&lt;1)</span> 及 <span class="math inline">P (2X+3Y&lt;6)</span>.</p>
+</div>
+<p><strong>解.</strong>&nbsp;</p>
+<p>由 <span class="math inline">\iint p (x,y) dxdy=1</span> 可得 <span class="math inline">A=6</span>; 同时,<span class="math inline">P(X&lt;2,Y&lt;1)= \int_{-\infty}^2\int_{-\infty}^1p(x,y)dxdy= \int_0^2\int_0^1p(x,y)dxdy= (1-e^{-4})(1-e^{-3})</span>;</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch2-img-008.jpg" class="img-fluid figure-img" style="width:4.8cm"></p>
+<figcaption>exam1.jpg</figcaption>
+</figure>
+</div>
+<p>注意到如果我们令 <span class="math inline">D:=\{(x,y):2x+3y&lt; 6\}</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+P(2X+3Y&lt;6)&amp;=&amp;P((X,Y)\in D)=\iint_D p(x,y)dxdy\\
+              &amp;=&amp;\int_0^3\int_0^{\frac{1}{3}(6-2x)}6e^{-(2x+3y)}dxdy\\
+              &amp;=&amp;6\int_0^3e^{-2x}(-\frac{1}{3}e^{-3y})|_0^{\frac{1}{3}(6-2x)}dx=1-7e^{-6}
+\end{aligned}
+</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch2-img-009.jpg" class="img-fluid figure-img" style="width:5cm"></p>
+<figcaption>exam2.jpg</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="边缘分布" class="level2">
+<h2 class="anchored" data-anchor-id="边缘分布">边缘分布</h2>
+<section id="边缘分布随机向量的分量各自的概率分布" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="边缘分布随机向量的分量各自的概率分布">边缘分布:随机向量的分量各自的概率分布</h3>
+<div id="def-ch2-029" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 7</strong></span> 在 <span class="math inline">(X,Y)</span> 的联合分布函数中,令 <span class="math inline">y\uparrow +\infty</span> 可得</p>
+<p><span class="math display">
+\begin{aligned}
+\lim_{y\rightarrow+\infty}F(x,y)&amp;=&amp; \lim_{y\rightarrow+\infty}P(X\le x, Y\le y)\\ &amp;=&amp;  P(X\le x,Y\le +\infty)=F(x,+\infty)
+      \\
+      &amp;=&amp; P(X\le x):=F_1(x).
+\end{aligned}
+</span></p>
+<p>称 <span class="math inline">F_1 (x)</span> 为 <span class="math inline">X</span> 的边缘分布. 类似的,<span class="math inline">Y</span> 的边缘分布为</p>
+<p><span class="math display">
+\begin{aligned}
+F_2(y)=P(Y\le y)=\lim_{x\rightarrow+\infty}F(x,y)=F(+\infty,y)
+\end{aligned}
+</span></p>
+</div>
+<p>从边缘分布的定义可知,若 <span class="math inline">(X,Y)</span> 的联合分布为 <span class="math inline">F (x,y)</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+X\sim F_1(x)=F(x,+\infty)\\
+Y\sim F_2(y)=F(+\infty, y)
+\end{aligned}
+</span></p>
+</section>
+<section id="边缘分布的离散情形" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="边缘分布的离散情形">边缘分布的离散情形</h3>
+<p>边缘一词源于离散型情形.在二维离散型概率分布 <span class="math inline">\{p_{ij}\}</span> 的列表中,将各行求和写在表的最右一列,再将各列求和写在表的最下一行. 若 <span class="math inline">(X,Y)</span> 的联合分布列为 <span class="math inline">\{p_{ij}\}</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;&amp;X\text{的分布列为:} P (X=x_i)= \sum_{j} P (X=x_i,Y=y_j)= \sum_{j} p_{ij}= p_{i\cdot};\\
+            &amp;&amp;  Y\text{的分布列为:} P (Y=y_j)=\sum_{i} P (X=x_i,Y=y_j)=\sum_{i} p_{ij}= p_{\cdot j}
+\end{aligned}
+</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">i,j</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;"><span class="math inline">\cdots</span></th>
+<th style="text-align: center;"><span class="math inline">j</span></th>
+<th style="text-align: center;"><span class="math inline">\cdots</span></th>
+<th style="text-align: center;"><span class="math inline">p_{i\cdot}</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">p_{11}</span></td>
+<td style="text-align: center;"><span class="math inline">p_{12}</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">p_{1j}</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">p_{1\cdot}</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">p_{21}</span></td>
+<td style="text-align: center;"><span class="math inline">p_{22}</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">p_{2j}</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">p_{2\cdot}</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">i</span></td>
+<td style="text-align: center;"><span class="math inline">p_{i1}</span></td>
+<td style="text-align: center;"><span class="math inline">p_{i2}</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">p_{ij}</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">p_{i\cdot}</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"><span class="math inline">\vdots</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">p_{\cdot j}</span></td>
+<td style="text-align: center;"><span class="math inline">p_{\cdot 1}</span></td>
+<td style="text-align: center;"><span class="math inline">p_{\cdot 2}</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">p_{\cdot j}</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="边缘分布的连续情形" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="边缘分布的连续情形">边缘分布的连续情形</h3>
+<p>注意到</p>
+<p><span class="math display">
+\begin{aligned}
+F_1(x)&amp;=&amp;P(X\le x)= F(x,+\infty)= \int_{-\infty}^x\int_{-\infty}^{+\infty}p(u,v)dudv\\
+            &amp;=&amp; \int_{-\infty}^x\underbrace{\left[\int_{-\infty}^{+\infty}p(u,v)dv\right]}_{p_1(u)}du= \int_{-\infty}^xp_1(u)du
+\end{aligned}
+</span></p>
+<p>类似的有,</p>
+<p><span class="math display">
+\begin{aligned}
+F_2(y)&amp;=&amp;P(Y\le y)= F(+\infty,y)= \int_{-\infty}^y\int_{-\infty}^{+\infty}p(u,v)dudv\\
+            &amp;=&amp; \int_{-\infty}^x\underbrace{\left[\int_{-\infty}^{+\infty}p(u,v)du\right]}_{p_2(v)}dv= \int_{-\infty}^yp_2(v)dv
+\end{aligned}
+</span></p>
+<p>同时,对于连续型随机向量,其分量仍为连续型,相应的边缘密度分别为 <span class="math display">p_1 (x)=\int_{-\infty}^{+\infty} p (x,y) dy,\quad  p_2 (y)=\int_{-\infty}^{+\infty} p (x,y) dx</span></p>
+</section>
+<section id="二维连续与分量连续之间的关系" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="二维连续与分量连续之间的关系">二维连续与分量连续之间的关系</h3>
+<p>若 <span class="math inline">(X, Y)</span> 为二维连续型分布, 则分量 <span class="math inline">X</span> 与 <span class="math inline">Y</span> 也均为连续型分布. 若 <span class="math inline">X</span> 与 <span class="math inline">Y</span> 均为连续型分布, <span class="math inline">(X,Y)</span> 是否为二维连续型分布? 其中,设 <span class="math inline">X</span> 服从均匀分布 <span class="math inline">U(0,1)</span>, 并令 <span class="math inline">Y=\sqrt{X}</span>; <span class="math inline">Y</span> 也服从绝对连续型分布且有分布密度 <span class="math inline">p_{Y}(y)=2 y, 0&lt;y&lt;1</span>; 记 <span class="math inline">E=\{(x, \sqrt{x}): 0&lt;x&lt;1\}</span>, 则显然有 <span class="math inline">P\{(X, Y) \in E\}=1</span>; 由于集合 <span class="math inline">E</span> 的二维勒贝格测度为零,随机向量 <span class="math inline">(X, Y)</span> 不是绝对连续型的.; 可见,随机向量的边缘分布是绝对连续型的并不能保证其联合分布是绝对连续型的.</p>
+</section>
+</section>
+<section id="常见的多维分布" class="level2">
+<h2 class="anchored" data-anchor-id="常见的多维分布">常见的多维分布</h2>
+<section id="常见的多维离散型分布多项分布" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="常见的多维离散型分布多项分布">常见的多维离散型分布:多项分布</h3>
+<p>多项分布:进行 <span class="math inline">n</span> 次独立重复试验,每次试验有 <span class="math inline">r</span> 个互不相容的结果:<span class="math inline">A_1,\cdots, A_r</span> 之一发生; 同时,每次试验中 <span class="math inline">A_i</span> 发生的概率为 <span class="math inline">p_i=P (A_i), i=1,\cdots,  r</span> 且 <span class="math inline">p_1+\cdots +p_r=1</span>; 此外,记 <span class="math inline">X_i</span> 为 <span class="math inline">n</span> 次独立试验中 <span class="math inline">A_i</span> 出现的次数,则 <span class="math inline">(X_1,X_2,\cdots,X_r)</span> 取值 <span class="math inline">(n_1,n_2,\cdots,n_r)</span> 的概率,即 <span class="math inline">A_i,i=1,\cdots, r</span> 出现 <span class="math inline">n_i</span> 次的概率为</p>
+<p><span class="math display">
+\begin{aligned}
+P(X_1=n_1,\cdots, X_r=n_r)=\dfrac{n!}{n_1!n_2!\cdots n_r!}p_1^{n_1}p_2^{n_2}\cdots p_r^{n_r}
+\end{aligned}
+</span></p>
+<p>其中 <span class="math inline">n=n_1+\cdots+n_r</span>; 相应地,这个联合分布列称为 <span class="math inline">r</span> 项分布,又称多项分布,记作 <span class="math inline">M (n,p_1,\cdots,p_r)</span>. 相应地,上述概率是多项式 <span class="math inline">(p_1+p_2+\cdots+p_r)^n</span> 的一项,故其和为 1. 相应地,<span class="math inline">r=2</span> 时即为二项分布.</p>
+</section>
+<section id="常见的多维离散型分布多维超几何分布" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="常见的多维离散型分布多维超几何分布">常见的多维离散型分布:多维超几何分布</h3>
+<p>多维超几何分布:袋中有 <span class="math inline">N</span> 个球,其中有 <span class="math inline">N_i</span> 个 <span class="math inline">i</span> 号球,<span class="math inline">i=1,2,\cdots, r</span>, 且 <span class="math inline">N_1+N_2+\cdots +N_r=N</span>; 同时,从中任取 <span class="math inline">n</span> 个球,若记 <span class="math inline">X_i</span> 为取出的 <span class="math inline">n</span> 个球中 <span class="math inline">i</span> 号球的个数,<span class="math inline">i=1,2,\cdots, r</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+P(X_1=n_1,X_2=n_2,\cdots, X_r=n_r)=\dfrac{C_{N_1}^{n_1}C_{N_2}^{n_2}\cdots C_{N_r}^{n_r}}{C_{N}^n}
+\end{aligned}
+</span></p>
+<p>其中 <span class="math inline">n_1+n_2+\cdots+n_r=n</span>; 此外,<span class="math inline">r=2</span> 时即为超几何分布.</p>
+</section>
+<section id="多维均匀分布" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="多维均匀分布">多维均匀分布</h3>
+<div id="def-ch2-030" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 8</strong></span> 设 <span class="math inline">D</span> 为 <span class="math inline">\mathbb{R}^ n</span> 中的一个有界区域,其度量为 <span class="math inline">S_D</span>, 如果多维随机变量 <span class="math inline">(X_1,\cdots, X_n)</span> 的联合密度函数为</p>
+<p><span class="math display">
+\begin{aligned}
+p(x_1,\cdots,x_n)=\left\{
+            \begin{array}{ll}
+                \dfrac{1}{S_D}, &amp;(x_1,x_2,\cdots,x_n)\in D\\
+                0,&amp;\text{其他}
+            \end{array}\right.
+\end{aligned}
+</span></p>
+<p>则称 <span class="math inline">(X_1,\cdots,X_n)</span> 服从 <span class="math inline">D</span> 上的多维均匀分布,记作 <span class="math inline">(X_1,\cdots, X_n)\sim U (D)</span>.</p>
+</div>
+<p>二维均匀分布所描述的随机现象就是向平面区域 <span class="math inline">D</span> 中随机投点,如果该点的坐标 <span class="math inline">(X,Y)</span> 落在 <span class="math inline">D</span> 的子区域 <span class="math inline">G</span> 中的概率只与 <span class="math inline">G</span> 的面积有关,而与 <span class="math inline">G</span> 的位置无关, 则</p>
+<p><span class="math display">
+\begin{aligned}
+P((X,Y)\in G)=\iint_{G}p(x,y)dxdy=\iint_{G}\dfrac{1}{S_D}dxdy=\dfrac{S_G}{S_D}
+\end{aligned}
+</span></p>
+<div id="exm-ch2-021" class="theorem example">
+<p><span class="theorem-title"><strong>例 3</strong></span> 设 <span class="math inline">(X,Y)</span> 服从单位圆 <span class="math inline">D=\{(x,y):x^2+y^2&lt;1\}</span> 上的均匀分布,试求其边缘密度函数 (<span style="color: red">非均匀分布</span>).</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch2-img-010.jpg" class="img-fluid figure-img" style="width:4cm"></p>
+<figcaption>exam3.jpg</figcaption>
+</figure>
+</div>
+<p><span class="math inline">(X,Y)</span> 的联合密度为</p>
+<p><span class="math display">
+\begin{aligned}
+p(x,y)=\left\{
+            \begin{array}{ll}
+                \dfrac{1}{\pi}, &amp; x^2+y^2&lt;1\\
+                0, &amp; \text{其他}
+            \end{array}\right.
+\end{aligned}
+</span></p>
+<p>故当 <span class="math inline">|x|\ge 1</span>, <span class="math inline">p (x,y)=0</span>, 从而 <span class="math inline">p_1 (x)=0</span>; 当 <span class="math inline">|x|&lt;1</span> 时,</p>
+<p><span class="math display">
+\begin{aligned}
+p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}p(x,y)dy= \int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\dfrac{1}{\pi}dy
+            \\
+            &amp;=&amp; \dfrac{2}{\pi}\sqrt{1-x^2}
+\end{aligned}
+</span></p>
+<p>类似可得 <span class="math inline">Y</span> 的密度为 <span class="math inline">p_2 (y)=\dfrac{2}{\pi}\sqrt{1-y^2}</span></p>
+</section>
+<section id="二维正态分布" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="二维正态分布">二维正态分布</h3>
+<div id="def-ch2-031" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 9</strong></span> 设参数 <span class="math inline">\mu_1,\mu_2,\sigma_1,\sigma_2, \rho</span> 满足 <span class="math inline">\sigma_1&gt;0,\sigma_2&gt;0</span> 及 <span class="math inline">-1&lt;\rho&lt;1</span>, 称以</p>
+<p><span class="math display">
+\begin{aligned}
+p(x,y)&amp;=&amp;\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1-\rho^2}}\times\\
+            &amp;&amp;\exp\bigg\{-\dfrac{1}{2(1-\rho^2)}\bigg[\dfrac{(x-\mu_1)^2}{\sigma_1^2}-\dfrac{2\rho(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\dfrac{(y-\mu_2)^2}{\sigma_2^2}\bigg]\bigg\}
+\end{aligned}
+</span></p>
+<p>为密度函数的连续型分布为二维正态分布,记作 <span class="math display">(X,Y)\sim N (\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho).</span></p>
+</div>
+<p>后面我们会给出</p>
+<p><span class="math display">
+\begin{aligned}
+\int_{-\infty}^{+\infty}  \int_{-\infty}^{+\infty}p(x,y)dxdy=1
+\end{aligned}
+</span></p>
+<p>的证明.</p>
+</section>
+<section id="二维正态分布密度图像" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="二维正态分布密度图像">二维正态分布密度图像</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ch2-img-011.jpg" class="img-fluid figure-img" style="width:11cm"></p>
+<figcaption>n2.jpg</figcaption>
+</figure>
+</div>
+</section>
+<section id="二维正态分布的边缘分布" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="二维正态分布的边缘分布">二维正态分布的边缘分布</h3>
+<div id="thm-ch2-024" class="theorem">
+<p><span class="theorem-title"><strong>定理 7</strong></span> 若 <span class="math inline">(X,Y)</span> 为二维正态分布 <span class="math inline">N (\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)</span>, 则 <span class="math display">X\sim N (\mu_1,\sigma_1^2), \quad Y\sim N (\mu_2,\sigma_2^2)</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;<span class="math inline">X</span> 的边缘分布密度为</p>
+<p><span class="math display">
+\begin{aligned}
+p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1-\rho^2}}\\
+            &amp;&amp;\cdot \exp\bigg\{-\dfrac{1}{2(1-\rho^2)}\bigg[\dfrac{(x-\mu_1)^2}{\sigma_1^2}-\dfrac{2\rho(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\dfrac{(y-\mu_2)^2}{\sigma_2^2}\bigg]\bigg\}dy\\
+            &amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sqrt{1-\rho^2}}\exp\left\{-\dfrac{u^2-2\rho uv+v^2}{2(1-\rho^2)}\right\}dv\\
+            &amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sqrt{1-\rho^2}}\exp\left\{-\dfrac{1}{2}\left[\left(\dfrac{v-\rho u}{\sqrt{1-\rho^2}}\right)^2+u^2\right]\right\}dv\\
+            &amp;=&amp; \dfrac{1}{\sqrt{2\pi}\sigma_1}e^{-\dfrac{(x-\mu_1)^2}{2\sigma_1^2}}\int_{-\infty}^{+\infty}\dfrac{1}{\sqrt{2\pi}} e^{-\dfrac{t^2}{2}}dt= \dfrac{1}{\sqrt{2\pi}\sigma_1}e^{-\dfrac{(x-\mu_1)^2}{2\sigma_1^2}}
+\end{aligned}
+</span></p>
+<p>类似的可得 <span class="math inline">Y\sim N (\mu_2,\sigma_2^2)</span>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function stripSectionNumber(text) {
+    return text.trim().replace(/^\d+\.\d+\s+/, "");
+  }
+
+  function initializeCurrentChapterSidebar() {
+    const sidebar = document.querySelector("#quarto-sidebar");
+    if (!sidebar) return;
+
+    const list = sidebar.querySelector(".sidebar-menu-container > ul") ||
+      sidebar.querySelector("ul.list-unstyled");
+    if (!list) return;
+
+    const items = Array.from(list.children).filter(function (item) {
+      return item.matches("li.sidebar-item");
+    });
+
+    const groups = [];
+    const pageLabels = new Map();
+    let currentGroup = null;
+    let currentSectionLabel = null;
+
+    items.forEach(function (item) {
+      const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
+      if (!link) {
+        currentGroup = null;
+        return;
+      }
+
+      const chapterNumber = link.querySelector(".chapter-number");
+      if (chapterNumber) {
+        currentGroup = {
+          chapter: item,
+          number: chapterNumber.textContent.trim(),
+          sections: [],
+          sectionNumber: 0
+        };
+        groups.push(currentGroup);
+        item.classList.add("book-chapter-item");
+        const chapterTitle = link.querySelector(".chapter-title");
+        const chapterPath = new URL(link.href, window.location.href).pathname;
+        pageLabels.set(chapterPath, currentGroup.number + " " +
+          (chapterTitle ? chapterTitle.textContent.trim() : stripSectionNumber(link.textContent)));
+        return;
+      }
+
+      const path = new URL(link.href, window.location.href).pathname;
+      const pathParts = path.split("/");
+      const chapterDirectory = pathParts.lastIndexOf("chapter");
+      const isSectionPage = chapterDirectory >= 0 && pathParts.length === chapterDirectory + 3;
+      if (currentGroup && isSectionPage) {
+        const menuText = link.querySelector(".menu-text") || link;
+        const title = stripSectionNumber(menuText.textContent);
+        const isReview = pathParts[pathParts.length - 1] === "review.html";
+        if (!isReview) currentGroup.sectionNumber += 1;
+        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+
+        menuText.textContent = label;
+        pageLabels.set(path, label);
+        currentGroup.sections.push(item);
+        item.classList.add("book-section-item");
+
+        if (link.matches(".active, [aria-current='page']")) {
+          currentSectionLabel = label;
+        }
+      } else {
+        currentGroup = null;
+      }
+    });
+
+    groups.forEach(function (group) {
+      const isCurrent =
+        !!group.chapter.querySelector("a.sidebar-link.active, a[aria-current='page']") ||
+        group.sections.some(function (item) {
+          return !!item.querySelector("a.sidebar-link.active, a[aria-current='page']");
+        });
+
+      group.chapter.classList.toggle("current-book-chapter", isCurrent);
+      group.chapter.classList.toggle("has-section-pages", group.sections.length > 0);
+      const chapterLink = group.chapter.querySelector("a.sidebar-link");
+      if (chapterLink) chapterLink.setAttribute("aria-expanded", String(isCurrent));
+
+      group.sections.forEach(function (item) {
+        item.hidden = !isCurrent;
+      });
+    });
+
+    if (currentSectionLabel) {
+      const titleBlock = document.querySelector("header#title-block-header");
+      if (titleBlock) {
+        titleBlock.classList.add("section-title-block");
+        titleBlock.style.setProperty("display", "block", "important");
+        titleBlock.style.setProperty("width", "100%", "important");
+        titleBlock.style.setProperty("text-align", "left", "important");
+      }
+
+      const heading =
+        (titleBlock && titleBlock.querySelector("h1.title")) ||
+        document.querySelector("main.content h1");
+      if (heading) {
+        heading.textContent = currentSectionLabel;
+        heading.style.setProperty("width", "100%", "important");
+        heading.style.setProperty("text-align", "left", "important");
+      }
+
+      const titleParts = document.title.split("–");
+      titleParts[0] = currentSectionLabel + " ";
+      document.title = titleParts.join("–");
+    }
+
+    document.querySelectorAll("nav.page-navigation a.pagination-link").forEach(function (link) {
+      const path = new URL(link.href, window.location.href).pathname;
+      const label = pageLabels.get(path);
+      const text = link.querySelector(".nav-page-text");
+      if (label && text) text.textContent = label;
+    });
+  }
+
+  // Match Prob-SEU: show the current page's section headings below its link.
+  // This also supports the standalone section pages in the HTML profile.
+  function initializeCurrentChapterSections() {
+    const sidebar = document.querySelector("#quarto-sidebar");
+    const activeLink = sidebar && sidebar.querySelector(
+      "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
+    );
+    if (!activeLink) return;
+
+    const activeItem = activeLink.closest("li.sidebar-item");
+    if (!activeItem || activeItem.querySelector(":scope > ul.current-chapter-sections")) return;
+    if (!activeItem.matches(".book-chapter-item, .book-section-item")) return;
+    if (activeItem.classList.contains("has-section-pages")) return;
+
+    const headings = Array.from(document.querySelectorAll(
+      "main.content > section.level2 > h2, " +
+      "main.content > section.level1 > section.level2 > h2"
+    )).filter(function (heading) {
+      const section = heading.closest("section.level2");
+      return !!(heading.id || (section && section.id));
+    });
+    if (!headings.length) return;
+
+    const list = document.createElement("ul");
+    list.className = "current-chapter-sections";
+    list.setAttribute("aria-label", "当前页小节");
+    const links = new Map();
+
+    function sectionId(heading) {
+      return heading.id || heading.closest("section.level2").id;
+    }
+
+    headings.forEach(function (heading) {
+      const id = sectionId(heading);
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      const label = heading.cloneNode(true);
+      label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
+        anchor.remove();
+      });
+
+      link.href = "#" + encodeURIComponent(id);
+      link.textContent = label.textContent.trim();
+      link.dataset.sectionId = id;
+      item.appendChild(link);
+      list.appendChild(item);
+      links.set(id, link);
+    });
+
+    activeItem.classList.add("current-chapter");
+    activeItem.appendChild(list);
+
+    function setActiveSection(id) {
+      links.forEach(function (link, key) {
+        const isActive = key === id;
+        link.classList.toggle("active", isActive);
+        if (isActive) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function updateFromHash() {
+      let id;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch (error) {
+        return;
+      }
+      if (links.has(id)) setActiveSection(id);
+    }
+
+    updateFromHash();
+    window.addEventListener("hashchange", updateFromHash);
+
+    function updateFromScroll() {
+      // Read all headings so jumping past several sections stays in sync.
+      const boundary = window.innerHeight * 0.3;
+      let current = null;
+      headings.forEach(function (heading) {
+        if (heading.getBoundingClientRect().top <= boundary) current = heading;
+      });
+      setActiveSection(current ? sectionId(current) : null);
+    }
+
+    let updatePending = false;
+    function scheduleUpdate() {
+      if (updatePending) return;
+      updatePending = true;
+      window.requestAnimationFrame(function () {
+        updatePending = false;
+        updateFromScroll();
+      });
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("load", scheduleUpdate);
+    scheduleUpdate();
+  }
+
+  function initializeSidebar() {
+    initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeSidebar);
+  } else {
+    initializeSidebar();
+  }
+})();
+</script>
+<div id="comments" class="comments-wrapper">
+  <div class="giscus"></div>
+</div>
+
+<script>
+(function () {
+  function currentGiscusTheme() {
+    const htmlTheme = document.documentElement.getAttribute("data-bs-theme");
+    const body = document.body;
+    const isDark =
+      htmlTheme === "dark" ||
+      body.classList.contains("quarto-dark");
+    return isDark ? "dark" : "light";
+  }
+
+  function updateGiscusTheme() {
+    const frame = document.querySelector(".giscus-frame");
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: currentGiscusTheme() } } },
+      "https://giscus.app"
+    );
+  }
+
+  function initializeComments() {
+    const comments = document.querySelector("#comments");
+    const navigation = document.querySelector("nav.page-navigation");
+    const container = comments && comments.querySelector(".giscus");
+
+    if (!comments || !container) return;
+
+    // Place the discussion below the previous/next section navigation.
+    if (navigation) {
+      navigation.insertAdjacentElement("afterend", comments);
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.setAttribute("data-repo", "xinzhangseu/prob-book-quarto");
+    script.setAttribute("data-repo-id", "R_kgDOTdREOQ");
+    script.setAttribute("data-category", "Comments");
+    script.setAttribute("data-category-id", "DIC_kwDOTdREOc4DBkQP");
+    script.setAttribute("data-mapping", "pathname");
+    script.setAttribute("data-strict", "0");
+    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-emit-metadata", "0");
+    script.setAttribute("data-input-position", "top");
+    script.setAttribute("data-theme", currentGiscusTheme());
+    script.setAttribute("data-lang", "zh-CN");
+    script.setAttribute("data-loading", "lazy");
+    container.appendChild(script);
+
+    // Keep Giscus synchronized with Quarto's own light/dark mode.
+    const themeObserver = new MutationObserver(updateGiscusTheme);
+    themeObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-bs-theme"]
+    });
+
+    const frameObserver = new MutationObserver(function () {
+      const frame = container.querySelector(".giscus-frame");
+      if (!frame) return;
+      frame.addEventListener("load", updateGiscusTheme, { once: true });
+      updateGiscusTheme();
+      frameObserver.disconnect();
+    });
+    frameObserver.observe(container, { childList: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeComments);
+  } else {
+    initializeComments();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "切换深色模式");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "切换深色模式");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/your-site\.example\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
+  </script>
+<nav class="page-navigation" aria-label="页面">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapter/P2/04.html" class="pagination-link" aria-label="常见连续型分布">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">常见连续型分布</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapter/P2/06.html" class="pagination-link" aria-label="条件分布与随机变量的独立性">
+        <span class="nav-page-text">条件分布与随机变量的独立性</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><span class="faux-block"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> 2024-2025 Your Name</span> <span class="faux-block">All content licensed under<br><a href="https://creativecommons.org/licenses/by-sa/4.0/"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> <i class="fa-brands fa-creative-commons-by" aria-label="creative-commons-by"></i> <i class="fa-brands fa-creative-commons-sa" aria-label="creative-commons-sa"></i> Creative Commons CC BY-SA 4.0</a></span></p>
+</div>   
+    <div class="nav-footer-center">
+<p><span class="faux-block"><i class="fa-brands fa-orcid" aria-label="orcid"></i> <strong>ORCID</strong> <a href="https://orcid.org/0000-0000-0000-0001">0000-0000-0000-0001</a></span> <span class="faux-block"><i class="fa-solid fa-key" aria-label="key"></i> <a href="pgp_placeholder.asc.txt">PGP public key</a>   <i class="fa-solid fa-fingerprint" aria-label="fingerprint"></i> Fingerprint:<br><span class="fingerprint">XXXX XXXX XXXX XXXX XXXX</span></span></p>
+</div>
+    <div class="nav-footer-right">
+<p><span class="faux-block">Made with <i class="fa-brands fa-r-project" aria-label="r-project"></i> and <a href="https://quarto.org/">Quarto</a></span> <span class="faux-block"><a href="https://github.com/yourusername/yourrepo">View the source at <i class="fa-brands fa-github" aria-label="github"></i> GitHub</a></span></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

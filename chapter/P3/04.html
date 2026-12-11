@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>条件数学期望与母函数 – ElegantBook PDF Template</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapter/P3/05.html" rel="next">
+<link href="../../chapter/P3/03.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-64e51333f6d9473dcc55902b4338a43d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0deb28f13bdbab933e65b3d526af809d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-64e51333f6d9473dcc55902b4338a43d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="工具栏">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P3/04.html">条件数学期望与母函数</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="网站">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../images/openscapes_hex.png" alt="Openscapes hex logo" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../images/openscapes_hex.png" alt="Openscapes hex logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">ElegantBook PDF Template</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://yourwebsite.com" title="Your Website" class="quarto-navigation-tool px-1" aria-label="Your Website"><i class="bi bi-globe"></i></a>
+    <a href="https://github.com/yourusername/yourrepo" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+    <a href="https://twitter.com/yourusername" title="My Twitter" class="quarto-navigation-tool px-1" aria-label="My Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="../../ElegantBook-PDF-Template.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+    <div class="dropdown">
+      <a href="" title="Share" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
+              <i class="bi bi-twitter pe-1"></i>
+            Twitter
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://www.facebook.com/sharer/sharer.php?u=|url|">
+              <i class="bi bi-facebook pe-1"></i>
+            Facebook
+            </a>
+          </li>
+      </ul>
+    </div>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="切换深色模式" aria-label="切换深色模式"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">测度与概率</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机现象与概率论</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">样本空间,事件及其运算</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">古典概型与几何概型</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">从积分到测度</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">概率空间与概率测度</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件概率,全概率公式与贝叶斯公式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件化方法及其应用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">独立性与独立试验</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P1/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">随机变量</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量与可测映射</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">分布函数与分布类型</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">常见离散型分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">常见连续型分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">多维随机变量与联合分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件分布与随机变量的独立性</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量函数的分布</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P2/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">随机变量的数字特征</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学期望</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">方差,矩与常用不等式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">协方差与相关系数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/04.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">条件数学期望与母函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">特征函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">随机变量的收敛性</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机变量的收敛方式</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">大数定律</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">中心极限定理</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P4/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">本章小结与复习</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/template_chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">ElegantBook PDF 扩展测试文档</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">简介</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">定理环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">其他环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">列表环境测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学公式测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">图表测试</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">章后习题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">高级主题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">随机控制理论初步</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">金融保险应用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter1/11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">习题</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chap1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">测试</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter2/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter2/02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test for cosmo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chap2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Test</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/chapter3/01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">This is chapter 2</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/template_references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">参考文献</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">参考文献</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul class="collapse">
+  <li><a href="#条件数学期望" id="toc-条件数学期望" class="nav-link active" data-scroll-target="#条件数学期望">条件数学期望</a></li>
+  <li><a href="#母函数" id="toc-母函数" class="nav-link" data-scroll-target="#母函数">母函数</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch3-lecture-19" class="quarto-section-identifier">条件数学期望与母函数</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>本节导读
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>条件数学期望是在给定信息下对随机变量作最佳均方预测,它把条件化方法从事件推广到一般随机变量,并满足塔式性质.母函数把离散分布的概率质量序列编码为幂级数,可用于求矩,处理独立和与识别分布.</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>理论主线
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>条件数学期望 <span class="math inline">E(X\mid\mathcal G)</span> 是相对于信息 <span class="math inline">\sigma</span>-代数 <span class="math inline">\mathcal G</span> 可测的随机变量,并通过对每个 <span class="math inline">G\in\mathcal G</span> 满足积分一致性来刻画.它一般不是一个常数,而是在已知 <span class="math inline">\mathcal G</span> 的条件下对 <span class="math inline">X</span> 的最优均方预测;其版本只在几乎处处意义下唯一.</p>
+<p>塔式性质体现信息逐层减少时的相容性,条件方差公式则把总变异分解为组内变异与组间变异.概率母函数适用于非负整数值随机变量,在收敛域内可通过求导提取阶乘矩;独立随机变量之和对应母函数之积,但使用前仍需核对独立性和函数存在域.</p>
+</div>
+</div>
+<section id="条件数学期望" class="level2">
+<h2 class="anchored" data-anchor-id="条件数学期望">条件数学期望</h2>
+<section id="条件数学期望-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="条件数学期望-1">条件数学期望</h3>
+<p>首先,在第二章中对于任何有正概率的事件 <span class="math inline">B</span>, 我们引入了条件概率 <span class="math inline">P (\cdot|B)</span> 及条件分布 <span class="math inline">F (x|B):=P (X\le x|B)</span>; 最后,类似于概率与分布函数,对于上述的条件概率及条件分布,我们也可以定义相应的条件数学期望:</p>
+<div id="def-ch3-012" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 1</strong></span> 如果下述积分绝对收敛,则称</p>
+<p><span class="math display">
+\begin{aligned}
+E(X|B):=\int_{-\infty}^{+\infty}xdF(x|B)=\int_{\Omega}X(\omega)dP(\omega|B)
+\end{aligned}
+</span></p>
+<p>为已知事件 <span class="math inline">B</span> 发生后 <span class="math inline">X</span> 的条件数学期望.</p>
+</div>
+</section>
+<section id="条件数学期望的两类特殊情形离散型与连续型" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="条件数学期望的两类特殊情形离散型与连续型">条件数学期望的两类特殊情形:离散型与连续型</h3>
+<div id="thm-ch3-022" class="theorem">
+<p><span class="theorem-title"><strong>定理 1</strong></span> 若 <span class="math inline">X,Y</span> 均为离散型随机变量,并且条件数学期望定义中的 <span class="math inline">B</span> 选为 <span class="math inline">B:=\{Y=y_j\}</span> 的形式,则</p>
+<p><span class="math display">
+\begin{aligned}
+E(X|Y=y_j)=\int_{-\infty}^{+\infty}xdF(x|Y=y_j)=\sum_{i}x_iP(X=x_i|Y=y_j)
+\end{aligned}
+</span></p>
+</div>
+<div id="thm-ch3-023" class="theorem">
+<p><span class="theorem-title"><strong>定理 2</strong></span> 若 <span class="math inline">X,Y</span> 均为连续型随机变量,并且条件数学期望定义中的 <span class="math inline">B</span> 选为 <span class="math inline">B:=\{Y=y\}</span> 的形式,则</p>
+<p><span class="math display">
+\begin{aligned}
+E(X|Y=y)=\int_{-\infty}^{+\infty}xdF(x|Y=y)=\int_{-\infty}^{+\infty}xp(x|y)dx
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="随机变量函数的条件数学期望及条件方差" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量函数的条件数学期望及条件方差">随机变量函数的条件数学期望及条件方差</h3>
+<div id="thm-ch3-024" class="theorem">
+<p><span class="theorem-title"><strong>定理 3</strong></span> 设 <span class="math inline">g (x)</span> 为 Borel 函数,则 <span class="math inline">g (X)</span> 关于 <span class="math inline">Y=y</span> 的条件期望为</p>
+<p><span class="math display">
+\begin{aligned}
+E(g(X)|Y=y)=\int_{-\infty}^{+\infty}g(x)dF(x|y)
+\end{aligned}
+</span></p>
+</div>
+<div id="def-ch3-013" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 2</strong></span> 假设 <span class="math inline">X</span> 的方差存在,则称</p>
+<p><span class="math display">
+\begin{aligned}
+D(X|Y=y)&amp;:=&amp;E[(X-E(X|Y=y))^2|Y=y]\\
+            &amp;=&amp;\int_{-\infty}^{+\infty}(x-E(X|Y=y))^2dF(x|y)
+\end{aligned}
+</span></p>
+<p>为给定 <span class="math inline">Y=y</span> 后 <span class="math inline">X</span> 的条件方差.</p>
+</div>
+</section>
+<section id="条件数学期望与数学期望之间的联系" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="条件数学期望与数学期望之间的联系">条件数学期望与数学期望之间的联系</h3>
+<div id="thm-ch3-025" class="theorem">
+<p><span class="theorem-title"><strong>定理 4</strong></span> 设 <span class="math inline">X</span> 为随机变量,<span class="math inline">B</span> 为任意事件,且 <span class="math inline">P(B)&gt;0</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+E(X|B)&amp;=&amp;\dfrac{1}{P(B)}E(X1_B)\\
+            &amp;=&amp;\dfrac{1}{P(B)}\int_{\Omega}X(\omega)1_{B}(\omega)dP(\omega)
+            =\dfrac{1}{P(B)}\int_{B}X(\omega)dP(\omega)
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="条件数学期望与数学期望之间的联系-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="条件数学期望与数学期望之间的联系-1">条件数学期望与数学期望之间的联系</h3>
+<p>若 <span class="math inline">X=1_A</span>, 则 <span class="math inline">E(X|B)=P(A|B)=\dfrac{P(A\cap B)}{P(B)}=\dfrac{E(1_A1_B)}{P(B)}=\dfrac{E(X1_B)}{P(B)}</span>; 若 <span class="math inline">X=\sum_{i=1}^na_i1_{A_i}</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+E(X|B)&amp;=&amp;\sum_{i=1}^na_iP(A_i|B)=\sum_{i=1}^na_i\dfrac{P(A_i\cap B)}{P(B)}\\
+&amp;=&amp;\dfrac{1}{P(B)}\sum_{i=1}^na_iE(1_{A_i}1_B)=\dfrac{1}{P(B)}E(X1_B);
+\end{aligned}
+</span></p>
+<p>此外,对任意非负随机变量 <span class="math inline">X</span>, 存在简单随机变量<span class="math inline">X_n\uparrow X</span>, 从而</p>
+<p><span class="math display">
+\begin{aligned}
+E(X|B)&amp;=&amp;\lim_{n\to\infty}E(X_n|B)=\lim_{n\to\infty}\dfrac{1}{P(B)}E(X_n1_B)\\
+&amp;=&amp;\dfrac{1}{P(B)}\lim_{n\to\infty}E(X_n1_B)=\dfrac{1}{P(B)}E(X1_B);
+\end{aligned}
+</span></p>
+<p>相应地,对任意随机变量 <span class="math inline">X=X^+-X^-</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+E(X|B)=\frac{1}{P(B)}E(X^+1_B)-\frac{1}{P(B)}E(X^-1_B)=\frac{1}{P(B)}E(X1_B).
+\end{aligned}
+</span></p>
+</section>
+<section id="如何理解条件数学期望" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="如何理解条件数学期望">如何理解条件数学期望</h3>
+<p>如何理解条件概率 <span class="math inline">P(A|B)=\frac{P(AB)}{P(B)}</span>: 对随机变量 <span class="math inline">1_A</span> 的最优常数估计为: <span class="math inline">E(1_A)=P(A)</span>; 已知 <span class="math inline">B</span> 发生的条件下对 <span class="math inline">1_A</span> 的最优常数估计为: <span class="math inline">E(1_A|B)=P(A|B)</span>; 条件概率 <span class="math inline">P(A|B)</span> 也可看作在已知事件 <span class="math inline">B</span> 发生的条件下对事件 <span class="math inline">A</span> 发生概率 <span class="math inline">P(A)</span> 的一个估计.</p>
+<p>同时,如何理解条件数学期望 <span class="math inline">E(X|B)</span>: 对随机变量 <span class="math inline">X</span> 的最优常数估计为: <span class="math inline">E(X)</span>; 已知事件 <span class="math inline">B</span> 发生的条件下对 <span class="math inline">X</span> 的最优常数估计为: <span class="math inline">E(X|B)</span>; 条件数学期望 <span class="math inline">E(X|B)</span> 也可看作在已知事件 <span class="math inline">B</span> 发生的条件下对 <span class="math inline">X</span> 的数学期望 <span class="math inline">E(X)</span> 的一个估计. 若已知 <span class="math inline">\mathcal{G}=\{\emptyset, B, \bar{B}, \Omega\}</span>, 如何定义 <span class="math inline">E(X|\mathcal{G})</span>, 即寻找已知 <span class="math inline">\sigma</span>-代数 <span class="math inline">\mathcal{G}</span> 下 <span class="math inline">X</span> 的最优预测或估计? 其中,若 <span class="math inline">\omega\in B</span>, 则 <span class="math inline">X</span> 的最优预测或估计 <span class="math inline">E(X|\mathcal{G})(\omega)=E(X|B)</span>; 若 <span class="math inline">\omega\in \bar{B}</span>, 则 <span class="math inline">X</span> 的最优预测或估计 <span class="math inline">E(X|\mathcal{G})(\omega)=E(X|\bar{B})</span>; 因此 <span class="math inline">E(X|\mathcal{G})=E(X|B)1_B(\omega)+E(X|\bar{B})1_{\bar{B}}(\omega);</span>; 上述定义的 <span class="math inline">E(X|\mathcal{G})</span> 关于 <span class="math inline">\mathcal{G}</span> 可测,且满足</p>
+<p><span class="math display">
+\begin{aligned}
+\int_G E(X|\mathcal{G})dP=\int_G XdP, \quad \forall G\in \mathcal{G};
+\end{aligned}
+</span></p>
+</section>
+<section id="随机变量关于sigma-代数-sigmab_i-iin-i-的条件数学期望" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量关于sigma-代数-sigmab_i-iin-i-的条件数学期望">随机变量关于<span class="math inline">\sigma</span>-代数 <span class="math inline">\sigma(\{B_i, i\in I\})</span> 的条件数学期望</h3>
+<div id="def-ch3-014" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 3</strong></span> 设 <span class="math inline">\{B_i, i\in I\}\subset\mathcal{F}</span> 为 <span class="math inline">\Omega</span> 的一个划分且<span class="math inline">P(B_i)&gt;0</span>. 令 <span class="math inline">\mathcal{G}=\sigma(\{B_i, i\in I\})</span> 为由该划分生成的 <span class="math inline">\sigma</span>-代数,则称随机变量</p>
+<p><span class="math display">
+\begin{aligned}
+Z=\sum_{i\in I}E(X|B_i)1_{B_i}(\omega)
+\end{aligned}
+</span></p>
+<p>为随机变量 <span class="math inline">X</span> 关于 <span class="math inline">\sigma</span>-代数 <span class="math inline">\mathcal{G}</span> 的条件数学期望, 并将其记为 <span class="math inline">E(X|\mathcal{G})</span>.</p>
+</div>
+</section>
+<section id="exsigmab_i-iin-i-的性质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="exsigmab_i-iin-i-的性质"><span class="math inline">E(X|\sigma(\{B_i, i\in I\})</span> 的性质</h3>
+<div id="thm-ch3-026" class="theorem">
+<p><span class="theorem-title"><strong>定理 5</strong></span> 上述定义的 <span class="math inline">E(X|\mathcal{G})</span> 关于 <span class="math inline">\mathcal{G}</span> 可测,且满足</p>
+<p><span class="math display">
+\begin{aligned}
+\int_G E(X|\mathcal{G})dP=\int_G XdP, \quad \forall G\in \mathcal{G}.
+\end{aligned}
+</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;显然,<span class="math inline">E(X|\mathcal{G})</span> 关于 <span class="math inline">\mathcal{G}</span> 可测. 若 <span class="math inline">G\in \mathcal{G}=\sigma(\{B_i, i\in I\})</span>, 则必有 <span class="math display">G=\cup_{i\in J} B_i, \quad J\subset I.</span> 因此,</p>
+<p><span class="math display">
+\begin{aligned}
+\int_{G}XdP&amp;=&amp;\int_{\cup_{i\in J} B_i}XdP=\sum_{i\in J}\int_{B_i}XdP=\sum_{i\in J}\int_{\Omega}X1_{B_i}dP\\
+    &amp;=&amp; \sum_{i\in J}E(X|B_i)P(B_i) = \sum_{i\in J}\int_{B_i}E(X|B_i)dP\\
+    &amp;=&amp;\sum_{i\in J}\int_{B_i}E(X|\mathcal{G})dP= \int_{\cup_{i\in J} B_i} E(X|\mathcal{G})dP\\
+     &amp;=&amp;\int_G E(X|\mathcal{G})dP, \quad \forall G\in \mathcal{G};
+\end{aligned}
+</span></p>
+</section>
+<section id="随机变量关于任意sigma-代数的条件数学期望" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量关于任意sigma-代数的条件数学期望">随机变量关于任意<span class="math inline">\sigma</span>-代数的条件数学期望</h3>
+<div id="def-ch3-015" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 4</strong></span> 设 <span class="math inline">\mathcal{G}</span> 为<span class="math inline">\sigma</span>-代数且 <span class="math inline">\mathcal{G}\subset\mathcal{F}</span>, 我们称随机变量 <span class="math inline">Z</span> 为可积随机变量 <span class="math inline">X</span> 关于 <span class="math inline">\sigma</span>-代数 <span class="math inline">\mathcal{G}</span> 的条件数学期望, 如果</p>
+<p>首先,<span class="math inline">Z</span> 关于 <span class="math inline">\mathcal{G}</span> 可测; 最后,对任意 <span class="math inline">G\in \mathcal{G}</span> 有</p>
+<p><span class="math display">
+\begin{aligned}
+\int_G ZdP=\int_G XdP.
+\end{aligned}
+</span></p>
+</div>
+<div id="rem-ch3-002" class="proof remark">
+<p><span class="proof-title"><em>注记 1</em>. </span>首先,此处定义的 <span class="math inline">Z</span> 在几乎处处相等意义下是否唯一存在? 接着,我们常把上述定义的 <span class="math inline">Z</span> 记为 <span class="math inline">E(X|\mathcal{G})</span>. 若取 <span class="math inline">G=\Omega</span>, 则有 <span class="math inline">EZ=\int_{\Omega}ZdP=\int_{\Omega}XdP=EX</span>, 也即 <span class="math display">E[E(X|\mathcal{G})]=EX.</span></p>
+</div>
+</section>
+<section id="随机变量关于任意sigma-代数的条件数学期望的性质" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量关于任意sigma-代数的条件数学期望的性质">随机变量关于任意<span class="math inline">\sigma</span>-代数的条件数学期望的性质</h3>
+<p>若 <span class="math inline">\mathcal{G}=\{\emptyset, \Omega\}</span>, 则 <span class="math inline">E(X|\mathcal{G})=EX</span>;</p>
+<p>若 <span class="math inline">X</span> 关于 <span class="math inline">\mathcal{G}</span> 可测, 则 <span class="math inline">E(X|\mathcal{G})=X</span>; 若 <span class="math inline">X</span> 与 <span class="math inline">\mathcal{G}</span> 独立, 则 <span class="math inline">E(X|\mathcal{G})=EX</span>; 若 <span class="math inline">\mathcal{G}_1\subset \mathcal{G}_2\subset \mathcal{F}</span>, 则 <span class="math display">E[E(X|\mathcal{G}_2)|\mathcal{G}_1]=E(X|\mathcal{G}_1);</span></p>
+<p>若 <span class="math inline">X,Y</span> 均为可积随机变量, 且 <span class="math inline">a,b</span> 为常数, 则 <span class="math display">E(aX+bY|\mathcal{G})=aE(X|\mathcal{G})+bE(Y|\mathcal{G});</span> 若 <span class="math inline">X\le Y</span> 几乎处处成立, 则 <span class="math display">E(X|\mathcal{G})\le E(Y|\mathcal{G}) \text{ 几乎处处成立};</span> 若 <span class="math inline">Y</span> 关于 <span class="math inline">\mathcal{G}</span> 可测, 则 <span class="math display">E(XY|\mathcal{G})=Y E(X|\mathcal{G}).</span></p>
+</section>
+<section id="条件数学期望的最优预测性" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="条件数学期望的最优预测性">条件数学期望的最优预测性</h3>
+<div id="thm-ch3-027" class="theorem">
+<p><span class="theorem-title"><strong>定理 6</strong></span> 设 <span class="math inline">\mathcal{G}</span> 为<span class="math inline">\sigma</span>-代数且 <span class="math inline">\mathcal{G}\subset\mathcal{F}</span>, 则对任意 <span class="math inline">\mathcal{F}</span>可测的可积随机变量 <span class="math inline">X</span> 及 <span class="math inline">\mathcal{G}</span>-可测随机变量 <span class="math inline">Z</span> 有</p>
+<p><span class="math display">
+\begin{aligned}
+E[(X-E(X|\mathcal{G}))^2]=\inf_{Z\in\mathcal{G}} E[(X-Z)^2].
+\end{aligned}
+</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;对任意 <span class="math inline">\mathcal{G}</span>-可测随机变量 <span class="math inline">Z</span>, 有</p>
+<p><span class="math display">
+\begin{aligned}
+E[(X-Z)^2]&amp;=&amp;E[(X-E(X|\mathcal{G}))+ (E(X|\mathcal{G})-Z)]^2\\
+    &amp;=&amp;E[(X-E(X|\mathcal{G}))^2]+E[(E(X|\mathcal{G})-Z)^2]\\
+    &amp;&amp;+2E[(X-E(X|\mathcal{G}))(E(X|\mathcal{G})-Z)]
+\end{aligned}
+</span></p>
+<p>注意到</p>
+<p><span class="math display">
+\begin{aligned}
+E[(X-E(X|\mathcal{G}))(E(X|\mathcal{G})-Z)]&amp;=&amp;E\bigg[E\big((X-E(X|\mathcal{G}))(E(X|\mathcal{G})-Z)\big|\mathcal{G}\big)\bigg]\\
+    &amp;=&amp;E\bigg[(E(X|\mathcal{G})-Z)E\big(X-E(X|\mathcal{G})|\mathcal{G}\big)\bigg]=0
+\end{aligned}
+</span></p>
+<p>故 <span class="math inline">E[(X-Z)^2]=E[(X-E(X|\mathcal{G}))^2]+E[(E(X|\mathcal{G})-Z)^2]\ge E[(X-E(X|\mathcal{G}))^2].</span></p>
+</section>
+<section id="条件数学期望的最优预测性-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="条件数学期望的最优预测性-1">条件数学期望的最优预测性</h3>
+<div id="thm-ch3-028" class="theorem">
+<p><span class="theorem-title"><strong>定理 7</strong></span> 设 <span class="math inline">\mathcal{G}</span> 为<span class="math inline">\sigma</span>-代数且 <span class="math inline">\mathcal{G}\subset\mathcal{F}</span>, 则对任意有界 <span class="math inline">\mathcal{G}</span>可测随机变量 <span class="math inline">Z</span> 均有</p>
+<p><span class="math display">
+\begin{aligned}
+E[(X-E(X|\mathcal{G}))Z]=0.
+\end{aligned}
+</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;</p>
+<p>由条件数学期望的定义可知, 对任意的 <span class="math inline">G\in\mathcal{G}</span> 均有 <span class="math display">E[(X-E(X|\mathcal{G}))1_G]=0</span> 从而, 对任意的简单函数 <span class="math inline">Z=\sum_{i=1}^na_i1_{G_i}</span>, 其中 <span class="math inline">G_i\in\mathcal{G}</span>, 均有 <span class="math display">E[(X-E(X|\mathcal{G}))Z]=\sum_{i=1}^na_iE[(X-E(X|\mathcal{G}))1_{G_i}]=0.</span> 由于有界 <span class="math inline">\mathcal{G}</span> 可测随机变量 <span class="math inline">Z</span> 可由有界简单函数逼近, 故由控制收敛定理可知对任意有界 <span class="math inline">\mathcal{G}</span> 可测随机变量 <span class="math inline">Z</span> 均有 <span class="math display">E[(X-E(X|\mathcal{G}))Z]=0.</span></p>
+</section>
+<section id="随机变量x-关于随机变量-y-的条件数学期望" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机变量x-关于随机变量-y-的条件数学期望">随机变量<span class="math inline">X</span> 关于随机变量 <span class="math inline">Y</span> 的条件数学期望</h3>
+<p>首先,随机变量 <span class="math inline">X</span> 关于随机变量 <span class="math inline">Y</span> 的条件数学期望: <span class="math display">E(X|Y):=E(X|\sigma(Y)).</span> 根据PPT267页定理2.4可知, 存在博雷尔可测函数 <span class="math inline">\varphi(\cdot)</span> 使得 <span class="math display">E(X|Y)=\varphi(Y).</span> 最后,我们也常把上述的函数 <span class="math inline">\varphi(\cdot)</span> 记作 <span class="math inline">\varphi(y):=E(X|Y=y)</span>. 其中,若 <span class="math inline">Y</span> 为离散型随机变量, 则上述的博雷尔函数 <span class="math inline">\varphi(y_j)=E(X|Y=y_j)</span>; 若 <span class="math inline">(X,Y)</span> 为二维连续型随机向量,且其联合分布密度为 <span class="math inline">p(x,y)</span>, 则上述的博雷尔函数 <span class="math display">\varphi(y)=E(X|Y=y)=\int_{-\infty}^{+\infty}xp(x|y)dx,</span> 其中 <span class="math inline">p(x|y)=\dfrac{p(x,y)}{p_Y(y)}</span> 为 <span class="math inline">X</span> 关于 <span class="math inline">Y</span> 的条件分布密度.</p>
+<div id="exm-ch3-006" class="theorem example">
+<p><span class="theorem-title"><strong>例 1</strong></span> 若 <span class="math inline">(X,Y)\sim N (\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)</span>, 则</p>
+<p><span class="math display">
+\begin{aligned}
+E(X|Y=y)=\mu_1+\rho \dfrac{\sigma_1}{\sigma_2}(y-\mu_2).
+\end{aligned}
+</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;在第二章中,我们知道给定 <span class="math inline">Y=y</span> 下,<span class="math inline">X</span> 的条件分布服从 <span class="math display">N(\mu_1+\rho \dfrac{\sigma_1}{\sigma_2}(y-\mu_2), \sigma_1^2(1-\rho^2))</span> 故</p>
+<p><span class="math display">
+\begin{aligned}
+\varphi(y)=E(X|Y=y)=\mu_1+\rho \dfrac{\sigma_1}{\sigma_2}(y-\mu_2)
+\end{aligned}
+</span></p>
+<p>更进一步地,我们有</p>
+<p><span class="math display">
+\begin{aligned}
+E(X|Y)=\varphi(Y)=\mu_1+\rho \dfrac{\sigma_1}{\sigma_2}(Y-\mu_2)
+\end{aligned}
+</span></p>
+</section>
+<section id="条件数学期望的性质重期望全期望公式" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="条件数学期望的性质重期望全期望公式">条件数学期望的性质:重期望(全期望)公式</h3>
+<div id="thm-ch3-029" class="theorem">
+<p><span class="theorem-title"><strong>定理 8</strong></span> 设 <span class="math inline">\mathcal{G}</span> 为<span class="math inline">\sigma</span>-代数且 <span class="math inline">\mathcal{G}\subset\mathcal{F}</span>, 则对随机变量 <span class="math inline">X</span> 及任意 Borel 函数 <span class="math inline">g (x)</span> 有</p>
+<p><span class="math display">
+\begin{aligned}
+E[E(g(X)|\mathcal{G})]=E(g(X)), \text{ 或, } \int_{\Omega}E(g(X)|\mathcal{G})dP=\int_{\Omega}g(X)dP.
+\end{aligned}
+</span></p>
+<p>特别的,</p>
+<p>若 <span class="math inline">\mathcal{G}=\sigma(Y)</span>, 则有</p>
+<p><span class="math display">
+\begin{aligned}
+E[E(g(X)|Y)]=E(g(X)), \text{ 或,  } \int_{\Omega}E(g(X)|Y)dP=\int_{\Omega}g(X)dP.
+\end{aligned}
+</span></p>
+<p>若 <span class="math inline">\mathcal{G}=\sigma(\{B_i, i\in I\})</span>, 则有</p>
+<p><span class="math display">
+\begin{aligned}
+E\bigg[\sum_{i\in I}E(g(X)|B_i)1_{B_i}(\omega)\bigg]=E(g(X)), \text{ 或, } E[g(X)]=\sum_{i\in I}E(g(X)|B_i)P(B_i).
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="条件数学期望的性质重期望全期望公式-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="条件数学期望的性质重期望全期望公式-1">条件数学期望的性质:重期望(全期望)公式</h3>
+<p><strong>证明.</strong>&nbsp;由条件数学期望定义的第2条可知对任意 <span class="math inline">G\in \mathcal{G}</span> 有</p>
+<p><span class="math display">
+\begin{aligned}
+\int_G E(g(X)|\mathcal{G})dP=\int_G g(X)dP.
+\end{aligned}
+</span></p>
+<p>取 <span class="math inline">G=\Omega</span>, 则有</p>
+<p><span class="math display">
+\begin{aligned}
+E[E(g(X)|\mathcal{G})]=\int_{\Omega}E(g(X)|\mathcal{G})dP=\int_{\Omega}g(X)dP=E(g(X)).
+\end{aligned}
+</span></p>
+</section>
+<section id="重期望公式关于分布函数的stieltjes积分表达形式" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="重期望公式关于分布函数的stieltjes积分表达形式">重期望公式关于分布函数的Stieltjes积分表达形式</h3>
+<p>注意到, <span class="math inline">E(g(X)|Y)=\varphi(Y),</span> 其中 <span class="math inline">\varphi(y):=E(g(X)|Y=y)</span>; 故上述定理的重期望公式可写成如下形式</p>
+<p><span class="math display">
+\begin{aligned}
+E(g(X))&amp;=&amp;\int_{-\infty}^{+\infty}E[g(X)|Y=y]dF_Y(y)\\
+            &amp;=&amp;\left\{
+            \begin{array}{l}
+                \sum_jE(g(X)|Y=y_j)P(Y=y_j)\\
+                \\
+                \int_{-\infty}^{+\infty}E(g(X)|Y=y)p_Y(y)dy
+            \end{array}
+            \right.
+\end{aligned}
+</span></p>
+<p>最后,特别的,若 <span class="math inline">g (X)=X</span>, 则有</p>
+<p><span class="math display">
+\begin{aligned}
+E(X)&amp;=&amp;\int_{-\infty}^{+\infty}E[X|Y=y]dF_Y(y)\\
+            &amp;=&amp;\left\{
+            \begin{array}{l}
+                \sum_jE(X|Y=y_j)P(Y=y_j)\\
+                \\
+                \int_{-\infty}^{+\infty}E(X|Y=y)p_Y(y)dy
+            \end{array}
+            \right.
+\end{aligned}
+</span></p>
+</section>
+<section id="巴格达窃贼问题" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="巴格达窃贼问题">巴格达窃贼问题</h3>
+<div id="exm-ch3-007" class="theorem example">
+<p><span class="theorem-title"><strong>例 2</strong></span> 一个窃贼被关在有 3 个门的地牢中.其中 1 号门通向自由,出 1 号门后走 3 个小时便回到地面;2 号门通向一个地道,在此地道走 5 个小时后返回地牢;3 号门通向一个更长的地道,沿这个地道走 7 个小时后回到地牢.如果窃贼每次选择 3 个门的可能性总相等,求他为获自由而奔走的平均时间.</p>
+</div>
+<p><strong>解.</strong>&nbsp;设窃贼需要走 <span class="math inline">X</span> 小时到达地面,则 <span class="math inline">X</span> 的所有可能取值为</p>
+<p><span class="math display">
+\begin{aligned}
+3, 5+3, 7+3, 5+5+3, 5+7+3, 7+7+3,\cdots,
+\end{aligned}
+</span></p>
+<p>则显然要写出 <span class="math inline">X</span> 的分布列是困难的,所以无法直接求 <span class="math inline">E (X)</span>. 但是如果我们引入 <span class="math inline">Y</span> 表示窃贼每次对 3 个门的选择,则</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;&amp;P(Y=1)=P(Y=2)=P(Y=3)=1/3\\
+        &amp;&amp; E(X|Y=1)=3,  E(X|Y=2)=5+E(X),  E(X|Y=3)=7+E(X)
+\end{aligned}
+</span></p>
+<p>从而由重期望公式可得</p>
+<p><span class="math display">
+\begin{aligned}
+E(X)=\sum_{i=1}^3E(X|Y=i)P(Y=i)=5+\dfrac{2}{3}E(X) \Rightarrow E(X)=15
+\end{aligned}
+</span></p>
+</section>
+<section id="随机个随机变量和的期望" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机个随机变量和的期望">随机个随机变量和的期望</h3>
+<div id="thm-ch3-030" class="theorem">
+<p><span class="theorem-title"><strong>定理 9</strong></span> 设 <span class="math inline">X_1,X_2,\cdots,</span> 为一列独立同分布的随机变量,随机变量 <span class="math inline">N</span> 只取正整数值,且 <span class="math inline">N</span> 与 <span class="math inline">\{X_n\}</span> 独立,则</p>
+<p><span class="math display">
+\begin{aligned}
+E\left(\sum_{i=1}^NX_i\right)=E(X_1)E(N)
+\end{aligned}
+</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;由重期望公式可知</p>
+<p><span class="math display">
+\begin{aligned}
+E\left(\sum_{i=1}^NX_i\right)&amp;=&amp; E\bigg[ E\big(\sum_{i=1}^NX_i|N\big)\bigg]= \sum_{n=1}^{+\infty}E\big(\sum_{i=1}^NX_i|N=n\big)P(N=n)\\
+        &amp;=&amp; \sum_{n=1}^{+\infty}E\big(\sum_{i=1}^nX_i|N=n\big)P(N=n)= \sum_{n=1}^{+\infty}E\big(\sum_{i=1}^nX_i\big)P(N=n)\\
+        &amp;=&amp; \sum_{n=1}^{+\infty}nE(X_1)P(N=n)= E(X_1)E(N)\\
+\end{aligned}
+</span></p>
+</section>
+<section id="矩的概念" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="矩的概念">矩的概念</h3>
+<div id="def-ch3-016" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 5</strong></span> 如果 <span class="math inline">E|X|^k&lt;+\infty</span>, 则称 <span class="math inline">m_k:=E (X^k)</span> 为随机变量 <span class="math inline">X</span>(及其分布) 的 <span class="math inline">k</span> 阶原点矩.而称 <span class="math inline">c_k:=E (X-EX)^k</span> 为随机变量 (及其分布) 的 <span class="math inline">k</span> 阶中心矩.</p>
+</div>
+<div id="thm-ch3-031" class="theorem">
+<p><span class="theorem-title"><strong>定理 10</strong></span> 当 <span class="math inline">E|X|^k&lt;+\infty</span> 时有,</p>
+<p><span class="math display">
+\begin{aligned}
+c_k=\sum_{i=0}^kC_k^i(-m_1)^{k-i}m_i, \quad m_k=\sum_{i=0}^kC_k^ic_{k-i}m_1^i.
+\end{aligned}
+</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;注意到</p>
+<p><span class="math display">
+\begin{aligned}
+(X-EX)^k&amp;=&amp;\sum_{i=0}^kC_k^iX^i(-EX)^{k-i}, \\
+         X^k=(EX+X-EX)^k&amp;=&amp; \sum_{i=0}^kC_k^i(EX)^i(X-EX)^{k-i}
+\end{aligned}
+</span></p>
+<p>对上面两式取期望即可得证.</p>
+</section>
+</section>
+<section id="母函数" class="level2">
+<h2 class="anchored" data-anchor-id="母函数">母函数</h2>
+<section id="母函数的定义" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="母函数的定义">母函数的定义</h3>
+<div id="def-ch3-017" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 6</strong></span> 对任何实数列 <span class="math inline">\{p_n\}</span>, 如果幂级数</p>
+<p><span id="eq-ch3-gfunc"><span class="math display">
+\begin{aligned}
+G(s)=\sum_{n=0}^\infty p_ns^n
+\end{aligned}
+\tag{1}</span></span></p>
+<p>的收敛半径 <span class="math inline">s_0&gt;0</span>, 则称 <span class="math inline">G (s)</span> 为数列 <span class="math inline">\{p_n\}</span> 的母函数.特别当 <span class="math inline">\{p_n\}</span> 为某非负整值随机变量 <span class="math inline">X</span> 的概率分布时,<a href="#eq-ch3-gfunc" class="quarto-xref"><span>1</span></a> 至少在区间 <span class="math inline">[-1,1]</span> 上绝对收敛且一致收敛,此时有</p>
+<p><span class="math display">
+\begin{aligned}
+G(s)=E(s^X),
+\end{aligned}
+</span></p>
+<p>称此 <span class="math inline">G (s)</span> 为随机变量 <span class="math inline">X</span> 或其概率分布 <span class="math inline">\{p_n\}</span> 的母函数.</p>
+</div>
+</section>
+<section id="母函数与分布之间的反演公式" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="母函数与分布之间的反演公式">母函数与分布之间的反演公式</h3>
+<p>首先,已知 <span class="math inline">G (s)</span>, 如何确定 <span class="math inline">\{p_n\}</span>? 注意到</p>
+<p><span class="math display">
+\begin{aligned}
+G(0)=p_0, \quad G^{(n)}(s)=n! p_n+\sum_{k=n+1}^\infty k(k-1)\cdots(k-n+1)p_ks^{k-n}
+\end{aligned}
+</span></p>
+<p>故</p>
+<p><span class="math display">
+\begin{aligned}
+p_n=\dfrac{1}{n!}G^{(n)}(0)
+\end{aligned}
+</span></p>
+<p>最后,非负整值概率分布 <span class="math inline">\{p_n\}</span> 与其母函数 <span class="math inline">G (s)</span> 是一一对应的,母函数可以作为描述这种分布的一种工具.</p>
+</section>
+<section id="母函数与随机变量矩的关系" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="母函数与随机变量矩的关系">母函数与随机变量矩的关系</h3>
+<div id="thm-ch3-032" class="theorem">
+<p><span class="theorem-title"><strong>定理 11</strong></span> 设非负随机变量 <span class="math inline">X</span> 的母函数为 <span class="math inline">G (s)</span>, 如果 <span class="math inline">E (X)</span> 与 <span class="math inline">E (X^2)</span> 有限,则</p>
+<p><span class="math display">
+\begin{aligned}
+G'(1)=E(X), \quad G''(1)=E(X^2)-E(X)
+\end{aligned}
+</span></p>
+</div>
+</section>
+<section id="常见离散型分布的母函数" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="常见离散型分布的母函数">常见离散型分布的母函数</h3>
+<p>首先,Poisson 分布的母函数</p>
+<p><span class="math display">
+\begin{aligned}
+G(s)=E(s^X)=\sum_{k=0}^\infty s^k\dfrac{\lambda^k}{k!}e^{-\lambda}=e^{\lambda(s-1)}
+\end{aligned}
+</span></p>
+<p>最后,几何分布的母函数</p>
+<p><span class="math display">
+\begin{aligned}
+G(s)=E(s^X)=\sum_{k=1}^\infty s^kq^{k-1}p=\dfrac{ps}{1-qs}
+\end{aligned}
+</span></p>
+</section>
+<section id="独立和的母函数" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="独立和的母函数">独立和的母函数</h3>
+<div id="thm-ch3-033" class="theorem">
+<p><span class="theorem-title"><strong>定理 12</strong></span> 如果 <span class="math inline">X,Y</span> 为相互独立的随机变量,它们分别有概率分布 <span class="math inline">\{a_n\}, \{b_n\}</span> 及对应的母函数 <span class="math inline">A (s), B (s)</span>, 则它们的和 <span class="math inline">X+Y</span> 的母函数为 <span class="math display">C(s)=A(s)B(s).</span> 更进一步,如果 <span class="math inline">X_1,\cdots, X_n</span> 相互独立,其对应的母函数分别为 <span class="math inline">A_1 (s),</span> <span class="math inline">\cdots, A_n (s)</span>, 则 <span class="math inline">X_1+\cdots+X_n</span> 的母函数为</p>
+<p><span class="math display">
+\begin{aligned}
+C(s)=\Pi_{i=1}^nA_i(s)
+\end{aligned}
+</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;注意到由 <span class="math inline">X,Y</span> 相互独立可知 <span class="math inline">s^X, s^Y</span> 也相互独立,从而</p>
+<p><span class="math display">
+\begin{aligned}
+C(s)= E(s^{X+Y})= E(s^X s^Y)= E(s^X)E(s^Y)= A(s)B(s)
+\end{aligned}
+</span></p>
+<div id="exm-ch3-008" class="theorem example">
+<p><span class="theorem-title"><strong>例 3</strong></span> 设 <span class="math inline">X</span> 服从二项分布 <span class="math inline">B (n,p)</span>, 则 <span class="math inline">X</span> 的母函数为 <span class="math inline">G (s)=(q+ps)^n</span>.</p>
+</div>
+</section>
+<section id="随机个非负整值随机量之和的母函数" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机个非负整值随机量之和的母函数">随机个非负整值随机量之和的母函数</h3>
+<div id="thm-ch3-034" class="theorem">
+<p><span class="theorem-title"><strong>定理 13</strong></span> 设 <span class="math inline">\{X_k\}</span> 为相互独立同分布的非负整值随机变量序列,其共同的母函数为 <span class="math inline">G (s)</span>. 如果 <span class="math inline">N</span> 为另一非负整值随机变量,其母函数为 <span class="math inline">F (s)</span>. 则当 <span class="math inline">N</span> 与每一个 <span class="math inline">X_k</span> 均独立时,<span class="math inline">X=\sum_{k=1}^NX_k</span> 的母函数为</p>
+<p><span class="math display">
+\begin{aligned}
+H(s)=F(G(s)).
+\end{aligned}
+</span></p>
+</div>
+<p><strong>证明.</strong>&nbsp;由重期望公式可得</p>
+<p><span class="math display">
+\begin{aligned}
+H(s)&amp;=&amp; E(s^X)= E(E(s^X|N))=\sum_{n=0}^\infty P(N=n) E(s^{\sum_{k=1}^NX_k}|N=n)\\
+        &amp;=&amp;\sum_{n=0}^\infty P(N=n) E(s^{\sum_{k=1}^nX_k}|N=n)=\sum_{n=0}^\infty P(N=n) E(s^{\sum_{k=1}^nX_k})\\
+        &amp;=&amp;\sum_{n=0}^\infty P(N=n)[G(s)]^n= E(G(s)^N)\\
+        &amp;=&amp; F(G(s))
+\end{aligned}
+</span></p>
+</section>
+<section id="随机个非负整值随机量之和的期望与方差" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="随机个非负整值随机量之和的期望与方差">随机个非负整值随机量之和的期望与方差</h3>
+<p>首先,对 <span class="math inline">H (s)</span> 求导可得</p>
+<p><span class="math display">
+\begin{aligned}
+H'(s)=F'(G(s))G'(s)
+\end{aligned}
+</span></p>
+<p>令 <span class="math inline">s=1</span> 并注意到 <span class="math inline">G (1)=1</span> 可得</p>
+<p><span class="math display">
+\begin{aligned}
+E(X)=E(N)E(X_1)
+\end{aligned}
+</span></p>
+<p>另一方面,再对 <span class="math inline">H'(s)</span> 求导可得</p>
+<p><span class="math display">
+\begin{aligned}
+H''(s)=F''(G(s))[G'(s)]^2+F'(G(s))G''(s)
+\end{aligned}
+</span></p>
+<p>令 <span class="math inline">s=1</span> 可得</p>
+<p><span class="math display">
+\begin{aligned}
+E(X^2)-E(X)  &amp;=&amp; \text{[}E(N^2)-E(N)][E(X_1)]^2+E(N)[E(X_1^2)-E(X_1)]\\
+            &amp;=&amp;  E(N)D(X_1)+E(N^2)[E(X_1)]^2-E(N)E(X_1)
+\end{aligned}
+</span></p>
+<p>从而</p>
+<p><span class="math display">
+\begin{aligned}
+D(X)= E(X^2)-[E(X)]^2=E(N)D(X_1)+D(N)[E(X_1)]^2
+\end{aligned}
+</span></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function stripSectionNumber(text) {
+    return text.trim().replace(/^\d+\.\d+\s+/, "");
+  }
+
+  function initializeCurrentChapterSidebar() {
+    const sidebar = document.querySelector("#quarto-sidebar");
+    if (!sidebar) return;
+
+    const list = sidebar.querySelector(".sidebar-menu-container > ul") ||
+      sidebar.querySelector("ul.list-unstyled");
+    if (!list) return;
+
+    const items = Array.from(list.children).filter(function (item) {
+      return item.matches("li.sidebar-item");
+    });
+
+    const groups = [];
+    const pageLabels = new Map();
+    let currentGroup = null;
+    let currentSectionLabel = null;
+
+    items.forEach(function (item) {
+      const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
+      if (!link) {
+        currentGroup = null;
+        return;
+      }
+
+      const chapterNumber = link.querySelector(".chapter-number");
+      if (chapterNumber) {
+        currentGroup = {
+          chapter: item,
+          number: chapterNumber.textContent.trim(),
+          sections: [],
+          sectionNumber: 0
+        };
+        groups.push(currentGroup);
+        item.classList.add("book-chapter-item");
+        const chapterTitle = link.querySelector(".chapter-title");
+        const chapterPath = new URL(link.href, window.location.href).pathname;
+        pageLabels.set(chapterPath, currentGroup.number + " " +
+          (chapterTitle ? chapterTitle.textContent.trim() : stripSectionNumber(link.textContent)));
+        return;
+      }
+
+      const path = new URL(link.href, window.location.href).pathname;
+      const pathParts = path.split("/");
+      const chapterDirectory = pathParts.lastIndexOf("chapter");
+      const isSectionPage = chapterDirectory >= 0 && pathParts.length === chapterDirectory + 3;
+      if (currentGroup && isSectionPage) {
+        const menuText = link.querySelector(".menu-text") || link;
+        const title = stripSectionNumber(menuText.textContent);
+        const isReview = pathParts[pathParts.length - 1] === "review.html";
+        if (!isReview) currentGroup.sectionNumber += 1;
+        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+
+        menuText.textContent = label;
+        pageLabels.set(path, label);
+        currentGroup.sections.push(item);
+        item.classList.add("book-section-item");
+
+        if (link.matches(".active, [aria-current='page']")) {
+          currentSectionLabel = label;
+        }
+      } else {
+        currentGroup = null;
+      }
+    });
+
+    groups.forEach(function (group) {
+      const isCurrent =
+        !!group.chapter.querySelector("a.sidebar-link.active, a[aria-current='page']") ||
+        group.sections.some(function (item) {
+          return !!item.querySelector("a.sidebar-link.active, a[aria-current='page']");
+        });
+
+      group.chapter.classList.toggle("current-book-chapter", isCurrent);
+      group.chapter.classList.toggle("has-section-pages", group.sections.length > 0);
+      const chapterLink = group.chapter.querySelector("a.sidebar-link");
+      if (chapterLink) chapterLink.setAttribute("aria-expanded", String(isCurrent));
+
+      group.sections.forEach(function (item) {
+        item.hidden = !isCurrent;
+      });
+    });
+
+    if (currentSectionLabel) {
+      const titleBlock = document.querySelector("header#title-block-header");
+      if (titleBlock) {
+        titleBlock.classList.add("section-title-block");
+        titleBlock.style.setProperty("display", "block", "important");
+        titleBlock.style.setProperty("width", "100%", "important");
+        titleBlock.style.setProperty("text-align", "left", "important");
+      }
+
+      const heading =
+        (titleBlock && titleBlock.querySelector("h1.title")) ||
+        document.querySelector("main.content h1");
+      if (heading) {
+        heading.textContent = currentSectionLabel;
+        heading.style.setProperty("width", "100%", "important");
+        heading.style.setProperty("text-align", "left", "important");
+      }
+
+      const titleParts = document.title.split("–");
+      titleParts[0] = currentSectionLabel + " ";
+      document.title = titleParts.join("–");
+    }
+
+    document.querySelectorAll("nav.page-navigation a.pagination-link").forEach(function (link) {
+      const path = new URL(link.href, window.location.href).pathname;
+      const label = pageLabels.get(path);
+      const text = link.querySelector(".nav-page-text");
+      if (label && text) text.textContent = label;
+    });
+  }
+
+  // Match Prob-SEU: show the current page's section headings below its link.
+  // This also supports the standalone section pages in the HTML profile.
+  function initializeCurrentChapterSections() {
+    const sidebar = document.querySelector("#quarto-sidebar");
+    const activeLink = sidebar && sidebar.querySelector(
+      "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
+    );
+    if (!activeLink) return;
+
+    const activeItem = activeLink.closest("li.sidebar-item");
+    if (!activeItem || activeItem.querySelector(":scope > ul.current-chapter-sections")) return;
+    if (!activeItem.matches(".book-chapter-item, .book-section-item")) return;
+    if (activeItem.classList.contains("has-section-pages")) return;
+
+    const headings = Array.from(document.querySelectorAll(
+      "main.content > section.level2 > h2, " +
+      "main.content > section.level1 > section.level2 > h2"
+    )).filter(function (heading) {
+      const section = heading.closest("section.level2");
+      return !!(heading.id || (section && section.id));
+    });
+    if (!headings.length) return;
+
+    const list = document.createElement("ul");
+    list.className = "current-chapter-sections";
+    list.setAttribute("aria-label", "当前页小节");
+    const links = new Map();
+
+    function sectionId(heading) {
+      return heading.id || heading.closest("section.level2").id;
+    }
+
+    headings.forEach(function (heading) {
+      const id = sectionId(heading);
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      const label = heading.cloneNode(true);
+      label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
+        anchor.remove();
+      });
+
+      link.href = "#" + encodeURIComponent(id);
+      link.textContent = label.textContent.trim();
+      link.dataset.sectionId = id;
+      item.appendChild(link);
+      list.appendChild(item);
+      links.set(id, link);
+    });
+
+    activeItem.classList.add("current-chapter");
+    activeItem.appendChild(list);
+
+    function setActiveSection(id) {
+      links.forEach(function (link, key) {
+        const isActive = key === id;
+        link.classList.toggle("active", isActive);
+        if (isActive) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function updateFromHash() {
+      let id;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch (error) {
+        return;
+      }
+      if (links.has(id)) setActiveSection(id);
+    }
+
+    updateFromHash();
+    window.addEventListener("hashchange", updateFromHash);
+
+    function updateFromScroll() {
+      // Read all headings so jumping past several sections stays in sync.
+      const boundary = window.innerHeight * 0.3;
+      let current = null;
+      headings.forEach(function (heading) {
+        if (heading.getBoundingClientRect().top <= boundary) current = heading;
+      });
+      setActiveSection(current ? sectionId(current) : null);
+    }
+
+    let updatePending = false;
+    function scheduleUpdate() {
+      if (updatePending) return;
+      updatePending = true;
+      window.requestAnimationFrame(function () {
+        updatePending = false;
+        updateFromScroll();
+      });
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("load", scheduleUpdate);
+    scheduleUpdate();
+  }
+
+  function initializeSidebar() {
+    initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeSidebar);
+  } else {
+    initializeSidebar();
+  }
+})();
+</script>
+<div id="comments" class="comments-wrapper">
+  <div class="giscus"></div>
+</div>
+
+<script>
+(function () {
+  function currentGiscusTheme() {
+    const htmlTheme = document.documentElement.getAttribute("data-bs-theme");
+    const body = document.body;
+    const isDark =
+      htmlTheme === "dark" ||
+      body.classList.contains("quarto-dark");
+    return isDark ? "dark" : "light";
+  }
+
+  function updateGiscusTheme() {
+    const frame = document.querySelector(".giscus-frame");
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: currentGiscusTheme() } } },
+      "https://giscus.app"
+    );
+  }
+
+  function initializeComments() {
+    const comments = document.querySelector("#comments");
+    const navigation = document.querySelector("nav.page-navigation");
+    const container = comments && comments.querySelector(".giscus");
+
+    if (!comments || !container) return;
+
+    // Place the discussion below the previous/next section navigation.
+    if (navigation) {
+      navigation.insertAdjacentElement("afterend", comments);
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.setAttribute("data-repo", "xinzhangseu/prob-book-quarto");
+    script.setAttribute("data-repo-id", "R_kgDOTdREOQ");
+    script.setAttribute("data-category", "Comments");
+    script.setAttribute("data-category-id", "DIC_kwDOTdREOc4DBkQP");
+    script.setAttribute("data-mapping", "pathname");
+    script.setAttribute("data-strict", "0");
+    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-emit-metadata", "0");
+    script.setAttribute("data-input-position", "top");
+    script.setAttribute("data-theme", currentGiscusTheme());
+    script.setAttribute("data-lang", "zh-CN");
+    script.setAttribute("data-loading", "lazy");
+    container.appendChild(script);
+
+    // Keep Giscus synchronized with Quarto's own light/dark mode.
+    const themeObserver = new MutationObserver(updateGiscusTheme);
+    themeObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-bs-theme"]
+    });
+
+    const frameObserver = new MutationObserver(function () {
+      const frame = container.querySelector(".giscus-frame");
+      if (!frame) return;
+      frame.addEventListener("load", updateGiscusTheme, { once: true });
+      updateGiscusTheme();
+      frameObserver.disconnect();
+    });
+    frameObserver.observe(container, { childList: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeComments);
+  } else {
+    initializeComments();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "切换深色模式");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "切换深色模式");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/your-site\.example\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
+  </script>
+<nav class="page-navigation" aria-label="页面">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapter/P3/03.html" class="pagination-link" aria-label="协方差与相关系数">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">协方差与相关系数</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapter/P3/05.html" class="pagination-link" aria-label="特征函数">
+        <span class="nav-page-text">特征函数</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><span class="faux-block"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> 2024-2025 Your Name</span> <span class="faux-block">All content licensed under<br><a href="https://creativecommons.org/licenses/by-sa/4.0/"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> <i class="fa-brands fa-creative-commons-by" aria-label="creative-commons-by"></i> <i class="fa-brands fa-creative-commons-sa" aria-label="creative-commons-sa"></i> Creative Commons CC BY-SA 4.0</a></span></p>
+</div>   
+    <div class="nav-footer-center">
+<p><span class="faux-block"><i class="fa-brands fa-orcid" aria-label="orcid"></i> <strong>ORCID</strong> <a href="https://orcid.org/0000-0000-0000-0001">0000-0000-0000-0001</a></span> <span class="faux-block"><i class="fa-solid fa-key" aria-label="key"></i> <a href="pgp_placeholder.asc.txt">PGP public key</a>   <i class="fa-solid fa-fingerprint" aria-label="fingerprint"></i> Fingerprint:<br><span class="fingerprint">XXXX XXXX XXXX XXXX XXXX</span></span></p>
+</div>
+    <div class="nav-footer-right">
+<p><span class="faux-block">Made with <i class="fa-brands fa-r-project" aria-label="r-project"></i> and <a href="https://quarto.org/">Quarto</a></span> <span class="faux-block"><a href="https://github.com/yourusername/yourrepo">View the source at <i class="fa-brands fa-github" aria-label="github"></i> GitHub</a></span></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
