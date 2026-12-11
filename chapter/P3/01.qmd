@@ -1,0 +1,259 @@
+---
+number-sections: false
+---
+
+# 数学期望 {#sec-ch3-lecture-16 .unnumbered .book-section}
+
+::: {.callout-note appearance="simple" icon="false"}
+## 本节导读
+
+分布给出完整概率规律,数学期望则用一个数概括随机变量的平均水平.期望本质上是随机变量关于概率测度的积分;这一观点统一了离散求和与连续积分,也解释了期望的线性,单调性以及变量函数公式.
+:::
+
+
+::: {.callout-tip appearance="simple" icon="false"}
+## 理论主线
+
+数学期望是 Lebesgue 积分 $\int_\Omega X\,dP$.对于一般实值随机变量,应先分别考虑正部 $X^+$ 和负部 $X^-$;只有当至少一个积分有限时,期望才有确定意义,而通常所说的期望有限是指 $E|X|<\infty$.这一存在性条件不能被形式计算所代替.
+
+离散求和与连续积分都是同一测度积分的具体形式.计算 $E[g(X)]$ 时不必先求 $g(X)$ 的分布,可以直接对 $X$ 的分布积分;这就是无意识统计学家法则.期望的线性不要求随机变量独立,但交换无穷求和,极限与期望时必须说明所用的单调收敛,控制收敛或其他充分条件.
+:::
+
+
+### 平均值与加权平均值 {#平均值与加权平均值 .unnumbered}
+
+有甲乙两名射手,其射击技术可用下表表出
+
+甲射手 乙射手\
+
+   击中环数   $8$   $9$   $10$
+  ---------- ----- ----- ------
+    概 率     0.3   0.1   0.6
+
+   击中环数   $8$   $9$   $10$
+  ---------- ----- ----- ------
+    概 率     0.2   0.5   0.3
+
+试问哪一个射手技术较好?
+
+仅凭分布表难以直接判断两名射手技术的优劣. 同时,这说明分布列虽然完整描述了随机变量的概率规律,却不便于集中反映其位置和波动特征. 因此,有必要引入若干数字特征,对分布作更集中,更概括的描述. 相应地,最基本的数字特征是以概率为权的平均值,即数学期望.
+
+### 平均值与加权平均值 {#平均值与加权平均值-1 .unnumbered}
+
+当各个数据具有同等重要性时,通常使用算术平均$\bar{x}=\dfrac{x_1+x_2+\cdots+x_n}{n}$; 同时,算术平均没有区分各个数据的相对重要性.例如,一小学生考试成绩为:语文 95 分,数学 85 分,常识 60 分,若按上述计算其平均成绩为 $\bar{x}=80$; 若三个科目的课时和重要程度不同,简单平均就未必具有合理解释.假设在这个年级中,每周有语文 10 节课,数学 8 节课,常识 2 节课,则利用下述的平均计算其平均成绩似乎更合理一些:
+
+$$
+\begin{aligned}
+\bar{x}_w=95*\dfrac{10}{20}+85*\dfrac{8}{20}+60*\dfrac{2}{20}=87.5
+\end{aligned}
+$$
+
+ 相应地,一般地,加权平均定义如下:给定权 $w_i$ 满足 $\sum_{i=1}^nw_i=1$, 则
+
+$$
+\begin{aligned}
+\bar{x}_w=\sum_{i=1}^nw_ix_i
+\end{aligned}
+$$
+
+ 称为加权平均值.
+
+有甲乙两名射手,其射击技术可用下表表出
+
+甲射手 乙射手\
+
+   击中环数   $8$   $9$   $10$
+  ---------- ----- ----- ------
+    概 率     0.3   0.1   0.6
+
+   击中环数   $8$   $9$   $10$
+  ---------- ----- ----- ------
+    概 率     0.2   0.5   0.3
+
+考虑以概率为权重的加权平均:
+
+$$
+\begin{aligned}
+\bar{x}_{\text{甲}}=8*0.3+9*0.1+10*0.6=9.3\\
+         \bar{x}_{\text{乙}}=8*0.2+9*0.5+10*0.3=9.1
+\end{aligned}
+$$
+
+ 则平均起来,甲每枪射中 9.3 环,乙每枪射中 9.1 环,故甲的技术更好一些.
+
+### 数学期望的定义 {#数学期望的定义 .unnumbered}
+
+::: {#def-ch3-001}
+设离散型随机变量的分布列为
+
+$$
+\begin{aligned}
+\left(\begin{array}{ccccc}
+                x_1,&x_2, &\cdots, &x_k, &\cdots\\
+                p_1,&p_2, &\cdots, &p_k, &\cdots
+            \end{array}\right)
+\end{aligned}
+$$
+
+ 如果
+
+$$
+\begin{aligned}
+\sum_{i=1}^\infty|x_i|p_i<\infty
+\end{aligned}
+$$
+
+ 则称
+
+$$
+\begin{aligned}
+E(X)=\sum_{i=1}^\infty x_iP(X=x_i)=\sum_{i=1}^\infty x_ip_i
+\end{aligned}
+$$
+
+ 为随机变量 $X$ 的数学期望,或称该分布的数学期望,简称期望或均值.若级数 $\sum_{i=1}^\infty|x_i|p_i$ 不收敛,则称 $X$ 的期望不存在.
+:::
+
+### 从离散到连续 {#从离散到连续 .unnumbered}
+
+假设连续型随机变量 $X$ 的分布密度为 $p (x)$; 同时,考虑随机变量 $X$ 的如下近似:记 $A_i:=\{\omega:X (\omega)\in (x_i, x_{i+1}]\}$
+
+$$
+\begin{aligned}
+\tilde{X}:=\sum_{i}x_iI_{A_i}(\omega)
+\end{aligned}
+$$
+
+ 其中 $I_{A_i}(\omega)=\left\{
+        \begin{array}{ll}
+            1,& \omega\in A_i\\
+            0,& \omega\notin A_i
+        \end{array}\right.$.
+
+显然 $\tilde{X}$ 为离散型随机变量,且 $$P(\tilde{X}=x_i)=\int_{x_i}^{x_{i+1}}p(x)dx\approx p(x_i)(x_{i+1}-x_i);$$ 故 $\tilde{X}$ 的期望为
+
+$$
+\begin{aligned}
+E(\tilde{X})\approx \sum_i x_ip(x_i)(x_{i+1}-x_i)\rightarrow \int xp(x)dx
+\end{aligned}
+$$
+
+
+### 连续型随机变量数学期望的定义 {#连续型随机变量数学期望的定义 .unnumbered}
+
+::: {#def-ch3-002}
+设连续随机变量 $X$ 的密度函数为 $p (x)$. 如果
+
+$$
+\begin{aligned}
+\int_{-\infty}^{\infty}|x|p(x)dx<\infty,
+\end{aligned}
+$$
+
+ 则称
+
+$$
+\begin{aligned}
+E(X):=\int_{-\infty}^\infty xp(x)dx
+\end{aligned}
+$$
+
+ 为随机变量 $X$ 的数学期望,简称期望或均值.若 $\int_{-\infty}^\infty|x|p (x) dx$ 不收敛,则称 $X$ 的期望不存在.
+:::
+
+### 数学期望的一般情形 {#数学期望的一般情形 .unnumbered}
+
+若随机变量 $X$ 的分布函数为 $F (x)$; 同时,类似于连续情形,考虑随机变量 $X$ 的如下近似:
+
+$$
+\begin{aligned}
+\tilde{X}:=\sum_{i}x_iI_{A_i}(\omega)
+\end{aligned}
+$$
+
+ 其中 $A_i:=\{\omega:X (\omega)\in (x_i, x_{i+1}]\}, I_{A_i}(\omega)=\left\{
+        \begin{array}{ll}
+            1,& \omega\in A_i\\
+            0,& \omega\notin A_i
+        \end{array}\right.$.
+
+显然 $\tilde{X}$ 为离散型随机变量,且 $$P(\tilde{X}=x_i)=P(X\in (x_i,x_{i+1}])=F(x_{i+1})-F(x_i);$$ 故 $\tilde{X}$ 的期望为
+
+$$
+\begin{aligned}
+E (\tilde{X})=\sum_i x_i\left[F (x_{i+1})-F (x_i)\right]\rightarrow \int xdF (x) \quad \textcolor{red}{\text{斯蒂尔切斯积分}}
+\end{aligned}
+$$
+
+
+### 数学期望的一般定义 {#数学期望的一般定义 .unnumbered}
+
+::: {#def-ch3-003}
+假设随机变量 $X$ 的分布函数为 $F (x)$, 则定义
+
+$$
+\begin{aligned}
+E(X)=\int_{-\infty}^{+\infty}xdF(x)
+\end{aligned}
+$$
+
+ 为随机变量 $X$ 的数学期望.这里我们要求上述积分绝对收敛,否则称数学期望不存在.
+:::
+
+### 斯蒂尔切斯 (Stieltjes) 积分的性质 {#斯蒂尔切斯-stieltjes-积分的性质 .unnumbered}
+
+
+$$
+\begin{aligned}
+I=\int_{-\infty}^{+\infty}g(x)dF(x)
+\end{aligned}
+$$
+
+
+当 $F (x)$ 为右连续的阶梯函数,在 $x_i (i=1,2,\cdots,)$ 具有跃度 $p_i$ 时,上面的积分化为
+
+$$
+\begin{aligned}
+I=\sum_{i}g(x_i)\bigg(F(x_i)-F(x_{i-1})\bigg)=\sum_i g(x_i)p_i
+\end{aligned}
+$$
+
+ 同时,当 $F (x)$ 存在导数 $F'(x)=p (x)$ 时,上述积分化为普通积分
+
+$$
+\begin{aligned}
+I=\int_{-\infty}^{+\infty}g(x)p(x)dx
+\end{aligned}
+$$
+
+ 此外,线性性质
+
+$$
+\begin{aligned}
+\int_{-\infty}^{+\infty}(ag_1(x)+bg_2(x)dF(x)=a\int_{-\infty}^{+\infty}g_1(x)dF(x)+b\int_{-\infty}^{+\infty}g_2(x)dF(x)
+\end{aligned}
+$$
+
+ 若 $g (x)\ge 0$, $F (x)$ 单调不减,$b>a$, 则 $\int_a^bg (x) dF (x)\ge 0$.
+
+### 几点注记 {#几点注记 .unnumbered}
+
+根据斯蒂尔切斯 (Stieltjes) 积分的定义可证:
+
+$$
+\begin{aligned}
+\int_{(a, b]}dF(y)&=&F(b)-F(a)\\
+            \int_{(-\infty, x]}dF(y)&=&\lim_{a\rightarrow-\infty}\int_{(a,x]}dF(y)=\lim_{a\rightarrow-\infty}[F(x)-F(a)]\\
+            &=&F(x)=P(X\le x)\\
+            \int_BdF(y)&=&P(X\in B)
+\end{aligned}
+$$
+
+ 同时,数学期望的另一计算公式:关于概率测度的积分
+
+$$
+\begin{aligned}
+\textcolor{blue}{E (X)}&=&  \textcolor{blue}{\int_{-\infty}^\infty xdF (x)}  \quad \textcolor{red}{\text{ 注意到} F (x)=P (X (\omega)\le x):=P (X^{-1}(x))}\\
+                &\xlongequal[]{x=X(\omega)}& \int_{\Omega}X(\omega)dP(X^{-1}(X(\omega)))= \textcolor{blue}{\int_{\Omega}X(\omega)dP(\omega)}
+\end{aligned}
+$$

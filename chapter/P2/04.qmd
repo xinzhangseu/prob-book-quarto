@@ -1,0 +1,306 @@
+---
+number-sections: false
+---
+
+# 常见连续型分布 {#sec-ch2-lecture-12 .unnumbered .book-section}
+
+::: {.callout-note appearance="simple" icon="false"}
+## 本节导读
+
+连续型随机变量以密度描述概率,单点概率通常为零,但区间仍可具有正概率.均匀,指数,正态等分布分别体现无偏位置,无记忆等待时间和大量微小扰动叠加等结构,是后续建模与近似计算的基础.
+:::
+
+
+::: {.callout-tip appearance="simple" icon="false"}
+## 理论主线
+
+连续型随机变量的概率由密度在集合上的积分给出.密度只需几乎处处非负且积分为 $1$,在有限个点上改变密度并不会改变分布.因而连续型随机变量在任意单点取值的概率为零,但这并不意味着该取值不可能,而只说明单点是零测集.
+
+均匀分布强调给定区间上的平移对称性,指数分布刻画无记忆等待时间,正态分布则与线性变换,误差叠加和极限定理紧密相关.建模时应先说明变量的取值范围与生成机制,再选择分布;参数化公式只有与具体机制相联系,才具有可解释性.
+:::
+
+
+### 均匀分布 {#均匀分布 .unnumbered}
+
+::: {#def-ch2-017}
+任给参数 $a<b$, 函数
+
+$$
+\begin{aligned}
+p(x)=\dfrac{1}{b-a}, \quad a<x<b
+\end{aligned}
+$$
+
+ 满足密度函数的两个性质即:$p (x)\ge 0$ 且 $\int_{-\infty}^\infty p (x) dx=1$. 我们称以上式中的 $p (x)$ 为密度的连续型分布为区间 $(a,b)$ 上的均匀分布,记作 $U (a,b)$.
+:::
+
+易见,均匀分布的分布函数为
+
+$$
+\begin{aligned}
+F(x)=\left\{
+                  \begin{array}{ll}
+                      0,                & x<a       \\
+                      \dfrac{x-a}{b-a}, & a\leq x<b \\
+                      1.                & x\ge b
+                  \end{array}
+                  \right.
+\end{aligned}
+$$
+
+ 同时,如果 $X$ 服从 $U (a,b)$ 分布,则对任何 $a\le x<y\le b$ 有
+
+$$
+\begin{aligned}
+P(x<X\le y)= \int_x^y\dfrac{1}{b-a}dt= \dfrac{y-x}{b-a}
+\end{aligned}
+$$
+
+
+![GaussMoney.jpg](../assets/ch2-img-004.jpg){fig-align="center" width="8.5cm"}
+
+
+![Gauss.jpg](../assets/ch2-img-005.jpg){fig-align="center" width="5cm"}
+
+
+*高斯*
+
+卡尔.弗里德里希.高斯 1777 年出生于布伦瑞克; 同时,11 岁时就发现了二项式定理; 此外,19 岁发现正十七边形的尺规作图法,解决了困扰数学家们两千多年的难题; 相应地,1809 年提出 最小二乘法 并在此基础上建立的正态分布方程,是概率统计中一个非常重要的工具,广泛应用于数学,物理学等领域; 相应地,一生发表了 155 篇论文,对数论,代数学,非欧几何,复变函数和微分几何等领域都做出了开创性的贡献,被誉为数学王子.
+
+### 正态分布 (高斯分布) {#正态分布-高斯分布 .unnumbered}
+
+考虑下述函数
+
+$$
+\begin{aligned}
+p_{\mu,\sigma}(x):=\dfrac{1}{\sqrt{2\pi}\sigma}e^{-\dfrac{(x-\mu)^2}{2\sigma^2}}
+\end{aligned}
+$$
+
+ 下面我们验证 $p_{\mu,\sigma}(x)$ 满足密度函数的两个性质即非负性与正则性:非负性显然;正则性则需要计算积分 $I:=\int_{-\infty}^\infty p_{\mu,\sigma}(x) dx$.
+
+由于 $p_{\mu,\sigma}(x)$ 的原函数不是初等函数,我们无法通过微积分基本公式计算 $I$. 我们考虑计算 $I^2$:
+
+$$
+\begin{aligned}
+I^2&=& \int_{-\infty}^\infty \dfrac{1}{\sqrt{2\pi}\sigma}e^{-\dfrac{(x-\mu)^2}{2\sigma^2}}dx\int_{-\infty}^\infty \dfrac{1}{\sqrt{2\pi}\sigma}e^{-\dfrac{(x-\mu)^2}{2\sigma^2}}dx\\
+        &=& \int_{-\infty}^\infty \dfrac{1}{\sqrt{2\pi}\sigma}e^{-\dfrac{(x-\mu)^2}{2\sigma^2}}dx\int_{-\infty}^\infty \dfrac{1}{\sqrt{2\pi}\sigma}e^{-\dfrac{(y-\mu)^2}{2\sigma^2}}dy\\
+        &=& \int_{-\infty}^\infty\dfrac{1}{\sqrt{2\pi}}e^{-\dfrac{x^2}{2}}dx\int_{-\infty}^\infty\dfrac{1}{\sqrt{2\pi}}e^{-\dfrac{y^2}{2}}dy\\
+        &=& \dfrac{1}{2\pi}\int_{-\infty}^\infty\int_{-\infty}^\infty e^{-\dfrac{x^2+y^2}{2}}dxdy\\
+        &=& \dfrac{1}{2\pi}\int_0^{2\pi}\int_0^\infty e^{-\dfrac{r^2}{2}}rdrd\theta\\
+        &=& 1
+\end{aligned}
+$$
+
+
+### 正态分布的定义 {#正态分布的定义 .unnumbered}
+
+::: {#def-ch2-018}
+若随机变量 $X$ 的密度函数为
+
+$$
+\begin{aligned}
+p_{\mu,\sigma}(x):=\dfrac{1}{\sqrt{2\pi}\sigma}e^{-\dfrac{(x-\mu)^2}{2\sigma^2}}
+\end{aligned}
+$$
+
+ 则称 $X$ 服从参数为 $(\mu,\sigma^2)$ 的正态分布,记作 $X\sim N (\mu,\sigma^2)$. 特别的称 $N (0,1)$ 分布为标准正态分布,并简写 $p_{0,1}(x)$ 为 $\varphi (x)$. 正态分布又称高斯分布.
+:::
+
+### 正态分布的性质 {#正态分布的性质 .unnumbered}
+
+分布密度关于参数 $\mu$ 对称,即有
+
+$$
+\begin{aligned}
+p_{\mu,\sigma}(\mu-x)=p_{\mu,\sigma}(\mu+x),  \quad \forall x \in R
+\end{aligned}
+$$
+
+ 特别的,$N (0,1)$ 分布的密度函数为偶函数. 同时,$p_{\mu,\sigma}(x)$ 在 $x=\mu$ 处取得最大值 $\dfrac{1}{\sqrt{2\pi}\sigma}$. 注意到密度曲线下的面积应保持等于 1, 并且密度函数在 $x$ 处的值反映了此分布取值 $x$ 附近的概率大小.故 $\sigma^2$ 越小,密度的曲线越尖陡,分布取值越集中;$\sigma^2$ 越大,密度曲线越平缓,分布取值越分散. 此外,正态分布的分布函数为
+
+$$
+\begin{aligned}
+\Phi_{\mu,\sigma}(x)=\int_{-\infty}^x\dfrac{1}{\sqrt{2\pi}\sigma}e^{-\dfrac{(t-\mu)^2}{2\sigma^2}}dt
+\end{aligned}
+$$
+
+ 特别的记标准正态分布函数为 $\Phi (x)$. 其与 $\Phi_{\mu,\sigma}(x)$ 有以下关系:
+
+$$
+\begin{aligned}
+\Phi_{\mu,\sigma}(x)=\Phi(\dfrac{x-\mu}{\sigma})
+\end{aligned}
+$$
+
+
+::: {#exm-ch2-016}
+设随机变量 $X$ 服从 $N (\mu,\sigma^2)$ 分布,求 $P (|X-\mu|<3\sigma)$.
+:::
+
+**解.** 注意到
+
+$$
+\begin{aligned}
+P(|X-\mu|<3\sigma)&=& P(\mu-3\sigma<X<\mu+3\sigma)\\
+        &=& \Phi_{\mu,\sigma}(\mu+3\sigma)-\Phi_{\mu,\sigma}(\mu-3\sigma)\\
+        &=& \Phi(3)-\Phi(-3)= \Phi(3)-(1-\Phi(3))\\
+        &=& 2\Phi(3)-1= 0.9973
+\end{aligned}
+$$
+
+ 这表明,尽管正态分布的取值范围是 $(-\infty,+\infty)$, 但是其取值落在区间 $(\mu-3\sigma,\mu+3\sigma)$ 的概率高达 $99.73\%$
+
+### 标准正态分布与一般正态分布之间的关系 {#标准正态分布与一般正态分布之间的关系 .unnumbered}
+
+::: {#exm-ch2-017}
+若 $X\sim N (\mu,\sigma^2)$, 则 $Y:=\dfrac{X-\mu}{\sigma}\sim N (0,1)$; 反之,若 $X\sim N (0,1)$, 则 $Y:=\sigma X+\mu\sim N (\mu,\sigma^2)$.
+:::
+
+**解.** 我们仅给出第一种情况的证明.事实上,我们只需要说明 $Y$ 的分布密度为
+
+$$
+\begin{aligned}
+\varphi(x)=\dfrac{1}{\sqrt{2\pi}}e^{-\dfrac{x^2}{2}}
+\end{aligned}
+$$
+
+ 即可. 事实上,考虑 $Y$ 的分布函数
+
+$$
+\begin{aligned}
+F_Y(x)&=& P(Y\le x)= P(\dfrac{X-\mu}{\sigma}\le x)= P(X\le \sigma x+\mu)\\
+        &=& \int_{-\infty}^{\sigma x+\mu}\dfrac{1}{\sqrt{2\pi}\sigma}e^{-\dfrac{(t-\mu)^2}{2\sigma^2}}dt= \int_{-\infty}^x\dfrac{1}{\sqrt{2\pi}}e^{-\dfrac{y^2}{2}}dy
+\end{aligned}
+$$
+
+ 从而 $Y$ 的分布密度为
+
+$$
+\begin{aligned}
+p_Y(x)=F_Y'(x)=\dfrac{1}{\sqrt{2\pi}}e^{-\dfrac{x^2}{2}}=\varphi(x)
+\end{aligned}
+$$
+
+
+### 正态分布函数的简单性质 {#正态分布函数的简单性质 .unnumbered}
+
+记 $\Phi (x)$ 为标准正态分布的分布函数,$U\sim N (0,1)$, $\Phi_{\mu,\sigma}(x)$ 为 $N (\mu,\sigma^2)$ 分布的分布函数,$X\sim N (\mu,\sigma^2)$, 则
+
+$\Phi(0)=\dfrac{1}{2}$; 同时,$\Phi_{\mu,\sigma}(\mu)=\dfrac{1}{2}$; 此外,$\Phi(-x)=1-\Phi(x)$; 相应地,$P(|U|<x)=P(-x<U<x)= P(U<x)-P(U\le -x)$ $= \Phi(x)-(1-\Phi(x))= 2\Phi(x)-1$; 相应地,$\Phi_{\mu,\sigma}(x)= P(X\le x)= P(\dfrac{X-\mu}{\sigma}\le \dfrac{x-\mu}{\sigma})= \Phi(\dfrac{x-\mu}{\sigma})$. 相应地,$P(a<X\le b)=\Phi(\dfrac{b-\mu}{\sigma})-\Phi(\dfrac{a-\mu}{\sigma})$.
+
+### 伽玛函数 (Gamma 函数) {#伽玛函数-gamma-函数 .unnumbered}
+
+::: {#def-ch2-019}
+称以下函数
+
+$$
+\begin{aligned}
+\Gamma(\alpha):=\int_0^\infty x^{\alpha-1}e^{-x}dx, \quad \alpha>0,
+\end{aligned}
+$$
+
+ 为 Gamma 函数.
+:::
+
+Gamma 函数有以下性质:
+
+$\Gamma(1)= \int_0^\infty x^{1-1}e^{-x}dx= 1$; 同时,$\Gamma(\dfrac{1}{2})= \int_0^\infty x^{\frac{1}{2}-1}e^{-x}dx= 2\sqrt{\pi}\int_0^\infty \frac{1}{\sqrt{2\pi}}e^{-x}d\sqrt{2}x^{\frac{1}{2}}$ $=2\sqrt{\pi}\int_0^\infty \frac{1}{\sqrt{2\pi}}e^{-\frac{t^2}{2}}dt= \sqrt{\pi}$; 此外,$\Gamma (\alpha+1)=\alpha\Gamma (\alpha)$, 故 $\Gamma (n+1)=n\Gamma (n)=\cdots =n!$; 事实上,
+
+$$
+\begin{aligned}
+\Gamma(\alpha+1)&=& \int_0^\infty x^\alpha e^{-x}dx= \int_0^\infty -x^\alpha de^{-x}\\
+                  &=& -x^\alpha e^{-x}|_0^\infty+\int_0^\infty \alpha x^{\alpha-1} e^{-x}dx= \alpha\Gamma(\alpha)
+\end{aligned}
+$$
+
+
+### 伽玛分布 {#伽玛分布 .unnumbered}
+
+::: {#def-ch2-020}
+若随机变量 $X$ 的密度函数为
+
+$$
+\begin{aligned}
+p(x)=\left\{
+            \begin{array}{ll}
+                \dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}, & x\ge 0 \\
+                0,                                                                & x<0
+            \end{array}
+            \right.
+\end{aligned}
+$$
+
+ 则称 $X$ 服从参数为 $(\alpha,\lambda)$ 的 Gamma 分布,记作 $X\sim \Gamma (\alpha,\lambda)$.
+:::
+
+### 指数分布与 $\chi^2$(卡方) 分布 {#指数分布与-chi2卡方-分布 .unnumbered}
+
+::: {#def-ch2-021}
+称 $\Gamma (1,\lambda)$ 分布为指数分布,其密度函数与分布函数分别为
+
+$$
+\begin{aligned}
+p(x)=\left\{
+            \begin{array}{ll}
+                \lambda e^{-\lambda x}, & x\ge 0, \\
+                0,                      & x<0.
+            \end{array}
+            \right.\quad
+            F(x)=\left\{
+            \begin{array}{ll}
+                1- e^{-\lambda x}, & x\ge 0, \\
+                0,                 & x<0.
+            \end{array}
+            \right.
+\end{aligned}
+$$
+
+
+:::
+
+::: {#def-ch2-022}
+称 $\Gamma (\frac{n}{2},\frac{1}{2})$ 分布为 $\chi^2$ 分布,记作 $\chi^2 (n)$, 其密度函数为
+
+$$
+\begin{aligned}
+p(x)=\left\{
+            \begin{array}{ll}
+                \dfrac{1}{2^{\frac{n}{2}}\Gamma(\frac{n}{2})}x^{\frac{n}{2}-1}e^{-\frac{x}{2}}, & x\ge 0, \\
+                0,                                                                              & x<0.
+            \end{array}
+            \right.
+\end{aligned}
+$$
+
+
+:::
+
+### 泊松分布与伽玛分布 {#泊松分布与伽玛分布 .unnumbered}
+
+::: {#exm-ch2-018}
+假定有一个于随机时刻陆续到来的质点流,我们若以 $N (t)$ 表示在 $[0,t]$ 时间内到来的质点的个数,并假设其服从参数为 $\lambda t$ 的泊松分布.试证明第 $n$ 个质点到达的时间 $S_n$ 服从 $\Gamma (n,\lambda)$ 分布.
+:::
+
+**证明.** 首先我们考虑一下 $S_n$ 的分布函数
+
+$$
+\begin{aligned}
+P(S_n\le t)&=& P(N(t)\ge n)= \sum_{k=n}^\infty P(N(t)=k)\\
+        &=&\sum_{k=n}^\infty \dfrac{(\lambda t)^k}{k!}e^{-\lambda t}
+\end{aligned}
+$$
+
+ 故其密度 $p (t)$ 为
+
+$$
+\begin{aligned}
+p(t)=F'(t)&=& \sum_{k=n}^\infty\left[ \dfrac{\lambda(\lambda t)^{k-1}}{(k-1)!}e^{-\lambda t} - \dfrac{\lambda(\lambda t)^k}{k!}e^{-\lambda t}\right]\\
+        &=&  \dfrac{\lambda(\lambda t)^{n-1}}{(n-1)!}e^{-\lambda t}= \dfrac{\lambda^n}{\Gamma(n)}t^{n-1}e^{-\lambda t}
+\end{aligned}
+$$
+
+
+### 随机变量$X$的分布与分布函数的总结 {#随机变量x的分布与分布函数的总结 .unnumbered}
+
+首先,随机变量 $X$ 的分布 $\mu$ 定义为 $\mu(B):=P(X\in B), \forall B\in \mathcal{B}(\mathbb{R})$; 接着,随机变量 $X$ 的分布函数 $F(x):=P(X\leq x), \forall x\in \mathbb{R}$; 另一方面,离散型分布: $\displaystyle \mu(B)=\sum_{i:x_i\in B}P(X=x_i), \forall B\in \mathcal{B}(\mathbb{R});$; $\displaystyle F(x)=\sum_{i:x_i\leq x}P(X=x_i),\forall x\in \mathbb{R}$. 最后,连续型分布: $\displaystyle \mu(B)=\int_{B}p_X(x)dx, \forall B\in \mathcal{B}(\mathbb{R});$; $\displaystyle F(x)=\int_{-\infty}^x p_X(t)dt,\forall x\in \mathbb{R}$.

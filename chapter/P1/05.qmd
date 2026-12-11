@@ -1,0 +1,342 @@
+---
+number-sections: false
+---
+
+# 概率空间与概率测度 {#sec-ch1-lecture-5 .unnumbered .book-section}
+
+::: {.callout-note appearance="simple" icon="false"}
+## 本节导读
+
+概率空间 $(\Omega,\mathcal F,P)$ 是全书的基本舞台:$\Omega$ 描述可能结果,$\mathcal F$ 规定可讨论的事件,$P$ 为事件赋予满足可列可加性的数值.本节将直观频率提升为公理体系,并由公理推导单调性,连续性和容斥关系.
+:::
+
+
+::: {.callout-tip appearance="simple" icon="false"}
+## 理论主线
+
+概率测度是总质量为 $1$ 的有限测度.非负性,规范性和可列可加性是概率论的公理起点;单调性,次可加性,容斥公式以及上,下连续性都应当由这些公理推出,而不是作为彼此独立的经验规则记忆.
+
+概率空间 $(\Omega,\mathcal F,P)$ 的三个组成部分承担不同任务:$\Omega$ 列举可能结果,$\mathcal F$ 指定可讨论的事件,$P$ 为事件赋予概率.改变其中任何一项,都可能得到不同的概率模型.
+:::
+
+
+## 测度与概率的定义及其性质
+
+### 测度与概率的定义 {#测度与概率的定义 .unnumbered}
+
+::: {#def-ch1-023}
+设 $(\Omega, \mathcal{F})$ 是可测空间,$\mu$ 为定义在 $\sigma$-代数 $\mathcal{F}$ 上取值于 $[0, \infty]$ 的(集)函数.
+
+- 称 $\mu$ 为测度,如果
+
+  (1) $\mu(A)\ge 0, \forall A\in \mathcal{F}$;
+
+  (2) $\mu(\emptyset)=0$;
+
+  (3) $\mu$具有可列可加性: 若$A=\cup_{i=1}^{\infty}A_i$, 其中$A, A_i\in \mathcal{F}$, 且$i\neq j$时, $A_i\cap A_j=\emptyset$, 则
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^{\infty}A_i)=\sum_{i=1}^{\infty}\mu(A_i).
+\end{aligned}
+$$
+
+
+- 称 $\mu$ 为 $\sigma$ 有限测度, 如果存在两两不交的集合列 $\left\{B_{1}, B_{2}, \cdots\right\} \subseteq \mathcal{F}$ 使得 $\bigcup_{k=1}^{\infty} B_{k}=\Omega$ 且对每个 $k \geqslant 1$有 $\mu\left(B_{k}\right)<\infty$.
+
+- 称 $\mu$ 为有限测度, 如果 $\mu(\Omega)<\infty$.
+
+- 称 $\mu$ 为概率测度或概率, 如果 $\mu(\Omega)=1$.
+:::
+
+### 测度的性质 I {#测度的性质-i .unnumbered}
+
+::: {#thm-ch1-009}
+设 $(\Omega,\mathcal{F},\mu)$ 为一测度空间,则其上的测度 $\mu$ 具有如下性 质:
+
+1.  $\mu(\emptyset)=0$;
+
+2.  有限可加性:若 $A_1,\cdots, A_n\in \mathcal{F}$ 且两两互不相交,则
+
+$$
+\begin{aligned}
+\mu(\cup_{k=1}^n A_k)=\sum_{k=1}^n\mu(A_k)
+\end{aligned}
+$$
+
+
+3.  可减性:若 $A, B\in \mathcal{F}$ 且 $A\subset
+                          B, \mu(A)<\infty$, 则 $$\mu(B-A)=\mu(B)-\mu(A);$$
+
+4.  单调性:若 $A, B\in \mathcal{F}$ 且 $A\subset B$, 则 $\mu(A)\leq \mu(B)$;
+
+5.  若$\mu$为概率测度, 则$\mu(\bar{A})=1-\mu(A)$;
+:::
+
+### 有限测度的性质 I {#有限测度的性质-i .unnumbered}
+
+1.  次可加性(布尔(Boole)不等式):对任意$A_1, A_2, \cdots\in \mathcal{F}$, 有
+
+$$
+\begin{aligned}
+\mu(\cup_{n=1}^{\infty}A_n)&\leq \sum_{n=1}^{\infty}\mu(A_n).
+\end{aligned}
+$$
+
+ 特别的, 对任意的$A_1,\cdots, A_n\in\mathcal{F}$, 有
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^{n}A_i)&\leq \sum_{i=1}^{n}\mu(A_i)
+\end{aligned}
+$$
+
+
+2.  加法公式(容斥原理):对任意的$A,B\in\mathcal{F}$, 有
+
+$$
+\begin{aligned}
+\mu(A\cup B)=\mu(A)+\mu(B)-\mu(AB).
+\end{aligned}
+$$ {#eq-ch1-plusformulatwo}
+
+ 一般的,对任意的 $A_1,\cdots,A_n\in \mathcal{F}$, 有
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^nA_i)&=&\sum_{i=1}^n\mu(A_i)-\sum_{1\leq i<j\leq n}\mu(A_iA_j)+\sum_{1\leq i<j<k\leq n}\mu(A_iA_jA_k)\\
+                      && +\cdots+(-1)^{n-1}\mu(A_1A_2\cdots A_n).
+\end{aligned}
+$$ {#eq-ch1-plusformula}
+
+
+### 有限测度的性质 II {#有限测度的性质-ii .unnumbered}
+
+1.  邦费罗尼(Bonferroni)不等式:
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^{n} A_{i}) &\geq \sum_{i=1}^{n} \mu(A_{i})-\sum_{1\leq i<j\leq n} \mu(A_{i} \cap A_{j}), \\
+                \mu(\cup_{i=1}^nA_i)&\leq \sum_{i=1}^{n} \mu(A_{i})-\sum_{1\leq i<j\leq n} \mu(A_{i} \cap A_{j})+\sum_{1\leq i<j<k\leq n}\mu(A_i\cap A_j\cap A_k), \cdots.
+\end{aligned}
+$$
+
+
+2.  下连续性: 若 $A_n\in\mathcal{F}$ 且 $A_n\subset A_{n+1}, n=1,2,\cdots,$ 则
+
+$$
+\begin{aligned}
+\mu(\cup_{n=1}^\infty A_n)=\mu(\lim_{n\rightarrow\infty}A_n)=\lim_{n\rightarrow\infty}\mu(A_n)
+\end{aligned}
+$$
+
+
+3.  上连续性: 若 $A_n\in\mathcal{F}$ 且 $A_n\supset A_{n+1}, n=1,2,\cdots,$ 则
+
+$$
+\begin{aligned}
+\mu(\cap_{n=1}^\infty A_n)=\mu(\lim_{n\rightarrow\infty}A_n)=\lim_{n\rightarrow\infty}\mu(A_n)
+\end{aligned}
+$$
+
+
+4.  有限测度 $\mu$ 的可列可加性等价于 $\mu$ 有限可加且下连续.
+
+### 布尔不等式的证明 {#布尔不等式的证明 .unnumbered}
+
+首先,定义 $$B_{1}=A_{1}, \quad B_{n}=A_{1}^{c} A_{2}^{c} \cdots A_{n-1}^{c} A_{n}, n \geq 2.$$ 接着,易证 $B_{1}, B_{2}, \cdots \in \mathcal{F}$ 两两不交且 $\bigcup_{n=1}^{\infty} A_{n}=\bigcup_{n=1}^{\infty} B_{n}$ . 由可数可加性得 $$\mu\left(\bigcup_{n=1}^{\infty} A_{n}\right)=\mu\left(\bigcup_{n=1}^{\infty} B_{n}\right)=\sum_{n=1}^{\infty} \mu\left(B_{n}\right)$$ 由单调性知: $\mu\left(B_{n}\right) \leqslant \mu\left(A_{n}\right)$,故
+
+$$
+\begin{aligned}
+\mu(\cup_{n=1}^{\infty}A_n)&\leq \sum_{n=1}^{\infty}\mu(A_n).
+\end{aligned}
+$$
+
+
+### 加法公式证明 I {#加法公式证明-i .unnumbered}
+
+注意到
+
+$$
+\begin{aligned}
+A\cup B=A\cup (B-AB).
+\end{aligned}
+$$
+
+ 故由测度的有限可加性及可减性可得:
+
+$$
+\begin{aligned}
+\mu(A\cup B)=\mu(A)+\mu(B)-\mu(AB).
+\end{aligned}
+$$
+
+ 对于一般情形,可由归纳法证明.当 $n=2$ 时,@eq-ch1-plusformula  式即为 @eq-ch1-plusformulatwo  式.设 @eq-ch1-plusformula  式对 $n-1$ 成立, 则先对 $\cup_{i=1}^{n-1} A_i$ 与 $A_n$ 应用 @eq-ch1-plusformulatwo  得
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^nA_i)&=&\mu(\cup_{i=1}^{n-1}A_i)+\mu(A_n)-\mu((\cup_{i=1}^{n-1}A_i)\cap
+        A_n)\\
+        &=&\mu(\cup_{i=1}^{n-1}A_i)+\mu(A_n)-\mu((\cup_{i=1}^{n-1}(A_iA_n))
+\end{aligned}
+$$ {#eq-ch1-proofplusformula}
+
+
+### 加法公式证明 II {#加法公式证明-ii .unnumbered}
+
+而
+
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^{n-1}A_i)&=&\sum_{i=1}^{n-1}\mu(A_i)-\sum_{1\leq i<j\leq n-1}\mu(A_iA_j)+\sum_{1\leq i<j<k\leq n-1}\mu(A_iA_jA_k)\\
+        &&
+        +\cdots+(-1)^{n-2}\mu(A_1A_2\cdots
+        A_{n-1}),
+\end{aligned}
+$$
+
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^{n-1}(A_iA_n))&=&\sum_{1\leq i\leq n-1}\mu(A_iA_n)-\sum_{1\leq i<j\leq n-1}\mu(A_iA_jA_n)\\
+        && +\cdots+(-1)^{n-2}\mu(A_1A_2\cdots A_n)\\
+        &=&\sum_{1\leq i<j=n}\mu(A_iA_n)-\sum_{1\leq i<j<k=n}\mu(A_iA_jA_n)\\
+        && +\cdots+(-1)^{n-2}\mu(A_1A_2\cdots A_n)
+\end{aligned}
+$$
+
+
+故将上面两式代入 @eq-ch1-proofplusformula  式即得加法公式.
+
+### 邦费罗尼(Bonferroni)不等式证明:非归纳法 {#邦费罗尼bonferroni不等式证明非归纳法 .unnumbered}
+
+注意到:
+
+$$
+\begin{aligned}
+\cup_{i=1}^nA_i&=A_1\cup (A_2-A_1)\cup(A_3-(A_1\cup A_2))\cup\cdots\cup(A_n-\cup_{i=1}^{n-1} A_i) \\
+           &=A_1\cup (A_2\overline{A}_1)\cup(A_3\overline{A}_2\overline{A}_1))\cup\cdots\cup(A_n\overline{A}_{n-1}\cdots\overline{A}_1)\\
+           &=A_1\cup \cup_{i=2}^n (A_i\overline{A}_{i-1}\cdots\overline{A}_1)
+\end{aligned}
+$$
+
+ 从而
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^nA_i) &= \mu(A_1)+\sum_{i=2}^n\mu(A_i\overline{A}_{i-1}\cdots\overline{A}_1) \\
+           & = \mu(A_1)+\sum_{i=2}^n\big[\mu(A_i)-\mu(A_i\cap (A_{i-1}\cup \cdots \cup A_1))\big] \\
+           &= \sum_{i=1}^n\mu(A_i)-\sum_{i=2}^n\mu(\cup_{j=1}^{i-1}(A_iA_j))
+\end{aligned}
+$$
+
+
+### 邦费罗尼(Bonferroni)不等式证明:非归纳法 {#邦费罗尼bonferroni不等式证明非归纳法-1 .unnumbered}
+
+注意到
+
+$$
+\begin{aligned}
+\mu(\cup_{j=1}^{i-1}(A_iA_j)) &\leq \sum_{j=1}^{i-1}\mu(A_iA_j)
+\end{aligned}
+$$
+
+ 从而
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^nA_i) &= \sum_{i=1}^n\mu(A_i)-\sum_{i=2}^n\mu(\cup_{j=1}^{i-1}(A_iA_j)) \\
+            &\geq \sum_{i=1}^n\mu(A_i)-\sum_{i=2}^n\sum_{j=1}^{i-1}\mu(A_iA_j) \\
+            &=\sum_{i=1}^n\mu(A_i)-\sum_{1\leq j<i\leq n}\mu(A_iA_j).
+\end{aligned}
+$$
+
+ 最后,再由$\mu(\cup_{j=1}^{i-1}(A_iA_j)) \geq \sum_{j=1}^{i-1}\mu(A_iA_j)-\sum_{1\leq j<k\leq i-1}\mu(A_iA_j\cap A_iA_k)$可得
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^nA_i)\leq \sum_{i=1}^{n} \mu(A_{i})-\sum_{1\leq i<j\leq n} \mu(A_{i} \cap A_{j})+\sum_{1\leq i<j<k\leq n}\mu(A_i\cap A_j\cap A_k)
+\end{aligned}
+$$
+
+
+### 测度 $\mu$ 的下连续性 {#测度-mu-的下连续性 .unnumbered}
+
+设 $A_n\in\mathcal{F}$ 且 $A_n\subset A_{n+1}, n=1,2,\cdots,$, 则
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow \infty}A_n=\cup_{i=1}^\infty A_i
+\end{aligned}
+$$
+
+ 若令 $A_0=\emptyset$, 则
+
+$$
+\begin{aligned}
+\cup_{i=1}^\infty A_i=\cup_{i=1}^\infty (A_i-A_{i-1}).
+\end{aligned}
+$$
+
+ 由于 $A_{i-1}\subset A_i$, 显然诸 $A_i-A_{i-1}$ 互不相容,故由可列可加性得
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^\infty A_i)&=&\mu(\cup_{i=1}^\infty (A_i-A_{i-1})) =\sum_{i=1}^\infty (\mu(A_i)-\mu(A_{i-1}))\\
+        &=& \lim_{n\rightarrow \infty}\sum_{i=1}^n(\mu(A_i)-\mu(A_{i-1}))= \lim_{n\rightarrow \infty}\mu(A_n).
+\end{aligned}
+$$
+
+
+### 测度$\mu$的上连续性 {#测度mu的上连续性 .unnumbered}
+
+设 $A_n\in\mathcal{F}$ 且 $A_n\supset A_{n+1}, n=1,2,\cdots$,则 $$\bar{A}_n\in\mathcal{F}, \quad  \bar{A}_n\subset \bar{A}_{n+1}, n=1, 2, \cdots.$$ 由测度的下连续性可得
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^\infty \bar{A}_i)=\lim_{n\rightarrow\infty}\mu(\bar{A}_n)=\mu(\Omega)-\lim_{n\rightarrow\infty}\mu(A_n).
+\end{aligned}
+$$ {#eq-ch1-downcont}
+
+ 另一方面,
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^\infty \bar{A}_i)=\mu(\overline{\cap_{i=1}^\infty A_i})=\mu(\Omega)-\mu(\cap_{i=1}^\infty A_i)=\mu(\Omega)-\mu(\lim_{n\rightarrow\infty}A_n).
+\end{aligned}
+$$ {#eq-ch1-downcont2}
+
+ 最后,综合 @eq-ch1-downcont  式与 @eq-ch1-downcont2  式可得
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty}\mu(A_n)=\mu(\lim_{n\rightarrow\infty}A_n).
+\end{aligned}
+$$
+
+
+### 可列可加 $\Leftrightarrow$ 有限可加且下连续 {#可列可加-leftrightarrow-有限可加且下连续 .unnumbered}
+
+$\Rightarrow$: 显然,下证 $\Leftarrow$. 设 $A_i\in\mathcal{F},i=1,2,\cdots,$ 是两两互不相交,则由有限可加性知,对任意的 $n$ 均有 $\mu(\cup_{i=1}^nA_i)=\sum_{i=1}^n\mu(A_i)$. 此外,等式两边同时 令 $n\rightarrow\infty$ 可得
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty} \mu(\cup_{i=1}^nA_i)=\lim_{n\rightarrow\infty}\sum_{i=1}^n\mu(A_i)=\sum_{i=1}^\infty \mu(A_i).
+\end{aligned}
+$$
+
+ 令 $F_n:=\cup_{i=1}^nA_i$, 则 $$F_n\in \mathcal{F},\quad  F_n\subset F_{n+1}.$$ 从而由测度的下连续性可得
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty} \mu(\cup_{i=1}^nA_i)= \lim_{n\rightarrow\infty} \mu(F_n)=\mu(\cup_{n=1}^\infty F_n)=\mu(\cup_{i=1}^\infty A_i).
+\end{aligned}
+$$
+
+
+## 概率空间的概念
+
+### 概率空间的定义 {#概率空间的定义 .unnumbered}
+
+首先,概率空间是一个三元组 $(\Omega, \mathcal{F}, P)$,其中 其中,$\Omega$ 是样本空间,表示所有可能的结果集合; $\mathcal{F}$ 是 $\Omega$ 的 $\sigma$-代数,表示事件的集合; $P$ 是概率测度,满足 $P: \mathcal{F} \rightarrow [0,1]$,并且 $P(\Omega)=1$.

@@ -8,6 +8,7 @@ so the PDF build reads only the merged chapter files.
 """
 
 import os
+import re
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,12 +35,70 @@ def read_book_chapters() -> list[str]:
     return chapters
 
 
+def shift_headings(text: str, offset: int) -> str:
+    """Shift structural headings, leaving code and fenced-div titles alone."""
+    result = []
+    code_fence = None
+    divs = []
+    for line in text.splitlines(keepends=True):
+        code = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if code:
+            marker = code.group(1)
+            if code_fence is None:
+                code_fence = marker
+            elif marker[0] == code_fence[0] and len(marker) >= len(code_fence):
+                code_fence = None
+        elif code_fence is None:
+            div = re.match(r"^(:{3,})(.*)$", line.strip())
+            if div:
+                if div.group(2).strip():
+                    divs.append(len(div.group(1)))
+                elif divs and len(div.group(1)) >= divs[-1]:
+                    divs.pop()
+            elif not divs:
+                heading = re.match(r"^(#{1,6})(\s+.*)$", line)
+                if heading:
+                    level = len(heading.group(1)) + offset
+                    if not 1 <= level <= 6:
+                        raise ValueError(f"Invalid heading level {level}: {line.strip()}")
+                    line = "#" * level + heading.group(2) + ("\n" if line.endswith("\n") else "")
+        result.append(line)
+    return "".join(result)
+
+
+def rebase_links(text: str, source_dir: Path, target_dir: Path) -> str:
+    """Keep relative Markdown resources valid after moving sources for PDF."""
+    def replace(match):
+        target = match.group(1)
+        if re.match(r"(?:[a-zA-Z][\w+.-]*:|/|#)", target):
+            return match.group(0)
+        path, *anchor = target.split("#", 1)
+        relative = Path(os.path.relpath(source_dir / path, target_dir)).as_posix()
+        return "](" + relative + ("#" + anchor[0] if anchor else "") + ")"
+
+    return re.sub(r"\]\(([^\s)]+)\)", replace, text)
+
+
+def page_text(path: Path) -> str:
+    text = path.read_text(encoding="utf-8")
+    if text.startswith("---\n"):
+        _, _, text = text.split("---\n", 2)
+    return text.lstrip("\n")
+
+
 def section_for_pdf(path: Path) -> str:
-    lines = path.read_text(encoding="utf-8").splitlines()
+    lines = page_text(path).splitlines()
     if not lines or not lines[0].startswith("# "):
         raise ValueError(f"{path}: first line must be a level-one heading")
 
     title = lines[0][2:].strip()
+    body = "\n".join(lines[1:]).strip()
+    if ".book-review" in title:
+        # Its wrapper is only for HTML navigation; the original two headings remain.
+        return rebase_links(body, path.parent, OUTPUT_DIR) + "\n"
+    if ".book-section" in title:
+        title = title.replace(" .book-section", "").replace(" .unnumbered", "")
+        body = shift_headings(body, 1)
     suffix = " {.unnumbered}"
     if title.endswith(suffix):
         title = title[: -len(suffix)].rstrip()
@@ -51,7 +110,7 @@ def section_for_pdf(path: Path) -> str:
         if left.isdigit() and right.isdigit():
             title = remainder
 
-    body = "\n".join(lines[1:]).strip()
+    body = rebase_links(body, path.parent, OUTPUT_DIR)
     return f"## {title}\n\n{body}\n"
 
 
@@ -62,27 +121,32 @@ def discover_groups(chapters: list[str]) -> tuple[dict[str, dict], dict[str, str
 
     for entry in chapters:
         parts = PurePosixPath(entry).parts
-        if len(parts) >= 3 and parts[0] == "chapter" and parts[1].startswith("chapter"):
+        if len(parts) == 3 and parts[0] == "chapter":
             if current_parent is None:
                 raise ValueError(f"{entry}: no preceding chapter page")
             folder = parts[1]
-            group = groups.setdefault(folder, {"parent": current_parent})
+            group = groups.setdefault(folder, {"parent": current_parent, "sections": []})
             if group["parent"] != current_parent:
                 raise ValueError(f"sections/{folder} is assigned to multiple chapters")
             parent_to_folder[current_parent] = folder
+            group["sections"].append(entry)
         else:
             current_parent = entry
 
     return groups, parent_to_folder
 
 
-def merge_group(folder: str, parent: str) -> str:
+def merge_group(folder: str, parent: str, entries: list[str]) -> str:
     section_dir = ROOT / "chapter" / folder
-    sections = sorted(section_dir.glob("*.qmd"))
+    sections = [ROOT / entry for entry in entries]
     if not sections:
         raise ValueError(f"{section_dir}: no .qmd section files found")
 
-    parent_text = (ROOT / parent).read_text(encoding="utf-8").rstrip()
+    parent_path = ROOT / parent
+    parent_text = page_text(parent_path).rstrip()
+    # HTML-only overview links would duplicate the PDF's own table of contents.
+    parent_text = parent_text.split("<!-- section-pages -->", 1)[0].rstrip()
+    parent_text = rebase_links(parent_text, parent_path.parent, OUTPUT_DIR)
     combined = [parent_text]
     combined.extend(section_for_pdf(path).rstrip() for path in sections)
 
@@ -118,7 +182,7 @@ def main() -> None:
         stale.unlink()
 
     merged_paths = {
-        parent: merge_group(folder, parent)
+        parent: merge_group(folder, parent, groups[folder]["sections"])
         for parent, folder in parent_to_folder.items()
     }
 
@@ -126,7 +190,7 @@ def main() -> None:
     emitted_parents: set[str] = set()
     for entry in chapters:
         parts = PurePosixPath(entry).parts
-        if len(parts) >= 3 and parts[0] == "chapter" and parts[1].startswith("chapter"):
+        if len(parts) == 3 and parts[0] == "chapter":
             continue
         if entry in merged_paths:
             if entry not in emitted_parents:

@@ -1,0 +1,412 @@
+---
+number-sections: false
+---
+
+# 中心极限定理 {#sec-ch4-lecture-23 .unnumbered .book-section}
+
+::: {.callout-note appearance="simple" icon="false"}
+## 本节导读
+
+大数定律说明平均值趋向何处,中心极限定理进一步描述其随机误差的渐近形状.在适当条件下,大量独立小影响之和经过中心化和标准化后近似正态分布,这一结论支撑了正态近似,置信区间和许多统计方法.
+:::
+
+
+::: {.callout-tip appearance="simple" icon="false"}
+## 理论主线
+
+中心极限定理研究中心化和标准化后的和.对独立同分布且方差有限的随机变量,正确的标准化尺度是 $\sqrt n\,\sigma$;若忽略减去均值或除以标准差,极限通常不会是标准正态分布.定理描述的是分布收敛,而不是样本路径收敛,也不声称每个原始变量本身服从正态分布.
+
+在非同分布情形下,Lindeberg 或 Lyapunov 条件用于排除单个变量主导总波动,并保证许多小影响共同形成正态极限.将极限定理用于近似计算时,还应检查独立性,方差规模和尾部条件,并在离散分布的正态近似中考虑连续性修正与有限样本误差.
+:::
+
+
+### 中心极限定理:问题的由来 {#中心极限定理问题的由来 .unnumbered}
+
+实际生活中,我们会经常会进行误差分析,而误差的产生是由大量微小的相互独立的随机因素叠加而成.举个例子来说:机床加工机械轴使其直径符合规定要求,加工后的机械轴的直径会受以下各种随机因素的影响: 机床振动与转速的影响; 刀具装配与磨损的影响; 钢材成份与产地的影响; 量具的误差,测量技术的影响; 车间的温度,湿度,照明,工作电压的影响等等. 若记每个因素使每个加工轴的直径产生的误差为 $X_i, i=1,\cdots,n$, 则最终对加工轴直径产生的误差为
+
+$$
+\begin{aligned}
+Y_n=\sum_{i=1}X_i
+\end{aligned}
+$$
+
+ 此外,显然在实际中,我们必然要关心当 $n\rightarrow\infty$ 时 $Y_n$ 的分布是什么? 相应地,为什么我们不根据 $X_i$ 的分布用卷积公式来计算 $Y_n$ 的分布?
+
+### 一个例子 {#一个例子 .unnumbered}
+
+::: {#exm-ch4-005}
+设 $\{X_n\}$ 为独立同分布的随机变量序列,其共同的分布为区间 $(0,1)$ 上的均匀分布.记 $Y_n=\sum_{i=1}^nX_i$, 试计算 $Y_n$ 的分布.
+:::
+
+
+![uniform.jpg](../assets/ch4-img-001.jpg){fig-align="center" width="9cm"}
+
+
+### 问题:寻求 $Y_n$ 的极限分布 {#问题寻求-y_n-的极限分布 .unnumbered}
+
+从上面均匀分布的例子可知:
+
+$$
+\begin{aligned}
+E(Y_n)= \sum_{i=1}^nE(X_i)=\dfrac{n}{2}\rightarrow\infty\\
+            D(Y_n)= \sum_{i=1}^n D(X_i)=\dfrac{n}{12}\rightarrow\infty
+\end{aligned}
+$$
+
+ 同时,考虑 $Y_n$ 的极限分布时,需对 $Y_n$ 进行标准化:
+
+$$
+\begin{aligned}
+Y_n^*:=\dfrac{Y_n-E(Y_n)}{\sqrt{D(Y_n)}}
+\end{aligned}
+$$
+
+ 此外,在什么情况下
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty}P(Y_n^*\le y)=\dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^ye^{-u^2/2}du
+\end{aligned}
+$$
+
+
+### 独立同分布情形下的中心极限定理 {#独立同分布情形下的中心极限定理 .unnumbered}
+
+::: {#thm-ch4-020}
+设 $\{X_n\}$ 是独立同分布的随机变量序列,且 $E (X_i)=\mu, D (X_i)=\sigma^2>0$ 存在,若记
+
+$$
+\begin{aligned}
+Y_n^*=\dfrac{\sum_{i=1}^nX_i-n\mu}{\sigma\sqrt{n}},
+\end{aligned}
+$$
+
+ 则对任意的 $y\in R$ 有
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty}P(Y_n^*\le y)=\dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^ye^{-u^2/2}du
+\end{aligned}
+$$
+
+
+:::
+
+### Lindeberg-Lévy 中心极限定理的证明 {#lindeberg-lévy-中心极限定理的证明 .unnumbered}
+
+**证明.** 要证 $Y_n^*$ 依分布收敛于标准正态分布,只需要说明其特征函数收敛于标准正态分布的特征函数即可. 注意到 $Y_n^*=\sum_{i=1}^n\dfrac{X_i-\mu}{\sigma\sqrt{n}}$. 故若记 $Z_i:=X_i-\mu$ 的特征函数为 $\varphi (t)$, 则
+
+$$
+\begin{aligned}
+\varphi(t)&=& \varphi(0)+\varphi'(0)t+\varphi''(0)\frac{t^2}{2}+o(t^2)\\
+        &=& 1+iE(Z_i)t+i^2E(Z_i^2)\frac{t^2}{2}+o(t^2)\\
+        &=& 1-\frac{\sigma^2t^2}{2}+o(t^2)\\
+        \varphi_{Y_n^*}&=& \bigg[\varphi(\frac{t}{\sigma\sqrt{n}})\bigg]^n= \bigg[1-\frac{t^2}{2n}+o(\frac{t^2}{n\sigma^2})\bigg]^n\rightarrow  e^{-t^2/2}
+\end{aligned}
+$$
+
+
+### 标准正态随机数的产生 {#标准正态随机数的产生 .unnumbered}
+
+首先,在随机模拟中经常会需要产生正态随机数,下面我们介绍一种利用中心极限定理通过 $(0,1)$ 上的均匀分布的随机数来产生正态分布 $N (\mu,\sigma^2)$ 随机数的方法; 接着,中心极限定理理论分析:设 $X_1,\cdots,X_n,\cdots$ 为一列独立同 $(0,1)$ 上的均匀分布的随机变量序列,则 $E (X_i)=1/2, D (X_i)=1/12$, 故
+
+$$
+\begin{aligned}
+\dfrac{\sum_{i=1}^nX_i-n/2}{\sqrt{n/12}}\rightarrow~ \sim N(0,1)
+\end{aligned}
+$$
+
+ 特别的,若 $n=12$, 则 $X_1+X_2+\cdots+X_{12}-6$ 近似服从标准正态分布. 最后,产生正态随机数的方法: 从计算机中产生 12 个 $(0,1)$ 上均匀分布随机数,记为 $x_1,\cdots, x_{12}$; 计算 $y=x_1+\cdots+x_{12}-6$, 由上面分析知可将 $y$ 看成 $N (0,1)$ 的一个随机数; 计算 $z=\mu+\sigma y$, 可将 $z$ 看成 $N (\mu,\sigma^2)$ 分布的随机数; 重复上面步骤 $n$ 次,即可得到 $n$ 个 $N (\mu,\sigma^2)$ 分布随机数.
+
+### 二项分布的正态近似 {#二项分布的正态近似 .unnumbered}
+
+::: {#thm-ch4-021}
+设 $n$ 重伯努利试验中,事件 $A$ 在每次试验中出现的概率为 $p\in (0,1)$, 记 $S_n$ 为 $n$ 重伯努利试验中事件 $A$ 出现的次数,则对任意的 $y\in R$ 均有
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty}P(\dfrac{S_n-np}{\sqrt{np(1-p)}}\le y)=\dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^ye^{-u^2/2}du
+\end{aligned}
+$$
+
+
+:::
+
+在上述定理中,若记 $\Phi (y)=\beta, Y_n^*:=\dfrac{S_n-np}{\sqrt{np (1-p)}}$, 则
+
+$$
+\begin{aligned}
+P(Y_n^*\le y)\approx \Phi(y)=\beta
+\end{aligned}
+$$
+
+
+### 独立不同分布下的中心极限定理 {#独立不同分布下的中心极限定理 .unnumbered}
+
+设 $\{X_n\}$ 是一个相互独立的随机变量序列,其期望与方差有限分别为
+
+$$
+\begin{aligned}
+E(X_i)=\mu_i, \quad D(X_i)=\sigma_i^2, \quad i=1,2,\cdots,
+\end{aligned}
+$$
+
+ 同时,考虑随机变量的和 $\textcolor{red}{Y_n=X_1+\cdots+X_n}$, 则
+
+$$
+\begin{aligned}
+E(Y_n)=\mu_1+\cdots+\mu_n,\quad \textcolor{red}{\sigma(Y_n):=\sqrt{D(Y_n)}=\sqrt{\sigma_1^2+\cdots+\sigma_n^2}}
+\end{aligned}
+$$
+
+ 此外,考虑 $Y_n$ 的标准化:$Y_n^*:=\dfrac{Y_n-E (Y_n)}{\sigma (Y_n)}=\sum_{i=1}^n\dfrac{X_i-\mu_i}{\sigma (Y_n)}$. 相应地,要求 $Y_n^*$ 中的各项 $\dfrac{X_i-\mu_i}{\sigma (Y_n)}$ 均匀的小,即对任意的 $\tau>0$, 要求事件
+
+$$
+\begin{aligned}
+A_{ni}=\left\{\big|\dfrac{X_i-\mu_i}{\sigma(Y_n)}\big|>\tau\right\}=\left\{|X_i-\mu_i|>\tau\sigma(Y_n)\right\}
+\end{aligned}
+$$
+
+ 发生的可能性小或直接要求其概率趋于 0. 相应地,为达目的,我们要求 $\lim_{n\rightarrow\infty} P (\max_{1\le i\le n}|X_i-\mu_i|>\tau\sigma (Y_n))=0$.
+
+### $\lim_{n\rightarrow\infty}P(\max_{1\le i\le n}|X_i-\mu_i|>\tau\sigma(Y_n))=0$ {#lim_nrightarrowinftypmax_1le-ile-nx_i-mu_itausigmay_n0 .unnumbered}
+
+注意到
+
+$$
+\begin{aligned}
+&&P(\max_{1\le i\le n}|X_i-\mu_i|>\tau\sigma(Y_n))= P(\cup_{i=1}^n|X_i-\mu_i|>\tau\sigma(Y_n))\\
+        &&\le \sum_{i=1}^nP(|X_i-\mu_i|>\tau\sigma(Y_n))= \sum_{i=1}^n\int_{|x-\mu_i|>\tau\sigma(Y_n)}dF_i(x)\\
+        &&\le  \dfrac{1}{\tau^2}\cdot\dfrac{1}{\sigma(Y_n)^2}\sum_{i=1}^n\int_{|x-\mu_i|>\tau\sigma(Y_n)}(x-\mu_i)^2dF_i(x)
+\end{aligned}
+$$
+
+
+故只要下面的 [**林德伯格条件**]{style="color: red"} 满足
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty} \dfrac{1}{\sigma(Y_n)^2}\sum_{i=1}^n\int_{|x-\mu_i|>\tau\sigma(Y_n)}(x-\mu_i)^2dF_i(x)=0
+\end{aligned}
+$$
+
+ 就可保证 $Y_n^*$ 中各加项充分的小
+
+### 林德伯格中心极限定理 {#林德伯格中心极限定理 .unnumbered}
+
+::: {#thm-ch4-022}
+设独立随机变量序列 $\{X_n\}$ 满足林德伯格条件
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty} \dfrac{1}{\sigma(Y_n)^2}\sum_{i=1}^n\int_{|x-\mu_i|>\tau\sigma(Y_n)}(x-\mu_i)^2dF_i(x)=0
+\end{aligned}
+$$ {#eq-ch4-lindeberg}
+
+ 则对任意的 $x$, 有
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty}P(\dfrac{1}{\sigma(Y_n)}\sum_{i=1}^n(X_i-\mu_i)\le x)=\dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^xe^{-u^2/2}du
+\end{aligned}
+$$
+
+
+:::
+
+::: {#rem-ch4-004}
+假设 $\{X_n\}$ 独立同分布且方差有限,则容易验证上述的林德伯格条件满足,从而我们先前在独立同分布情形下的中心极限定理是林德伯格中收极限定理的特例.
+:::
+
+### 一个引理 {#一个引理-2 .unnumbered}
+
+::: {#lem-ch4-eixtaylor}
+对一切 $x \in R$ 及非负整数 $n$ 有 $$\left|e^{i x}-\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}\right| \leq\left[\frac{|x|^{n+1}}{(n+1)!}\right] \wedge\left[\frac{2|x|^{n}}{n!}\right]$$
+:::
+
+### 引理证明 {#引理证明-2 .unnumbered}
+
+根据带 Lagrange 余项的 Taylor 展开,得到 $$\exp (\mathrm{i} x)=\sum_{k=0}^{n} \frac{(\mathrm{i} x)^{k}}{k!}+\frac{(\mathrm{i} x)^{n+1}}{(n+1)!} \exp (\mathrm{i} u),  u \in[0, x],$$ 接着,对于任意的 $x \in \mathbb{R}$ 和 $n \ge 0$, $$\left|\exp (\mathrm{i} x)-\sum_{k=0}^{n} \frac{(\mathrm{i} x)^{k}}{k!}\right| \leqslant \frac{|x|^{n+1}}{(n+1)!} .$$ 另一方面,当 $n \ge 1$ 时, 我们有 $$\left|\exp (\mathrm{i} x)-\sum_{k=0}^{n} \frac{(\mathrm{i} x)^{k}}{k!}\right| \leqslant\left|\exp (\mathrm{i} x)-\sum_{k=0}^{n-1} \frac{(\mathrm{i} x)^{k}}{k!}\right|+\frac{|x|^{n}}{n!} \leqslant \frac{2|x|^{n}}{n!} .$$ 于是,当$n=0$时, 显然有 $$\left|\exp (\mathrm{i} x)-1\right| \le 2 .$$ 综上所述, 引理得证.
+
+### 引理证明(法二) {#引理证明法二 .unnumbered}
+
+首先,用分部积分可得
+
+$$
+\begin{aligned}
+\int_{0}^{x}(x-s)^{n} e^{i s} d s=\frac{x^{n+1}}{n+1}+\frac{i}{n+1} \int_{0}^{x}(x-s)^{n+1} e^{i s} d s
+\end{aligned}
+$$ {#eq-ch4-sepinte}
+
+ 接着,递归可得知,对一切 $n \geq 0$ 有
+
+$$
+\begin{aligned}
+e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)^{n} e^{i s} d s
+\end{aligned}
+$$ {#eq-ch4-digui}
+
+ 由此推出估计式$\big|e^{i x}-\sum_{k=0}^{n} \dfrac{(i x)^{k}}{k!}\big| \leq \dfrac{|x|^{n+1}}{(n+1)!}$. 于是,将@eq-ch4-sepinte 式中 $n$ 换为 $n-1$ ,解出右方积分并代入@eq-ch4-digui 便推出 $$e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n}}{(n-1)!} \int_{0}^{x}(x-s)^{n-1}\left(e^{i s}-1\right) d s$$ 故可得另一估计式$\left|e^{i x}-\sum_{k=0}^{n} \dfrac{(i x)^{k}}{k!}\right| \leq \dfrac{2|x|^{n}}{n!}$. 最后,联合上述两个估计式可得引理结论.
+
+### 引理的几个常用结论 {#引理的几个常用结论 .unnumbered}
+
+::: {#rem-ch4-005}
+若引理中的$n=0,1,2$, 则有
+
+$$
+\begin{aligned}
+\left|e^{i x}-1\right| & \leq|x| \wedge 2 \\
+        \left|e^{i x}-1-i x\right| & \leq \frac{x^{2}}{2} \wedge(2|x|) \\
+        \left|e^{i x}-1-i x+\frac{x^{2}}{2}\right| & \leq\left(\frac{1}{6}|x|^{3}\right) \wedge x^{2}
+\end{aligned}
+$$
+
+
+:::
+
+### 林德伯格中心极限定理证明 {#林德伯格中心极限定理证明 .unnumbered}
+
+首先,只需证 $Y_n^*:=\frac{\sum_{k=1}^n(X_k-E[X_k])}{\sqrt{D(\sum_{k=1}^nX_k)}}$ 的特征函数列收敛到标准正态分布的特征函数,即
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty}\phi_{n}(t)=\lim_{n\rightarrow\infty}E[e^{itY_n^*}]= \exp\{-\frac{t^2}{2}\}.
+\end{aligned}
+$$ {#eq-ch4-celimit}
+
+ 接着,对一切 $n \geq 1$ 及 $k=1, \cdots, n$,令 $X_{nk}=\left(X_{k}-\mu_k\right) / \sigma(Y_n)$, 则 $$E\left(X_{nk}\right)=0,\quad D\left(X_{nk}\right)=\sigma_k^{2} / \sigma(Y_n)^{2}.$$ 另一方面,以 $F_{n k}(x)$ 及 $\phi_{n k}(t)$ 分别表 $X_{nk}$的分布函数及特征函数. 于是,已知的林德伯格条件@eq-ch4-lindeberg 式化为
+
+$$
+\begin{aligned}
+\lim _{n} \sum_{k=1}^{n} \int_{(|x| \geq \tau)} x^{2} d F_{n k}(x)=0, \ \forall \tau>0
+\end{aligned}
+$$ {#eq-ch4-lindebergcondi-2}
+
+ 最后,而待证的@eq-ch4-celimit 式变为 $n \rightarrow \infty$ 时有 $$\phi_{n}(t)=\prod_{k=1}^{n} \phi_{n k}(t) \longrightarrow \exp\{-\frac{t^2}{2}\},  \forall t \in R$$
+
+### 林德伯格中心极限定理证明 {#林德伯格中心极限定理证明-1 .unnumbered}
+
+注意到
+
+$$
+\begin{aligned}
+\phi_{nk}(t)&\approx 1+\phi_{nk}'(0)t+\frac{1}{2}\phi_{nk}''(0)t^2=1+iE[X_{nk}]t+\frac{1}{2}i^2E[X_{nk}^2]t^2\\
+                    &=1-\frac{t^2\sigma_k^2}{2\sigma(Y_n)^2}\approx \exp\{-\frac{t^2\sigma_k^2}{2\sigma(Y_n)^2}\}\\
+            \exp\{-\frac{t^2}{2}\}&=\exp\{-\frac{t^2}{2}\sum_{k=1}^n\frac{\sigma_k^2}{\sigma(Y_n)^2}\}=\prod_{k=1}^{n} \exp\{-\frac{t^2\sigma_k^2}{2\sigma(Y_n)^2}\}
+\end{aligned}
+$$
+
+ 因此,欲证$\phi_{n}(t)=\prod_{k=1}^{n} \phi_{n k}(t) \longrightarrow e^{-\frac{t^{2}}{2}},  \forall t \in R$, 只需证明
+
+$$
+\begin{aligned}
+&\big|\prod_{k=1}^{n} \phi_{n k}(t)-\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \longrightarrow 0\\
+    &\big|\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)-\prod_{k=1}^{n} \exp\{-\frac{t^2\sigma_k^2}{2\sigma(Y_n)^2}\}\big| \longrightarrow 0
+\end{aligned}
+$$
+
+
+### 证明:$\big|\prod_{k=1}^{n} \phi_{n k}(t)-\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \rightarrow 0$ {#证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0 .unnumbered}
+
+由 @lem-ch4-eixtaylor 可知,对一切 $t \in R$ 有 $$\big|e^{i t x}-\big(1+i t x-\frac{1}{2} t^{2} x^{2}\big)\big| \leq|t x|^{2} \wedge|t x|^{3}$$ 注意到 $X_{nk}$ 二阶矩有限,两边对 $F_{n k}$ 取积分得 $$\big|\phi_{n k}(t)-\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^{2}}\big)\big| \leq \int_{-\infty}^\infty |tx|^2\wedge |tx|^3dF_{nk}(x)$$ 另一方面,而对任何 $\tau>0$ ,上式右方不超过
+
+$$
+\begin{aligned}
+&\int_{(|x|<\tau)}|t x|^{3} d F_{n k}(x)+\int_{(|x| \geq \tau)}(t x)^{2} d F_{n k}(x)\\
+            &\leq \tau|t|^{3} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^{2}}+t^{2} \int_{(|x| \geq \tau)} x^{2} d F_{n k}(x)
+\end{aligned}
+$$
+
+ 由于 $\sum_{k=1}^{n} \sigma_{k}^{2} / \sigma(Y_n)^{2}=D\big(Y_n^*\big)=1$, 求和便推出 $$\sum_{k=1}^{n}\big|\phi_{n k}(t)-\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^{2}}\big)\big| \leq \tau|t|^{3}+t^{2} \sum_{k=1}^{n} \int_{(|x| \geq \tau)} x^{2} d F_{n k}(x)$$
+
+### 证明:$\big|\prod_{k=1}^{n} \phi_{n k}(t)-\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \rightarrow 0$ {#证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0-1 .unnumbered}
+
+首先,上式先令 $n \rightarrow \infty$ 再令 $\tau \downarrow 0$, 由@eq-ch4-lindebergcondi-2 式得 $$\sum_{k=1}^{n}\big|\phi_{n k}(t)-\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \rightarrow 0,  t \in R$$ 故
+
+$$
+\begin{aligned}
+\big|\prod_{k=1}^{n} \phi_{n k}(t)-\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big|\leq  \sum_{k=1}^{n}\big|\phi_{n k}(t)-\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \rightarrow 0
+\end{aligned}
+$$
+
+得证.
+
+### 证明:$\big|\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)-\prod_{k=1}^{n} \exp\{-\frac{t^2\sigma_k^2}{2\sigma(Y_n)^2}\}\big| \rightarrow 0$ {#证明bigprod_k1nbig1-fract2-sigma_k22-sigmay_n2big-prod_k1n-exp-fract2sigma_k22sigmay_n2big-rightarrow-0 .unnumbered}
+
+注意到当 $|z| \leq 1 / 2$ 时有 $$\left|e^{z}-1-z\right| \leq \frac{1}{2} \sum_{k=2}^{\infty}|z|^{k}=\frac{1}{2}|z|^{2} /(1-|z|) \leq z^{2}$$ 接着,取 $z=\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}$, 可得
+
+$$
+\begin{aligned}
+&\big|\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)-\prod_{k=1}^{n} \exp\{-\frac{t^2\sigma_k^2}{2\sigma(Y_n)^2}\}\big|\\
+        &\leq \sum_{k=1}^{n}\big|\exp\{-\frac{t^2\sigma_k^2}{2\sigma(Y_n)^2}\}-\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big|\\
+        &\leq \frac{t^4}{4}\sum_{k=1}^{n}\big(\frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\big)^2\leq \frac{t^{4}}{4}\left(\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\right) \sum_{k=1}^{n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\\
+        &\leq \frac{t^{4}}{4}\left(\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\right)
+\end{aligned}
+$$
+
+ 若$\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\rightarrow 0$, 则定理得证.
+
+### 证明: $\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\rightarrow 0$ {#证明-max-_1-leq-k-leq-n-fracsigma_k2sigmay_n2rightarrow-0 .unnumbered}
+
+首先,对任何 $\tau>0$ 有
+
+$$
+\begin{aligned}
+\frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}&=D\left(X_{n k}\right)=\int_{-\infty}^{+\infty}x^2dF_{nk}(x)=\int_{|x|<\tau}x^2dF_{nk}(x)+\int_{|x|\geq\tau}x^2dF_{nk}(x)\\
+    &\leq \tau^{2}+\int_{(|x| \geq \tau)} x^{2} d F_{n k}(x)\leq \tau^{2}+\sum_{k=1}^{n} \int_{(|x| \geq \tau)} x^{2} d F_{n k}(x)
+\end{aligned}
+$$
+
+ 从而 $$\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2} \leq \tau^{2}+\sum_{k=1}^{n} \int_{(|x| \geq \tau)} x^{2} d F_{n k}(x)$$ 再次令 $n \rightarrow \infty$ 及 $\tau \downarrow 0$, 由@eq-ch4-lindebergcondi-2 式得 $$\lim _{n}\left\{\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\right\}=0$$ 进而, 若$z=\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}$, 当$n$充分大时$|z| \leq 1 / 2$.
+
+### 推出 Lindeberg 条件的充分条件 {#推出-lindeberg-条件的充分条件 .unnumbered}
+
+::: {#thm-ch4-023}
+设 $\{X_n\}$ 为独立随机变量序列,如果存在常数列 $\{L_n\}$ 使得
+
+$$
+\begin{aligned}
+\max_{1\leq k\leq n}|X_k|\leq L_n, \text{ 且  }\  \lim_{n}\dfrac{L_n}{\sigma(Y_n)}=0
+\end{aligned}
+$$
+
+ 则 Lindeberg 条件成立,从而 $\{X_n\}$ 满足中心极限定理.
+:::
+
+由假设知,对于 $\tau>0$ ,存在 $N$ ,使当 $n \geq N$ 时有 $2 L_{n}<$ $\tau \sigma(Y_n)$. 因此当 $n \geq N$ 时对一切 $k=1, \cdots, n$ 有 $\Omega=\left\{\left|X_{k}-\mu_{k}\right|<\tau \sigma(Y_n)\right\}$. 故 $n \geq N$ 时有
+
+$$
+\begin{aligned}
+&\frac{1}{\sigma(Y_n)^{2}} \sum_{k=1}^{n} \int_{\left|x-\mu_{k}\right|\geq \tau \sigma(Y_n)}\left(x-\mu_{k}\right)^{2} d F_{k}(x)\\
+        &=\frac{1}{\sigma(Y_n)^{2}} \sum_{k=1}^{n} \int_{-\infty}^\infty\left(x-\mu_{k}\right)^{2}1_{\{\left|x-\mu_{k}\right|\geq \tau \sigma(Y_n)\}}(x) d F_{k}(x)\\
+        &=\frac{1}{\sigma(Y_n)^{2}} \sum_{k=1}^{n} E[(X_k-\mu_k)^21_{\{\left|x-\mu_{k}\right|\geq \tau \sigma(Y_n)\}}(X_k) ]=0 .
+\end{aligned}
+$$
+
+ 最后,这表明林德伯格条件@eq-ch4-lindeberg  式成立,故 $\left\{X_{n}\right\}$ 满足中心极限定理.
+
+### 李雅普诺夫中心极限定理 {#李雅普诺夫中心极限定理 .unnumbered}
+
+::: {#thm-ch4-024}
+设 $\{X_n\}$ 为独立随机变量序列,若存在 $\delta>0$ 满足
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty}\dfrac{1}{\sigma(Y_n)^{2+\delta}}\sum_{k=1}^nE(|X_k-\mu_k|^{2+\delta})=0,
+\end{aligned}
+$$
+
+ 则 $\lim_{n\rightarrow\infty}P(\dfrac{1}{\sigma(Y_n)}\sum_{k=1}^n(X_k-\mu_k)\le x)=\dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^xe^{-u^2/2}du$.
+:::
+
+**证明.** 只要验证林德伯格条件成立. 实际上对任何 $\tau>0$ 有
+
+$$
+\begin{aligned}
+& \lim _{n} \frac{1}{\sigma(Y_n)^{2}} \sum_{k=1}^{n} \int_{\left(\left|x-\mu_k\right| \geq \tau \sigma(Y_n)\right)}\left(x-\mu_{k}\right)^{2} d F_{k}(x) \\
+        \leq & \lim _{n} \frac{1}{\sigma(Y_n)^{2}\left(\tau \sigma(Y_n)\right)^{\delta}} \sum_{k=1}^{n} \int_{\left(\left|x-\mu_k\right| \geq \tau \sigma(Y_n)\right)}\left|x-\mu_k\right|^{2+\delta} d F_{k}(x) \\
+        \leq & \lim _{n} \frac{1}{\tau^{\delta}} \frac{1}{\sigma(Y_n)^{2+\delta}} \sum_{k=1}^{n} \int_{\Re}\left|x-\mu_{k}\right|^{2+\delta} d F_{k}(x)=0 .
+\end{aligned}
+$$
+
+ 定理证毕.

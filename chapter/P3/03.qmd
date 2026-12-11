@@ -1,0 +1,424 @@
+---
+number-sections: false
+---
+
+# 协方差与相关系数 {#sec-ch3-lecture-18 .unnumbered .book-section}
+
+::: {.callout-note appearance="simple" icon="false"}
+## 本节导读
+
+协方差刻画两个随机变量共同偏离各自均值的方向,相关系数通过标准化消除量纲.零相关通常弱于独立,相关也不等于因果.本节同时讨论协方差矩阵及其半正定性,为多维统计分析建立语言.
+:::
+
+
+::: {.callout-tip appearance="simple" icon="false"}
+## 理论主线
+
+协方差 $\operatorname{Cov}(X,Y)$ 衡量中心化变量乘积的平均符号与大小,只有在相应二阶矩存在时才定义良好.相关系数进一步除以两个标准差,因而只在二者方差均为正时有定义.其绝对值不超过 $1$,等号刻画几乎处处的线性关系.
+
+独立性蕴含可积函数的乘积期望分解,因而在二阶矩存在时推出零协方差;反向一般不成立.协方差和相关系数只描述线性依赖,也不表达因果方向.多维情形下,协方差矩阵必为对称半正定矩阵,这一性质可由任意线性组合的方差非负直接得到.
+:::
+
+
+## 协方差
+
+### 协方差 {#协方差-1 .unnumbered}
+
+::: {#def-ch3-009}
+对于随机向量 $X=(X_1,\cdots,X_n)$, 类似于随机向量期望的定义,我们定义随机向量 $X$ 的方差为 $D (X):=(D (X_1),D (X_2),\cdots, D (X_n))$.
+:::
+
+::: {#def-ch3-010}
+设随机向量 $(X_1,\cdots,X_n)$ 的每个分量 $X_i$ 的方差均存在,称
+
+$$
+\begin{aligned}
+cov(X_i,X_j):=E[(X_i-EX_i)(X_j-EX_j)], i,j=1,2,\cdots,n
+\end{aligned}
+$$
+
+ 为 $X_i$ 与 $X_j$ 的协方差. 而将协方差构成的 $n\times n$ 方阵 $$B=(b_{ij}),\quad b_{ij}=cov (X_i,X_j)$$ 称为随机向量的协方差阵.一般来说,
+
+若 $cov (X_i,X_j)>0$ 时,称 $X_i$ 与 $X_j$ 正相关; 若 $cov (X_i,X_j)<0$ 时,称 $X_i$ 与 $X_j$ 负相关; 若 $cov (X_i,X_j)=0$ 时,称 $X_i$ 与 $X_j$ 不相关或零相关.
+:::
+
+### 协方差的性质:$cov (X_i,X_j)=E[(X_i-EX_i)(X_j-EX_j)]$ {#协方差的性质cov-x_ix_jex_i-ex_ix_j-ex_j .unnumbered}
+
+$cov (X_i,X_j)=E (X_iX_j)-E (X_i) E (X_j)$: 事实上
+
+$$
+\begin{aligned}
+cov(X_i,X_j)&=&E[(X_i-EX_i)(X_j-EX_j)]\\
+            &=& E\bigg[X_iX_j-X_iE(X_j)-X_jE(X_i)+E(X_i)E(X_j)\bigg]\\
+            &=& E(X_iX_j)-E(X_i)E(X_j)
+\end{aligned}
+$$
+
+ 若 $a$ 为常数,则 $cov (X_i,a)=0$; 此外,对任意常数 $a,b$, 有 $cov (aX_i,bX_j)=ab\cdot  cov (X_i,X_j)$; 相应地,$cov(X_i+X_j, X_k)=cov(X_i,X_k)+cov(X_j,X_k)$.
+
+### 协方差与方差: $cov (X_i,X_j)=E[(X_i-EX_i)(X_j-EX_j)]$ {#协方差与方差-cov-x_ix_jex_i-ex_ix_j-ex_j .unnumbered}
+
+$cov(X_i,X_i)=E(X_i-EX_i)^2=D(X_i)$; 同时,$D (X_1+X_2+\cdots+X_n)=\sum_{i=1}^nD (X_i)+2\sum_{1\le i<j\le n} cov (X_i,X_j)$: 事实上
+
+$$
+\begin{aligned}
+D(\sum_{i=1}^nX_i)&=& E(\sum_{i=1}^nX_i-E\sum_{i=1}^nX_i)^2= E(\sum_{i=1}^n(X_i-EX_i))^2\\
+            &=& E\bigg[\sum_{i=1}^n(X_i-EX_i)^2+2\sum_{1\le i<j\le n}(X_i-EX_i)(X_j-EX_j)\bigg]\\
+            &=& \sum_{i=1}^nD(X_i)+2\sum_{1\le i<j\le n}cov(X_i,X_j)
+\end{aligned}
+$$
+
+ 此外,特别的,
+
+$$
+\begin{aligned}
+D(X_i+X_j)=D(X_i)+D(X_j)+2cov(X_i,X_j)
+\end{aligned}
+$$
+
+
+### 协方差矩阵的性质:$cov (X_i,X_j)=E[(X_i-EX_i)(X_j-EX_j)]$ {#协方差矩阵的性质cov-x_ix_jex_i-ex_ix_j-ex_j .unnumbered}
+
+对称性: $cov (X_i,X_j)=cov (X_j,X_i)$, 由定义可直接推得,从而协方差阵 $B$ 是对称矩阵; 同时,协方差矩阵 $B$ 是非负定矩阵,事实上,对任意向量 $y=(y_1,y_2,\cdots,y_n)$,
+
+$$
+\begin{aligned}
+yBy'&=&\sum_{i,j}y_iy_jb_{ij}=\sum_{i,j}y_iy_jE[(X_i-EX_i)(X_j-EX_j)]\\
+            &=&E\sum_{i,j}y_i(X_i-EX_i)\cdot y_j(X_j-EX_j)\\
+            &=&E[\sum_{i}y_i(X_i-EX_i)]^2\ge 0
+\end{aligned}
+$$
+
+
+::: {#exm-ch3-002}
+设二维随机变量 $(X,Y)$ 的联合密度为
+
+$$
+\begin{aligned}
+p(x,y)=\left\{
+            \begin{array}{ll}
+                3x, & 0<y<x<1,\\
+                0, &\text{其他}
+            \end{array}
+            \right.
+\end{aligned}
+$$
+
+ 试求 $cov (X,Y)$.
+:::
+
+**解.** 由 $cov (X,Y)=E (XY)-EXEY$ 知,我们只需计算 $E (XY), EX, EY$ 的值.
+
+$$
+\begin{aligned}
+EX&=& \int_{-\infty}^{+\infty}xp_X(x)dx= \int_{-\infty}^{+\infty}x\int_{-\infty}^{+\infty}p(x,y)dydx\\
+        &=& \int_0^1x\int_0^x3xdydx= \int_0^13x^3dx= 3/4\\
+        EY&=& \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}yp(x,y)dydx= \int_0^1\int_0^x3xydydx= 3/8\\
+        E(XY)&=& \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}xyp(x,y)dydx= \int_0^1\int_0^xxy\cdot 3xdydx= 3/10\\
+        cov(X,Y)&=& \dfrac{3}{10}-\dfrac{3}{4}\cdot \dfrac{3}{8}=\dfrac{3}{160}>0
+\end{aligned}
+$$
+
+
+::: {#exm-ch3-003}
+设二维随机变量 $(X,Y)$ 的联合密度为
+
+$$
+\begin{aligned}
+p(x,y)=\left\{
+            \begin{array}{ll}
+                \dfrac{x+y}{3}, & 0<x<1, 0<y<2,\\
+                0, &\text{其他}
+            \end{array}
+            \right.
+\end{aligned}
+$$
+
+ 试求 $D (2X-3Y+8)$.
+:::
+
+**解.** 注意到
+
+$$
+\begin{aligned}
+D(2X-3Y+8)&=& D(2X-3Y)=  D(2X)+D(-3Y)+2cov(2X,-3Y)\\
+        &=& 2^2D(X)+(-3)^2D(Y)+2\cdot2\cdot (-3)cov(X,Y)\\
+        &=& 4D(X)+9D(Y)-12cov(X,Y)
+\end{aligned}
+$$
+
+ 所以我们需要计算:$E (X),E (X^2), E (Y), E (Y^2), E (XY)$.
+
+
+$$
+\begin{aligned}
+E(X)&=& \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}xp(x,y)dydx= \int_0^1\int_0^2x\dfrac{x+y}{3}dydx= 5/9\\
+        E(X^2)&=& \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}x^2p(x,y)dydx= \int_0^1\int_0^2x^2\dfrac{x+y}{3}dydx= 7/18\\
+\end{aligned}
+$$
+
+
+类似的可计算
+
+$$
+\begin{aligned}
+E(Y)&=& \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}yp(x,y)dydx= \int_0^1\int_0^2y\dfrac{x+y}{3}dydx= 11/9\\
+        E(Y^2)&=& \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}y^2p(x,y)dydx= \int_0^1\int_0^2y^2\dfrac{x+y}{3}dydx= 16/9\\
+        E(XY)&=& \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}xyp(x,y)dydx= \int_0^1\int_0^2xy\dfrac{x+y}{3}dydx= 2/3
+\end{aligned}
+$$
+
+ 从而
+
+$$
+\begin{aligned}
+D(X)&=& 7/18-(5/9)^2=13/162, \\
+        D(Y)&=& 16/9-(11/9)^2=23/81, \\
+        cov(X,Y)&=& 2/3-5/9\cdot 11/9=-1/81\\
+        D(2X-3Y+8)&=& 4\cdot 13/162+9\cdot 23/81-12\cdot (-1/81)=245/81
+\end{aligned}
+$$
+
+
+### 二维正态分布的协方差矩阵 {#二维正态分布的协方差矩阵 .unnumbered}
+
+若 $(X,Y)\sim N (\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$ 即其联合分布密度为
+
+$$
+\begin{aligned}
+p(x,y)&=&\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1-\rho^2}}\times\\
+        &&\exp\bigg\{-\dfrac{1}{2(1-\rho^2)}\bigg[\dfrac{(x-\mu_1)^2}{\sigma_1^2}-\dfrac{2\rho(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\dfrac{(y-\mu_2)^2}{\sigma_2^2}\bigg]\bigg\}
+\end{aligned}
+$$
+
+ 则由上一章的知识知: $X\sim N (\mu_1,\sigma_1^2), Y\sim N (\mu_2,\sigma_2^2)$, 故
+
+$$
+\begin{aligned}
+&& E(X)=\mu_1, \quad E(Y)=\mu_2\\
+        &&b_{11}=cov(X,X)=D(X)=\sigma_1^2,\\
+        && b_{22}=cov(Y,Y)=D(Y)=\sigma_2^2
+\end{aligned}
+$$
+
+
+$$
+\begin{aligned}
+&& b_{12}=cov(X,Y)=E[(X-EX)(Y-EY)]=\iint (x-\mu_1)(y-\mu_2)p(x,y)dxdy\\
+            && \xlongequal[v=(y-\mu_2)/\sigma_2]{u=(x-\mu_1)/\sigma_1} \iint \dfrac{\sigma_1\sigma_2uv}{2\pi\sqrt{1-\rho^2}}\exp\{-\dfrac{1}{2(1-\rho^2)}(u^2-2\rho uv+v^2)\}dudv\\
+            &&= \iint \dfrac{\sigma_1\sigma_2uv}{2\pi\sqrt{1-\rho^2}}\exp\{-\dfrac{1}{2(1-\rho^2)}\big[(u-\rho v)^2+(1-\rho^2)v^2\big]\}dudv\\
+            && \xlongequal[t=v]{s=(u-\rho v)/\sqrt{1-\rho^2}} \dfrac{\sigma_1\sigma_2}{2\pi}\iint(\sqrt{1-\rho^2}st+\rho t^2) \exp\{-\dfrac{s^2+t^2}{2}\}dsdt\\
+            && =\dfrac{\sigma_1\sigma_2}{2\pi}\bigg(\sqrt{1-\rho^2}\int_{-\infty}^{+\infty}se^{-\frac{s^2}{2}}ds\int_{-\infty}^{+\infty}te^{-\frac{t^2}{2}}dt+\rho\int_{-\infty}^{+\infty}e^{-\frac{s^2}{2}}ds\int_{-\infty}^{+\infty}t^2e^{-\frac{t^2}{2}}dt\bigg)\\
+            && =\dfrac{\sigma_1\sigma_2}{2\pi}(\sqrt{1-\rho^2}\cdot 0+ \rho  \sqrt{2\pi}\cdot  \sqrt{2\pi})= \rho \sigma_1\sigma_2
+\end{aligned}
+$$
+
+ 故二维正态分布的协方差矩阵为
+
+$$
+\begin{aligned}
+B=\left(
+        \begin{array}{cc}
+            \sigma_1^2, &\rho\sigma_1\sigma_2\\
+            \rho\sigma_1\sigma_2,&\sigma_2^2
+        \end{array}
+        \right)
+\end{aligned}
+$$
+
+
+## 相关系数
+
+### 相关系数 {#相关系数-1 .unnumbered}
+
+::: {#def-ch3-011}
+设 $X, Y$ 为方差存在的两个随机变量,则称
+
+$$
+\begin{aligned}
+r:=\dfrac{cov(X,Y)}{\sqrt{D(X)}\sqrt{D(Y)}}
+\end{aligned}
+$$
+
+ 为 $X$ 与 $Y$ 的相关系数.
+:::
+
+### 相关系数的性质: $r:=\dfrac{cov (X,Y)}{\sqrt{D (X)}\sqrt{D (Y)}}$ {#相关系数的性质-rdfraccov-xysqrtd-xsqrtd-y .unnumbered}
+
+$r=0\Leftrightarrow cov (X,Y)=0$ 即 $X,Y$ 不相关; 若记 $X^*:=\dfrac{X-EX}{\sqrt{D (X)}}, \quad Y^*:=\dfrac{Y-EY}{\sqrt{D (Y)}}$, 则 $EX^*=EY^*=0$, 从而
+
+$$
+\begin{aligned}
+\textcolor{red}{r}&:=& \dfrac{cov(X,Y)}{\sqrt{D(X)}\sqrt{D(Y)}}= \dfrac{E[(X-EX)(Y-EY)]}{\sqrt{D(X)}\sqrt{D(Y)}}\\
+            &=& E(X^*Y^*)= E[(X^*-EX^*)(Y^*-EY^*)]\\
+            &=& \textcolor{red}{cov(X^*,Y^*)}
+\end{aligned}
+$$
+
+ 此外,$|r|\le 1$, 且 其中,$r=1$ 当且仅当 $P (X^*=Y^*)=1$; $r=-1$ 当且仅当 $P (X^*=-Y^*)=1$.
+
+### 相关系数绝对值小于等于 1 的证明 {#相关系数绝对值小于等于-1-的证明 .unnumbered}
+
+首先由 $X^*=\dfrac{X-EX}{\sqrt{D (X)}}, Y^*=\dfrac{Y-EY}{\sqrt{D (Y)}}$ 知:
+
+$$
+\begin{aligned}
+EX^*&=&EY^*=0\\
+            D(X^*)&=& D\bigg(\dfrac{X-EX}{\sqrt{D(X)}}\bigg)= \dfrac{1}{D(X)}D(X-EX)= \dfrac{1}{D(X)}D(X)=1\\
+            D(Y^*)&=& D\bigg(\dfrac{Y-EY}{\sqrt{D(Y)}}\bigg)= \dfrac{1}{D(Y)}D(Y-EY)= \dfrac{1}{D(Y)}D(Y)=1\\
+\end{aligned}
+$$
+
+ 其次,由 $r=cov (X^*,Y^*)$ 知
+
+$$
+\begin{aligned}
+|r|&=&|cov(X^*,Y^*)|= |E(X^*Y^*)-E(X^*)E(Y^*)|\le  \sqrt{E[(X^*)^2]E[(Y^*)^2]}\\
+            &=& \sqrt{D(X^*)D(Y^*)}=1;
+\end{aligned}
+$$
+
+ 最后,$|r|=1$ 当且仅当存在 $t_0$ 使得 $P (Y^*=t_0X^*)=1$, 而此时有
+
+$$
+\begin{aligned}
+r=E(X^*Y^*)=t_0E[(X^*)^2]=t_0
+\end{aligned}
+$$
+
+
+### 随机变量不相关时期望与方差的性质 {#随机变量不相关时期望与方差的性质 .unnumbered}
+
+::: {#thm-ch3-018}
+对于随机变量 $X,Y$, 下面四个事实是等价的:
+
+1.  $X,Y$ 不相关;
+
+2.  $r=0$ 即相关系数为 $0$;
+
+3.  $E(XY)=E(X)E(Y)$;
+
+4.  $D(X+Y)=D(X)+D(Y)$.
+:::
+
+**证明.** (1) 与 (2) 等价是显然的,根据定义即可得. 由于
+
+$$
+\begin{aligned}
+cov(X,Y)=E(XY)-E(X)E(Y)
+\end{aligned}
+$$
+
+ 故 $cov (X,Y)=0$ 当且仅当 $E (XY)=E (X) E (Y)$, 即 (1) 和 (3) 等价. 另外,又由于
+
+$$
+\begin{aligned}
+D(X+Y)=D(X)+D(Y)+2cov(X,Y)
+\end{aligned}
+$$
+
+ 故 $cov (X,Y)=0$ 当且仅当 $D (X+Y)=D (X)+D (Y)$, 即 (1) 与 (4) 等价.
+
+### 独立与不相关的联系:独立必定不相关 {#独立与不相关的联系独立必定不相关 .unnumbered}
+
+::: {#thm-ch3-019}
+若 $X,Y$ 独立,则 $X$ 与 $Y$ 不相关.
+:::
+
+**证明.** 我们仅对连续型随机变量给出证明.因为 $X,Y$ 独立,故其联合分布密度 $p (x,y)=p_X (x) p_Y (y)$, 从而
+
+$$
+\begin{aligned}
+E(XY)&=& \iint xyp(x,y)dxdy= \iint xyp_X(x)p_Y(y)dxdy\\
+        &=& \int xp_X(x)dx\int yp_Y(y)dy = E(X)E(Y)
+\end{aligned}
+$$
+
+ 从而 $X,Y$ 不相关.
+
+::: {#thm-ch3-020}
+若 $X,Y$ 独立,则
+
+$$
+\begin{aligned}
+E(XY)=E(X)E(Y),\quad
+            D(X+Y)=D(X)+D(Y)
+\end{aligned}
+$$
+
+ 更一般的,我们有若 $X_1,\cdots,X_n$ 为相互独立的随机变量,则.
+
+$$
+\begin{aligned}
+E(X_1\cdots X_n)&=&E(X_1)E(X_2)\cdots E(X_n);\\
+            D(\sum_{i=1}^nX_i)&=&\sum_{i=1}^nD(X_i)
+\end{aligned}
+$$
+
+
+:::
+
+### 独立与不相关的联系:不相关未必独立 {#独立与不相关的联系不相关未必独立 .unnumbered}
+
+::: {#exm-ch3-004}
+设随机变量 $X\sim N (0,\sigma^2)$, 并令 $Y=X^2$, 显然 $X,Y$ 不独立,但是此时 $X,Y$ 不相关.事实上,此时
+
+$$
+\begin{aligned}
+cov(X,Y)=E(X\cdot X^2)-E(X)E(X^2)=0.
+\end{aligned}
+$$
+
+
+:::
+
+::: {#exm-ch3-005}
+设 $\theta$ 为 $[0,2\pi]$ 上的均匀分布,$a$ 为一固定常数,令
+
+$$
+\begin{aligned}
+X=\cos \theta, \quad Y=\cos (\theta+a).
+\end{aligned}
+$$
+
+ 则我们有
+
+$$
+\begin{aligned}
+E(X)&=&\int_0^{2\pi}\cos t \cdot \dfrac{1}{2\pi}dt=0, \quad  E(Y)=\int_0^{2\pi}\cos (t+a) \cdot \dfrac{1}{2\pi}dt=0\\
+            E(X^2)&=& \int_0^{2\pi}\cos^2 t \cdot \dfrac{1}{2\pi}dt=\dfrac{1}{2}, \quad E(Y^2)=\int_0^{2\pi}\cos^2 (t+a) \cdot \dfrac{1}{2\pi}dt=\dfrac{1}{2}\\
+            E(XY)&=& \int_0^{2\pi}\cos t \cos(t+a) \cdot \dfrac{1}{2\pi}dt=\dfrac{1}{2}\cos a
+\end{aligned}
+$$
+
+ 因此 $r=\cos a$. 故
+
+首先,$a=0$ 时,$r=1, X=Y$; 接着,$a=\pi$ 时,$r=-1, X=-Y$; 最后,$a=\dfrac{\pi}{2}\text{或}\dfrac{3\pi}{2}$ 时,$r=0$, $X,Y$ 不相关,但此时 $X^2+Y^2=1$, 因此不独立.
+:::
+
+### 二维正态分布:不相关与独立等价 {#二维正态分布不相关与独立等价 .unnumbered}
+
+::: {#thm-ch3-021}
+对于二维正态分布 $(X,Y)$,$X$ 与 $Y$ 不相关与 $X,Y$ 独立等价.
+:::
+
+**证明.** 因为独立必然不相关,故我们仅需证在不相关条件下,$X,Y$ 独立即可. 对于二维正态分布,我们有
+
+$$
+\begin{aligned}
+cov(X,Y)=\rho\sigma_1\sigma_2
+\end{aligned}
+$$
+
+ 从而 $X,Y$ 不相关,当且仅当 $\rho=0$, 此时
+
+$$
+\begin{aligned}
+p(x,y)&=&\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1-\rho^2}}\times\\
+        &&\exp\bigg\{-\dfrac{1}{2(1-\rho^2)}\bigg[\dfrac{(x-\mu_1)^2}{\sigma_1^2}-\dfrac{2\rho(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\dfrac{(y-\mu_2)^2}{\sigma_2^2}\bigg]\bigg\}\\
+        &=&\dfrac{1}{\sqrt{2\pi}\sigma_1}\exp\{-\dfrac{(x-\mu_1)^2}{2\sigma_1^2}\}\cdot \dfrac{1}{\sqrt{2\pi}\sigma_2}\exp\{-\dfrac{(y-\mu_2)^2}{2\sigma_2^2}\}\\
+        &=&p_X(x)P_Y(y)
+\end{aligned}
+$$
+
+ 故 $X,Y$ 独立,定理得证.

@@ -25,6 +25,7 @@
 - Font Awesome 图标（页脚 ORCID / GitHub / Creative Commons 等）
 - 可变章节标题（`[3]{.chapter-number}`）、自定义 callout 样式
 - 侧边栏导航、页面搜索；当前章下显示正文二级标题（与 Prob-SEU 一致），支持锚点跳转和滚动高亮，并保留独立小节页面导航
+- 概率论四章采用“一节一页”：`chapter/P1.qmd` 至 `P4.qmd` 是章导读，`chapter/P1/01.qmd` 等是节正文，`review.qmd` 是章末小结与复习；页底按“章导读 → 各节 → 小结与复习 → 下一章导读”导航
 
 ### 双格式公用
 
@@ -173,6 +174,15 @@ quarto render --profile pdf --to elegantbook-pdf
 `scripts/build_pdf_sources.py` 读取 `_quarto-html.yml` 和原始 `.qmd`，不依赖生成后的
 HTML 文件。GitHub Actions 虽然先构建 HTML，再执行合并脚本，但这只是工作流顺序，
 不是数据依赖。
+
+概率论节页面使用 `.book-section` 标记，正文标题比连续 PDF 提升一级；合并脚本
+会恢复标题层级、重定位图片链接，并去掉仅供网页使用的导读目录和复习页包装标题。
+`.book-review` 页中的小结与复习标题保留在 PDF 中，不额外增加节号。
+增删或调整节的顺序时，同步编辑 `_quarto-html.yml`；PDF 按该清单合并。
+
+```bash
+python3 -m unittest discover -s scripts -p 'test_*.py'
+```
 
 ### RStudio 本地构建
 

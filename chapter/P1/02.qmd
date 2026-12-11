@@ -1,0 +1,361 @@
+---
+number-sections: false
+---
+
+# 样本空间,事件及其运算 {#sec-ch1-lecture-2 .unnumbered .book-section}
+
+::: {.callout-note appearance="simple" icon="false"}
+## 本节导读
+
+一次随机试验可能产生许多结果,样本空间负责列出所有可能性,事件则表达我们关心的命题.集合运算为事件之间的逻辑关系提供精确语言;事件列的上,下极限进一步刻画最终总发生与无穷多次发生等长期行为.
+:::
+
+
+::: {.callout-tip appearance="simple" icon="false"}
+## 理论主线
+
+样本空间与事件是概率模型的逻辑基础.样本空间并非由现实问题唯一决定,而取决于观察尺度和研究目标;同一随机试验可以有不同的样本空间表示.一个表示是否合适,要看它能否无歧义地表达所研究的事件,并能否支持后续概率赋值.
+
+事件运算本质上是逻辑运算:并对应至少一个发生,交对应同时发生,补对应不发生.事件列的上,下极限则把这种语言推广到无穷次试验,用来区分最终总是发生和发生无穷多次.
+:::
+
+
+## 样本空间与随机事件
+
+### 概率: (随机)事件发生的可能性大小的度量 {#概率-随机事件发生的可能性大小的度量 .unnumbered}
+
+[随机现象:]{style="color: cyan"} 一定条件下,并不总是出现相同结果的现象, 比如抛一枚硬币,掷一颗骰子等; 同时,[随机试验:]{style="color: cyan"} 对随机现象的观测与分析; 常简称[试验]{style="color: cyan"} 其中,随机试验在相同条件下可多次重复; 随机试验的结果至少 2 个且所有可能发生的结果构成的集合是确定不变的; 每次试验或观测得到其中的一个结果,在试验或观测之前不能预知是哪个结果发生.
+
+此外,随机试验举例: 伯努利(Bernoulli)试验: 只有两种可能结果的随机试验, 如抛一枚硬币,掷一颗骰子; 观测把硬币抛 $n$ 次后正面向上的次数; 高尔顿钉板试验.
+
+### 样本点与样本空间 {#样本点与样本空间 .unnumbered}
+
+[样本空间(Sample Space):]{style="color: cyan"} 随机试验的所有可能结果构成的(非空)集合, 常用[$\Omega$]{style="color: red"}表示. 其中,一个试验的样本空间可能是有限的,可数无限的或不可数的; 当样本空间为有限的时, 我们可以将样本点可视化为圆点,做一次试验就等同于随机选取一个圆点; 如果所有的圆点都是相同的,那么所有的圆点被抽中的可能性就相同,即后面将要介绍的古典概型. 同时,[样本点(Sample Point):]{style="color: cyan"} 样本空间中的元素, 也即随机试验的每个可能结果称为一个样本点,常用[$\omega$]{style="color: red"}表示.
+
+### 事件 {#事件 .unnumbered}
+
+[随机事件:]{style="color: cyan"} 简称事件 (Event), 由部分样本点组成的试验结果 其中,通常指在随机试验中我们所关心的某一部分可能结果; 如果按照样本点可视化为圆点,则事件就是一些圆点的集合. 同时,[基本事件:]{style="color: cyan"} 仅含有一个样本点的随机事件称为基本事件, 它犹如分子中的原子, 在化学反应中不能再分, 所以有 基本 两字. 此外,[事件发生]{style="color: cyan"} 其中,[事件$A$发生]{style="color: cyan"}:事件$A$包含的样本点在随机试验结果中出现即$\omega\in A$; 通常把事件$A$所包含的样本点构成的集合与事件$A$视为等同,也记为$A$,. 相应地,[两个特殊的事件:]{style="color: cyan"} 其中,[必然事件]{style="color: cyan"}($\Omega$):在随机试验中一定会发生的事件; [不可能事件]{style="color: cyan"}($\emptyset$):在随机试验中不可能发生的事件;
+
+### 硬币抛 3 次的随机试验 {#硬币抛-3-次的随机试验 .unnumbered}
+
+[样本点:]{style="color: cyan"}正正正,正正反,正反正,反正正,正反反,反正反,反反正,反反反,共 8 种可能结果; 同时,[基本事件:]{style="color: cyan"} {正正正},{正正反},{正反正}, {反正正},{正反反},{反正反},{反反正},{反反反}, 共 8 个基本事件; 此外, $$\Omega:=\{\text{正正正,正正反,正反正,反正正,正反反,反正反,反反正,反反反}\}$$ 相应地,[随机事件:]{style="color: cyan"}
+
+$$
+\begin{aligned}
+A&:=&\{\text{至少出现两次正面}\}\\
+       &=&\{\text{正正正,正正反,正反正,反正正}\} \\
+      B&:=&\{\text{三次均为正面}\}=\{\text{正正正}\}\\
+      \cdots
+\end{aligned}
+$$
+
+
+### 样本空间示例 {#样本空间示例 .unnumbered}
+
+掷一枚骰子, 观察出现的点数. 则 $\Omega=\{1, 2, 3, 4, 5, 6\}$. 同时,考察某一地区的年降雨量,则$\Omega=\{x|0\le x<T\}$,这里$T$表示某个常数, 表示降雨量不会超过$T$. 此外,将一枚硬币抛两次,考察正反面出现的情况, 则 $$\Omega=\{\text{正正,正反,反正,反反}\}.$$ 相应地,将一枚硬币抛两次,考察正面出现的次数, 则$\Omega=\{0, 1, 2\}$. 相应地,先后掷两次骰子,考察两次骰子的点数, 则 $$\Omega=\{(a_1, a_2), a_i\in \{1,2,\cdots, 6\}, i=1,2\}.$$
+
+### 样本空间示例 {#样本空间示例-1 .unnumbered}
+
+
+![samplespace.png](../assets/ch1-img-024.png){fig-align="center" width="11.5cm"}
+
+
+## 事件的运算与关系
+
+### 事件间的并:$A\cup B$ {#事件间的并acup-b .unnumbered}
+
+::: {#def-ch1-001}
+记为 $A\cup B$, 其含义为:事件$A$和事件$B$至少有一个发生, 即由事件$A$与$B$中所有的样本点组成的新事件. 用数学符号来描述即为:
+
+$$
+\begin{aligned}
+A\cup B:=\{\omega\in \Omega: \omega\in A, \text{ 或 } \omega\in B\}
+\end{aligned}
+$$
+
+
+:::
+
+
+![bing.png](../assets/ch1-img-025.png){fig-align="center" width="3cm"}
+
+
+::: {#exm-ch1-001}
+考虑掷一枚骰子, 观察出现的点数. 记事件$A$为掷出的点数为奇数, 事件$B$为掷出的点数不超过$3$, 则 $$A=\{1,3,5\},\quad  B=\{1,2,3\},\quad  A\cup B=\{1,2,3,5\}$$
+:::
+
+### 事件间的交:$A\cap B$ {#事件间的交acap-b .unnumbered}
+
+::: {#def-ch1-002}
+记为 $A\cap B$或 $AB$, 其含义为:事件$A$和事件$B$同时发生, 即由事件$A$与$B$中公共的样本点组成的新事件. 用数学符号来描述即为:
+
+$$
+\begin{aligned}
+A\cap B:=\{\omega\in \Omega: \omega\in A \text{ 且 } \omega\in B\}
+\end{aligned}
+$$
+
+
+:::
+
+
+![jiao.png](../assets/ch1-img-026.png){fig-align="center" width="3cm"}
+
+
+::: {#exm-ch1-002}
+考虑掷一枚骰子, 观察出现的点数. 记事件$A$为掷出的点数为奇数, 事件$B$为掷出的点数不超过$3$, 则 $$A=\{1,3,5\},\quad  B=\{1,2,3\},\quad  A\cap B=\{1,3\}$$
+:::
+
+### 事件的差:$A-B$ {#事件的差a-b .unnumbered}
+
+::: {#def-ch1-003}
+记为$A-B$或$A\backslash B$, 其含义为:事件$A$发生且事件$B$不发生, 即由在$A$中而不在$B$中的样本点组成的新事件. 用数学符号来描述即为:
+
+$$
+\begin{aligned}
+A-B:=\{\omega\in \Omega: \omega\in  A \text{ 且 } \omega\notin B\}
+\end{aligned}
+$$
+
+
+:::
+
+
+![cha.png](../assets/ch1-img-027.png){fig-align="center" width="3cm"}
+
+
+::: {#exm-ch1-003}
+考虑掷一枚骰子, 观察出现的点数. 记事件$A$为掷出的点数为奇数, 事件$B$为掷出的点数不超过$3$, 则 $$A=\{1,3,5\},\quad  B=\{1,2,3\},\quad  A-B=\{5\}$$
+:::
+
+### 对立事件:$\overline{A}$ {#对立事件overlinea .unnumbered}
+
+::: {#def-ch1-004}
+记为$\overline{A}$或$A^c$, 其含义为:事件$A$不发生, 即由在$\Omega$中而不在$A$中的样本点组成的新事件. 用数学符号来描述即为:
+
+$$
+\begin{aligned}
+\overline{A}:=\{\omega\in \Omega: \omega\notin  A\}\textcolor{red}{=\Omega-A}
+\end{aligned}
+$$
+
+
+:::
+
+
+![bu.png](../assets/ch1-img-028.png){fig-align="center" width="3cm"}
+
+
+::: {#exm-ch1-004}
+考虑掷一枚骰子, 观察出现的点数. 记事件$A$为掷出的点数为奇数, 则 $$A=\{1,3,5\},\quad \overline{A}=\{2,4,6\}$$
+:::
+
+### 对称差事件:$A\Delta B$ {#对称差事件adelta-b .unnumbered}
+
+::: {#def-ch1-005}
+记为$A\Delta B$, 其含义为:事件$A$与$B$中恰有一个事件发生. 用数学符号来描述即为:
+
+$$
+\begin{aligned}
+A\Delta B:=\{\omega\in \Omega: \omega\in A\cup B \text{ 且 } \omega\notin A\cap B\}\textcolor{red}{=(A-B)\cup (B-A)}
+\end{aligned}
+$$
+
+
+:::
+
+### 包含关系: $A\subset B$ {#包含关系-asubset-b .unnumbered}
+
+::: {#def-ch1-006}
+称事件$A$包含于事件$B$,或事件$B$包含事件$A$(记为), 如果事件$A$发生必然导致事件$B$发生, 即属于$A$的样本点必然属于$B$.
+:::
+
+::: {#exm-ch1-005}
+考虑掷一枚骰子, 观察出现的点数. 记事件$A$为掷出的点数为$2$或$4$, 事件$B$为掷出的点数为偶数. 则显然有事件$A$发生必然导致事件$B$发生,同时易知
+
+$$
+\begin{aligned}
+A=\{2,4\}\subset \{2,4,6\}=B
+\end{aligned}
+$$
+
+
+:::
+
+### 相等关系: $A=B$ {#相等关系-ab .unnumbered}
+
+::: {#def-ch1-007}
+称事件$A$与事件$B$相等(记为), 如果$A\subset B$且$B\subset A$, 即事情件$A,B$有相同的样本点.
+:::
+
+::: {#exm-ch1-006}
+考虑掷一枚骰子, 观察出现的点数. 记事件$A$为掷出的点数为$2,4,6$, 事件$B$为掷出的点数为偶数. 则显然有 $$A\subset B, B\subset A,$$ 同时易有
+
+$$
+\begin{aligned}
+A=\{2,4, 6\}=\{2,4,6\}=B
+\end{aligned}
+$$
+
+
+:::
+
+### 互不相容关系: $A\cap B=\emptyset$ {#互不相容关系-acap-bemptyset .unnumbered}
+
+::: {#def-ch1-008}
+称事件$A$与事件$B$互不相容, 如果事件$A, B$不能同时发生, 即事情件$A,B$没有相同的样本点.
+:::
+
+::: {#exm-ch1-007}
+考虑掷一枚骰子, 观察出现的点数. 记事件$A$为掷出的点数为奇数, 事件$B$为掷出的点数为偶数. 则显然有事件$A,B$互不相容, 并且
+
+$$
+\begin{aligned}
+A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
+\end{aligned}
+$$
+
+
+:::
+
+### 对立事件与互不相容事件 {#对立事件与互不相容事件 .unnumbered}
+
+$\overline{\overline{A}}=A, A\cap \overline{A}=\emptyset, A\cup \overline{A}=\Omega$; 同时,$A,B$互为对立事件的充要条件为$A\cap B=\emptyset, A\cup B=\Omega$; 此外,对立事件一定是互不相容事件, 但互不相容事件不一定是对立事件; 相应地,$A-B=A\cap \overline{B}=A\overline{B}$.
+
+### 多个事件的运算 {#多个事件的运算 .unnumbered}
+
+有限并事件:$\bigcup_{k=1}^{n}A_{k}$ 同时,有限交事件:$\bigcap_{k=1}^{n}A_{k}$ 此外,可列并事件:$\bigcup_{k=1}^{\infty}A_{k}$ 相应地,可列交事件:$\bigcap_{k=1}^{\infty}A_{k}$
+
+### 事件运算的性质 {#事件运算的性质 .unnumbered}
+
+(1) $A\cup B=B\cup A, AB=BA$;
+
+(2) $A\cup (B\cup C)=(A\cup B)\cup C, (AB)C=A(BC)$;
+
+(3) $(A\cup B)\cap C=(A\cap C)\cup (B\cap C)$,\
+    $(A\cap B)\cup C=(A\cup C)\cap (B\cup C)$;
+
+(4)
+
+$$
+\begin{aligned}
+\overline{\bigcup_{i=1}^nA_i}=\bigcap_{i=1}^n \overline{A}_i\\
+                \overline{\bigcap_{i=1}^nA_i}=\bigcup_{i=1}^n \overline{A}_i
+\end{aligned}
+$$
+
+
+## 事件列的上下极限及其性质
+
+### 事件列的上下极限 {#事件列的上下极限 .unnumbered}
+
+::: {#def-ch1-009}
+令$A_n\subset \Omega, n\geq 1$为一列集合(事件), 记
+
+$$
+\begin{aligned}
+\inf_{k\geq n} A_k:=\cap_{k=n}^\infty A_k,\quad  \sup_{k\geq n}A_k:=\cup_{k=n}^\infty A_k
+\end{aligned}
+$$
+
+ 则事件列$A_n$的上下极限定义如下:
+
+$$
+\begin{aligned}
+\liminf_{n\rightarrow\infty}A_n:=\cup_{n=1}^\infty\cap_{k=n}^\infty A_k,\\
+            \limsup_{n\rightarrow\infty}A_n:=\cap_{n=1}^\infty\cup_{k=n}^\infty A_k.
+\end{aligned}
+$$
+
+ 若
+
+$$
+\begin{aligned}
+\liminf_{n\rightarrow\infty}A_n=\limsup_{n\rightarrow\infty}A_n=A
+\end{aligned}
+$$
+
+ 则称$A$为事件列$\{A_n,n\geq 1\}$的极限,并记作$\lim_{n\rightarrow\infty}A_n=A$.
+:::
+
+### 单调事件列的极限 {#单调事件列的极限 .unnumbered}
+
+::: {#def-ch1-010}
+事件列$\{A_n\}$称为单调不减的,如果对任意的$n$均有$A_n\subset A_{n+1}$; 事件列$\{A_n\}$称为单调不增的,如果对任意的$n$均有$A_{n+1}\subset A_n$;
+:::
+
+::: {#thm-ch1-001}
+假设$\{A_n\}$是单调事件列,则
+
+1.  如果$\{A_n\}$是单调不减事件列,则$\lim_{n\rightarrow\infty}A_n=\cup_{n=1}^\infty A_n$
+
+2.  如果$\{A_n\}$是单调不增事件列,则$\lim_{n\rightarrow\infty}A_n=\cap_{n=1}^\infty A_n$
+:::
+
+### 示性函数(indicator function) {#示性函数indicator-function .unnumbered}
+
+::: {#def-ch1-011}
+设$A\subset \Omega$, 我们定义事件(集合)$A$的示性函数如下
+
+$$
+\begin{aligned}
+1_A(\omega)=\left\{
+            \begin{array}[l]{ll}
+                1, &\text{如果}\omega\in A;\\
+                0, &\text{如果}\omega\notin A.
+            \end{array}
+            \right.
+\end{aligned}
+$$
+
+
+:::
+
+::: {#rem-ch1-002}
+$A=\{\omega: 1_A(\omega)=1\}$; 同时,$1_A\leq 1_B\Leftrightarrow A\subset B$; 此外,$1_{A\cap B}=1_A\cdot 1_B$; 相应地,$1_{A\cup B}=1_A+1_B-1_{A\cap B}$;
+:::
+
+### 事件列上下极限的性质 {#事件列上下极限的性质 .unnumbered}
+
+::: {#lem-ch1-001}
+令$\{A_n\}$为$\Omega$的任一子集列,则
+
+$$
+\begin{aligned}
+\limsup_{n\rightarrow\infty}A_n&=&\{\omega:\sum_{n=1}^\infty 1_{A_n}(\omega)=\infty\}\\
+            &=&\{\omega: \omega\text{属于无穷多个}A_n\}\\
+            \liminf_{n\rightarrow\infty}A_n&=&\{\omega:\sum_{n=1}^\infty 1_{\bar{A_n}}(\omega)<\infty\}\\
+            &=&\{\omega:\text{除去有限多个}A_n\text{外},\omega\text{属于余下所有的}A_n\}
+\end{aligned}
+$$
+
+
+:::
+
+**证明.** 由$\omega\in \limsup_{n\rightarrow\infty}A_n=\cap_{n=1}^\infty \cup_{k=n}^\infty A_k$知,对任意的$n$, 存在 $k_n\geq n$使得$\omega\in A_{k_n}$, 从而$\sum_{n=1}^\infty 1_{A_n}\geq \sum_{n=1}^\infty 1_{A_{k_n}}=\infty$.
+
+反之,若 $\omega\in \{\omega:\sum_{n=1}^\infty 1_{A_n}(\omega)=\infty\}$, 则存在$k_n\rightarrow\infty$使得$\omega\in A_{k_n}$, 从而对任意的$n$, $\omega\in\cup_{k=n}^\infty A_k$, 即 $$\omega\in \cap_{n=1}^\infty \cup_{k=n}^\infty A_k=\limsup_{n\rightarrow\infty} A_n.$$
+
+## 事件运算表及例子
+
+### 事件运算表 {#事件运算表 .unnumbered}
+
+
+![eventable.png](../assets/ch1-img-029.png){fig-align="center" width="12cm"}
+
+
+::: {#exm-ch1-008}
+设$A,B,C$为某个随机现象的三个事件,试用事件的交,差,并,对立事件表示下列事件
+
+首先,事件$A,B$发生而$C$不发生:[$AB\overline{C}$]{style="color: red"}; 接着,事件$A,B,C$中至少有一个发生: ; 另一方面,事件$A,B,C$中至少有两个发生: ; 最后,事件$A,B, C$中恰好有两个发生: ;
+
+在此基础上,事件$A,B,C$同时发生: ; 接着,事件$A,B,C$都不发生: ; 最后,事件$A,B,C$不全发生: ;
+:::
+
+::: {#exm-ch1-009}
+(掷硬币) 掷一枚硬币$10$次, 正面用${\mathrm{H}}$表示反面用${\mathrm{T}}$表示.
+
+首先,一个可能的结果为HHHTHHTTHT, 且样本空间就是所有长度为$10$的由${\mathrm{H}}$和${\mathrm{T}}$组成的字符串的集合. 若令${\mathrm{H}}$为$1$,${\mathrm{T}}$为$0$ , 则一个结果可用数列${\left(s_{1}, s_{2}, \cdots, s_{10}\right)}$表示, 其中${s_{j} \in\{0,1\}}$, 样本空间即为这些数列的集合. 最后,下面我们看几个事件: ${A_{i}}$: 第$i$次掷硬币结果为${\mathrm{H}}$,则 $$A_{i}=\left\{\left(s_{1}, \cdots, s_{i-1}, 1, s_{i+1}, \cdots, s_{10}\right): s_{j} \in\{1,0\} \text{ 且 } 1 \leqslant j \leqslant 10, j\neq i\right\}.$$
+
+${B}$: 至少有一次掷硬币结果为${\mathrm{H}}$, 则 $B=\bigcup_{j=1}^{10} A_{j}.$; ${C}$: 所有掷硬币结果都为${\mathrm{H}}$, 则 $C=\bigcap_{j=1}^{10} A_{j}.$; ${D}$: 至少有两个连续的${\mathrm{H}}$, 则 $D=\bigcup_{j=1}^{9}\left(A_{j} \cap A_{j+1}\right).$.
+:::

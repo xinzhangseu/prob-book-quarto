@@ -1,0 +1,585 @@
+---
+number-sections: false
+---
+
+# 随机变量函数的分布 {#sec-ch2-lecture-15 .unnumbered .book-section}
+
+::: {.callout-note appearance="simple" icon="false"}
+## 本节导读
+
+许多目标量并非原始观测,而是 $Y=g(X)$ 或 $Z=g(X,Y)$.求函数分布的核心是把目标事件拉回原随机变量的取值区域;分布函数法最具普适性,变量变换与卷积公式则为单调变换和独立和提供高效计算.
+:::
+
+
+::: {.callout-tip appearance="simple" icon="false"}
+## 理论主线
+
+求随机变量函数的分布,本质上是计算原像概率:对于 $Y=g(X)$,先把事件 $\{Y\leq y\}$ 写成 $\{X\in g^{-1}((-\infty,y])\}$.分布函数法不要求 $g$ 单调,也不要求原分布有密度,因此是最稳妥的基本方法;导数公式和 Jacobi 变换则是在光滑,可逆等条件下的计算简化.
+
+对非一一变换,目标点可能有多个原像,密度必须汇总所有分支的贡献;对二维及更高维变换,还要核对支撑区域,逆变换和 Jacobi 行列式.独立随机变量之和的卷积公式来源于联合密度的乘积分解与区域积分,若不独立则必须使用实际的联合分布.
+:::
+
+
+### 一维离散型随机变量函数的分布 {#一维离散型随机变量函数的分布 .unnumbered}
+
+::: {#thm-ch2-030}
+设 $X\sim \{p_k\}$ 为一维离散型随机变量,若 $Z=f (X)$, 则对随机变量 $Z$ 的所有可能值 $z_k$ 有
+
+$$
+\begin{aligned}
+P(Z=z_k)=\sum_{i:f(x_i)=z_k}p_i
+\end{aligned}
+$$
+
+
+:::
+
+**证明.** 注意到
+
+$$
+\begin{aligned}
+\{Z=z_k\}=\{f(X)=z_k\}=\cup_{i:f(x_i)=z_k}\{X=x_i\}
+\end{aligned}
+$$
+
+ 故 $P (Z=z_k)=\sum_{i:f (x_i)=z_k} P (X=x_i)=\sum_{i:f (x_i)=z_k} p_i$.
+
+::: {#exm-ch2-024}
+若 $P (X=1)=P (X=-1)=0.25, P (X=0)=0.5$, 求 $Z=X^2$ 的分布.
+:::
+
+**解.** $P(Z=1)=\sum_{i:x_i^2=1}p_i=P(X=1)+P(X=-1)=0.5$\
+$$P(Z=0)=P(X=0)=0.5$$
+
+### $Y=f (X): f (x)$ 严格单调且 $X$ 为连续型随机变量 {#yf-x-f-x-严格单调且-x-为连续型随机变量 .unnumbered}
+
+::: {#thm-ch2-031}
+设 $X$ 是连续随机变量,其密度函数为 $p_X (x)$. $Y=f (X)$ 是另一个随机变量.若 $y=f (x)$ 严格单调,其反函数 $h (y)$ 有连续导数,则 $Y=f (X)$ 的密度函数为
+
+$$
+\begin{aligned}
+p_Y(y)=\left\{
+            \begin{array}{ll}
+                p_X(h(y))|h'(y)|,& a\leq y\leq b\\
+                0,&\text{其他}
+            \end{array}
+            \right.
+\end{aligned}
+$$
+
+ 其中 $a=\min\{f (-\infty), f (+\infty)\}, b=\max\{f (-\infty), f (+\infty)\}$.
+:::
+
+**证明.** 由 $f (x)$ 为严格单调函数可知:
+
+$$
+\begin{aligned}
+F_Y(y)&=& P(Y\le y)=P(f(X)\le y)\\
+        &=& \left\{
+        \begin{array}{ll}
+             0, & y<a\\
+             1, & y>b\\
+             P (X\le h (y))= \int_{-\infty}^{h (y)} p_X (x) dx, & a\leq y \leq b \text{且} f (x)\text{严格递增}\\
+             P (X\ge h (y))= \int_{h (y)}^{+\infty} p_X (x) dx, &a\leq y \leq b\text{且} f (x)\text{严格递减}
+        \end{array}
+        \right.
+\end{aligned}
+$$
+
+
+### 几个常见的函数形式 $f$ {#几个常见的函数形式-f .unnumbered}
+
+首先,$f (x)=ax+b$ : 当 $X$ 为均匀分布,正态分布,伽玛分布时,求 $Y=f (X)$ 的分布密度; 接着,当 $X\sim N (\mu,\sigma^2)$ 时,可以验证 $aX+b\sim N (a\mu+b, a^2\sigma^2)$; 另一方面,$f (x)=e^x$ : 当 $X$ 为均匀分布,正态分布,伽玛分布时,\
+求 $Y=f (X)$ 的分布密度; 于是,对无单调性的函数 $f (x)$, 我们一般根据 $X$ 的分布密度想法求出 $Y$ 的分布函数 $F_Y (y)$,
+
+$$
+\begin{aligned}
+F_Y(y)&=&P(Y\le y)=P(f(X)\le y)=P(X\in f^{-1}((-\infty, y]))\\
+            &=&\int_{f^{-1}((-\infty, y])}p_X(x)dx
+\end{aligned}
+$$
+
+ 最后,然后对 $F_Y (y)$ 关于 $y$ 求导即可得到其分布密度 $p_Y (y)$.
+
+### 标准正态分布随机变量函数的分布 {#标准正态分布随机变量函数的分布 .unnumbered}
+
+::: {#exm-ch2-025}
+设 $X$ 服从正态分布 $N(0,1)$, 求 $Y=X^{2}$ 的分布.
+:::
+
+**解.** 
+
+首先,显然,可以认为 $Y=X^{2}$ 以概率 1 取值于开区间( $0, \infty$ ); 接着,对 $y>0$ 有
+
+$$
+\begin{aligned}
+F(y)&=P(X^2\leq y)=P(|X| \leqslant \sqrt{y})\\
+   &=\int_{-\sqrt{y}}^{\sqrt{y}} \frac{1}{\sqrt{2 \pi}} \mathrm{e}^{-\frac{x^{2}}{2}} \mathrm{d} x=\sqrt{2} \int_{0}^{\sqrt{y}} \frac{1}{\sqrt{\pi}} \mathrm{e}^{-\frac{x^{2}}{2}} \mathrm{d} x
+\end{aligned}
+$$
+
+ 故 $Y$ 的密度函数为 $$p(y)=\frac{1}{\sqrt{2 \pi y}} \mathrm{e}^{-\frac{y}{2}},  y>0$$ 最后,显然, $Y\sim \chi^2(1)$.
+
+### 多维随机变量函数的分布:离散情形 {#多维随机变量函数的分布离散情形 .unnumbered}
+
+::: {#thm-ch2-032}
+设 $X$ 与 $Y$ 为相互独立的非负整值随机变量,各有分布 $\{a_k\}$ 与 $\{b_k\}$. 则其和有分布
+
+$$
+\begin{aligned}
+P(X+Y=n)=\sum_{k=0}^na_kb_{n-k}, n=0,1,2,\cdots.
+\end{aligned}
+$$
+
+
+:::
+
+**证明.** 注意到 $X$ 与 $Y$ 相互独立,故对任何的 $n=0,1,2,\cdots,$ 有
+
+$$
+\begin{aligned}
+&&P(X+Y=n)= \sum_{k=0}^\infty P(X+Y=n,X=k)= \sum_{k=0}^n P(X+Y=n,X=k)\\
+        &=& \sum_{k=0}^n P(X=k)P(X+Y=n|X=k)= \sum_{k=0}^n P(X=k)P(Y=n-k|X=k)\\
+        &=& \sum_{k=0}^n P(X=k)P(Y=n-k)=\sum_{k=0}^n a_kb_{n-k}
+\end{aligned}
+$$
+
+
+### 泊松分布的可加性 {#泊松分布的可加性 .unnumbered}
+
+::: {#exm-ch2-026}
+设随机变量 $X\sim P (\lambda_1), Y\sim P (\lambda_2)$, 且 $X,Y$ 相互独立,则 $Z=X+Y\sim P (\lambda_1+\lambda_2)$
+:::
+
+**解.** 由题意知
+
+$$
+\begin{aligned}
+P(Z=k)&=& P(X+Y=k)= \sum_{i=0}^\infty P(X=i, X+Y=k)\\
+        &=& \sum_{i=0}^\infty P(X=i, Y=k-i)=\sum_{i=0}^kP(X=i,Y=k-i)\\
+        &=& \sum_{i=0}^kP(X=i)P(Y=k-i)=\sum_{i=0}^n\bigg(\dfrac{\lambda_1^i}{i!}e^{-\lambda_1}\bigg)\bigg(\dfrac{\lambda_2^{k-i}}{(k-i)!}e^{-\lambda_2}\bigg)\\
+        &=& \dfrac{e^{-(\lambda_1+\lambda_2)}}{\textcolor{red}{k!}}\sum_{i=0}^k\dfrac{\textcolor{red}{k!}}{i!(k-i)!}\lambda_1^i\lambda_2^{k-i}=\dfrac{(\lambda_1+\lambda_2)^k}{k!}e^{-(\lambda_1+\lambda_2)}\\
+        && k=0,1,\cdots,
+\end{aligned}
+$$
+
+
+### 泊松分布的可加性 {#泊松分布的可加性-1 .unnumbered}
+
+首先,泊松分布的上述性质可以叙述为:泊松分布的卷积仍是泊松分布,并记为
+
+$$
+\begin{aligned}
+P(\lambda_1)*P(\lambda_2)=P(\lambda_1+\lambda_2);
+\end{aligned}
+$$
+
+ 接着,这里的卷积是指 寻求两具独立随机变量和的分布运算; 另一方面,上述泊松的性质可推广至有限个独立泊松随机变量之和的分布上去,即:
+
+$$
+\begin{aligned}
+P(\lambda_1)*P(\lambda_2)*\cdots *P(\lambda_n)=P(\lambda_1+\lambda_2+\cdots+\lambda_n);
+\end{aligned}
+$$
+
+ 最后,特别的,当 $\lambda_1=\lambda_2=\cdots=\lambda_n$ 时有
+
+$$
+\begin{aligned}
+P(\lambda)*P(\lambda)*\cdots *P(\lambda)=P(n\lambda);
+\end{aligned}
+$$
+
+
+### 二项分布的可加性 {#二项分布的可加性 .unnumbered}
+
+::: {#exm-ch2-027}
+设随机变量 $X\sim B (n,p), Y\sim B (m,p)$, 且 $X,Y$ 独立,则 $X+Y\sim B (n+m,p)$. 特别的,若 $$X_i\sim B (1,p), i=1,2,\cdots, n, \text{则} X_1+X_2+\cdots+X_n\sim B (n,p).$$
+:::
+
+### 多维随机变量函数的分布:连续情形的一般方法 {#多维随机变量函数的分布连续情形的一般方法 .unnumbered}
+
+若 $Z=f (X_1,X_2,\cdots,X_n)$, $(X_1,X_2,\cdots,X_n)$ 的密度函数为 $p (x_1,x_2,\cdots,x_n)$, 则 $Y$ 的分布函数为
+
+$$
+\begin{aligned}
+G(z)=P(Z\le z)=\int\cdots\int_{f(x_1,x_2,\cdots,x_n)\le z}p(x_1,x_2,\cdots,x_n)dx_1dx_2\cdots dx_n
+\end{aligned}
+$$
+
+
+### 二维随机变量和的分布 (卷积公式): $Z=X+Y$ {#二维随机变量和的分布-卷积公式-zxy .unnumbered}
+
+::: {#thm-ch2-033}
+若 $Z=X+Y$, 而 $(X,Y)$ 的联合密度函数为 $p (x,y)$, 则
+
+$$
+\begin{aligned}
+F(z)&=&P(Z\le z)= \iint_{x+y\le z}p(x,y)dxdy\\
+            &=& \int_{-\infty}^{+\infty}\int_{-\infty}^{z-x}p(x,y)dydx
+\end{aligned}
+$$
+
+ 特别的,若 $X,Y$ 相互独立时有 $p (x,y)=p_1 (x) p_2 (y)$, 将其代入上式得
+
+$$
+\begin{aligned}
+F(z)&=& \int_{-\infty}^{+\infty}dx\int_{-\infty}^{z-x}p_1(x)p_2(y)dy\\
+            &=&   \int_{-\infty}^{+\infty}dx\int_{-\infty}^zp_1(x)p_2(u-x)du\\
+            &=&   \int_{-\infty}^{z}\bigg[\int_{-\infty}^{+\infty}p_1(x)p_2(u-x)dx\bigg]du\\
+\end{aligned}
+$$
+
+ 故其密度函数为 $p (z)=\int_{-\infty}^{+\infty} p_1 (x) p_2 (z-x) dx=\int_{-\infty}^{+\infty} p_1 (z-y) p_2 (y) dy$
+:::
+
+### 正态分布的可加性 {#正态分布的可加性 .unnumbered}
+
+::: {#exm-ch2-028}
+设随机变量 $X\sim N (\mu_1,\sigma_1^2), Y\sim N (\mu_2,\sigma_2^2)$, 且 $X,Y$ 独立,则 $X+Y\sim N (\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$.
+:::
+
+**证明.** 显然 $Z=X+Y$ 仍在 $(-\infty,+\infty)$ 上取值.据卷积公式可得
+
+$$
+\begin{aligned}
+&&   p_z(z)=\int_{-\infty}^{+\infty}p_1(z-y)p_2(y)dy\\
+            &=&\dfrac{1}{2\pi\sigma_1\sigma_2}\int_{-\infty}^{+\infty}\exp\left\{-\dfrac{1}{2}\bigg[\dfrac{(z-y-\mu_1)^2}{\sigma_1^2}+\dfrac{(y-\mu_2)^2}{\sigma_2^2}\bigg]\right\}dy\\
+            &\xlongequal[B=\frac{(z-\mu_1)}{\sigma_1^2}+\frac{\mu_2}{\sigma_2^2}]{A=\frac{1}{\sigma_1^2}+\frac{1}{\sigma_2^2}}&\dfrac{1}{2\pi\sigma_1\sigma_2}\int_{-\infty}^{+\infty}\exp\left\{-\dfrac{1}{2}\bigg[A(y-\dfrac{B}{A})^2+\dfrac{(z-\mu_1-\mu_2)^2}{\sigma_1^2+\sigma_2^2}\bigg]\right\}dy\\
+            &=&\dfrac{\sqrt{2\pi}\sqrt{1/A}}{2\pi\sigma_1\sigma_2}e^{-\frac{(z-\mu_1-\mu_2)^2}{2(\sigma_1^2+\sigma_2^2}}\textcolor{red}{\int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}\sqrt{1/A}}\exp\big\{-\dfrac{(y-\dfrac{B}{A})^2}{2(\sqrt{1/A})^2}\big\}dy}\\
+            &=&\dfrac{1}{\sqrt{2\pi}\sigma_1\sigma_2\sqrt{A}}e^{-\frac{(z-\mu_1-\mu_2)^2}{2(\sigma_1^2+\sigma_2^2)}}=\dfrac{1}{\sqrt{2\pi}\sqrt{\sigma_1^2+\sigma_2^2}}e^{-\dfrac{(z-\mu_1-\mu_2)^2}{2(\sigma_1^2+\sigma_2^2)}}
+\end{aligned}
+$$
+
+
+### 正态分布的可加性 {#正态分布的可加性-1 .unnumbered}
+
+若 $X\sim N (\mu,\sigma^2)$, 则对任意非零常数 $a$ 有,$aX\sim N (a\mu,a^2\sigma^2)$; 若 $X_i\sim N (\mu_i,\sigma_i^2), i=1,2,\cdots, n$ 为 $n$ 个独立的正态随机变量,则其线性组合仍服从正态分布,即
+
+$$
+\begin{aligned}
+a_1X_1+a_2X_2+\cdots+a_nX_n\sim N(\mu_0,\sigma_0^2)
+\end{aligned}
+$$
+
+ 其中 $\mu_0=\sum_{i=1}^na_i\mu_i, \sigma_0^2=\sum_{i=1}^na_i^2\sigma_i^2$.
+
+### Gamma 分布的可加性 {#gamma-分布的可加性 .unnumbered}
+
+::: {#exm-ch2-029}
+若 $X\sim \Gamma (\alpha_1,\lambda), Y\sim \Gamma (\alpha_2,\lambda)$, 且 $X,Y$ 独立,则 $$Z=X+Y\sim \Gamma (\alpha_1+\alpha_2,\lambda).$$
+:::
+
+::: {#exm-ch2-030}
+若 $X_i\sim \exp (\lambda)=\Gamma (1,\lambda), i=1,2,\cdots,n$, 且相互独立独立,则
+
+$$
+\begin{aligned}
+X_1+X_2+\cdots+X_n\sim \Gamma(n,\lambda).
+\end{aligned}
+$$
+
+
+:::
+
+::: {#exm-ch2-031}
+若 $X_i\sim \chi^2 (n_i)=\Gamma (\dfrac{n_i}{2},\dfrac{1}{2}), i=1,2,\cdots,m$, 且相互独立独立,则
+
+$$
+\begin{aligned}
+X_1+X_2+\cdots+X_m&\sim& \Gamma(\dfrac{n_1+n_2+\cdots+n_m}{2},\dfrac{1}{2})\\
+            &=& \chi^2(n_1+n_2+\cdots+n_m)
+\end{aligned}
+$$
+
+
+:::
+
+::: {#exm-ch2-032}
+若 $X_i\sim N(0,1), \  i=1,2,\cdots,m$, 且相互独立独立,则
+
+$$
+\begin{aligned}
+X_1^2+X_2^2+\cdots+X_m^2 \sim \chi^2(m)
+\end{aligned}
+$$
+
+
+:::
+
+### 二维随机变量商的分布: $Z=X/Y$ {#二维随机变量商的分布-zxy .unnumbered}
+
+::: {#thm-ch2-034}
+如果随机变量 $(X,Y)$ 的联合密度函数为 $p (x,y)$, 则它们的商 $Z:=X/Y$ 仍为连续型,且其密度为
+
+$$
+\begin{aligned}
+p(z)=\int_{-\infty}^{+\infty} |y|p(zy,y)dy.
+\end{aligned}
+$$
+
+
+:::
+
+**证明.** 商的分布函数为
+
+
+$$
+\begin{aligned}
+F(z)&=& P(X/Y\le z)= \iint_{x/y\le z}p(x,y)dxdy\\
+        &=& \iint_{x/y\le z, y>0}p(x,y)dxdy+\iint_{x/y\le z,y<0}p(x,y)dxdy\\
+        &=& \int_0^{+\infty} dy\int_{-\infty}^{yz}p(x,y)dx+\int_{-\infty}^0dy\int_{yz}^{+\infty}p(x,y)dx\\
+        &=& \int_0^{+\infty} dy\int_{-\infty}^{z}yp(yu,y)du+\int_{-\infty}^0dy\int_{z}^{-\infty}yp(yu,y)du\\
+        &=& \int_{-\infty}^{z}\bigg[\int_{-\infty}^{+\infty}|y|p(yu,y)dy\bigg]du
+\end{aligned}
+$$
+
+
+### 多维独立随机变量的最大 (小) 值分布 {#多维独立随机变量的最大-小-值分布 .unnumbered}
+
+::: {#thm-ch2-035}
+若 $X_1,X_2,\cdots,X_n$ 是相互独立的随机变量,其各自的分布为 $F_k (x), k=1,2,
+        \cdots, n$, 若记
+
+$$
+\begin{aligned}
+\overline{X}:=\max_{k=1}^nX_k, \quad \underline{X}=\min_{k=1}^nX_k
+\end{aligned}
+$$
+
+ 则
+
+$$
+\begin{aligned}
+P(\overline{X}\le x)=\Pi_{k=1}^nF_k(x),\quad  P(\underline{X}\le x)=1-\Pi_{k=1}^n(1-F_k(x))
+\end{aligned}
+$$
+
+
+:::
+
+**证明.** $\overline{X},\underline{X}$ 的分布函数为
+
+$$
+\begin{aligned}
+F_{\overline{X}}(x)&=&P(\overline{X}\le x)= P(X_1\le x,X_2\le x,\cdots, X_n\le x)\\
+        &=&  \Pi_{k=1}^nP(X_k\le x)=\Pi_{k=1}^nF_k(x)\\
+        F_{\underline{X}}(x)&=&  1-P(\underline{X}>x)=1-P(X_1>x,\cdots, X_n>x)\\
+        &=& 1-\Pi_{k=1}^nP(X_k>x)=1-\Pi_{k=1}^n(1-F_k(x))
+\end{aligned}
+$$
+
+
+### 独立同分布情形下的最大最小值分布 {#独立同分布情形下的最大最小值分布 .unnumbered}
+
+::: {#cor-ch2-001}
+若上述定理中的 $F_k$ 均相同为 $F (x)$, 并且假设 $F (x)$ 具有分布密度 $p (x)$, 则 $\overline{X},\underline{X}$ 分布密度分别为
+
+$$
+\begin{aligned}
+p_{\overline{X}}(x)&=&n[F(x)]^{n-1}p(x),\\
+            p_{\underline{X}}(x)&=&n[1-F(x)]^{n-1}p(x)
+\end{aligned}
+$$
+
+
+:::
+
+[思考]{style="color: red"}: 计算 $(\overline{X},\underline{X})$ 的联合分布函数.
+
+### 多维独立随机变量的最大最小值的联合分布 {#多维独立随机变量的最大最小值的联合分布 .unnumbered}
+
+::: {#thm-ch2-036}
+若 $X_1,X_2,\cdots,X_n$ 是相互独立的随机变量,其各自的分布为 $F_k (x), k=1,2,
+        \cdots, n$, 若记 $\overline{X}:=\max_{k=1}^nX_k, \underline{X}=\min_{k=1}^nX_k$, 则其联合分布函数为
+
+$$
+\begin{aligned}
+P(\overline{X}\le x, \underline{X}\le y)=\left\{\begin{array}{ll}
+              \Pi_{k=1}^nF_k(x),& x\leq y\\
+              \Pi_{k=1}^nF_k(x)-\Pi_{k=1}^n(F_k(x)-F_k(y)),& x>y
+            \end{array}\right.
+\end{aligned}
+$$
+
+
+:::
+
+**证明.** $(\overline{X},\underline{X})$ 的联合分布函数为:
+
+首先,当 $x\leq y$时,
+
+$$
+\begin{aligned}
+F_{\overline{X}, \underline{X}}(x,y)&=&P(\overline{X}\le x, \underline{X}\le y)= P(X_1\le x,X_2\le x,\cdots, X_n\le x)\\
+        &=&  \Pi_{k=1}^nP(X_k\le x)=\Pi_{k=1}^nF_k(x)
+\end{aligned}
+$$
+
+ 最后,当 $x>y$时,
+
+$$
+\begin{aligned}
+F_{\overline{X}, \underline{X}}(x,y)&=&P(\overline{X}\le x, \underline{X}\le y)= P(\overline{X}\le x)-P(\overline{X}\le x, \underline{X}>y)\\
+        &=& P(X_1\le x,\cdots, X_n\le x)-P(y<X_1\le x,\cdots, y<X_n\le x)\\
+        &=&\Pi_{k=1}^nF_k(x)-\Pi_{k=1}^n(F_k(x)-F_k(y))
+\end{aligned}
+$$
+
+
+### 最大最小值分布的应用 {#最大最小值分布的应用 .unnumbered}
+
+::: {#exm-ch2-033}
+向区间 $(0,1)$ 中独立地随机投掷 $n$ 个点.求这些个点全分布在长为 $1 / 2$的子区间内的概率.
+:::
+
+首先,以 $\xi_{i}$ 表示第 $i$ 个点的坐标,$i=1,\cdots, n$, 则 $\xi_i\sim U(0,1)$且独立. 令 $\eta=\xi_{1} \wedge \xi_{2} \wedge \cdots \wedge \xi_{n}$ 和 $\zeta=\xi_{1} \vee \xi_{2} \vee \cdots \vee \xi_{n}$. 由最大最小值的分布公式可知,$\eta$ 和 $\zeta$ 的联合密度为 $$p_{\eta, \zeta}(x, y)=\left\{\begin{array}{lc} n(n-1)(y-x)^{n-2}, & 0<x<y<1 \\ 0, & \text { 其他 } \end{array}\right.$$ 最后,题目要求的概率即为 $\mathbf{P}(\zeta-\eta<1 / 2)$, 由联合密度可得
+
+$$
+\begin{aligned}
+&P(\zeta-\eta<1 / 2) =\iint_{\{y-x<1 / 2,0<x<y<1\}} n(n-1)(y-x)^{n-2} \mathrm{d} x \mathrm{d} y \\
+   &=\int_{0}^{1 / 2} \mathrm{d} x \int_{x}^{x+1 / 2} n(n-1)(y-x)^{n-2} \mathrm{d} y+ \int_{1 / 2}^{1} \mathrm{d} x \int_{x}^{1} n(n-1)(y-x)^{n-2} \mathrm{d} y \\
+   &=  \int_{0}^{1 / 2} \frac{n}{2^{n-1}} \mathrm{d} x+\int_{1 / 2}^{1} n(1-x)^{n-1} \mathrm{d} x=\frac{n+1}{2^{n}}.
+\end{aligned}
+$$
+
+
+### 随机向量函数的联合分布:一般情形 {#随机向量函数的联合分布一般情形 .unnumbered}
+
+求连续型随机向量的函数的分布最一般的提法是:
+
+设已知 $(X_1,X_2,\cdots,X_n)$ 的联合密度函数 $p (x_1,x_2,\cdots, x_n)$, 而
+
+$$
+\begin{aligned}
+\left\{
+        \begin{array}{l}
+            Y_1=f_1(X_1,X_2,\cdots,X_n)\\
+            Y_2=f_2(X_1,X_2,\cdots,X_n)\\
+            \cdots\\
+            Y_m=f_m(X_1,X_2,\cdots,X_n)
+        \end{array}
+        \right.
+\end{aligned}
+$$ {#eq-ch2-yfx}
+
+ 求随机变量 $(Y_1,Y_2,\cdots,Y_m)$ 的分布.
+
+保证 $(Y_1,Y_2,\cdots, Y_n)$ 是随机向量:只需 $f_i, i=1,2,\cdots, m$ 是 Borel 函数即可; 同时,我们需要利用 $(X_1,\cdots, X_n)$ 的分布密度计算 $(Y_1,\cdots,Y_n)$, 故我们需要从 @eq-ch2-yfx  中反解出 $(X_1,\cdots,X_n)$ 即要求方程组 @eq-ch2-yfx  有解: 若 $m>n$, 既使对线性函数 $f_i$ 也不能保证方程组有解; 若 $m<n$, 我们可以增补 $Y_j=X_j, j=m+1,\cdots, n$ 化为 $m=n$ 的情形; 故我们只考虑 $m=n$ 的情形.
+
+### 随机向量函数的联合分布:一般情形 {#随机向量函数的联合分布一般情形-1 .unnumbered}
+
+::: {#thm-ch2-037}
+设随机向量 $(X_1,X_2,\cdots,X_n)$ 的联合密度函数 $p (x_1,x_2,\cdots, x_n)$, 而 $Y_k=f_k (X_1,\cdots,X_n), k=1,2,\cdots,n$.
+
+若假设每个 $f_k$ 均为 $n$ 维 Borel 函数,并且对 $(Y_1,\cdots, Y_n)$ 的每一组可能值 $(y_1,\cdots,y_n)$, 方程组
+
+$$
+\begin{aligned}
+\left\{
+            \begin{array}{l}
+                y_1=f_1(x_1,\cdots,x_n)\\
+                \cdots\\
+                y_n=f_n(x_1,\cdots,x_n)
+            \end{array}
+            \right.
+\end{aligned}
+$$ {#eq-ch2-yxf2}
+
+ 有唯一解
+
+$$
+\begin{aligned}
+\left\{\begin{array}{l}
+                x_1=h_1(y_1,\cdots,y_n)\\
+                \cdots\\
+                x_n=h_n(y_1,\cdots,y_n)
+            \end{array}
+            \right.
+\end{aligned}
+$$ {#eq-ch2-yxf3}
+
+ 并且每个 $h_k (y_1,\cdots,y_n)$ 有连续的一阶偏导数.那么 $(Y_1,\cdots, Y_n)$ 是连续型随机向量,并且有联合密度函数
+
+$$
+\begin{aligned}
+q(y_1,\cdots,y_n)=\left\{
+            \begin{array}{l}
+                p\big(h_1(y_1,\cdots,y_n),\cdots, h_n(y_1,\cdots,y_n)\big)|J|\\
+                0,  \text{若}(y_1,\cdots,y_n)\text{使}@eq-ch2-yxf2 \text{无解}
+            \end{array}
+            \right.
+\end{aligned}
+$$
+
+ 其中 $J$ 为变换 @eq-ch2-yxf3  的 Jacobi 行列式.
+:::
+
+### 随机向量函数的联合分布:一般情形 {#随机向量函数的联合分布一般情形-2 .unnumbered}
+
+**证明.** $(Y_1,\cdots,Y_n)$ 的联合分布函数为
+
+$$
+\begin{aligned}
+&& F(u_1,\cdots,u_n)= P(Y_1\le u_1,\cdots,Y_n\le u_n)\\
+        &=& \int_{f_1(x_1,\cdots,x_n)\le u_1}\cdots\int_{f_n(x_1,\cdots,x_n)\le u_n}p(x_1,\cdots,x_n)dx_1\cdots dx_n\\
+        &=& \int_{-\infty}^{u_1}\cdots\int_{-\infty}^{u_n}p\big(h_1(y_1,\cdots,y_n),\cdots, h_n(y_1,\cdots,y_n)\big)|J|dy_1\cdots dy_n\\
+\end{aligned}
+$$
+
+ 故 $(Y_1,\cdots, Y_n)$ 是连续型随机向量,并且有联合密度函数
+
+$$
+\begin{aligned}
+q(y_1,\cdots,y_n)=\left\{
+        \begin{array}{l}
+            p\big(h_1(y_1,\cdots,y_n),\cdots, h_n(y_1,\cdots,y_n)\big)|J|\\
+            \\
+            0,  \text{若}(y_1,\cdots,y_n)\text{使}@eq-ch2-yxf2 \text{无解}
+        \end{array}
+        \right.
+\end{aligned}
+$$
+
+
+[注:]{style="color: red"} 若 Jacobi 行列式 $J$ 不易计算时,可计算 $J^{-1}$ 即变换 @eq-ch2-yxf2  的 Jacobi 行列式.
+
+### 随机变量积的分布 {#随机变量积的分布 .unnumbered}
+
+::: {#exm-ch2-034}
+设随机向量 $(X,Y)$ 的联合密度函数为 $p (x,y)$. 则 $U=XY$ 的密度函数为
+
+$$
+\begin{aligned}
+p_U(u)=\int_{-\infty}^{+\infty}p(\frac{u}{v},v)\dfrac{1}{|v|}dv
+\end{aligned}
+$$
+
+
+:::
+
+**证明.** 增补变量 $V=Y$, 则 $\left\{
+    \begin{array}{l}
+        u=xy,\\
+        v=y,
+    \end{array}
+    \right.$ 的反函数为 $\left\{
+    \begin{array}{l}
+        x=\dfrac{u}{v},\\
+        y=v,
+    \end{array}
+    \right.$. 其 Jacobi 行列式为
+
+$$
+\begin{aligned}
+J=\left|
+        \begin{array}{cc}
+            \dfrac{1}{v} & -\dfrac{u}{v^2}\\
+            & \\
+            0      & 1
+        \end{array}
+        \right|=\dfrac{1}{v},
+\end{aligned}
+$$
+
+ 故 $(U,V)$ 的联合密度函数为 $q (u,v)=p (\dfrac{u}{v},v)\dfrac{1}{|v|}$. 对 $q (u,v)$ 关于 $v$ 积分便可得 $U=XY$ 的密度函数. ([随机变量商的密度也可类似求出]{style="color: red"})

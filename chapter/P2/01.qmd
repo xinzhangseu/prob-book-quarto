@@ -1,0 +1,412 @@
+---
+number-sections: false
+---
+
+# 随机变量与可测映射 {#sec-ch2-lecture-9 .unnumbered .book-section}
+
+::: {.callout-note appearance="simple" icon="false"}
+## 本节导读
+
+随机变量不是会随机变化的未知数,而是把样本点映射为实数的可测函数.借助这一映射,样本空间上的事件可转化为实数轴上的事件,从而能够使用分析工具研究随机现象;随机向量则同时记录多个数量特征.
+:::
+
+
+::: {.callout-tip appearance="simple" icon="false"}
+## 理论主线
+
+随机变量的定义包含两个不可分割的部分:它首先是样本空间上的实值函数,其次必须满足可测性.可测性保证对每个实数 $x$,集合 $\{\omega:X(\omega)\leq x\}$ 都属于事件域 $\mathcal F$,因而能够被概率测度 $P$ 赋值.若只说明函数的取值而不验证可测性,就尚未得到严格意义下的随机变量.
+
+从映射观点看,研究 $X$ 的分布就是研究概率测度 $P$ 在 $X$ 下的像测度.随机向量同样是可测映射,只是值域由 $\mathbb R$ 换成 $\mathbb R^n$.这一观点把抽象样本空间与欧氏空间上的分析工具连接起来,也为后续的分布函数,密度和变量变换提供统一基础.
+:::
+
+
+## 随机变量的定义及性质
+
+### 随机变量的引入 {#随机变量的引入 .unnumbered}
+
+考虑赌徒输光模型.设甲和乙的初始资金分别为 $i, a-i$ 元,每一局甲赢的概率为 $p$ 同时,在这一模型中,需要考察的问题包括:甲最终获胜的概率; 甲乙两人在任意时刻的剩余资产:$k$ 轮赌博后恰好剩下 $j$ 元; $k$ 轮赌博后甲乙两人资产的差额 $Z$; 赌博持续时间 $R$. 此外,为了准确描述这些问题,可以先作如下记号:$E:=${甲最终获胜 }, $Q_i:=P$(E); $A_{jk}:=${甲在 $k$ 轮赌博后恰好剩下 $j$ 元 }; $B_{jk}:=${乙在 $k$ 轮赌博后恰好剩下 $j$ 元 }; $k$ 轮赌博后甲乙两人资产的差额如何表示? 赌博持续时间 $R$ 如何表示? 如果仍然只用事件描述这些数量,记号会变得十分复杂;这正是引入随机变量的直接动机.
+
+### 随机变量的引入 {#随机变量的引入-1 .unnumbered}
+
+令 $X_k$ 表示甲在 $k$ 轮赌博后的资产 其中,乙在 $k$ 轮赌博后的资产 $Y_k=a-X_k$; 资产差额:$Z=X_k-Y_k=2X_k-a$; 持续时间:$R=\min\{n: X_n=0, \text{或} Y_n=0\}$. 同时,$X_k$ 的取值具有以下特点:依赖于前面 $k$ 次赌博这一 随机试验 的结果; 在 随机试验 完成之前,$X_k$ 取值不确定,因此具有不确定性; $k$ 次赌博 随机试验 一旦完成,$X_k$ 的值必然确定; 记 $k$ 次赌博 随机试验 样本空间为 $\Omega$, 则给定 $\omega\in\Omega$, 则 $X_k$ 值确定. 此外,为说明上述关系,以 $k=2$ 为例考察 $X_2$ 的取值,设 $i\geq 2$ 具体为:$\Omega=\{\omega_1,\omega_2, \omega_3,\omega_4\}$, 其中 $\omega_1=(\text{胜,胜}), \omega_2=(\text{胜,败}), \omega_3=(\text{败,胜}), \omega_4=(\text{败,败})$; $X_2(\omega_1)=i+2,\  X_2(\omega_2)=X_2(\omega_3)=i,\  X_2(\omega_4)=i-2$. 相应地,$X_k$ 可以看作定义在样本空间 $\Omega$ 上的函数,即 $X_k:\Omega\rightarrow \{0, 1,\cdots, a\}$. 由此可见,一般地,随机变量可以看作从样本空间到实数的映射:$X:\Omega\rightarrow R$.
+
+### 随机变量的直观定义 {#随机变量的直观定义 .unnumbered}
+
+::: {#def-ch2-001}
+[(直观定义)]{style="color: cyan"} 称 $X$ 为随机变量,如果 $X$ 是从样本空间 $\Omega$ 到实数的映射,即 $X:\Omega\rightarrow R$.
+:::
+
+### 一个随机变量的例子 {#一个随机变量的例子 .unnumbered}
+
+::: {#exm-ch2-312}
+考虑硬币抛掷两次的随机试验,其样本空间为 $$\Omega=\{HH,HT,TH,TT\}.$$
+
+令$X$表示正面朝上的次数,则$X$是一个随机变量,相应的映射如下
+
+$$X(TT)=0, X(HT)=X(TH)=1, X(HH)=2.$$ 令 $Y$ 表示反面朝上的次数,则 $Y=2-X$, 对于任意的 $\omega\in \Omega$, 有 $Y (\omega)=2-X (\omega)$. 设 $I$ 是由第一次掷硬币的结果决定的随机变量:若第一次硬币正面朝上则 $I=1$, 反之 $I=0$, 即
+
+$$
+\begin{aligned}
+I(HH)=I(HT)=1,\quad I(TH)=I(TT)=0.
+\end{aligned}
+$$
+
+ 若正面记 1, 反面记 0, 此时 $\Omega=\{(1,1),(1,0),(0,1),(0,0)\}$. 上述的 $X,Y$ 和 $I$ 可表示为:$$X (\omega_1,\omega_2)=\omega_1+\omega_2,Y (\omega_1,\omega_2)=2-\omega_1-\omega_2,I (\omega_1,\omega_2)=\omega_1.$$
+:::
+
+### 与函数对比分析 {#与函数对比分析 .unnumbered}
+
+在数学分析中,函数 $f(x)$ 的定义域和值域通常带有距离结构 其中,$f (x):D\rightarrow R$, 其中 $D\subset R$; $R$ 上可定义距离 $d (x,y)=|x-y|$; 可根据距离 $d$ 定义函数的连续性 同时,与此不同,概率论中的随机变量 $X$ 建立在概率空间之上 其中,$X(\omega):\Omega\rightarrow R$; 定义域 $\Omega$ 没有距离的定义, 但有事件域 $\mathcal{F}$ 及定义其上的概率 $P$, 即具有结构 $(\Omega, \mathcal{F}, P)$; 值域 $R$ 有距离, 但因定义域无距离,故无法考虑随机变量的连续性; 值域 $R$ 还有 $\sigma$- 代数 $\mathcal{B}:=\mathcal{B}(R)$, 有可测空间结构 $(R,\mathcal{B})$. 此外,是否需要对 $X (\omega):\Omega\rightarrow R$ 做一些额外的限定,以便更好的研究 $X$? 相应地,从赌徒输光问题可以看出,对随机变量 $X$, 我们会关注 其中,$X (\omega)=x$ 的概率, $X (\omega)\leq x, X (\omega)\in [b,c]$ 的概率; 更一般的,$\forall B\in\mathcal{B}(R), X (\omega)\in B$ 的概率. 相应地,概率的定义域是 $\mathcal{F}$, 要想计算 $X (\omega)\in B$ 的概率,当且仅当 $$\forall B\in\mathcal{B}(R), \ X^{-1}(B):=\{\omega: X(\omega)\in B\}\in\mathcal{F}$$
+
+### 随机变量的严格数学定义 {#随机变量的严格数学定义 .unnumbered}
+
+::: {#def-ch2-002}
+设 $(\Omega,\mathcal{F})$ 和 $(E,\mathcal{E})$ 为两个可测空间并令 $X$ 为从样本空间 $\Omega$ 到 $E$ 的映射,即 $X (\omega):\Omega\rightarrow E$. 若对任意的 $B\in \mathcal{E}$ 均有
+
+$$
+\begin{aligned}
+X^{-1}(B):=\{\omega: X(\omega)\in B\}\in \mathcal{F}
+\end{aligned}
+$$
+
+ 则称 $X$ 为 $(\Omega,\mathcal{F})$ 到 $(E,\mathcal{E})$ 的可测映射.
+:::
+
+若将上述定义中的可测空间 $(E,\mathcal{E})$ 更换为 $(R,\mathcal{B})$,则
+
+::: {#def-ch2-rvdefi1}
+设 $(\Omega,\mathcal{F})$ 是可测空间,$X$ 为从样本空间 $\Omega$ 到实数集 $R$ 的映射,即 $X (\omega):\Omega\rightarrow R$. 如果对 $\forall B\in \mathcal{B}$ 均有 $$X^{-1}(B):=\{\omega: X(\omega)\in B\}\in \mathcal{F}.$$ 则称 $X$ 为可测空间 $(\Omega,\mathcal{F})$ 上的可测函数或随机变量.
+:::
+
+::: {#def-ch2-rvdefi2}
+设 $(\Omega,\mathcal{F})$ 是可测空间,$X$ 为从样本空间 $\Omega$ 到实数集 $R$ 的映射,即 $X (\omega):\Omega\rightarrow R$. 如果对任意的 $x\in R$ 均有
+
+$$
+\begin{aligned}
+\{\omega: X (\omega)\le x\}\in \mathcal{F} \text{  或  }      \{\omega: X (\omega)< x\}\in \mathcal{F}
+\end{aligned}
+$$
+
+ 则称 $X (\omega)$ 是可测空间 $(\Omega,\mathcal{F})$ 上的随机变量,简称随机变量.
+:::
+
+### 随机变量两种定义的等价性 {#随机变量两种定义的等价性 .unnumbered}
+
+由 @def-ch2-rvdefi2 推出 @def-ch2-rvdefi1：仅需说明若 @def-ch2-rvdefi2 成立,则对任意 $B\in\mathcal{B}$ 均有 $$X^{-1}(B):=\{\omega:X(\omega)\in B\}\in \mathcal{F}.$$ 即只需说明以下集合包含关系成立即可
+
+$$
+\begin{aligned}
+\mathcal{A}:=\{A:X^{-1}(A)\in \mathcal{F}\}\supset \mathcal{B}
+\end{aligned}
+$$
+
+
+欲证上面包含关系成立,我们只需说明以下两点即可:
+
+1.  $\mathcal{A}$ 是 $\sigma$ 代数;
+
+2.  $O_1:=\{(-\infty,x]:x\in R\}\subset \mathcal{A}$.
+
+再由 $\mathcal{B}:=\sigma (O_1)$ 知 $\mathcal{B}\subset \mathcal{A}$.
+
+### $\mathcal{A}:=\{A:X^{-1}(A)\in \mathcal{F}\}$ 为 $\sigma$ 代数 {#mathcalaax-1ain-mathcalf-为-sigma-代数 .unnumbered}
+
+$X^{-1}(R)=\{\omega:X (\omega)\in R\}=\Omega\in \mathcal{F}$, 故 $R\in\mathcal{A}$; 若 $A\in\mathcal{A}$, 即 $X^{-1}(A)\in \mathcal{F}$, 则
+
+$$
+\begin{aligned}
+X^{-1}(\overline{A})&=& \{\omega: X(\omega)\in \overline{A}\} =\{\omega:X(\omega)\notin A\}\\
+                  &=& \overline{\{\omega:X(\omega)\in A\}}= \overline{X^{-1}(A)}\\  &\in&  \mathcal{F}
+\end{aligned}
+$$
+
+ 此外,对于 $A_j\in \mathcal{A}, j=1,2,\cdots,$ 有 $X^{-1}(A_j)\in \mathcal{F},j=1,2,\cdots.$ 从而
+
+$$
+\begin{aligned}
+X^{-1}(\cup_{j=1}^\infty A_j)&=& \{\omega:X(\omega)\in\cup_{j=1}^\infty A_j\}
+                  = \cup_{j=1}^\infty \{\omega:X(\omega)\in A_j\}\\
+                  &=& \cup_{j=1}^\infty X^{-1}(A_j)\\  &\in&\mathcal{F}
+\end{aligned}
+$$
+
+
+### 随机变量的分类以及两个注记 {#随机变量的分类以及两个注记 .unnumbered}
+
+随机变量 $X$ 是从样本空间 $\Omega$ 到实数 $R$ 的映射,故根据其值域集合可粗略的分为两大类 其中,离散型随机变量:其值域集合是有限点集或可数点集即 $$X(\Omega):=\{X(\omega):\omega\in \Omega\}=\{a_n\}_{n\geq 1}$$ 非离散型随机变量:其值域集合不是有限点集或可数点集.
+
+::: {#rem-ch2-001}
+随机变量的两点注记:
+
+首先, 随机变量是确定性函数, 自身并没有随机性. 给定样本空间上的样本点, 有唯一确定的实数值与之相对应, 这种对应关系并没有不确定性. 所有的不确定性都体现在样本点是否在试验结果中出现, 和随机变量本身没有关系.随机变量的引入, 更多地是为了数学处理上的方便. 其次, 随机变量并不是概率论中独有的概念. 若将前面可测映射中的$(\Omega, \mathcal{F}), (E, \mathcal{E})$均取为$(R, \mathcal{B}(\mathbb{R}))$, 则可测映射的定义便退化为实分析中的 可测函数. 随机变量是一特殊的可测函数.
+:::
+
+### 示性随机变量 {#示性随机变量 .unnumbered}
+
+::: {#exm-ch2-002}
+设 $\Omega$ 是某随机试验的样本空间,$\mathcal{F}$ 为其事件域 ($\sigma$ 代数),则对于任意的 $A\in \mathcal{F}$, 示性函数 $I_A(\omega):=\left\{
+            \begin{array}{ll}
+                0, & \omega\notin A \\
+                1, & \omega\in A
+            \end{array}\right.$ 是随机变量.
+:::
+
+**解.** 由示性函数的定义知:
+
+$$
+\begin{aligned}
+\{\omega:I_A(\omega)\le x\}=\left\{
+        \begin{array}{ll}
+             \emptyset, & x<0,        \\
+            \overline{A},     & x\in [0,1), \\
+            \Omega,           & x\ge 1.
+        \end{array}
+        \right.
+\end{aligned}
+$$
+
+
+显然,无论 $x$ 取何值,均有 $\{\omega:I_A (\omega)\le x\}\in \mathcal{F}$
+
+### 随机变量的性质 {#随机变量的性质 .unnumbered}
+
+::: {#thm-ch2-001}
+若 $X,Y, \{X_n,n\ge 1\}$ 都为概率空间 $(\Omega,\mathcal{F},P)$ 上的随机变量,则
+
+1.  $|X|$,$aX+bY,(a,b\in R)$ 均为随机变量;
+
+2.  $X^+:=X\vee 0, X^-:=(-X)\vee 0$ 均为随机变量;
+
+3.  $XY$ 为随机变量;
+
+4.  若 $X/Y$ 处处有意义,则 $X/Y$ 为随机变量;
+
+5.  $\inf_{n} X_n,\sup_nX_n, \liminf_{n\rightarrow\infty} X_n, \limsup_{n\rightarrow\infty} X_n$ 均为随机变量.
+:::
+
+**证明.** 
+
+1.  首先,$\{\omega:|X|<x\}=\{\omega:-x<X<x\}=\{\omega:X<x\}\cap\overline{\{\omega:X\le -x\}}\in \mathcal{F}$; 接着,$\{\omega:aX<x\}=\{\omega:X<\dfrac{x}{a}\}\in \mathcal{F}$, (当 $a>0$ 时); 设 $Q$ 为有理数集,则
+
+$$
+\begin{aligned}
+\{\omega:X+Y<x\}&=& \{\omega:X<x-Y\}= \cup_{r\in Q}\{\omega:X<r<x-Y\}\\
+                                &=& \cup_{r\in Q}\{\omega:X<r,Y<x-r\}\\
+                                &=& \cup_{r\in Q}(\{\omega:X<r\}\cap \{\omega:Y<x-r\})\\
+                                &\in& \mathcal{F}
+\end{aligned}
+$$
+
+ 最后,$aX+bY$ 为随机变量显然.
+
+<!-- -->
+
+1.  注意到 $X^+=\dfrac{|X|+X}{2}, X^-=\dfrac{|X|-X}{2}$,易得 $X^+,X^-$ 均为随机变量;
+
+2.  首先假定 $X,Y$ 非负, 则对任意的 $x>0$ 有
+
+$$
+\begin{aligned}
+\{XY<x\}&=& \{X=0\}\cup \{Y=0\}\cup \left(\cup_{r\in Q_+}\left[\{X<r\}\cap \{Y<\frac{x}{r}\}\right]\right)\\
+                      &\in&\mathcal{F}.
+\end{aligned}
+$$
+
+
+    对一般的 $X,Y$, 由 $X^+,X^-,Y^+,Y^-$ 为随机变量,可得
+
+$$
+\begin{aligned}
+XY=(X^+-X^-)(Y^+-Y^-)=(X^+Y^++X^-Y^-)-(X^+Y^-+X^-Y^+)
+\end{aligned}
+$$
+
+ 为随机变量.
+
+3.  设 $|Y|>0$ 处处成立,易证 $\dfrac{1}{Y}$ 是随机变量, 故 $\dfrac{X}{Y}=X\cdot \dfrac{1}{Y}$ 为随机变量.
+
+4.  对任意的 $x\in R$, 我们有
+
+$$
+\begin{aligned}
+\{\inf_nX_n<x\}=\cup_n\{X_n<x\}, \quad \{\sup_nX_n\le x\}=\cap_n\{X_n\le x\}
+\end{aligned}
+$$
+
+
+### 简单随机变量 {#简单随机变量 .unnumbered}
+
+::: {#exm-ch2-003}
+设 $(\Omega,\mathcal{F},P)$ 为一概率空间,$A_i\in\mathcal{F}, i=1,\cdots,n$ 为 $\Omega$ 的一个分割,$a_i,i=1,\cdots, n$ 为 $n$ 个不同的实数,则
+
+$$
+\begin{aligned}
+X(\omega):=\sum_{i=1}^na_iI_{A_i}(\omega)
+\end{aligned}
+$$ {#eq-ch2-simplerv}
+
+ 作为 $n$ 个示性随机变量的线性组合,仍为随机变量.我们称形如 @eq-ch2-simplerv  的 $X (\omega)$ 为简单随机变量.
+:::
+
+### 随机变量的函数是否仍为随机变量? {#随机变量的函数是否仍为随机变量 .unnumbered}
+
+::: {#thm-ch2-002}
+设 $X$ 是可测空间 $(\Omega,\mathcal{F})$ 上的随机变量,$g (x)$ 为 $(R,\mathcal{B})\rightarrow (R,\mathcal{B})$ 上的Borel可测函数,证 $Y:=g (X)$ 为 $(\Omega,\mathcal{F})$ 上的随机变量.
+:::
+
+**证明.** 注意到,对任意的 $B\in \mathcal{B}$, $g^{-1}(B)\in \mathcal{B}$, 故
+
+$$
+\begin{aligned}
+Y^{-1}(B) & = \{\omega:Y(\omega)\in B\}         \\
+                  & = \{\omega:g(X(\omega))\in B\}      \\
+                  & = \{\omega:X(\omega)\in g^{-1}(B)\} \\
+                  & = X^{-1}(g^{-1}(B))                 \\
+                  & \in  \mathcal{F}
+\end{aligned}
+$$
+
+
+### 随机变量的结构 {#随机变量的结构 .unnumbered}
+
+对于 $(\Omega,\mathcal{F},P)$ 上的任意非负随机变量 $X$ 及自然数 $n$,我们可将 $\Omega$ 按 $X$ 的取值进行分割.即令
+
+$$
+\begin{aligned}
+A_k(\omega)&:=& \{\omega:\frac{k}{2^n}\le X(\omega)<\frac{k+1}{2^n}\}, k=0,1,\cdots, n2^n-1\\
+        A_{n2^n}(\omega)&:=& \{\omega:X(\omega)\ge n\}
+\end{aligned}
+$$
+
+ 则
+
+$$
+\begin{aligned}
+X_n(\omega):=\sum_{k=0}^{n2^n}\frac{k}{2^n}I_{A_k}(\omega)
+\end{aligned}
+$$
+
+ 为简单随机变量且随机变量序列 $\{X_n,n\ge 1\}$ 满足
+
+$$
+\begin{aligned}
+0\le X_1(\omega)\le X_2(\omega)\le \cdots\le X_n(\omega)\rightarrow X(\omega)
+\end{aligned}
+$$
+
+
+### $X_n (\omega)$ 的单调性 {#x_n-omega-的单调性 .unnumbered}
+
+注意到对任意的 $k=0,1,\cdots,n2^n-1$,
+
+$$
+\begin{aligned}
+A_k(\omega)&=& \{\omega:\frac{k}{2^n}\le X(\omega)<\frac{k+1}{2^n}\}= \{\omega:\frac{2k}{2^{n+1}}\le X(\omega)<\frac{2(k+1)}{2^{n+1}}\}\\
+        &=& \{\omega:\frac{2k}{2^{n+1}}\le X(\omega)<\frac{2k+1}{2^{n+1}}\}\cup \{\omega:\frac{2k+1}{2^{n+1}}\le X(\omega)<\frac{2k+2)}{2^{n+1}}\}\\
+        &=& A_k^1(\omega)\cup A_k^2(\omega)
+\end{aligned}
+$$
+
+ 故在集合 $A_k (\omega),k=0,1,\cdots,n2^n-1$ 上,
+
+$$
+\begin{aligned}
+X_{n+1}(\omega)=
+        \left\{\begin{array}{ll}
+              \frac{2k}{2^{n+1}},   & \omega\in A_k^1(\omega)  \\
+                                          &                          \\
+              \frac{2k+1}{2^{n+1}}, & \omega\in A_k^2(\omega)
+        \end{array}
+        \right.  (\textcolor{red}{\ge \frac{k}{2^n}=X_n(\omega)})
+\end{aligned}
+$$
+
+
+而在 $A_{n2^n}(\omega):=\{\omega:X (\omega)\ge n\}=\{\omega:X (\omega)\ge \frac{n2^{n+1}}{2^{n+1}}\}$ 上,显然有 $$X_{n+1}(\omega)\ge n=X_n(\omega).$$
+
+### $X_n (\omega)$ 的收敛性 {#x_n-omega-的收敛性 .unnumbered}
+
+注意到,对任意的 $\omega$, 必定存在 $k$ 使得
+
+$$
+\begin{aligned}
+\frac{k}{2^n}\le X(\omega)<\frac{k+1}{2^n},
+\end{aligned}
+$$
+
+ 从而
+
+$$
+\begin{aligned}
+0\le X(\omega)-X_n(\omega)\le \frac{1}{2^n}
+\end{aligned}
+$$
+
+ 显然有
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow \infty}X_n(\omega)=X(\omega).
+\end{aligned}
+$$
+
+
+### 随机变量的简单随机逼近 {#随机变量的简单随机逼近 .unnumbered}
+
+::: {#thm-ch2-003}
+对 $(\Omega,\mathcal{F},P)$ 上的实值变量 $X (\omega)$ 为随机变量的充要条件是:存在简单随机变量序列 $\{X_n (\omega),n\ge 1\}$ 使得
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow \infty}X_n(\omega)=X(\omega), \quad \forall \omega\in \Omega
+\end{aligned}
+$$
+
+ 而且当 $X$ 非负时,还可选取 $\{X_n (\omega),n\ge 1\}$ 为非负单调不减的简单随机变量序列.
+:::
+
+### 随机变量的生成$\sigma$-代数 {#随机变量的生成sigma-代数 .unnumbered}
+
+::: {#def-ch2-005}
+设$X$为定义在$(\Omega,\mathcal{F})$上的随机变量并令 $\mathcal{F}_X:=\{X^{-1}(A):A\in \mathcal{B}(\mathbb{R})\}$. 我们称$\sigma(X):=\sigma\left(\mathcal{F}_{X}\right)$为随机变量$X$的生成$\sigma$-代数.
+:::
+
+::: {#def-ch2-006}
+设$X_k, k=1,2,\cdots, n$为定义在$(\Omega,\mathcal{F})$上的随机变量并令 $\mathcal{F}_{X_k}:=\{X_k^{-1}(A):A\in \mathcal{B}(\mathbb{R})\}$. 我们称$$\sigma(X_1,X_2,\cdots,X_n):=\sigma\left(\cup_{k=1}^n\mathcal{F}_{X_k}\right)$$为随机变量$X_1,X_2,\cdots,X_n$的生成$\sigma$-代数.
+:::
+
+$\mathcal{F}_{X}, \mathcal{F}_{X_k}$均为$\sigma$-代数, 但$\cup_{k=1}^n\mathcal{F}_{X_k}$不一定是$\sigma$-代数, 因此 $$\sigma(X)=\mathcal{F}_X, \quad \text{ 但  } \quad  \sigma(X_1,X_2,\cdots,X_n)\neq \cup_{k=1}^n\mathcal{F}_{X_k}.$$ 若$X$是$(\Omega,\mathcal{F})$上的随机变量,则必有$\sigma(X):=\mathcal{F}_X\subset\mathcal{F}$, 即$\sigma(X)$是$\Omega$上使得$X$成为随变量所需要的最小$\sigma$-代数. 此外,类似的, $\sigma(X_1,X_2,\cdots,X_n)$是$\Omega$上使得$X_1,X_2,\cdots,X_n$为随机变量所需要的最小$\sigma$-代数. 相应地,随机变量$X$生成的$\sigma-$代数$\sigma(X)$集中体现了$X$的取值信息.
+
+### 两个随机变量之间的关系 {#两个随机变量之间的关系 .unnumbered}
+
+::: {#def-ch2-007}
+考虑两个随机变量$X, Y$,如果对任意的$B\in\mathcal{B}(\mathbb{R})$均有 $$Y^{-1}(B) \in \sigma(X),\ \text{等价的}\ \sigma(Y)\subset \sigma(X).$$则称$Y$适应(adaptive to) $X$.
+:::
+
+::: {#thm-ch2-004}
+考虑可测空间$(\Omega, \mathcal{F})$, $X$和$Y$为定义其上的随机变量. 若$Y$适应$X$, 则存在可测函数$g: \mathbb{R} \rightarrow \mathbb{R}$, 使得 $$Y(\omega)=g(X(\omega)),  \ \forall \omega \in \Omega .$$
+:::
+
+::: {#rem-ch2-002}
+随机变量的生成$\sigma$-代数研究随机变量间关系起着重要作用. 同时,直观地看,$Y$适应$X$, 意味着$Y$包含的信息被$X$包含的信息所涵盖. 换句话说,$Y$和$X$间存在导出关系.
+:::
+
+## 随机向量
+
+### 随机向量: 如何定义$\mathcal{B}(\mathbb{R}^n)$ {#随机向量-如何定义mathcalbmathbbrn .unnumbered}
+
+直观上来讲, 随机向量就是取值于$\mathbb{R}^n$的随机变量. 如何定义$\mathcal{B}(\mathbb{R}^n)$ 其中,注意到$$\mathbb{R}^n:=\mathbb{R}\times \mathbb{R}\times\cdots\times \mathbb{R}=\Pi_{k=1}^n\mathbb{R}$$ 我们希望 $$\mathcal{B}(\mathbb{R}^n)=\mathcal{B}(\mathbb{R})\times \mathcal{B}(\mathbb{R})\times\cdots\times\mathcal{B}(\mathbb{R})=\Pi_{k=1}^n\mathcal{B}(\mathbb{R})$$ 但$\Pi_{k=1}^n\mathcal{B}(\mathbb{R})$不是$\sigma$-代数.; 因此, 定义 $$\mathcal{B}(\mathbb{R}^n):=\sigma(\mathcal{B}(\mathbb{R})\times \mathcal{B}(\mathbb{R})\times\cdots\times\mathcal{B}(\mathbb{R}))=\sigma(\Pi_{k=1}^n\mathcal{B}(\mathbb{R}))$$ 我们也可以类比$\mathcal{B}(\mathbb{R})$的定义方法, 先定义$\mathbb{R}^n$上的立方体 $$I=I_1\times I_2\times\cdots\times I_n=\Pi_{k=1}^nI_k, \ I_k=(a_k, b_k].$$ 然后定义$\mathcal{B}(\mathbb{R}^n)$为: $$\mathcal{B}(\mathbb{R}^n):=\sigma(\{I:I\text{为}\mathbb{R}^n\text{上的立方体}\}).$$
+
+### 随机向量 {#随机向量-1 .unnumbered}
+
+::: {#def-ch2-008}
+考虑可测空间$(\Omega,\mathcal{F})$, 若映射$X: \Omega \rightarrow \mathbb{R}^{n}$使得对任意的$B \in \mathcal{B}(\mathbb{R}^{n})$均有 $$X^{-1}(B) \in \mathcal{F}$$ 则称$X$为$n$维随机向量.
+:::
+
+::: {#rem-ch2-003}
+若记$X=(X_1, X_2,\cdots, X_n)$, 则$X$为$n$维随机向量当且仅当$X_k, k=1,\cdots,n$为随机变量.
+:::
+
+::: {#def-ch2-009}
+考虑可测空间$(\Omega,\mathcal{F})$以及映射$Z$ $$Z(\omega)=X(\omega)+\mathrm{i} Y(\omega) \in \mathbb{C}$$ 其中$\mathrm{i}=\sqrt{-1}$是虚数单位. 如果$(X(\omega), Y(\omega))$构成二维随机向量, 则称$Z$为复随机变量.
+:::

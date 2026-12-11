@@ -33,21 +33,28 @@
         currentGroup = {
           chapter: item,
           number: chapterNumber.textContent.trim(),
-          sections: []
+          sections: [],
+          sectionNumber: 0
         };
         groups.push(currentGroup);
         item.classList.add("book-chapter-item");
+        const chapterTitle = link.querySelector(".chapter-title");
+        const chapterPath = new URL(link.href, window.location.href).pathname;
+        pageLabels.set(chapterPath, currentGroup.number + " " +
+          (chapterTitle ? chapterTitle.textContent.trim() : stripSectionNumber(link.textContent)));
         return;
       }
 
       const path = new URL(link.href, window.location.href).pathname;
-      const isSectionPage = path.split("/").some(function (part) {
-        return /^chapter[0-9]+$/.test(part);
-      });
+      const pathParts = path.split("/");
+      const chapterDirectory = pathParts.lastIndexOf("chapter");
+      const isSectionPage = chapterDirectory >= 0 && pathParts.length === chapterDirectory + 3;
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const label = currentGroup.number + "." + (currentGroup.sections.length + 1) + " " + title;
+        const isReview = pathParts[pathParts.length - 1] === "review.html";
+        if (!isReview) currentGroup.sectionNumber += 1;
+        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -70,6 +77,7 @@
         });
 
       group.chapter.classList.toggle("current-book-chapter", isCurrent);
+      group.chapter.classList.toggle("has-section-pages", group.sections.length > 0);
       const chapterLink = group.chapter.querySelector("a.sidebar-link");
       if (chapterLink) chapterLink.setAttribute("aria-expanded", String(isCurrent));
 
@@ -121,6 +129,7 @@
     const activeItem = activeLink.closest("li.sidebar-item");
     if (!activeItem || activeItem.querySelector(":scope > ul.current-chapter-sections")) return;
     if (!activeItem.matches(".book-chapter-item, .book-section-item")) return;
+    if (activeItem.classList.contains("has-section-pages")) return;
 
     const headings = Array.from(document.querySelectorAll(
       "main.content > section.level2 > h2, " +

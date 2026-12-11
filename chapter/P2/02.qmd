@@ -1,0 +1,636 @@
+---
+number-sections: false
+---
+
+# 分布函数与分布类型 {#sec-ch2-lecture-10 .unnumbered .book-section}
+
+::: {.callout-note appearance="simple" icon="false"}
+## 本节导读
+
+分布函数 $F(x)=P(X\le x)$ 完整编码实值随机变量的概率规律,并且不依赖样本空间的具体表示.本节从分布函数的基本性质出发,比较离散型,连续型及一般分布,并讨论给定分布能否构造相应随机变量.
+:::
+
+
+::: {.callout-tip appearance="simple" icon="false"}
+## 理论主线
+
+分布函数 $F_X(x)=P(X\leq x)$ 记录半直线 $(-\infty,x]$ 的概率.由于这些半直线生成 $\mathbb R$ 上的 Borel $\sigma$-代数,分布函数能够唯一确定 $X$ 的分布.它必须满足单调不减,右连续以及在正负无穷处分别趋于 $1$ 和 $0$;反之,满足这些条件的函数都对应某个概率分布.
+
+离散型和连续型只是两类重要而非穷尽一切的分布.离散分布由点质量描述,绝对连续分布由密度描述,一般分布还可能同时含有跳跃部分与连续部分.计算时应区分分布函数,概率质量函数和概率密度:密度值本身不是概率,点处的分布函数跳跃量才等于相应点概率.
+:::
+
+
+### 分布与分布函数 {#分布与分布函数 .unnumbered}
+
+::: {#thm-ch2-005}
+设 $X$ 为 $(\Omega,\mathcal{F},P)$ 上的随机变量,对于 Borel 集 $B$, 定义集函数 $\mathbf{F}(B)$ 如下:
+
+$$
+\begin{aligned}
+\mathbf{F}(B):=P(X^{-1}(B))=P\circ X^{-1}(B)=P(X\in B)
+\end{aligned}
+$$ {#eq-ch2-rvprob}
+
+ 则 $\mathbf{F}(\cdot)$ 为 $(R,\mathcal{B})$ 上的概率,称之为随机变量 $X$ 的诱导概率测度.
+:::
+
+::: {#def-ch2-010}
+称由 @eq-ch2-rvprob  式定义在 $(R,\mathcal{B})$ 上的概率测度 $\mathbf{F}(\cdot)$ 为随机变量 $X$ 的概率分布,简称分布.
+:::
+
+给定概率空间 $(\Omega,\mathcal{F},P)$,任给随机变量均可在 $(R,\mathcal{B})$ 上诱导出一个概率测度.由此可见,在同一个可测空间上可以定义不同的概率测度. 同时,对于任意的 $B\in \mathcal{B}$,随机变量 $X$ 落入 $B$ 中的概率可通过 $B$ 的概率测度 $\mathbf{F}(B)$ 得出.这也就是说,概率分布 $\mathbf{F}(\cdot)$ 完全刻画了随机变量 $X$ 取值的概率规律.
+
+### 随机变量的分布函数 {#随机变量的分布函数 .unnumbered}
+
+如果我们将 $(R,\mathcal{B})$ 上的测度仅局限于集类 $\mathcal{P}:=\{(-\infty,x],x\in R\}$ 上,由于 $\mathcal{P}$ 中的每条半直线被它的右端点 $x$ 所决定,于是集函数 $F$ 就化为 $R$ 上的点函数.
+
+::: {#def-ch2-011}
+对于随机变量 $X$ 而言,称 $x$ 的函数
+
+$$
+\begin{aligned}
+F(x):=\mathbf{F}((-\infty,x])=P(X\le x)
+\end{aligned}
+$$
+
+ 为 $X$ 的概率分布函数或累积分布函数,简称分布函数并记作 $X\sim F (x)$, 有时也以 $F_X (x)$ 表明是 $X$ 的分布函数.
+:::
+
+::: {#rem-ch2-004}
+也有一些教材按如下方式定义分布函数:
+
+$$
+\begin{aligned}
+F(x):=\mathbf{F}((-\infty,x))=P(X<x)
+\end{aligned}
+$$
+
+
+:::
+
+### 分布函数的性质 {#分布函数的性质 .unnumbered}
+
+::: {#thm-ch2-006}
+任一分布函数 $F (x)$ 都具有以下三条基本性质
+
+1.  单调性非降性:$F (x)$ 是单调非减函数即对任意的 $x_1<x_2$, 有 $F (x_1)\le F (x_2)$;
+
+2.  右连续性:$F (x)$ 是 $x$ 的右连续函数,即
+
+$$
+\begin{aligned}
+F(x_0)=F(x_0+):=\lim_{x\rightarrow x_0+}F(x)
+\end{aligned}
+$$
+
+
+3.  规范性:对任意的 $x$ 有,$0\le F (x)\le 1$ 且
+
+$$
+\begin{aligned}
+F(-\infty)=\lim_{x\rightarrow-\infty}F(x)=0\\
+                          F(+\infty)=\lim_{x\rightarrow +\infty}F(x)=1
+\end{aligned}
+$$
+
+
+:::
+
+::: {#rem-ch2-005}
+在函数论中, 我们一般不从随机变量出发来定义分布函数, 而是直接定义满足上面三条性质的函数为分布函数.
+:::
+
+### 分布函数性质的证明 {#分布函数性质的证明 .unnumbered}
+
+1.  对任意的 $x<y$, $F (y)-F (x)=P (x< X\le y)\ge 0$;
+
+2.  因 $F (x)$ 是单调有界非降函数,所以其任一点 $x_0$ 的右极限 $F (x_0+)$ 必存在,为证其连续性,只需证对单调上下降且收敛至 $x_0$ 的数列 $\{x_n\}$ 有 $\lim_{n\rightarrow\infty} F (x_n)=F (x_0)$ 即可.注意到
+
+$$
+\begin{aligned}
+\lim_{n\rightarrow\infty}F(x_n)&=& \lim_{n\rightarrow\infty}P(X\le x_n)= P(\cap_{n=1}^\infty \{X\le x_n\})= P(X\le x_0)\\
+                      &=&F(x_0)
+\end{aligned}
+$$
+
+
+3.  由 $F$ 的单调性及概率的连续性可知
+
+$$
+\begin{aligned}
+F(+\infty)&=& \lim_{n\rightarrow +\infty}F(n)=\lim_{n\rightarrow +\infty}P(X\le n)\\
+                      &=& P(\cup_{n=1}^\infty \{X\le n\})=P(X<\infty)=1
+\end{aligned}
+$$
+
+ 同理可证 $F (-\infty)=0$.
+
+### 事件概率的分布函数表示 {#事件概率的分布函数表示 .unnumbered}
+
+- $P(X> b)=1-F(b)$;
+
+- $P(a< X\le b)=F(b)-F(a)$;
+
+- $P(X<a)=F(a-)$;
+
+- $P(X=a)=F(a)-F(a-)$;
+
+- $P(X\ge b)=1-F(b-)$;
+
+- $P(a\le X<b)=F(b-)-F(a-)$;
+
+- $P(a\le X\le b)=F(b)-F(a-)$;
+
+- $P(a< X<b)=F(b-)-F(a)$;
+
+- 对于不交区间并: $P (X\in \cup_{i=1}^n (a_i,b_i])=\sum_{i=1}^n [F (b_i)-F (a_i)]$;
+
+- 一般的,$P (X\in B)=\int_BdF (x)$.
+
+### 随机变量与其分布(函数)之间的关系 {#随机变量与其分布函数之间的关系 .unnumbered}
+
+分布函数是随机变量最基本的性质,也是对随机变量概率特性最全面的描述.为清晰起见,通常记随机变量 $X$ 的分布函数为 $F_{X}(x)$. 同时,分布函数和随机变量密不可分. 每个随机变量都有自己的分布函数; 反过来, 每个分布函数都能找到与之相对应的随机变量. 此外,尽管随机变量与其分布函数密切关联,但是两者间并没有一一对应关系.一个随机变量只能有唯一的分布函数, 不同的随机变量却可能具有相同的分布函数.
+
+::: {#exm-ch2-004}
+考虑随机变量 $X$, 其分布满足 $$P(X=1)=P(X=-1)=\frac{1}{2}.$$ 设随机变量 $Y=-X$, 那么 $Y$ 的分布为 $$P(Y=1)=P(Y=-1)=\frac{1}{2}$$ 显然, $X$和$Y$的分布函数完全相同, 但明显是两个不同的随机变量.
+:::
+
+### 分布函数表示与Borel域上概率测度之间的关系 {#分布函数表示与borel域上概率测度之间的关系 .unnumbered}
+
+::: {#thm-ch2-007}
+任给一个定义在 Borel 域 $\mathcal{B}(\mathbb{R})$ 上的概率 $\bar{P}$, 都存在如下定义的分布函数 $F$ 与之相对应:$F(x)=\bar{P}((-\infty, x])$. 反过来, 任给一个定义于实数轴上的分布函数 $F$, 都存在定义在 Borel 域 $\mathcal{B}(\mathbb{R})$ 上的概率 $\bar{P}$ 与之相对应.
+:::
+
+**证明.** 第一个结论可直接验证. 由概率的单调性, 若$x_{1} \leqslant x_{2}$, 则 $$\bar{P}\left(\left(-\infty, x_{1}\right]\right) \leqslant \bar{P}\left(\left(-\infty, x_{2}\right]\right)\Rightarrow F\left(x_{1}\right) \leqslant F\left(x_{2}\right),$$从而得到 $F$ 的单调不减. 再由概率的连续性,
+
+$$
+\begin{aligned}
+\lim _{x_{n} \downarrow x}\left(-\infty, x_{n}\right]=(-\infty, x]
+    &\Rightarrow&  \lim _{x_{n} \downarrow x} \bar{P}\left(\left(-\infty, x_{n}\right]\right)=\bar{P}((-\infty, x]) \\
+    &\Rightarrow&  \lim _{x_{n} \downarrow x} F\left(x_{n}\right)=F(x)
+\end{aligned}
+$$
+
+
+定理的第二个结论本质上是概率扩张. 根据测度扩张定理,由分布函数所确定的定义在 $\mathcal{P}$ 上的集函数 $\mathbf{F}((-\infty, x]):=F (x)$ 可以唯一的扩张到 $\mathcal{B}:=\sigma (\mathcal{P})$ 上,成为 $\mathcal{B}$ 上的概率测度. 扩张后的概率测度称之为分布函数 $F (x)$ 所引出的勒贝格 - 斯蒂尔吉斯测度.实际上这个 $\mathbf{F}$ 正好是我们前面引进的概率分布.
+
+## 随机变量分布类型
+
+### 离散型随机变量及分布 {#离散型随机变量及分布 .unnumbered}
+
+::: {#def-ch2-012}
+如果随机变量 $X$ 只取有限个值 $x_1,x_2,\cdots, x_n$ 或可列个值 $x_1,x_2,\cdots,$ 就称 $X$ 为离散型随机变量,简称离散随机变量,其分布函数称之为离散型的.
+:::
+
+::: {#def-ch2-013}
+对于离散型随机变量 $X$, 称 $X$ 取值 $x_k$ 的概率
+
+$$
+\begin{aligned}
+p_k:=p(x_k)=P(X=x_k), k=1,2,\cdots,
+\end{aligned}
+$$
+
+ 为 $X$ 的概率分布列或简称为分布列,记 $X\sim \{p_k\}$. 分布列也常用下面的矩阵来表示
+
+$$
+\begin{aligned}
+\left(\begin{array}{ccccc}
+                x_1, & x_2, & \cdots, & x_k, & \cdots  \\
+                p_1, & p_2, & \cdots, & p_k, & \cdots
+            \end{array}\right)
+\end{aligned}
+$$
+
+
+:::
+
+容易验证,分布列有以下性质
+
+1.  非负性:$p_k\ge 0, k=1,2,\cdots$;
+
+2.  正则性:$\sum_{k} p_k=1$
+
+### 离散型随机变量的概率分布及其分布函数 {#离散型随机变量的概率分布及其分布函数 .unnumbered}
+
+由概率分布的定义,对任意的 $B\in \mathcal{B}$,我们有
+
+$$
+\begin{aligned}
+\mathbf{F}(B)&=&P(X\in B)=P(\cup_{k:x_k\in B}\{X=x_k\})\\
+                  &=&\sum_{k:x_k\in B}P(X=x_k)=\sum_{k:x_k\in B}p_k
+\end{aligned}
+$$
+
+ 由分布函数的定义知,
+
+$$
+\begin{aligned}
+F(x)&=&P(X\le x)=P(\cup_{k:x_k\le x}\{X=x_k\})\\
+                  &=&\sum_{k:x_k\le x}P(X=x_k)=\sum_{k:x_k\le x}p_k\\
+                  &=&\sum_{k=1}^\infty p_kU(x-x_k)
+\end{aligned}
+$$
+
+ 此处, $U(x)=\left\{\begin{array}{ll}
+                1, & x\geq 0,\\
+                0, & x<0,
+                \end{array}\right.$为阶跃函数. 此外,易见离散型随机变量 $X$ 的分布函数是一个纯跳跃函数:在 $X$ 的每个可能取值 $x_k$ 上有跃度 $p_k$, 在每个不含 $x_k$ 的区间上恒取常值.
+
+### 退化随机变量 {#退化随机变量 .unnumbered}
+
+::: {#exm-ch2-005}
+常数 $c$ 可看作仅取一个值的随机变量 $X$, 即
+
+$$
+\begin{aligned}
+P(X=c)=1
+\end{aligned}
+$$
+
+ 这个分布常称为 [单点分布]{style="color: red"} 或 [退化分布]{style="color: red"},其分布函数为
+
+$$
+\begin{aligned}
+F(x)=\left\{
+            \begin{array}{ll}
+                0, & x<c     \\
+                1, & x\ge c
+            \end{array}
+            \right.
+\end{aligned}
+$$
+
+
+:::
+
+::: {#exm-ch2-006}
+计算 @exm-ch2-312 中的所有随机变量的分布列或概率质量函数.
+
+$X$ 表示正面朝上的次数,其概率质量函数 $p_X$ 为:
+
+$$
+\begin{aligned}
+& p_X(0)=P(X=0)=1/4,\quad p_X(1)=P(X=1)=1/2,             \\
+                       & p_X(2)=P(X=2)=1/4,\quad p_X(x)=P(X=x)=0, x\neq 0,1,2.
+\end{aligned}
+$$
+
+
+同时,$Y=2-X,$ 表示反面朝上的次数.注意到 $$P(Y=y)=P(2-X=y)=P(X=2-y)=p_X(2-y),$$ 因此,随机变量 $Y$ 的概率质量函数为
+
+$$
+\begin{aligned}
+& p_Y(0)=P(Y=0)=1/4,\quad p_Y(1)=P(Y=1)=1/2,             \\
+                       & p_Y(2)=P(Y=2)=1/4,\quad p_Y(y)=P(Y=y)=0, y\neq 0,1,2.
+\end{aligned}
+$$
+
+
+此外,$I$ 表示第一次是否正面朝上的示性随机变量.
+
+$$
+\begin{aligned}
+& p_I(0)=P(I=0)=1/2,\quad p_I(1)=P(I=1)=1/2, \\
+                       & p_I(i)=P(I=i)=0, i\neq 0,1.
+\end{aligned}
+$$
+
+
+:::
+
+### $X,Y$ 和 $I$ 的概率质量函数图 {#xy-和-i-的概率质量函数图 .unnumbered}
+
+
+![Fig3.3.png](../assets/ch2-img-001.png){fig-align="center" width="12cm"}
+
+
+::: {#exm-ch2-007}
+掷两颗骰子,其样本空间 $\Omega$ 含有 36 个等可能的样本点
+
+$$
+\begin{aligned}
+\Omega=\{(x,y):x,y=1,2,\cdots,6\}
+\end{aligned}
+$$
+
+ 令 $X$ 和 $Y$ 表示每个骰子分别出现的点数.试求下面随机变量的分布列:
+
+1.  $T_1:=X+Y=\text{骰子点数之和}$;
+
+2.  $T_2:=14-(X+Y)$;
+
+3.  $T_3:=\text{点数为 6 点的骰子的个数}$;
+
+4.  $T_4:=\max\{X, Y\}=\text{骰子的最大点数}$
+:::
+
+- $T_1, T_2$ 的概率分布列为
+
+$$
+\begin{aligned}
+\left(\begin{array}{ccccccccccc}
+                        2            & 3            & 4            & 5            & 6            & 7            & 8            & 9            & 10           & 11           & 12           \\
+                        \frac{1}{36} & \frac{2}{36} & \frac{3}{36} & \frac{4}{36} & \frac{5}{36} & \frac{6}{36} & \frac{5}{36} & \frac{4}{36} & \frac{3}{36} & \frac{2}{36} & \frac{1}{36}
+                    \end{array}\right)
+\end{aligned}
+$$
+
+
+
+
+![Fig3.4.png](../assets/ch2-img-002.png){fig-align="center" width="9cm"}
+
+
+$T_3$ 的概率分布列为
+
+$$
+\begin{aligned}
+\left(\begin{array}{ccc}
+                      0             & 1             & 2            \\
+                      \frac{25}{36} & \frac{10}{36} & \frac{1}{36}
+                  \end{array}\right)
+\end{aligned}
+$$
+
+ 同时,$T_4$ 的概率分布列为
+
+$$
+\begin{aligned}
+\left(\begin{array}{cccccc}
+                      1            & 2            & 3            & 4            & 5            & 6             \\
+                      \frac{1}{36} & \frac{3}{36} & \frac{5}{36} & \frac{7}{36} & \frac{9}{36} & \frac{11}{36}
+                  \end{array}\right)
+\end{aligned}
+$$
+
+
+### 连续型随机变量及分布 {#连续型随机变量及分布 .unnumbered}
+
+::: {#def-ch2-014}
+设 $X$ 为一随机变量,$F (x)$ 为随机变量 $X$ 的分布函数,如果存在非负可积函数 $p (x)$ 使得
+
+$$
+\begin{aligned}
+F(x)=\int_{-\infty}^xp(y)dy
+\end{aligned}
+$$ {#eq-ch2-contrvdist}
+
+ 则称 $X$ 为连续型随机变量,其分布函数称之为连续型分布函数,函数 $p (x)$ 称为 $X$ 的概率密度函数,简称密度函数或密度.
+:::
+
+::: {#rem-ch2-006}
+能够表为 @eq-ch2-contrvdist  式变上限积分的函数 $F (x)$ 在分析中称为绝对连续函数.绝对连续函数必为连续函数. 同时,在若干个点上或零测集上改变密度函数 $p (x)$ 的值并不影响其积分的值,从而不影响分布函数 $F (x)$ 的值,这意味着连续分布的密度函数不唯一.
+:::
+
+### 密度函数的性质 {#密度函数的性质 .unnumbered}
+
+容易验证,随机变量 $X$ 的密度函数有以下性质
+
+1.  非负性:$p (x)\ge 0$;
+
+2.  正则性:$\int_{-\infty}^\infty p (x) dx=1$.
+
+### 连续型随机变量分布的一些常见性质 {#连续型随机变量分布的一些常见性质 .unnumbered}
+
+$p(x)=F^\prime (x)$; 同时,$P(a< X\le b)=F(b)-F(a)=\int_a^bp(x)dx$; 此外,$0\le P (X=a)\le P (X\in (a-\epsilon,a))=\int_{a-\epsilon}^ap (x) dx\stackrel{\epsilon\rightarrow 0}{\longrightarrow} 0$, 故 $P (X=a)=0$,即连续型随机变量取值单点的概率为 0; 相应地,$P(a<X\le b)=P(a\le X<b)=P(a\le X\le b)=P(a<X<b)$; 相应地,对任意的 Borel 集 $B$,
+
+$$
+\begin{aligned}
+P(X\in B)=\int_Bp(x)dx
+\end{aligned}
+$$
+
+ 相应地,$P(X\in[x,x+\Delta x])=\int_x^{x+\Delta x}p(y)dy=p(\xi)\Delta x\approx p(x)\Delta x$.
+
+### 一个连续型随机变量的例子 {#一个连续型随机变量的例子 .unnumbered}
+
+::: {#exm-ch2-008}
+考虑概率空间$(\Omega,\mathcal{F}, P)$, 其中$\Omega:=[0,1], \mathcal{F}:=\mathcal{B}([0,1])$, $P(A):=m(A)$即$A$的Lebesgue测度. 定义 $$\theta(\omega)=\omega, \ \forall \omega\in [0,1].$$ 显然, $\theta(\omega)$是随机变量, 且其分布函数为
+
+$$
+\begin{aligned}
+F(x)=P(\theta(\omega)\leq x)=\left\{
+        \begin{array}{ll}
+         0, & x<0,\\
+         x, & 0\leq x<1\\
+         1, & x\geq 1.
+        \end{array}
+        \right.
+\end{aligned}
+$$
+
+ 其分布密度为 $$p(x)=F'(x)=1, x\in (0,1).$$
+:::
+
+::: {#exm-ch2-009}
+定义函数 $F (x)$ 如下
+
+$$
+\begin{aligned}
+F(x)=\left\{
+            \begin{array}{ll}
+                0,              & x< 0,      \\
+                \dfrac{1+x}{2}, & 0\le x< 1, \\
+                1,              & x\ge 1.
+            \end{array}
+            \right.
+\end{aligned}
+$$
+
+ 试说明
+
+1.  $F (x)$ 为分布函数;
+
+2.  $F (x)$ 既非离散型也非连续型分布;
+
+3.  $F (x)$ 可分解为
+
+$$
+\begin{aligned}
+F(x)=\frac{1}{2}F_1(x)+\frac{1}{2}F_2(x)
+\end{aligned}
+$$
+
+ 其中
+
+$$
+\begin{aligned}
+F_1(x)=\left\{
+                          \begin{array}{ll}
+                              0, & x< 0,    \\
+                              1, & x\ge 0.
+                          \end{array}
+                          \right.
+                          \quad  F_2(x)=\left\{\begin{array}{ll}
+                              0, & x<0,       \\
+                              x, & 0\le x< 1, \\
+                              1, & x\ge 1.
+                          \end{array}
+                          \right.
+\end{aligned}
+$$
+
+
+:::
+
+### 勒贝格分解 {#勒贝格分解 .unnumbered}
+
+::: {#thm-ch2-008}
+对任一分布函数 $F (x)$ 有如下分解
+
+$$
+\begin{aligned}
+F(x)=c_1F_1(x)+c_2F_2(x)+c_3F_3(x),
+\end{aligned}
+$$
+
+ 其中常数 $c_1,c_2,c_3\ge 0, c_1+c_2+c_3=1,$ 而 $F_1 (x),F_2 (x),F_3 (x)$ 都是分布函数,$F_1 (x)$ 为纯跳跃离散型函数,$F_2 (x)$ 为连续型分布函数,$F_3 (x)$ 为奇异型分布函数(见教材3.6节奇异连续型分布构造).
+:::
+
+上述定理中奇异函数的含义及定理的证明可参见一般的实变函数论教科书,这里我们不再详述,仅指出几种特殊情况: 在分解式中取 $c_1=1,c_2=c_3=0$ 便得到我们所讨论的离散型分布函数; 在分解式中取 $c_2=1,c_1=c_3=0$ 便得到连续型分布函数; 若取 $c_3=0, c_1\neq 0, c_2\neq 0, c_1+c_2=1$ 便得到离散与连续混合分布. 同时,从上面分析可看出,随机变量除了离散型与连续型外还有很多其他类型.
+
+## 随机变量的存在性
+
+### 分布函数与随机变量 {#分布函数与随机变量 .unnumbered}
+
+
+$$
+\begin{aligned}
+&  \left. \begin{array}{c}
+         (\Omega, \mathcal{F}, P) \\
+          \\
+         X(\omega)
+            \end{array}\right\}\Rightarrow P(X\leq x)=: F(x)    \Rightarrow  \left\{\begin{array}{l}
+           \text{单调非降性} \\
+           \text{右连续性}\\
+           \text{规范性}
+        \end{array}\right. \\
+ \\
+ \\
+ &\left.\begin{array}{r}
+     \text{单调非降性} \\
+     \text{右连续性}\\
+     \text{规范性}
+ \end{array}\right\}\text{的} F (x) \text{给定}\Rightarrow \text{存在}  \left\{\begin{array}{l}
+         (\Omega, \mathcal{F}, P) \\
+         \\
+         X(\omega)
+     \end{array}\right. \text{使得} F (x)=P (X\leq x) ?
+\end{aligned}
+$$
+
+
+### 随机变量的存在性问题分析 {#随机变量的存在性问题分析 .unnumbered}
+
+::: {#thm-sec-ch2-existofrv}
+若 $F (x)$ 是右连续,单调非降函数,且 $F (-\infty)=0, F (+\infty)=1$, 则存在一个概率空间 $(\Omega,\mathcal{F},P)$ 及其上的随机变量 $X (\omega)$, 使 $X (\omega)$ 的分布函数恰好是 $F (x)$.
+:::
+
+[分析:]{style="color: cyan"}
+
+对 $[0,1]$ 上的均匀分布随机变量 $\theta (\omega)=\omega$, 其分布函数为
+
+$$
+\begin{aligned}
+P(\theta(\omega)\le x)=P(\omega\in[0,x])=x, \ \forall x\in[0,1];
+\end{aligned}
+$$
+
+ 同时,$F (x)\in[0.1]$, 若将上式中的 $x$ 替换为 $F (x)$, 则有
+
+$$
+\begin{aligned}
+P(\theta(\omega)\le F(x))=F(x);
+\end{aligned}
+$$
+
+ 若分布函数 $F (x)$ 可逆,则
+
+$$
+\begin{aligned}
+P(F^{-1}(\theta(\omega))\le x)=    P(\theta(\omega)\le F(x))= F(x);
+\end{aligned}
+$$
+
+ 相应地,考虑 $X (\omega):=F^{-1}(\theta (\omega))$, 则 $F_X (x)= P (F^{-1}(\theta (\omega))\le x)= F (x)$;
+
+### 随机变量的存在性问题分析 {#随机变量的存在性问题分析-1 .unnumbered}
+
+$F (x)$[不一定可逆]{style="color: red"}, 能否定义一个函数 $G$ 使得 $$\{\theta(\omega)\le F(x)\}=\{G(\theta(\omega))\le x\}?$$ 同时,上述等式也即寻求如下等价性 $$G(\theta)\leq x \Leftrightarrow F(x)\ge \theta$$ 因此,若函数 $G$ 存在,则对任意给定的 $\theta$ 必须满足 $$G(\theta)\leq x, \quad  \forall x\in \{x: F(x)\ge\theta\}$$ 故所寻找的函数 $G$ 需有以下性质 $$G(\theta)\leq \inf\{x:F(x)\geq \theta\}$$ 相应地,上述不等式右侧的下确界也是 $G$ 的一种选择,可以证明选此下确界作为函数 $G$ 的定义的确具有我们所要求的性质.
+
+### 单调逆 (一般逆) 的定义 {#单调逆-一般逆-的定义 .unnumbered}
+
+::: {#def-ch2-015}
+设 $F (x)$ 是右连续,单调非降函数,且 $F (-\infty)=0, F (+\infty)=1$. 对任意的 $p\in (0,1)$, 我们称
+
+$$
+\begin{aligned}
+F^{-1}(p):=\inf\{x: F(x)\geq p\},
+\end{aligned}
+$$
+
+ 为函数 $F (x)$ 的单调逆或一般逆.
+:::
+
+::: {#rem-ch2-007}
+ $F^{-1}(p)$ 在概率论中也称为函数 $F (x)$ 的 $p$ 分位数函数或与其相对应的随机变量 $X$ 的 $p$ 分位数,通常用 $x_p$ 或 $\xi_p$ 来表示.
+:::
+
+::: {#thm-ch2-010}
+设 $F (x), F^{-1}(p)$ 定义如上,则 $$F^{-1}(p)\leq x \Leftrightarrow F(x)\ge p$$
+:::
+
+**证明.** 令 $A:=\{y: F (y)\geq p\}$, 则
+
+首先,$\Leftarrow$: $F (x)\geq p$ 蕴含 $F^{-1}(p):=\inf A\leq x$. 最后,$\Rightarrow$: $F^{-1}(p)\leq x$ 即 $x\geq F^{-1}(p):=\inf A=:x_0$ 其中,若 $x_0\in A$, 则显然 $F (x)\geq F (x_0)\geq p$; 若 $x_0\notin A$, 则存在 $\{x_n\}_{n\geq 1}\subset A$ 使得 $x_n>x_0$ 且 $\lim_{n\rightarrow \infty} x_n=x_0$, 从而 $$F(x)\geq F(x_0)=F(\lim_{n\rightarrow \infty}x_n)= \lim_{n\rightarrow \infty}F(x_n)\geq p;$$
+
+### 随机变量存在性的证明 {#随机变量存在性的证明 .unnumbered}
+
+首先,取 $\Omega=[0,1]$, $\mathcal{F}$ 为 $[0,1]$ 上的 Borel 集全体,取 $P$ 为直线上的 Lebesgue 测度 (是长度概念的推广,但对一切 Borel 集有定义); 接着,定义: $\theta (\omega)=\omega$, 则 $\theta (\omega)$ 是 $(\Omega,\mathcal{F},P)$ 上的随机变量,并且,对一切的 $0\le x\le 1$,
+
+$$
+\begin{aligned}
+P(\theta(\omega)\le x)=P(\omega\in[0,x])=x;
+\end{aligned}
+$$
+
+ 最后,考虑 $X (\omega):=F^{-1}(\theta (\omega))$, 则
+
+$$
+\begin{aligned}
+F_X(x)=P(X\le x)= P(F^{-1}(\theta(\omega))\le x) \xlongequal[p\le F(x)]{F^{-1}(p)\le x} P(\theta(\omega)\le F(x))= F(x)
+\end{aligned}
+$$
+
+
+### 单调逆 (一般逆) 的性质 {#单调逆-一般逆-的性质 .unnumbered}
+
+首先,$F^{-1}(F (x))\leq x, \forall x\in R$ : 设 $x_0\in R$ 任意给定且 $F (x_0)=p_0$, 则
+
+$$
+\begin{aligned}
+F^{-1}(F(x_0))&= F^{-1}(p_0)= \inf\{x: F(x)\geq p_0\}\\
+          &= \inf\{x: F(x)\geq F(x_0)\}\leq  x_0
+\end{aligned}
+$$
+
+ 接着,$F (F^{-1}(p))\geq p, \forall p\in (0,1)$: 设 $p_0\in (0,1)$ 任意给定且
+
+$$
+\begin{aligned}
+F^{-1}(p_0)=x_0=\inf\{x: F(x)\geq p_0\}=:\inf A,
+\end{aligned}
+$$
+
+ 其中,若 $x_0\in A$, 则显然有 $F (F^{-1}(p_0))=F (x_0)\geq p_0$; 若 $x_0\notin A$, 则 存在 $\{x_n\}_{n\geq 1}\subset A$ 使得 $x_n>x_0$ 且 $\lim_{n\rightarrow \infty} x_n=x_0$, 从而由函数 $F (x)$ 的右连续性可知 $$F(F^{-1}(p_0))=F(x_0)=F(\lim_{n\rightarrow \infty}x_n)= \lim_{n\rightarrow \infty}F(x_n)\geq p_0;$$ 最后,$F^{-1}(p)$ 关于 $p$ 单调非降:集合 $\{x:F (x)\geq p\}$ 关于 $p$ 单调不增,故其下确界也关于 $p$ 单调非降.
+
+### 单调逆 (一般逆) 的性质 {#单调逆-一般逆-的性质-1 .unnumbered}
+
+下面的几条性质
+
+$F^{-1}(p)$ 关于 $p$ 是左连续的; 同时,$F^{-1}(p):=\inf\{x: F(x)\geq p\}=\sup\{x:F(x)<p\}$. 此外,$x<F^{-1}(p)\Leftrightarrow F(x)<p$
+
+### 思考 {#思考 .unnumbered}
+
+若 $F (x)$ 是左连续,单调非降函数,且 $F (-\infty)=0, F (+\infty)=1$, 是否存在一个概率空间 $(\Omega,\mathcal{F},P)$ 及其上的随机变量 $X (\omega)$, 使得 $$F(x)=P(X<x).$$

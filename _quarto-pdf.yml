@@ -5,10 +5,10 @@ project:
 book:
   chapters:
     - index.qmd
-    - chapter/P1.qmd
-    - chapter/P2.qmd
-    - chapter/P3.qmd
-    - chapter/P4.qmd
+    - pdf-merged/P1.qmd
+    - pdf-merged/P2.qmd
+    - pdf-merged/P3.qmd
+    - pdf-merged/P4.qmd
     - pdf-merged/chapter1.qmd
     - pdf-merged/chapter2.qmd
     - pdf-merged/chapter3.qmd

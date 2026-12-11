@@ -1,0 +1,583 @@
+---
+number-sections: false
+---
+
+# 多维随机变量与联合分布 {#sec-ch2-lecture-13 .unnumbered .book-section}
+
+::: {.callout-note appearance="simple" icon="false"}
+## 本节导读
+
+现实问题往往同时观察多个量.联合分布描述分量的整体规律,边缘分布只保留其中一个分量的信息;从联合分布可以得到边缘分布,反向却通常不唯一.本节建立联合分布函数,联合密度和联合质量函数的统一框架.
+:::
+
+
+::: {.callout-tip appearance="simple" icon="false"}
+## 理论主线
+
+联合分布刻画随机向量各分量的整体行为.二维分布函数 $F_{X,Y}(x,y)=P(X\leq x,Y\leq y)$ 不仅要分别单调,还必须满足矩形增量非负;该矩形增量正是随机向量落在相应半开矩形中的概率.这一条件是多维分布函数区别于两个一维分布函数简单并列之处.
+
+边缘分布可由联合分布对其余变量求和或积分得到,但边缘分布通常不能恢复联合分布,因为依赖结构已经被消去.处理多维问题时,应明确当前使用的是联合,边缘还是条件信息,并注意联合密度的支撑区域往往不是直角矩形,积分限必须由几何区域决定.
+:::
+
+
+## 随机向量与联合分布
+
+### $n$ 维随机向量的定义 {#n-维随机向量的定义 .unnumbered}
+
+::: {#def-ch2-023}
+如果 $X_1,\cdots, X_n$ 是定义在同一个概率空间 $(\Omega,\mathcal{F},P)$ 上的 $n$ 个随机变量,即
+
+$$
+\begin{aligned}
+\{\omega:X_i (\omega)\in B_i\}\in \mathcal{F}, \quad \text{任意的} B_i\in \mathcal{B},
+\end{aligned}
+$$
+
+ 则称 $X (\omega):=(X_1 (\omega),\cdots,X_n (\omega))$ 为概率空间 $(\Omega,\mathcal{F},P)$ 上的 $n$ 维随机向量或 $n$ 维随机变量.
+:::
+
+::: {#rem-ch2-008}
+如果 $\left (X_1,\cdots ,X_n \right)$ 是一个 $n$ 维随机向量,则对任何不超过 $n$ 的正整数 $k$ 和 $1\leqslant j_1<\cdots <j_k\leqslant n$, $\left ( X_{j_1},\cdots ,X_{j_k} \right)$ 都是一个 $k$ 维随机向量; 同时,特别地,当 $k=1$ 时就是随机变量.
+:::
+
+### $n$ 维随机向量的定义 {#n-维随机向量的定义-1 .unnumbered}
+
+::: {#thm-ch2-018}
+$X (\omega)=(X_1 (\omega),\cdots,X_n (\omega))$ 是定义在某个概率空间 $(\Omega,\mathcal{F},P)$ 上的 $n$ 维随机向量当且仅当对任意的 $(x_1,\cdots, x_n)\in \mathbb{R}^ n$ 均有 $$\{\omega: X_1(\omega)\leq x_1,\cdots, X_n(\omega)\leq x_n\}=\{X_1\leq x_1,\cdots, X_n\leq x_n\}\in\mathcal{F},$$ 或等价的有对任意的 $B\in\mathcal{B}(\mathbb{R}^ n)$ $$\{\omega: X(\omega)\in B\}=\{\omega: (X_1(\omega),\cdots,X_n(\omega))\in B\}\in\mathcal{F}.$$
+:::
+
+### 博雷尔函数与随机向量的复合 {#博雷尔函数与随机向量的复合 .unnumbered}
+
+::: {#thm-ch2-019}
+设 $X=\left(X_{1}, X_{2}, \cdots, X_{d}\right)$ 为 $\Omega$ 上的 $n$ 维向量值函数, $f$ 为 $\mathbb{R}^{n}$ 上的博雷尔可测函数, 则 $Y:=f(X)$ 关于 $\Omega$ 上的 $\sigma$ 代数 $\sigma\left(X_{1}, X_{2}, \cdots, X_{n}\right)$ 可测. 特别地,若 $X$ 为 $(\Omega, \mathcal{F}, P)$ 上的 $n$ 维随机向量,则 $Y$ 为 $(\Omega, \mathcal{F}, P)$ 上的随机变量.
+:::
+
+## 联合分布函数及其性质
+
+### 多维分布及联合分布函数 {#多维分布及联合分布函数 .unnumbered}
+
+::: {#def-ch2-024}
+设 $X=\left (X_1,\cdots ,X_n \right)$ 是定义在某个概率空间 $\left ( \varOmega ,\mathcal{F},P   \right)$ 上的 $n$ 维随机向量,则对任意的 $B\in\mathcal{B}(\mathbb{R}^n)$, 称 $$\mu(B):=P(X\in B)=P((X_1,\cdots, X_n)\in B)$$ 为 $n$ 维随机向量 $X=\left (X_1,\cdots ,X_n \right)$ 的分布.
+:::
+
+::: {#def-ch2-025}
+设 $X=\left (X_1,\cdots ,X_n \right)$ 是定义在某个概率空间 $\left ( \varOmega ,\mathcal{F},P \right)$ 上的 $n$ 维随机向量,称 $$F\left( x_1,\cdots ,x_n \right) =P\left( X_1\leqslant x_1,\cdots ,X_n\leqslant x_n \right) ,\quad \forall \left( x_1,\cdots ,x_n \right) \in \mathbb{R}^n$$ 为随机向量 $X$ 的分布函数,也称为随机变量 $X_1,\cdots,X_n$ 的联合分布函数.
+:::
+
+::: {#rem-ch2-009}
+$n$ 维随机向量的分布函数 $F (x_1,\cdots,x_n)$ 是定义在 $\mathbb{R}^n$ 上的 $n$ 元函数; 同时,称一个 $n$ 元函数 $F (x_1,\cdots,x_n)$ 为 $n$ 维分布函数,如果存在某个随机向量以它作为分布函数.
+:::
+
+### 差分算子 {#差分算子 .unnumbered}
+
+对于 $\mathbb{R}^{n}$ 上的函数 $F(x_1,\cdots,x_n)$, 定义如下差分算子 $\Delta_{\alpha_{i}, b_{i}}$:
+
+$$
+\begin{aligned}
+&\Delta_{a_{i}, b_{i}}F(x_{1}, \cdots, x_{n})\\
+   &=F\left(x_{1}, \cdots, x_{i-1}, b_{i}, x_{i+1}, \cdots, x_{n}\right)-F\left(x_{1}, \cdots, x_{i-1}, a_{i}, x_{i+1}, \cdots, x_{n}\right),
+\end{aligned}
+$$
+
+ 同时,$\Delta_{a_{i}, b_{i}}$ 差分算子可以通过复合来形成更加丰富的差分操作: $$\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)}F\left(x_{1}, \cdots, x_{n}\right) :=\Delta_{a_{1}, b_{1}} \Delta_{a_{2}, b_{2}} \cdots \Delta_{a_{n}, b_{n}} F\left(x_{1}, \cdots, x_{n}\right).$$ 此外,以二元及三元情况为例,
+
+$$
+\begin{aligned}
+\Delta_{\left(a_{1}, a_{2}\right)}^{\left(b_{1}, b_{2}\right)} F&= \Delta_{a_{1}, b_{1}} \Delta_{a_{2}, b_{2}} F(x,y)=\Delta_{a_{1}, b_{1}} (F(x, b_2)-F(x,a_2)) \\
+    &=F\left(b_{1}, b_{2}\right)-F\left(a_{1}, b_{2}\right)-F\left(b_{1}, a_{2}\right)+F\left(a_{1}, a_{2}\right)  \\
+    \Delta_{\left(a_{1}, a_{2}, a_{3}\right)}^{\left(b_{1}, b_{2}, b_{3}\right)} F&= F\left(b_{1}, b_{2}, b_{3}\right)-F\left(a_{1}, b_{2}, b_{3}\right)-F\left(b_{1}, a_{2}, b_{3}\right)\\
+    &\quad -F\left(b_{1}, b_{2}, a_{3}\right) +F\left(a_{1}, a_{2}, b_{3}\right)+F\left(a_{1}, b_{2}, a_{3}\right)\\
+    &\quad +F\left(b_{1}, a_{2}, a_{3}\right)-F\left(a_{1}, a_{2}, a_{3}\right)
+\end{aligned}
+$$
+
+
+### 复合差分算子的表达式 {#复合差分算子的表达式 .unnumbered}
+
+::: {#thm-ch2-020}
+对于复合差分算子 $\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)}$,有如下表达式: $$\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)} F(x_1,\cdots,x_n)=\sum_{\boldsymbol{x}=(x_1,\cdots, x_n)\in\mathcal{O}} \operatorname{sgn}(\boldsymbol{x}) F(\boldsymbol{x}),$$ 其中
+
+$$
+\begin{aligned}
+\mathcal{O}&:=\{(x_1,\cdots,x_n): x_j=a_j\text{或} b_j, 1\leq j\leq n\},\\
+                \operatorname{sgn}(\boldsymbol{x})&=\left\{
+                \begin{array}{ll}
+                    1,& |\{j:x_j=a_j\}|\text{为偶数},\\
+                    -1, &|\{j:x_j=a_j\}|\text{为奇数}.
+                    \end{array}\right.
+\end{aligned}
+$$
+
+
+:::
+
+为后面叙述方便, 我们引入以下记号:
+
+$$
+\begin{aligned}
+I(x_1,\cdots,x_n)&:= (-\infty, x_1]\times\cdots\times (-\infty, x_n]\\
+\end{aligned}
+$$
+
+
+### 复合差分算子与随机变量取值概率之间的联系 {#复合差分算子与随机变量取值概率之间的联系 .unnumbered}
+
+::: {#thm-ch2-021}
+令 $F(x_1,\cdots,x_n)$ 是随机向量 $X:=\left (X_1,\cdots ,X_n \right)$ 的分布函数, 即 $$F\left( x_1,\cdots ,x_n \right) =P\big( X\in I(x_1,\cdots,x_n) \big),$$ 则我们有:
+
+$$
+\begin{aligned}
+\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)} F(x_1,\cdots,x_n) &:=\Delta_{a_{1}, b_{1}} \Delta_{a_{2}, b_{2}} \cdots \Delta_{a_{n}, b_{n}} F\left(x_{1}, \cdots, x_{n}\right) \\
+  &=P\big( X\in (a_1,b_1]\times\cdots\times (a_n,b_n]\big)\\
+  & \geq 0.
+\end{aligned}
+$$
+
+
+:::
+
+### 复合差分算子与随机变量取值概率之间的联系 {#复合差分算子与随机变量取值概率之间的联系-1 .unnumbered}
+
+**证明.** 注意到
+
+$$
+\begin{aligned}
+&I(x_1,\cdots,x_{n-1})\times (a_n,b_n] = I(x_1,\cdots,x_{n-1}, b_n) - I(x_1,\cdots,x_{n-1}, a_n)
+\end{aligned}
+$$
+
+ 因此,
+
+$$
+\begin{aligned}
+&P(X\in I(x_1,\cdots,x_{n-1})\times (a_n,b_n]) \\
+  =&P\big( X\in I(x_1,\cdots,x_{n-1}, b_n)\big) - P\big(X\in I(x_1,\cdots,x_{n-1}, a_n)\big)\\
+  =& F(x_1,\cdots,x_{n-1}, b_n) - F(x_1,\cdots,x_{n-1}, a_n)=\Delta_{a_{n},b_n} F(x_1,\cdots,x_n)
+\end{aligned}
+$$
+
+ 类似的, 由于
+
+$$
+\begin{aligned}
+&I(x_1,\cdots,x_{n-2})\times (a_{n-1}, b_{n-1}]\times (a_n,b_n] \\
+  =& I(x_1,\cdots,x_{n-2}, b_{n-1})\times (a_n, b_n] - I(x_1,\cdots,x_{n-2}, a_{n-1})\times (a_n, b_n]
+\end{aligned}
+$$
+
+
+### 复合差分算子与随机变量取值概率之间的联系 {#复合差分算子与随机变量取值概率之间的联系-2 .unnumbered}
+
+故
+
+$$
+\begin{aligned}
+&P(X\in I(x_1,\cdots, x_{n-2})\times (a_{n-1}, b_{n-1}]\times (a_n,b_n])\\
+  =&P(X\in I(x_1,\cdots,x_{n-2},b_{n-1})\times (a_n,b_n])\\
+  &-P(X\in I(x_1,\cdots,x_{n-2},a_{n-1})\times (a_n,b_n])\\
+  =&\Delta_{a_n,b_n}F(x_1,\cdots,x_{n-2},b_{n-1}, x_n)-\Delta_{a_n,b_n}F(x_1,\cdots,x_{n-2},a_{n-1}, x_n)\\
+  =&\Delta_{a_{n-1},b_{n-1}}\Delta_{a_n,b_n}F(x_1,\cdots,x_n)
+\end{aligned}
+$$
+
+
+依此类推, 可得
+
+$$
+\begin{aligned}
+\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)} F(x_1,\cdots,x_n) &=\Delta_{a_{1}, b_{1}} \Delta_{a_{2}, b_{2}} \cdots \Delta_{a_{n}, b_{n}} F\left(x_{1}, \cdots, x_{n}\right) \\
+  &=P\big( X\in (a_1,b_1]\times\cdots\times (a_n,b_n]\big)\\
+  &\geq 0.
+\end{aligned}
+$$
+
+
+### 联合分布(函数)与边缘分布(函数) {#联合分布函数与边缘分布函数 .unnumbered}
+
+首先,随机向量 $X$ 的 第 $k$ ($1\leq k\leq n$) 个分量 $X_k$ 的分布称之为边缘分布: $$\mu_{k}(B):=P\left(X_{k} \in B\right)=\mu(\mathbb{R} \times \cdots \times \mathbb{R} \times B \times \mathbb{R} \times \cdots \times \mathbb{R}), \quad  B \in \mathcal{B}(\mathbb{R})$$ 接着,随机向量 $X$ 的 第 $k$ ($1\leq k\leq n$) 个分量 $X_k$ 的分布函数称之为边缘分布函数: $$F_{k}(x):=P\left(X_{k} \leqslant x\right)=F(\infty, \cdots, \infty, x, \infty, \cdots, \infty), \quad x \in \mathbb{R}.$$ 最后,显然联合分布函数可以确定边缘分布函数,反之是否成立? 即是否存在边缘分布函数相同但联合分布函数不同的情况?
+
+### $n$ 维随机向量分布函数的性质 {#n-维随机向量分布函数的性质 .unnumbered}
+
+::: {#thm-ch2-022}
+$n$ 维随机向量 $X=\left (X_1,\cdots ,X_n \right)$ 的分布函数 $F\left ( x_1,\cdots ,x_n \right)$ 具有下述性质:
+
+1.  $F\left (x_1,\cdots ,x_n \right)$ 对每个变元非降;
+
+2.  $F\left (x_1,\cdots ,x_n \right)$ 对每个变元右连续;
+
+3.  对任意的 $1\leq j\leq n$, $$\begin{aligned}
+                    &\lim_{x_j\rightarrow -\infty} F\left( x_1,\cdots, x_j,\cdots,x_n \right) =0,\\
+                    &\lim_{x_1\rightarrow \infty ,\cdots ,x_n\rightarrow \infty} F\left( x_1,\cdots ,x_n \right) =1\\
+                \end{aligned}$$
+
+4.  $F\left (x_1,\cdots ,x_n\right)$ 具有增量非负性:对任意的 $1\leq j\leq n$ 及 $a_j\leqslant b_j$ 均有 $$\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)} F(x_1,\cdots,x_n)\geq 0.$$
+:::
+
+### 二维 (联合) 分布函数 {#二维-联合-分布函数 .unnumbered}
+
+::: {#def-ch2-026}
+设 $(X,Y)$ 为 $(\Omega,\mathcal{F},P)$ 上的随机向量,称
+
+$$
+\begin{aligned}
+F(x,y):=P(X\le x, Y\le y)
+\end{aligned}
+$$
+
+ 为 $(X,Y)$ 的二维 (联合) 分布函数.
+:::
+
+
+![fxy.jpg](../assets/ch2-img-006.jpg){fig-align="center" width="7cm"}
+
+
+### 二维 (联合) 分布函数的性质 {#二维-联合-分布函数的性质 .unnumbered}
+
+::: {#thm-ch2-023}
+$F (x,y)$ 具有性质
+
+1.  $F (x,y)$ 对每个自变量是单调不减的;
+
+2.  $F (x,y)$ 对每个自变量都是右连续的;
+
+3.  $\lim_{x\rightarrow -\infty}F(x,y)=\lim_{y\rightarrow -\infty}F(x,y)=1-\lim_{x\rightarrow +\infty, y\rightarrow +\infty }F(x,y)=0$;
+
+4.  $F (x,y)$ 在任一矩形 $(a_1,b_1]\times (a_2,b_2]$ 上具有非负增量,即有
+
+$$
+\begin{aligned}
+\Delta F=F(b_1,b_2)-F(a_1,b_2)-F(b_1,a_2)+F(a_1,a_2)\ge 0.
+\end{aligned}
+$$
+
+
+:::
+
+### 二维离散型分布 {#二维离散型分布 .unnumbered}
+
+::: {#def-ch2-027}
+若随机向量 $(X,Y)$ 有至多可列对可能值 $(x_i,y_i), i,j=1,2,\cdots,$, 则称随机向量及其联合分布是离散型的,而
+
+$$
+\begin{aligned}
+p_{ij}:=p(x_i,y_j)=P(X=x_i,Y=y_j), \quad i, j=1,2,\cdots,
+\end{aligned}
+$$
+
+ 称为 $(X,Y)$ 的联合分布列 (律). 我们常用下表来表示 $(X,Y)$ 的分布列
+:::
+
+
+![pij.jpg](../assets/ch2-img-007.jpg){fig-align="center" width="6cm"}
+
+
+## 二维离散及连续型分布
+
+### 二维离散型分布列的基本性质 {#二维离散型分布列的基本性质 .unnumbered}
+
+非负性: $p_{ij}\ge 0, i,j=1,2,\cdots$; 同时,正则性: $\sum_i\sum_jp_{ij}=1$; 此外,与一维情形类似,对任意的 $B\in \mathcal{B}^2$,
+
+$$
+\begin{aligned}
+P((X,Y)\in B)=\sum_{i, j: (x_i,y_j)\in B}p_{ij}.
+\end{aligned}
+$$
+
+ 相应地,特别的, $$F(x, y)=P(X\leqslant x, Y \leqslant y)=\sum_{x_{i} \leqslant x} \sum_{y_{j} \leqslant y} p\left(x_{i}, y_{j}\right)=\sum_{x_{i} \leqslant x} \sum_{y_{j} \leqslant y} p_{ij}, (x, y) \in \mathbb{R}^{2}.$$
+
+### 计算联合分布列的方法 {#计算联合分布列的方法 .unnumbered}
+
+确定随机变量 $(X, Y)$ 的所有取值数对; 同时,计算取每个数值对的概率; 此外,列出表格.
+
+::: {#exm-ch2-019}
+从 $1,2,3,4$ 中任取一数记为 $X$, 再从 $1,\cdots,X$ 中任取一数记作 $Y$, 求 $(X,Y)$ 的联合分布列及 $P (X=Y)$.
+:::
+
+### 二维连续型分布 {#二维连续型分布 .unnumbered}
+
+::: {#def-ch2-028}
+若存在二元非负可积函数 $p (x,y)$ 使得 $(X,Y)$ 的二维 (联合) 分布函数
+
+$$
+\begin{aligned}
+F(x,y)=\int_{-\infty}^x\int_{-\infty}^yp(u,v)dudv, \forall (x,y)\in\mathbb{R}^2
+\end{aligned}
+$$
+
+ 则称 $(X,Y)$ 及其概率分布为连续型的,称 $p (x,y)$ 为其联合分布密度.
+:::
+
+易知,联合分布密度具有以下两个基本性质:
+
+1.  非负性: $p (x,y)\ge 0$;
+
+2.  正则性: $\int_{-\infty}^\infty\int_{-\infty}^\infty p (x,y) dxdy=1$.
+
+### 联合分布密度与概率分布之间的关系 {#联合分布密度与概率分布之间的关系 .unnumbered}
+
+$p(x,y)=\dfrac{\partial^2F(x,y)}{\partial x\partial y}$. 同时,对于连续型随机变量,对任意的 $B\in \mathcal{B}^2$ 有
+
+$$
+\begin{aligned}
+P((X,Y)\in B)=\iint_Bp(x,y)dxdy
+\end{aligned}
+$$
+
+ 此外,如何证明上述等式?
+
+::: {#exm-ch2-020}
+设 $(X,Y)$ 的联合密度函数为
+
+$$
+\begin{aligned}
+p(x,y)=\left\{
+      \begin{array}{ll}
+        Ae^{-2x-3y},& x>0,y>0\\
+        0,&\text{其他}
+      \end{array}\right.
+\end{aligned}
+$$
+
+ 试确定常数 $A$, 并求概率 $P (X<2,Y<1)$ 及 $P (2X+3Y<6)$.
+:::
+
+**解.** 
+
+由 $\iint p (x,y) dxdy=1$ 可得 $A=6$; 同时,$P(X<2,Y<1)= \int_{-\infty}^2\int_{-\infty}^1p(x,y)dxdy= \int_0^2\int_0^1p(x,y)dxdy= (1-e^{-4})(1-e^{-3})$;
+
+
+![exam1.jpg](../assets/ch2-img-008.jpg){fig-align="center" width="4.8cm"}
+
+
+注意到如果我们令 $D:=\{(x,y):2x+3y< 6\}$, 则
+
+$$
+\begin{aligned}
+P(2X+3Y<6)&=&P((X,Y)\in D)=\iint_D p(x,y)dxdy\\
+              &=&\int_0^3\int_0^{\frac{1}{3}(6-2x)}6e^{-(2x+3y)}dxdy\\
+              &=&6\int_0^3e^{-2x}(-\frac{1}{3}e^{-3y})|_0^{\frac{1}{3}(6-2x)}dx=1-7e^{-6}
+\end{aligned}
+$$
+
+
+![exam2.jpg](../assets/ch2-img-009.jpg){fig-align="center" width="5cm"}
+
+
+## 边缘分布
+
+### 边缘分布:随机向量的分量各自的概率分布 {#边缘分布随机向量的分量各自的概率分布 .unnumbered}
+
+::: {#def-ch2-029}
+在 $(X,Y)$ 的联合分布函数中,令 $y\uparrow +\infty$ 可得
+
+$$
+\begin{aligned}
+\lim_{y\rightarrow+\infty}F(x,y)&=& \lim_{y\rightarrow+\infty}P(X\le x, Y\le y)\\ &=&  P(X\le x,Y\le +\infty)=F(x,+\infty)
+      \\
+      &=& P(X\le x):=F_1(x).
+\end{aligned}
+$$
+
+ 称 $F_1 (x)$ 为 $X$ 的边缘分布. 类似的,$Y$ 的边缘分布为
+
+$$
+\begin{aligned}
+F_2(y)=P(Y\le y)=\lim_{x\rightarrow+\infty}F(x,y)=F(+\infty,y)
+\end{aligned}
+$$
+
+
+:::
+
+从边缘分布的定义可知,若 $(X,Y)$ 的联合分布为 $F (x,y)$, 则
+
+$$
+\begin{aligned}
+X\sim F_1(x)=F(x,+\infty)\\
+Y\sim F_2(y)=F(+\infty, y)
+\end{aligned}
+$$
+
+
+### 边缘分布的离散情形 {#边缘分布的离散情形 .unnumbered}
+
+边缘一词源于离散型情形.在二维离散型概率分布 $\{p_{ij}\}$ 的列表中,将各行求和写在表的最右一列,再将各列求和写在表的最下一行. 若 $(X,Y)$ 的联合分布列为 $\{p_{ij}\}$, 则
+
+$$
+\begin{aligned}
+&&X\text{的分布列为:} P (X=x_i)= \sum_{j} P (X=x_i,Y=y_j)= \sum_{j} p_{ij}= p_{i\cdot};\\
+            &&  Y\text{的分布列为:} P (Y=y_j)=\sum_{i} P (X=x_i,Y=y_j)=\sum_{i} p_{ij}= p_{\cdot j}
+\end{aligned}
+$$
+
+
+       $i,j$             1               2         $\cdots$        $j$        $\cdots$   $p_{i\cdot}$
+  --------------- --------------- --------------- ---------- --------------- ---------- --------------
+         1           $p_{11}$        $p_{12}$      $\cdots$     $p_{1j}$      $\cdots$   $p_{1\cdot}$
+         2           $p_{21}$        $p_{22}$      $\cdots$     $p_{2j}$      $\cdots$   $p_{2\cdot}$
+     $\vdots$        $\vdots$        $\vdots$      $\vdots$     $\vdots$      $\vdots$
+        $i$          $p_{i1}$        $p_{i2}$      $\cdots$     $p_{ij}$      $\cdots$   $p_{i\cdot}$
+     $\vdots$        $\vdots$        $\vdots$      $\vdots$     $\vdots$      $\vdots$
+   $p_{\cdot j}$   $p_{\cdot 1}$   $p_{\cdot 2}$   $\cdots$   $p_{\cdot j}$   $\cdots$
+
+### 边缘分布的连续情形 {#边缘分布的连续情形 .unnumbered}
+
+注意到
+
+$$
+\begin{aligned}
+F_1(x)&=&P(X\le x)= F(x,+\infty)= \int_{-\infty}^x\int_{-\infty}^{+\infty}p(u,v)dudv\\
+            &=& \int_{-\infty}^x\underbrace{\left[\int_{-\infty}^{+\infty}p(u,v)dv\right]}_{p_1(u)}du= \int_{-\infty}^xp_1(u)du
+\end{aligned}
+$$
+
+ 类似的有,
+
+$$
+\begin{aligned}
+F_2(y)&=&P(Y\le y)= F(+\infty,y)= \int_{-\infty}^y\int_{-\infty}^{+\infty}p(u,v)dudv\\
+            &=& \int_{-\infty}^x\underbrace{\left[\int_{-\infty}^{+\infty}p(u,v)du\right]}_{p_2(v)}dv= \int_{-\infty}^yp_2(v)dv
+\end{aligned}
+$$
+
+ 同时,对于连续型随机向量,其分量仍为连续型,相应的边缘密度分别为 $$p_1 (x)=\int_{-\infty}^{+\infty} p (x,y) dy,\quad  p_2 (y)=\int_{-\infty}^{+\infty} p (x,y) dx$$
+
+### 二维连续与分量连续之间的关系 {#二维连续与分量连续之间的关系 .unnumbered}
+
+若 $(X, Y)$ 为二维连续型分布, 则分量 $X$ 与 $Y$ 也均为连续型分布. 若 $X$ 与 $Y$ 均为连续型分布, $(X,Y)$ 是否为二维连续型分布? 其中,设 $X$ 服从均匀分布 $U(0,1)$, 并令 $Y=\sqrt{X}$; $Y$ 也服从绝对连续型分布且有分布密度 $p_{Y}(y)=2 y, 0<y<1$; 记 $E=\{(x, \sqrt{x}): 0<x<1\}$, 则显然有 $P\{(X, Y) \in E\}=1$; 由于集合 $E$ 的二维勒贝格测度为零,随机向量 $(X, Y)$ 不是绝对连续型的.; 可见,随机向量的边缘分布是绝对连续型的并不能保证其联合分布是绝对连续型的.
+
+## 常见的多维分布
+
+### 常见的多维离散型分布:多项分布 {#常见的多维离散型分布多项分布 .unnumbered}
+
+多项分布:进行 $n$ 次独立重复试验,每次试验有 $r$ 个互不相容的结果:$A_1,\cdots, A_r$ 之一发生; 同时,每次试验中 $A_i$ 发生的概率为 $p_i=P (A_i), i=1,\cdots,  r$ 且 $p_1+\cdots +p_r=1$; 此外,记 $X_i$ 为 $n$ 次独立试验中 $A_i$ 出现的次数,则 $(X_1,X_2,\cdots,X_r)$ 取值 $(n_1,n_2,\cdots,n_r)$ 的概率,即 $A_i,i=1,\cdots, r$ 出现 $n_i$ 次的概率为
+
+$$
+\begin{aligned}
+P(X_1=n_1,\cdots, X_r=n_r)=\dfrac{n!}{n_1!n_2!\cdots n_r!}p_1^{n_1}p_2^{n_2}\cdots p_r^{n_r}
+\end{aligned}
+$$
+
+ 其中 $n=n_1+\cdots+n_r$; 相应地,这个联合分布列称为 $r$ 项分布,又称多项分布,记作 $M (n,p_1,\cdots,p_r)$. 相应地,上述概率是多项式 $(p_1+p_2+\cdots+p_r)^n$ 的一项,故其和为 1. 相应地,$r=2$ 时即为二项分布.
+
+### 常见的多维离散型分布:多维超几何分布 {#常见的多维离散型分布多维超几何分布 .unnumbered}
+
+多维超几何分布:袋中有 $N$ 个球,其中有 $N_i$ 个 $i$ 号球,$i=1,2,\cdots, r$, 且 $N_1+N_2+\cdots +N_r=N$; 同时,从中任取 $n$ 个球,若记 $X_i$ 为取出的 $n$ 个球中 $i$ 号球的个数,$i=1,2,\cdots, r$, 则
+
+$$
+\begin{aligned}
+P(X_1=n_1,X_2=n_2,\cdots, X_r=n_r)=\dfrac{C_{N_1}^{n_1}C_{N_2}^{n_2}\cdots C_{N_r}^{n_r}}{C_{N}^n}
+\end{aligned}
+$$
+
+ 其中 $n_1+n_2+\cdots+n_r=n$; 此外,$r=2$ 时即为超几何分布.
+
+### 多维均匀分布 {#多维均匀分布 .unnumbered}
+
+::: {#def-ch2-030}
+设 $D$ 为 $\mathbb{R}^ n$ 中的一个有界区域,其度量为 $S_D$, 如果多维随机变量 $(X_1,\cdots, X_n)$ 的联合密度函数为
+
+$$
+\begin{aligned}
+p(x_1,\cdots,x_n)=\left\{
+            \begin{array}{ll}
+                \dfrac{1}{S_D}, &(x_1,x_2,\cdots,x_n)\in D\\
+                0,&\text{其他}
+            \end{array}\right.
+\end{aligned}
+$$
+
+ 则称 $(X_1,\cdots,X_n)$ 服从 $D$ 上的多维均匀分布,记作 $(X_1,\cdots, X_n)\sim U (D)$.
+:::
+
+二维均匀分布所描述的随机现象就是向平面区域 $D$ 中随机投点,如果该点的坐标 $(X,Y)$ 落在 $D$ 的子区域 $G$ 中的概率只与 $G$ 的面积有关,而与 $G$ 的位置无关, 则
+
+$$
+\begin{aligned}
+P((X,Y)\in G)=\iint_{G}p(x,y)dxdy=\iint_{G}\dfrac{1}{S_D}dxdy=\dfrac{S_G}{S_D}
+\end{aligned}
+$$
+
+
+::: {#exm-ch2-021}
+设 $(X,Y)$ 服从单位圆 $D=\{(x,y):x^2+y^2<1\}$ 上的均匀分布,试求其边缘密度函数 ([非均匀分布]{style="color: red"}).
+:::
+
+
+![exam3.jpg](../assets/ch2-img-010.jpg){fig-align="center" width="4cm"}
+
+
+$(X,Y)$ 的联合密度为
+
+$$
+\begin{aligned}
+p(x,y)=\left\{
+            \begin{array}{ll}
+                \dfrac{1}{\pi}, & x^2+y^2<1\\
+                0, & \text{其他}
+            \end{array}\right.
+\end{aligned}
+$$
+
+ 故当 $|x|\ge 1$, $p (x,y)=0$, 从而 $p_1 (x)=0$; 当 $|x|<1$ 时,
+
+$$
+\begin{aligned}
+p_1(x)&=& \int_{-\infty}^{+\infty}p(x,y)dy= \int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\dfrac{1}{\pi}dy
+            \\
+            &=& \dfrac{2}{\pi}\sqrt{1-x^2}
+\end{aligned}
+$$
+
+ 类似可得 $Y$ 的密度为 $p_2 (y)=\dfrac{2}{\pi}\sqrt{1-y^2}$
+
+### 二维正态分布 {#二维正态分布 .unnumbered}
+
+::: {#def-ch2-031}
+设参数 $\mu_1,\mu_2,\sigma_1,\sigma_2, \rho$ 满足 $\sigma_1>0,\sigma_2>0$ 及 $-1<\rho<1$, 称以
+
+$$
+\begin{aligned}
+p(x,y)&=&\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1-\rho^2}}\times\\
+            &&\exp\bigg\{-\dfrac{1}{2(1-\rho^2)}\bigg[\dfrac{(x-\mu_1)^2}{\sigma_1^2}-\dfrac{2\rho(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\dfrac{(y-\mu_2)^2}{\sigma_2^2}\bigg]\bigg\}
+\end{aligned}
+$$
+
+ 为密度函数的连续型分布为二维正态分布,记作 $$(X,Y)\sim N (\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho).$$
+:::
+
+后面我们会给出
+
+$$
+\begin{aligned}
+\int_{-\infty}^{+\infty}  \int_{-\infty}^{+\infty}p(x,y)dxdy=1
+\end{aligned}
+$$
+
+ 的证明.
+
+### 二维正态分布密度图像 {#二维正态分布密度图像 .unnumbered}
+
+
+![n2.jpg](../assets/ch2-img-011.jpg){fig-align="center" width="11cm"}
+
+
+### 二维正态分布的边缘分布 {#二维正态分布的边缘分布 .unnumbered}
+
+::: {#thm-ch2-024}
+若 $(X,Y)$ 为二维正态分布 $N (\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$, 则 $$X\sim N (\mu_1,\sigma_1^2), \quad Y\sim N (\mu_2,\sigma_2^2)$$
+:::
+
+**证明.** $X$ 的边缘分布密度为
+
+$$
+\begin{aligned}
+p_1(x)&=& \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1-\rho^2}}\\
+            &&\cdot \exp\bigg\{-\dfrac{1}{2(1-\rho^2)}\bigg[\dfrac{(x-\mu_1)^2}{\sigma_1^2}-\dfrac{2\rho(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\dfrac{(y-\mu_2)^2}{\sigma_2^2}\bigg]\bigg\}dy\\
+            &=& \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sqrt{1-\rho^2}}\exp\left\{-\dfrac{u^2-2\rho uv+v^2}{2(1-\rho^2)}\right\}dv\\
+            &=& \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sqrt{1-\rho^2}}\exp\left\{-\dfrac{1}{2}\left[\left(\dfrac{v-\rho u}{\sqrt{1-\rho^2}}\right)^2+u^2\right]\right\}dv\\
+            &=& \dfrac{1}{\sqrt{2\pi}\sigma_1}e^{-\dfrac{(x-\mu_1)^2}{2\sigma_1^2}}\int_{-\infty}^{+\infty}\dfrac{1}{\sqrt{2\pi}} e^{-\dfrac{t^2}{2}}dt= \dfrac{1}{\sqrt{2\pi}\sigma_1}e^{-\dfrac{(x-\mu_1)^2}{2\sigma_1^2}}
+\end{aligned}
+$$
+
+ 类似的可得 $Y\sim N (\mu_2,\sigma_2^2)$.

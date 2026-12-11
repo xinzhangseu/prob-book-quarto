@@ -1,0 +1,642 @@
+---
+number-sections: false
+---
+
+# 从积分到测度 {#sec-ch1-lecture-4 .unnumbered .book-section}
+
+::: {.callout-note appearance="simple" icon="false"}
+## 本节导读
+
+有限模型不足以容纳连续分布和无穷事件运算.为此需要用测度统一描述长度,面积,体积与概率,并用可测性排除集合论中的病态对象.本节从黎曼积分与 Lebesgue 积分的比较出发,解释现代概率公理化所需的分析基础.
+:::
+
+
+::: {.callout-tip appearance="simple" icon="false"}
+## 理论主线
+
+从黎曼积分过渡到 Lebesgue 积分,实质上是从按定义域分割函数图像,转向先测量函数取值层集的大小.概率论需要处理极限,可数并和随机变量的积分,因此以可列运算为核心的测度论语言比有限分割更自然.
+
+测度的构造遵循从简单集合到一般集合的路线:先在区间或矩形上规定长度与体积,再借助外测度和可测性准则扩张定义域.$\sigma$-代数的作用是规定哪些集合能够稳定地参与可数次集合运算,同时保证测度的可列可加性可以成立.
+:::
+
+
+## 黎曼积分
+
+### 黎曼积分 {#黎曼积分-1 .unnumbered}
+
+函数 $f:[a,b]\mapsto \mathbb{R}$; 同时,分割 $\Delta$: $a=x_0<x_1<\cdots<x_n=b$; 此外,黎曼和: $$I(f,\Delta):=\sum_{i=0}^{n-1}f(\xi_i)(x_{i+1}-x_i), \ \text{其中} \xi_i\in[x_i,x_{i+1}];$$ 令$|\Delta|:=\max_{1\leq i\leq n}|x_i-x_{i-1}|$, 则若 $$\lim_{|\Delta|\rightarrow 0}I(f,\Delta)=\lim_{|\Delta|\rightarrow 0}\sum_{i=0}^{n-1}f(\xi_i)(x_{i+1}-x_i)=L:=\int_a^bf(x)dx,$$ 则称 $L$ 为函数 $f$ 在区间 $[a,b]$ 的积分, 并称函数 $f$ 是黎曼可积的.
+
+### 黎曼积分示意图 {#黎曼积分示意图 .unnumbered}
+
+
+![Riemanintegral.png](../assets/ch1-img-031.png){fig-align="center" width="9cm"}
+
+
+### 黎曼积分的缺点 {#黎曼积分的缺点 .unnumbered}
+
+一些很简单的函数不是黎曼可积的, 如Dirichlet 函数: $$D(x):=\left\{\begin{array}{ll}
+            1, & x \text{是有理数},\\
+            0, & x \text{是无理数}.
+        \end{array}\right.$$ 同时,需要一致收敛条件来保证函数积分与极限运算的次序交换, 即若 $f_n(x)$ 一致收敛且黎曼可积, 则 $$\lim_{n\rightarrow\infty}\int_a^bf_n(x)dx=\int_a^b\lim_{n\rightarrow\infty}f_n(x)dx$$ 此外,黎曼可积函数空间不完备, 即存在黎曼可积函数列 $f_n(x)$ 逐点收敛到函数 $f(x)$, 但 $f(x)$ 不是黎曼可积.
+
+### 黎曼积分的等价定义(I) {#黎曼积分的等价定义i .unnumbered}
+
+考虑函数 $f:[a,b]\mapsto \mathbb{R}$ 及分割 $\Delta$: $a=x_0<x_1<\cdots<x_n=b$, 并令 $|\Delta|:=\max_{1\leq i\leq n}|x_i-x_{i-1}|$ 以及
+
+$$
+\begin{aligned}
+M_i(\Delta)&:=\sup_{x_{i-1}\leq x\leq x_i}f(x), \  m_i(\Delta):=\inf_{x_{i-1}\leq x\leq x_i}f(x),\\
+            M(\Delta)&:=\sum_{i=0}^{n-1}M_i(x_{i+1}-x_i), \ m(\Delta):=\sum_{i=0}^{n-1}m_i(x_{i+1}-x_i).
+\end{aligned}
+$$
+
+ 同时,上下积分:
+
+$$
+\begin{aligned}
+\overline{\int_a^bf(x)dx}&:=\lim_{|\Delta|\rightarrow 0}M(\Delta)=\inf_{\Delta} M(\Delta), \\
+            \underline{\int_a^bf(x)dx}&:=\lim_{|\Delta|\rightarrow 0}m(\Delta)=\sup_{\Delta} m(\Delta)
+\end{aligned}
+$$
+
+ 此外,$f(x)$ 黎曼可积当且仅当上下积分相等, 即 $\overline{\int_a^bf(x)dx}=\underline{\int_a^bf(x)dx}$.
+
+### 黎曼积分的等价定义(II) {#黎曼积分的等价定义ii .unnumbered}
+
+::: {#def-ch1-013}
+(分段常值函数或阶梯函数) 函数 $f:[a,b]\mapsto \mathbb{R}$ 称为分段常值函数或阶梯函数, 如果区间 $[a,b]$ 存在一个有限区间分割 $I_1, I_2,\cdots, I_n$ 使得 $f(x)$ 在每个区间上 $I_i$ 上恒为常数 $c_i$, 即 $$f(x)=\sum_{i=1}^{n}c_i1_{I_i}(x)$$
+:::
+
+::: {#rem-ch1-004}
+容易验证, $\sum_{i=1}^nc_i|I_i|$ 与分段常值函数或阶梯函数 $f(x)$ 表达形式中所选择的区间分割无关. 我们记 $$p.c.\int_a^bf(x)dx:=\sum_{i=1}^nc_i|I_i|$$ 并将其称为分段常值函数或阶梯函数 $f(x)$ 在 $[a,b]$ 上的积分.
+:::
+
+### 黎曼积分的等价定义(II) {#黎曼积分的等价定义ii-1 .unnumbered}
+
+::: {#def-ch1-014}
+(Darboux integral 达布积分) 设函数 $f:[a,b]\mapsto \mathbb{R}$ 为有界函数, 则
+
+称$$\underline{\int_a^b}f(x)dx:=\sup_{g\leq f,\  g\text{为阶梯函数}}p.c.\int_a^bg(x)dx$$ 为函数 $f(x)$ 在 $[a,b]$ 上的达布下积分; 称$$\overline{\int_a^b}f(x)dx:=\inf_{h\geq f,\  h\text{为阶梯函数}}p.c.\int_a^bh(x)dx$$ 为函数 $f(x)$ 在 $[a,b]$ 上的达布上积分; 显然, $\underline{\int_a^b}f(x)dx\leq \overline{\int_a^b}f(x)dx$. 如果 $$\underline{\int_a^b}f(x)dx=\overline{\int_a^b}f(x)dx,$$ 则称函数 $f(x)$ 在 $[a,b]$ 上达布可积.
+:::
+
+### 黎曼积分的等价定义(II) {#黎曼积分的等价定义ii-2 .unnumbered}
+
+::: {#thm-ch1-002}
+设函数 $f:[a,b]\mapsto \mathbb{R}$ 为有界函数, 则函数 $f(x)$ 黎曼可积当且仅当函数 $f(x)$ 达布可积.
+:::
+
+### 黎曼积分的本质 {#黎曼积分的本质 .unnumbered}
+
+黎曼积分思想源于古希腊的穷竭法. 其中,求圆的面积: 通过圆外切正 $n$ 边形和内接正 $n$ 边形, 来得到圆面积的上下界, 然后取极限发现上下界都相等, 从而得到圆的面积.; 求函数 $f(x)$ 围成的面积: 把 $f(x)$ 与坐标轴围成的区域通过对定义域 $[a,b]$ 进行有限分割并利用分割小区间上函数 $f(x)$ 的最大最小值构造函数外接与函数内接长方形, 然后取分割的极限得到函数 $f(x)$ 围成的面积.; 黎曼积分整个过程就是: 有限分割-近似求和-取极限. 同时,对函数[定义域进行有限区间分割]{style="color: cyan"}后近似求和取极限, 适用于连续函数, 即函数在小区间内振荡不明显, 但对然而对于振荡很厉害的函数, 哪怕分割很细, 在很细的区间内振荡依然很厉害(典型的例子是狄利克雷函数).
+
+## Lebesgue 积分
+
+### Lebesgue 积分基本思想 {#lebesgue-积分基本思想 .unnumbered}
+
+黎曼积分是对函数的定义域 $[a,b]$ 进行分割, 而Lebesgue 积分则是对函数 $f(x)$ 的值域进行分割. 令 $l<L$ 分别为 $f(x)$ 在区间 $[a,b]$ 上的下确界与上确界, 考虑 $[l,L]$ 的分割 $\Delta_y$: $$l=l_0<l_1<l_2<\cdots<l_n=L$$
+
+
+![Lebesgueintegral.png](../assets/ch1-img-032.png){fig-align="center" width="9cm"}
+
+
+### Lebesgue 积分基本思想 {#lebesgue-积分基本思想-1 .unnumbered}
+
+令
+
+$$
+\begin{aligned}
+|\Delta_y|&:=\max_{1\leq k\leq n}|l_k-l_{k-1}|, \\
+            E_k&:=\{x:l_k\leq f(x)<l_{k+1}\}, k=0,1,\cdots, n-1,
+\end{aligned}
+$$
+
+ 同时,显然
+
+$$
+\begin{aligned}
+\sum_{k=0}^{n-1}l_k1_{E_k}(x)\leq f(x)<\sum_{k=0}^{n-1}l_{k+1}1_{E_k}(x), \forall x\in [a,b].
+\end{aligned}
+$$
+
+ 因此, 相应的积分应保持上述不等关系, 即
+
+$$
+\begin{aligned}
+\sum_{k=0}^{n-1}l_k\int_{a}^{b} 1_{E_k}(x)dx\leq \int_{a}^{b}f(x)dx<\sum_{k=0}^{n-1}l_{k+1}\int_{a}^{b}1_{E_k}(x)dx.
+\end{aligned}
+$$
+
+ 此外,类似于黎曼积分的想法, 我们希望当值域分割$|\Delta_y|\to 0$时, 上述左右两端的极限存在且相等.
+
+### Lebesgue 积分基本思想 {#lebesgue-积分基本思想-2 .unnumbered}
+
+若对每一个$E_k, k=0, \cdots, n-1$, 示性函数$1_{E_k}(x)$黎曼可积, 且$|\Delta_y|<\epsilon$, 则
+
+$$
+\begin{aligned}
+\sum_{k=0}^{n-1}(l_{k+1}-l_k)\int_{a}^{b} 1_{E_k}(x)dx\leq \epsilon \sum_{k=0}^{n-1}\int_{a}^{b}1_{E_k}(x)dx=\epsilon (b-a).
+\end{aligned}
+$$
+
+ 若示性函数$1_{E_k}(x)$不是黎曼可积的, 如何定义:
+
+$$
+\begin{aligned}
+m(E_k):=\int_{a}^{b}1_{E_k}(x)dx,
+\end{aligned}
+$$
+
+ 也即集合$E_k$的测度$m(E_k)$如何定义? 若我们可以定义$m(E_k)$, 则我们可以类似于黎曼和一样, 我们构造勒贝格和, 用面积已知的一些区域逼近曲线下方的区域: $$\int_a^bf(x)dm:=\lim_{|\Delta_y|\rightarrow 0}\Big[\sum_{k=0}^{n-1}l_k\cdot m(E_k)\Big].$$
+
+### 黎曼积与与Lebesgue 积分的直观解释 {#黎曼积与与lebesgue-积分的直观解释 .unnumbered}
+
+想像一位零售商,在一天结束营业时汇总今天的营业收入. 其中,黎曼积分法: 从钱箱中依次取出现金累加计算获得总的营业收入; Lebesgue 积分法: 先将钱箱中的现金按面值进行分类, 用面值乘以该面值现金的数量并累加求和获得总的营业收入.
+
+## 集合的测度
+
+### 如何测量集合大小 {#如何测量集合大小 .unnumbered}
+
+基数或势(Cardinality): 集合元素的个数; 同时,称两个集合的基数相等, 如果两个集合之间存在一一映射; 此外,$A=\{2,4,6,\cdots,\}$与$B=\{1,2,3,4,\cdots\}$的基数是相等的; 相应地,基数或势的优缺点: 在有限集上,基数还是很有用处的; 但对于无限集情形,这个度量显得过于粗糙,例如,实数集上任意两个区间的基数都是相同的; 相应地,对于连续的集合,我们又有自然的体积的概念:\
+一维空间:长度; 二维空间:面积; 三维空间:传统的体积;
+
+### 可数集与不可数集 {#可数集与不可数集 .unnumbered}
+
+称集合是可数(countable)的, 如果该集合和自然数集${\mathbf{N}}$的子集之间存在一一映射, 否则称该集合是不可数(uncountable)集. 同时,可数集包括有限可数集和无穷可数集. 此外,有限个可数集的并仍然是可数集,可数个可数集的并仍然是可数集. 相应地,两个可数集的笛卡尔积是可数集. 相应地,实数区间 ${(0,1)}$ 是典型的不可数集.
+
+假设 ${(0,1)}$ 可数, 其元素可以排列为 ${a_{1}, a_{2}, a_{3}, \cdots}$. 注意到 ${(0,1)}$ 中的元素 ${a_{n}}$ 可以表示为 $$a_{n}=0. a_{n}^{(1)} a_{n}^{(2)} a_{n}^{(3)} \cdots=\sum_{k=1}^{\infty} a_{n}^{(k)} 10^{-k}$$
+
+构造 ${x=0.x_{1} x_{2} x_{3} \cdots}$, 其中, 对任意的 ${k}$, 取 ${x_{k} \neq a_{k}^{(k)}}$. 显然, $x \neq a_{k}$, $\forall k \in \mathbf{N}$,矛盾.故 ${(0,1)}$ 是不可数集合. 由于 $$f(x)=-\cot (\pi x):(0,1) \rightarrow(-\infty, \infty)$$
+
+是一一映射, 立刻得到 ${\mathbf{R}}$ 也是不可数集.
+
+### 集合的测度 {#集合的测度-1 .unnumbered}
+
+对于集合大小, 我们希望定义另外的度量标准:测度. 其中,希望定义一个测度来测量集合的大小,能够处理各种情况,包括有限集,无限集甚至是各种抽象的集合; 希望在某些特定的情况下,和我们熟知的度量相容:比如区间的长度,区域的面积,空间的体积等度量相容; 希望具有常见度量的一些性质:可加性. 同时,如此一来, 设计一个测度就好像变成了制造一把尺子(或者量筒:多维情形). 此外,尺子有其适用范围:用一个普通米尺来测量地球的半径估计会很有困难,或者用它去测量原子的半径也是不可能的. 相应地,测度的适用范围在测度论里同样重要:在定义一个测度的时候,我们需要同时定义哪些集合是可测的(measurable) - 也就是可以用这个测度来衡量.
+
+## 测度的构造
+
+### 区间,矩形,基本集及其测度 {#区间矩形基本集及其测度 .unnumbered}
+
+区间 $I\subset\mathbb{R}$ : $[a,b],\  [a,b),\  (a,b), \cdots$;
+
+同时,矩形 $B\subset\mathbb{R}^d$: $B:=I_1\times \cdots\times I_d$, 其中$I_i$ 为区间; 此外,矩形的测度: $|B|:=|I_1|\times|I_2|\times\cdots\times|I_d|$. 相应地,基本集 $E\subset\mathbb{R}^d$: 能够表示为有限个矩形的并的集合; 其中,更进一步, 可以证明基本集一定可以表示为有限个不相交矩形的并, 即 $$E=\cup_{i=1}^kB_i, \text{其中} B_i, i=1,\cdots, k, \text{为矩形且互不相交};$$ 我们将 $m(E):=|B_1|+|B_2|+\cdots+|B_k|$ 称为基本集 $E$ 的基本测度.
+
+### 约当测度(Jordan Measure) {#约当测度jordan-measure .unnumbered}
+
+::: {#def-ch1-015}
+(约当测度) 令 $E$ 为 $\mathbb{R}^d$ 的有界子集.
+
+称 $$m_{*,J}(E):=\sup_{A\subset E, A\text{为基本集}}m(A)$$ 为约当内测度; 同时,称 $$m^{*,J}(E):=\inf_{A\supset E, A\text{为基本集}}m(A)$$ 为约当外测度; 此外,称 $E$ 为约当可测的, 如果 $$m_{*,J}(E)=m^{*,J}(E).$$此 时称 $m(E):=m_{*,J}(E)=m^{*,J}(E)$ 为集合 $E$ 的约当测度.
+:::
+
+### 如何理解约当可测集的定义:以一维情形为例 {#如何理解约当可测集的定义以一维情形为例 .unnumbered}
+
+假设 $E\subset [a,b]$. 注意到
+
+$$
+\begin{aligned}
+m_{*,J}(E)&=\sup_{A\subset E, A\text{为基本集}}m(A)\\
+  &=\sup_{A\subset E, A\text{为基本集}}\big((b-a)-m([a,b]-A)\big)\\
+            &=\sup_{K\supset [a,b]-E, K\text{为基本集}}\big((b-a)-m(K)\big)\\
+            &=(b-a)-\inf_{K\supset [a,b]-E, K\text{为基本集}}m(K)\\
+            &=(b-a)-m^{*,J}([a,b]-E).
+\end{aligned}
+$$
+
+ 因此, $E$ 约当可测的定义$m_{*,J}(E)=m^{*,J}(E)$等价于
+
+$$
+\begin{aligned}
+m^{*,J}([a,b]-E)&=(b-a)-m^{*,J}(E)=m^{*,J}([a,b])-m^{*,J}(E)\\
+    \iff m^{*,J}([a,b])&=m^{*,J}(E)+m^{*,J}([a,b]-E)\\
+    &=m^{*,J}([a,b]\cap E)+m^{*,J}([a,b]\cap \bar{E})
+\end{aligned}
+$$
+
+
+### 约当测度的优缺点 {#约当测度的优缺点 .unnumbered}
+
+设 $E,\  F\subset\mathbb{R}^d$ 为约当可测集, 则
+
+$E\cup F,\  E\cap F,\  E\backslash F,\  E\Delta F$ 均为约当可测集; 同时,非负性: $m(E)\geq 0$; 此外,有限可加性: 如果 $E, F$ 不相交, 则 $m(E\cup F)=m(E)+m(F)$; 相应地,平称不变性: $m(x+E)=m(E)$; 相应地,$E_i, i=1,2,\cdots$ 约当可测, 但 $\cup_{i=1}^\infty E_i, \  \cap_{i=1}^\infty E_i$ 不一定约当可测.
+
+### Riemann 积分与Jordan 测度之间的联系 {#riemann-积分与jordan-测度之间的联系 .unnumbered}
+
+::: {#thm-ch1-003}
+(Riemann 积分与Jordan 测度之间的联系)
+
+如果 $E$ 是区间 $[a,b]$ 上的Jordan 可测集, 则示性函数
+
+$$
+\begin{aligned}
+1_{E}(x):=\left\{\begin{array}{ll}
+                1, & x\in E \\ 0, & x\notin E \end{array}\right.
+\end{aligned}
+$$
+
+ 是Riemann 可积的且 $\int_{a}^b{1}_{E}(x) \, dx=m(E)$. 设 $[a,b]$ 为一区间, $f:[a,b]\rightarrow \mathbb{R}$ 为一有界函数, 则 $f$ 是Riemann 可积当且仅当
+
+$$
+\begin{aligned}
+E_+ &:=\{(x,t):x\in[a,b], 0\leq f(x)\leq t\}\\ E_-&:=\{(x,t):x\in[a,b], f(x)\leq t\leq 0\}
+\end{aligned}
+$$
+
+ 在 $\mathbb{R}^2$ 上是Jordan 可测的, 且有 $$\int_{a}^b f(x)  \, dx=m_{2}(E_{+})-m_{2}(E_{-})$$ 此处的 $m_{2}$ 表示二维Jordan 测度.
+:::
+
+### Lebesgue外测度 {#lebesgue外测度 .unnumbered}
+
+外测度$m^*(E)$: $$m^*(E):=\inf_{\cup_{i=1}^\infty B_i\supset E, B_i, i\geq 1, \text{为矩形}}\sum_{i=1}^\infty |B_i|$$ 同时,显然, $m^*(E)\leq m^{*,J}(E)$, 且存在$E\subset\mathbb{R}^d$使得不等号严格成立; 此外,外测度具有次可加性, 即对任意的$E_i, i\geq 1$,均有 $$m^*(\cup_{i=1}^\infty E_i)\leq \sum_{i=1}^\infty m^*(E_i).$$
+
+### Lebesgue内测度及可测集如何定义 {#lebesgue内测度及可测集如何定义 .unnumbered}
+
+内测度$m_*(E)$如何定义? 其中,如果定义 $$m_*(E):=\sup_{\cup_{i=1}^\infty B_i\subset E, B_i, i\geq 1, \text{为矩形}}\sum_{i=1}^\infty |B_i|.$$ 可以证明 $$m_*(E)=m_{*,J}(E).$$ 由于可数矩形并的余集不一定是可数矩形的并, 因此, 若以此处定义的内外测度相等定义Lebesgue可测集, 我们无法像约当可测集那样得到外测度的可加性.; 若$E\subset [a,b]$, 则由外测度的次可加性可知 $$m^*(E)\geq (b-a)-m^*([a,b]-E).$$ 因此, 若定义$m_*(E)=(b-a)-m^*([a,b]-E)$为Lebesgue内测度,并由内外测度相等定义Lebesgue可测集, 则可以得到Lebesgue外测度的可加性, 即 $$m^*([a,b])=m^*(E)+m^*([a,b]-E)=m^*([a,b]\cap E)+m^*([a,b]\cap \bar{E}).$$
+
+### Lebesgue内外测度的等价定义 {#lebesgue内外测度的等价定义 .unnumbered}
+
+外测度: $$m^*(E):=\inf_{U\supset E, U\text{为开集}}m^*(U).$$ 同时,Lebesgue内测度: $$m_*(E):=\sup_{U\subset E, U\text{为闭集}}m^*(U).$$ 若 $$m_*(E)=m^*(E),$$ 则称$E$为Lebesgue可测集.
+
+### Lebesgue可测集的卡拉西奥多里准则 {#lebesgue可测集的卡拉西奥多里准则 .unnumbered}
+
+可测集的卡拉西奥多里(Carathéodory)准则:
+
+称$E\subset\mathbb{R}^d$为Lebesgue可测集, 如果对任意的$S\subset\mathbb{R}^d$均有 $$m^*(S)=m^*(S\cap E)+m^*(S\cap \bar{E}),$$ 并称$m(E):=m^*(E)$为集合$E$的[Lebesgue测度]{style="color: cyan"}.
+
+### Lebesgue可测集的代数结构 {#lebesgue可测集的代数结构 .unnumbered}
+
+::: {#prp-ch1-001}
+在$\mathbb{R}^d$上的Lebesgue可测集具有以下性质:
+
+若$E,\  F\subset\mathbb{R}^d$ Lebesgue可测, 则$\overline{E}:=\mathbb{R}^d-E$ 也Lebesgue可测; 若$E,\  F\subset\mathbb{R}^d$ Lebesgue可测, 则$E\cup F,\  E\cap F,\  E\backslash F,\  E\Delta F$ 均Lebesgue可测; 若$E_i, i\geq 1$,Lebesgue可测, 则$\cup_{i=1}^\infty E_i, \  \cap_{i=1}^\infty E_i$ 也Lebesgue可测.
+:::
+
+### Lebesgue测度的性质 {#lebesgue测度的性质 .unnumbered}
+
+非负性: $m(E)\geq 0$; 同时,所有的区间均Lebesgue可测, 且$$m((a,b))=m([a,b])=m([a,b))=m((a,b])=b-a;$$ 此外,$m(\emptyset)=0$; 相应地,可列可加性: 如果 $E_i, i\geq 1$ 互不相交且Lebesgue可测, 则 $$m(\cup_{i=1}^\infty E_i)=\sum_{i=1}^\infty m(E_i);$$ 相应地,平移不变性: $m(x+E)=m(E)$; 相应地,存在$F\subset\mathbb{R}^d$不Lebesgue可测.
+
+### 不可测集 {#不可测集 .unnumbered}
+
+[巴拿赫-塔斯基分球悖论(Banach-Tarski Paradox)]{style="color: cyan"}
+
+将一个三维的半径为 $1$ 的实心球用某种巧妙方法分成五等分(五等分的意思是,把其中一份旋转平移后可以和另外一份重合), 然后把这五个分块旋转平移后,可以组合成两个半径为 $1$ 的实心球.
+
+
+![fenqiu.jpg](../assets/ch1-img-033.jpg){fig-align="center" width="9cm"}
+
+
+[选择公理(Axiom of Choice)]{style="color: cyan"}: 任意一组(可能有不可数无限个)非空集合,我们都可以从每个集合挑出一个元素.
+
+### 巴拿赫-塔斯基分球悖论的启示 {#巴拿赫-塔斯基分球悖论的启示 .unnumbered}
+
+在$\Omega=\mathbb{R}^3$时, 无法构造出一个测度既与常见的体积度量相容且具有平移不变性,又可以度量$\mathbb{R}^3$的任一子集; 同时,类似的, 在$\Omega=\mathbb{R}$ 时,同样无法构造出一个测度既与常见的长度度量相容且具有平移不变性,又可以度量$\mathbb{R}$的任一子集; 因此,对于可测空间$(\Omega,\mathcal{F})$中的$\mathcal{F}$通常为$\Omega$的某些子集构成的$\sigma$代数,而不一定是$\Omega$的所有子集构成的集类.
+
+### 由Lebesgue测度到一般抽象测度 {#由lebesgue测度到一般抽象测度 .unnumbered}
+
+- 要度量集合元素的全体: $\Omega$
+
+- 测度的适用范围(定义域): $\mathcal{F}:=\{A\subset \Omega:A\text{可测}\}$, 通常要求$\mathcal{F}$为$\sigma$-代数
+
+- 通常称$(\Omega, \mathcal{F})$为可测空间
+
+- 测度的定义: 称定义在$\mathcal{F}$的集函数$\mu(\cdot)$为测度, 如果
+
+  (1) $\mu(A)\ge 0, \forall A\in \mathcal{F}$;
+
+  (2) $\mu(\emptyset)=0$;
+
+  (3) $\mu$具有可列可加性: 若$A=\cup_{i=1}^{\infty}A_i$, 其中$A, A_i\in \mathcal{F}$, 且$i\neq j$时, $A_i\cap A_j=\emptyset$, 则
+
+$$
+\begin{aligned}
+\mu(\cup_{i=1}^{\infty}A_i)=\sum_{i=1}^{\infty}\mu(A_i)
+\end{aligned}
+$$
+
+
+- 称$(\Omega,\mathcal{F},\mu)$为测度空间.
+
+## 概率与测度
+
+### 概率与测度 {#概率与测度-1 .unnumbered}
+
+[$\Omega$:]{style="color: red"} [概率论中的样本空间对应于测度中要度量的集合所包含元素的全体]{style="color: cyan"}. 同时,[$\mathcal{F}$:]{style="color: red"} 事件域, 即某些随机事件组成的集合, 通常要求其为$\sigma$-代数; 其中,注意到随机事件是随机试验中我们所关心的可能出现的结果, 它由一个或若干个基本事件组成, 因此事件是样本空间的子集, 从而事件域为样本空间的某些子集构成的集合; [概率论中的事件域对应于测度中要度量的集合全体即可测集的概念]{style="color: cyan"}. 此外,[$(\Omega,\mathcal{F})$:]{style="color: red"}可测空间.
+
+### 概率的公理化定义 {#概率的公理化定义 .unnumbered}
+
+::: {#def-ch1-016}
+[(概率的公理化定义)]{style="color: cyan"} 设$\Omega$为样本空间, $\mathcal{F}$为$\Omega$的某些子集组成的$\sigma$-代数(事件域), 若定义在$\mathcal{F}$上的集函数$P(\cdot)$满足
+
+(1) 非负性: $P(A)\geq 0$;
+
+(2) 正则性: $P(\Omega)=1\textcolor{red}{\Rightarrow P(\emptyset)=0 (\text{结合可列可加性})}$;
+
+(3) 可列可加性: 若$A_i,i=1,2,\cdots$ 互不相交, 则 $$P(\cup_{i=1}^\infty A_i)=\sum_{i=1}^\infty P(A_i).$$
+
+则称$P$为$(\Omega,\mathcal{F})$上的概率测度,简称概率,称$(\Omega,\mathcal{F},P)$为概率空间.
+:::
+
+### 关于概率的几个注记 {#关于概率的几个注记 .unnumbered}
+
+从概率的定义可以看出, 概率是全集度量为 $1$ 的测度; 同时,,只不过概率是用来衡量随机事件发生可能性大小的一种度量, 其在全集上的度量为 $1$; 此外,同一随机试验得到的可测空间$(\Omega,\mathcal{F})$, 可定义不同的概率. 其中,对于抛一枚硬币这一随机试验,
+
+$$
+\begin{aligned}
+\Omega=\{\text{正,反}\}, \text{ 选取} \mathcal{F}=\{\emptyset, \{\text{正}\}, \{\text{反}\}, \Omega\};
+\end{aligned}
+$$
+
+ 我们可以构造概率$P_1(\cdot)$: $$P_1(\emptyset)=0, P_1(\{\text{正}\})=1/2,  P_1(\{\text{反}\})=1/2,  P_1(\Omega)=1;$$ 也可以构造概率$P_2(\cdot)$: 其中$p+q=1$, $$P_2(\emptyset)=0, P_2(\{\text{正}\})=p,  P_2(\{\text{反}\})=q,  P_1(\Omega)=1.$$
+
+## 可测空间与测度空间
+
+### (集)代数(algebra)或域(field) {#集代数algebra或域field .unnumbered}
+
+::: {#def-ch1-017}
+[(集代数)]{style="color: cyan"} 设 $\Omega$ 为非空集,$\mathcal{F}$ 为 $\Omega$ 的某些子集构成的集类.称 $\mathcal{F}$ 为 $\Omega$ 上的(集)代数, 如果
+
+(1) $\Omega \in \mathcal{F}$;
+
+(2) 若 $A \in \mathcal{F}$, 则 $\overline{A}\in \mathcal{F}$;
+
+(3) 若 $A, B \in \mathcal{F}$,则 $A \cup B \in \mathcal{F}$.
+:::
+
+::: {#rem-ch1-005}
+代数是集合的集合,即其本身是集合, 其中的元素仍然是集合. 同时,代数对于集合的求补,有限交和有限并运算封闭. 由于代数仅对集合的有限交并封闭,若样本空间 ${\Omega}$ 是无限集, 将会导致它将无法包含一些重要的集合 (特别是无限集合). 相应地,有必要对代数定义进行延伸, 加强其表达能力.
+:::
+
+### $\sigma$-代数及其性质 {#sigma-代数及其性质 .unnumbered}
+
+::: {#def-ch1-018}
+[($\sigma-$代数)]{style="color: cyan"} 设 $\Omega$ 为非空集, $\mathcal{F}$ 为 $\Omega$ 的某些子集构成的集类.称$\mathcal{F}$为 $\Omega$上的$\sigma$-代数, 如果
+
+(1) $\Omega\in \mathcal{F}$;
+
+(2) 若$A\in \mathcal{F}$, 则 $\overline{A}:=\Omega-A\in \mathcal{F}$;
+
+(3) 若$A_i\in \mathcal{F}, i=1, 2,\cdots$, 则$\cup_{i=1}^{\infty}A_i\in \mathcal{F}$.
+
+此时, 我们称$(\Omega, \mathcal{F})$为可测空间, $\mathcal{F}$中的元素为可测集.
+:::
+
+::: {#thm-ch1-004}
+若 $\mathcal{F}$ 为 $\Omega$ 上的 $\sigma$-代数,则
+
+$\emptyset\in \mathcal{F}$; 若 $E_k\in \mathcal{F}, k=1,2,\cdots,$ 则 $\cap_{k=1}^\infty E_k\in \mathcal{F}$; 若 $E_1,\cdots, E_n\in \mathcal{F}$, 则 $\cap_{k=1}^nE_k\in \mathcal{F}$ 且 $\cup_{k=1}^nE_k\in \mathcal{F}$; 若 $E_1,E_2\in\mathcal{F}$, 则 $E_1-E_2\in \mathcal{F}$.
+:::
+
+::: {#thm-ch1-005}
+设 $\left\{\mathcal{F}_{\alpha}: \alpha \in I\right\}$ 是 $\Omega$ 上的一族 $\sigma$ 代数,其中 $I$ 为指标集, 则 $\mathcal{F}:= \bigcap_{\alpha \in I} \mathcal{F}_{\alpha}$ 也是 $\Omega$ 上的 $\sigma$ 代数.
+:::
+
+### 几个例子 {#几个例子 .unnumbered}
+
+
+![sigma algebra.png](../assets/ch1-img-034.png){fig-align="center" width="11.5cm"}
+
+
+### 几个例子 {#几个例子-1 .unnumbered}
+
+::: {#exm-ch1-022}
+[(代数而非 ${\sigma}$-代数)]{style="color: cyan"} 设 ${\Omega}$ 是无限集合, 集族 ${\mathcal{A} \subset 2^{\Omega}}$ ,满足 $$A \in \mathcal{A} \Longleftrightarrow \# A<\infty \text { 或  }  \# \overline{A}<\infty \text {, }$$
+
+即 ${\mathcal{A}}$ 中的集合或者自身是有限集,或者其补集是有限集. 容易验证, ${\mathcal{A}}$ 是代数, 但不是 ${\sigma}$-代数.
+:::
+
+::: {#exm-ch1-023}
+[(可数集上 ${\sigma}$-代数)]{style="color: cyan"} 设样本空间${\Omega}$为可数集, ${\mathcal{F}}$ 为其上的 ${\sigma}$-代数, 且 ${\forall a \in \Omega}$, 有 ${\{a\} \in \mathcal{F}}$, 则${\forall A \subset \Omega}$, 有${A \in \mathcal{F}}$.
+:::
+
+### 几个例子 {#几个例子-2 .unnumbered}
+
+::: {#exm-ch1-024}
+设${\mathcal{F}}$为实数集${\mathbf{R}}$上的${\sigma}$-代数. 若对${\forall x\in\mathbf{R}}$,都有${(-\infty,x]\in\mathcal{F}}$, 则${\mathcal{F}}$包含${\mathbf{R}}$上的任意区间.
+:::
+
+::: {.proof}
+*Proof.* 仅以${[a,b)}$为例. 注意到:
+
+$$
+\begin{aligned}
+(-\infty, a)&=\bigcup_{k=1}^{\infty}\left(-\infty, a-\frac{1}{k}\right] \in \mathcal{F},   \quad (x, \infty)=\overline{(-\infty, x]} \in \mathcal{F},  \forall x  \\
+        [b, \infty)&=\bigcap_{k=1}^{\infty}\left(b-\frac{1}{k}, \infty\right) \in \mathcal{F}   \quad       [a, b)=\overline{(-\infty, a) \cup [b, \infty)} \in \mathcal{F}
+\end{aligned}
+$$
+
+ ◻
+:::
+
+### 最小(生成)$\sigma$-代数 {#最小生成sigma-代数 .unnumbered}
+
+::: {#thm-ch1-006}
+假设 $\mathcal{C}$ 为 $\Omega$ 的子集组成的非空集类,则存在唯一 $\sigma$-代数 $\mathcal{C}_0$ 使得:
+
+(1) $\mathcal{C}\subset \mathcal{C}_0$;
+
+(2) 若 $\mathcal{G}$ 为任一 $\sigma$-代数,且 $\mathcal{C}\subset \mathcal{G}$, 则 $\mathcal{C}_0\subset \mathcal{G}$.
+:::
+
+**证明.** 
+
+若 $\mathcal{F}_t, t\in T$ 为一族 $\sigma$-代数,则 $\cap_{t\in T}\mathcal{F}_t$ 仍为 $\sigma$-代数; 令 $C^{\#}:=\{\mathcal{B}:\mathcal{B}\text{为}\sigma-\text{代数}, \mathcal{C}\subset \mathcal{B}\}$; 令 $\mathcal{C}_0:=\cap_{\mathcal{B}\in C^{\#}}\mathcal{B}$, 则易证 $\mathcal{C}_0$ 即为定理所求之 $\sigma$-代数.
+
+::: {#rem-ch1-006}
+首先,$\mathcal{C}_0:=\cap_{\mathcal{B}\in C^{\#}}\mathcal{B}$ 是包含集类 $\mathcal{C}$ 的最小 $\sigma$-代数; 最后,一般也称 $\mathcal{C}_0$ 为集类 $\mathcal{C}$ 的生成 $\sigma$-代数,后面我们常用 $\sigma (\mathcal{C})$ 表示 $\mathcal{C}_0$.
+:::
+
+### 生成 $\sigma$-代数的性质 {#生成-sigma-代数的性质 .unnumbered}
+
+::: {#prp-ch1-002}
+设 $\mathcal{E}$ 和 $\mathcal{G}$ 是 $\Omega$ 上的集类且 $\mathcal{E} \subseteq \mathcal{G}$, 则 $\sigma(\mathcal{E}) \subseteq \sigma(\mathcal{G})$ .
+:::
+
+::: {.proof}
+*Proof.* 因为 $\mathcal{E} \subseteq \mathcal{G}$, 故有 $$\{\mathcal{F}: \mathcal{F} \text{为} \Omega \text{上的} \sigma \text{代数且 } \mathcal{F} \supseteq \mathcal{E}\} \supseteq\{\mathcal{F}: \mathcal{F}\text{为} \Omega \text{上的} \sigma \text{代数且} \mathcal{F} \supseteq \mathcal{G}\}.$$
+
+从而 $\sigma(\mathcal{E}) \subseteq \sigma(\mathcal{G})$ . ◻
+:::
+
+### 一个例子 {#一个例子 .unnumbered}
+
+::: {#def-ch1-019}
+称$\Omega$ 的子集$B_{1}, B_{2}, \cdots$为$\Omega$的一个可数划分, 如果$B_{i}, i\geq 1$ 两两不交且 $\bigcup_{n=1}^{\infty} B_{n}=\Omega$.
+:::
+
+::: {#exm-ch1-025}
+设 $\mathcal{G}:=\left\{B_{1}, B_{2}, \cdots\right\}$ 是 $\Omega$ 的可数划分, 则 $\sigma(\mathcal{G})$ 是由 $\mathcal{G}$ 中的集合的所有可能的并构成的集类(规定零个集合的并为空集).
+:::
+
+### $\mathbb{R}$上的 $\sigma$-代数 {#mathbbr上的-sigma-代数 .unnumbered}
+
+::: {#exm-ch1-026}
+令 $\Omega:=\mathbb{R}$, 考虑 $$\mathcal{A}_1=\{(-\infty, x)|x\in\mathbb{R}\}, \  \mathcal{A}_2=\{(a, b)|-\infty<a<b<\infty\},$$ 则 $\sigma (\mathcal{A}_1)=\sigma (\mathcal{A}_2)$
+:::
+
+**解.** 注意到,对任意实数 $x$, 均有 $$(-\infty, x)=\cup_{n=1}^\infty(x-n,x).$$ 因此 $(-\infty, x)\in\sigma (\mathcal{A}_2)$, 从而 $\mathcal{A}_1\subset \sigma (\mathcal{A}_2)$, 进而可得 $\sigma (\mathcal{A}_1)\subset\sigma (\mathcal{A}_2)$.
+
+反之,注意到 $[a,b)=(-\infty, b)-(-\infty,a)\in\sigma (\mathcal{A}_1)$ 以及 $$\{a\}=\cap_{n=1}^\infty[a,a+\dfrac{1}{n})\in\sigma(\mathcal{A}_1),$$ 因此,$(a,b)=[a,b)-\{a\}\in\sigma (\mathcal{A}_1)$, 即 $\mathcal{A}_2\subset\sigma (\mathcal{A}_1)$, 从而 $$\sigma(\mathcal{A}_2)\subset \sigma(\mathcal{A}_1).$$
+
+### $\mathbb{R}^d$上的Borel集 {#mathbbrd上的borel集 .unnumbered}
+
+::: {#def-ch1-020}
+设 $\mathcal{O}^d$ 为 $\mathbb{R}^d$ 上所有开集构成的集类.
+
+称 $\mathcal{B}^d:=\sigma(\mathcal{O}^d)$ 为 $\mathbb{R}^d$ 的 Borel $\sigma$-代数; 同时,称 $\mathcal{B}^d$ 中的集合为 Borel 可测集,简称 Borel 集; 此外,称 $(\mathbb{R}^d, \mathcal{B}^d)$ 为欧氏可测空间或 Borel 可测空间; 相应地,我们也常用 $\mathcal{B}(\mathbb{R}^d)$ 表示 $\mathcal{B}^d$.
+:::
+
+### $\mathbb{R}$上的 Borel 集 {#mathbbr上的-borel-集 .unnumbered}
+
+::: {#exm-ch1-027}
+设 $\Omega=\mathbb{R}$, 令
+
+$$
+\begin{aligned}
+\mathcal{C}_1&=&\{(-\infty,x):-\infty<x<+\infty\}\\
+            \mathcal{C}_2&=&\{(a,b]:-\infty\leq a\leq b<+\infty\}\\
+            \mathcal{C}_3&=&\{[a,b]:-\infty< a\leq b<+\infty\}\\
+            \mathcal{C}_4&=&\{[a,b):-\infty< a\leq b\leq+\infty\}\\
+            \mathcal{C}_5&=&\{(a,b):-\infty\leq a\leq b\leq+\infty\}\\
+            \mathcal{C}_6&=&\{A\subset\mathbb{R}:A\text{为开集}\}\\
+            \mathcal{C}_7&=&\{A\subset\mathbb{R}:A\text{为闭集}\}
+\end{aligned}
+$$
+
+ 则以上 7 个集类的生成 $\sigma$-代数均相同,即
+
+$$
+\begin{aligned}
+\sigma(\mathcal{C}_1)=\cdots=\sigma(\mathcal{C}_7):=\mathcal{B}(\mathbb{R}).
+\end{aligned}
+$$
+
+
+:::
+
+### $\mathbb{R}^d$上的Borel集 {#mathbbrd上的borel集-1 .unnumbered}
+
+::: {#prp-ch1-003}
+设 $\Omega=\mathbb{R}$, 令
+
+$$
+\begin{aligned}
+\mathcal{S}_1&=&\{(-\infty,x_1)\times\cdots\times(-\infty,x_d):-\infty<x_i<+\infty, 1\leq i\leq d\}\\
+            \mathcal{S}_2&=&\{(a_1,b_1]\times\cdots\times(a_d,b_d]:-\infty\leq a_i\leq b_i<+\infty, 1\leq i\leq d\}\\
+            \mathcal{S}_3&=&\{[a_1,b_1]\times\cdots\times[a_d,b_d]:-\infty< a_i\leq b_i<+\infty, 1\leq i\leq d\}\\
+            \mathcal{S}_4&=&\{[a_1,b_1)\times\cdots\times [a_d,b_d):-\infty< a_i\leq b_i\leq+\infty, 1\leq i\leq d\}\\
+            \mathcal{S}_5&=&\{(a_1,b_1)\times\cdots\times(a_d,b_d):-\infty\leq a_i\leq b_i\leq+\infty, 1\leq i\leq d\}\\
+            \mathcal{S}_6&=&\{A\subset\mathbb{R}^d:A\text{为开集}\}\\
+            \mathcal{S}_7&=&\{A\subset\mathbb{R}^d:A\text{为闭集}\}
+\end{aligned}
+$$
+
+则以上 7 个集类的生成 $\sigma$-代数均相同,即
+
+$$
+\begin{aligned}
+\sigma(\mathcal{S}_1)=\cdots=\sigma(\mathcal{S}_7):=\mathcal{B}(\mathbb{R}^d).
+\end{aligned}
+$$
+
+
+:::
+
+### 其他集类 {#其他集类 .unnumbered}
+
+::: {#def-ch1-021}
+设$\mathcal{C}$为$\Omega$的某些子集构成的非空集类,
+
+称$\mathcal{C}$为$\pi$类, 如果$\mathcal{C}$关于有限交运算封闭, 即
+
+$$
+\begin{aligned}
+A,B\in \mathcal{C}\Rightarrow A\cap B\in \mathcal{C};
+\end{aligned}
+$$
+
+ 同时,称$\mathcal{C}$为代数, 如果$\mathcal{C}$关于有限交与取余运算封闭, 即
+
+$$
+\begin{aligned}
+A,B\in \mathcal{C}\Rightarrow A\cap B\in \mathcal{C}, \bar{A}\in \mathcal{C};
+\end{aligned}
+$$
+
+ 此外,称$\mathcal{C}$为单调类, 如果$\mathcal{C}$关于单调极限运算封闭, 即
+
+$$
+\begin{aligned}
+A_n\in \mathcal{C}, A_n\uparrow A \text{ 或 } A_n\downarrow A \Rightarrow A\in \mathcal{C}
+\end{aligned}
+$$
+
+ 相应地,称$\mathcal{C}$为$\lambda$类, 如果$\Omega\in \mathcal{C}$并且$\mathcal{C}$对真差运算及上升极限运算封闭, 即 其中,$\Omega\in \mathcal{C}$; $A, B\in \mathcal{C}, B\subset A\Rightarrow A-B\in \mathcal{C}$; $A_n\in \mathcal{C}, n\geq 1, A_n\uparrow A\Rightarrow A\in \mathcal{C}$.
+:::
+
+### 集类之间的关系 {#集类之间的关系 .unnumbered}
+
+::: {#thm-ch1-007}
+设$\mathcal{C}$为$\Omega$的某些子集构成的非空集类,则
+
+1.  若$\mathcal{C}$为$\sigma-$代数,则$\mathcal{C}$一定是:$\pi$类,代数,$\lambda$类,单调类;
+
+2.  若$\mathcal{C}$既是代数又是单调类,则$\mathcal{C}$一定是$\sigma-$代数;
+
+3.  若$\mathcal{C}$既是$\pi$类又是$\lambda$类,则$\mathcal{C}$一定是$\sigma-$代数.
+:::
+
+### 单调类定理 {#单调类定理 .unnumbered}
+
+::: {#def-ch1-022}
+与生成$\sigma-$代数类似, 我们可以定义包含集类$\mathcal{C}$的最小单调类$m(\mathcal{C})$及最小$\lambda$类$\lambda(\mathcal{C})$, 分别称为由集类$\mathcal{C}$生成的单调类与$\lambda$类.
+:::
+
+::: {#thm-ch1-008}
+(单调类定理) 设$\mathcal{C},\mathcal{G}$为$\Omega$中的集类且$\mathcal{C}\subset \mathcal{G}$,则
+
+1.  若$\mathcal{C}$为一代数,则$m(\mathcal{C})=\sigma(\mathcal{C})$;
+
+2.  若$\mathcal{C}$为一$\pi$类,则$\lambda(\mathcal{C})=\sigma(\mathcal{\mathcal{C}})$;
+
+3.  若$\mathcal{C}$为代数而$\mathcal{G}$为单调类, 则$\sigma(\mathcal{C})\subset \mathcal{G}$;
+
+4.  若$\mathcal{C}$为$\pi$类而$\mathcal{G}$为$\lambda$类,则$\sigma(\mathcal{C})\subset \mathcal{G}$.
+:::
+
+### 如何应用单调类定理 {#如何应用单调类定理 .unnumbered}
+
+问题: 如何证明某$\sigma-$代数$\mathcal{F}$中的所有元素都具有某种性质($P$)? 同时,步骤: $\mathcal{G}:=\{A\in \mathcal{F}: A\text{具有性质}(P)\}$; 找到某一集类$\mathcal{C}$为代数或$\pi$类且具有以下性质:
+
+$$
+\begin{aligned}
+\mathcal{C}\subset \mathcal{G}, \quad  \sigma(\mathcal{C})=\mathcal{F};
+\end{aligned}
+$$
+
+ 证明$\mathcal{G}$为单调类或$\lambda$类; 由单调类定理可知:
+
+$$
+\begin{aligned}
+\mathcal{F}=\sigma(\mathcal{C})\subset \mathcal{G}\subset \mathcal{F}
+\end{aligned}
+$$
+
+ 即
+
+$$
+\begin{aligned}
+\mathcal{G}=\mathcal{F}
+\end{aligned}
+$$
+
+ 从而$\mathcal{F}$中所有的元素都具有某种性质(P).
+
+### 单调类定理应用举例 {#单调类定理应用举例 .unnumbered}
+
+::: {#exm-ch1-028}
+设$\mathcal{C}$为$\Omega$上的一$\pi$类,$\mu_1$及$\mu_2$为$\sigma(\mathcal{C})$上的两个概率测度. 若$\mu_1$与$\mu_2$限于$\mathcal{C}$一致, 则对任意的$A\in \sigma(\mathcal{C})$均有$\mu_1(A)=\mu_2(A)$.
+:::
+
+**证明.** 证明思路如下:
+
+令$\mathcal{G}:=\{A\in \sigma(\mathcal{C}):\mu_1(A)=\mu_2(A)\}$; 注意到$\mathcal{C}$为$\pi$类且$\mathcal{C}\subset \mathcal{G}$,故只需证明$\mathcal{G}$为$\lambda$类即验证即 其中,$\Omega\in \mathcal{G}$; $A, B\in \mathcal{G}, B\subset A\Rightarrow A-B\in \mathcal{G}$; $A_n\in \mathcal{G}, n\geq 1, A_n\uparrow A\Rightarrow A\in \mathcal{G}$. 利用单调类定理可知$\mathcal{G}=\sigma(\mathcal{C})$.
