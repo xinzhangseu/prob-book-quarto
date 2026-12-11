@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -696,8 +702,45 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#概率及频率" id="toc-概率及频率" class="nav-link active" data-scroll-target="#概率及频率">概率及频率</a></li>
+  <li><a href="#伯努利大数定律" id="toc-伯努利大数定律" class="nav-link" data-scroll-target="#伯努利大数定律">伯努利大数定律</a></li>
+  <li><a href="#伯努利大数定律的含义" id="toc-伯努利大数定律的含义" class="nav-link" data-scroll-target="#伯努利大数定律的含义">伯努利大数定律的含义</a></li>
+  <li><a href="#伯努利大数定律的另一形式" id="toc-伯努利大数定律的另一形式" class="nav-link" data-scroll-target="#伯努利大数定律的另一形式">伯努利大数定律的另一形式</a></li>
+  <li><a href="#强-大数定律的一般形式" id="toc-强-大数定律的一般形式" class="nav-link" data-scroll-target="#强-大数定律的一般形式">(强) 大数定律的一般形式</a></li>
+  <li><a href="#切比雪夫大数定律" id="toc-切比雪夫大数定律" class="nav-link" data-scroll-target="#切比雪夫大数定律">切比雪夫大数定律</a></li>
+  <li><a href="#马尔科夫大数定律" id="toc-马尔科夫大数定律" class="nav-link" data-scroll-target="#马尔科夫大数定律">马尔科夫大数定律</a></li>
+  <li><a href="#辛钦大数定律" id="toc-辛钦大数定律" class="nav-link" data-scroll-target="#辛钦大数定律">辛钦大数定律</a></li>
+  <li><a href="#borel-cantelli引理" id="toc-borel-cantelli引理" class="nav-link" data-scroll-target="#borel-cantelli引理">Borel-Cantelli引理</a></li>
+  <li><a href="#borel-强大数定律律" id="toc-borel-强大数定律律" class="nav-link" data-scroll-target="#borel-强大数定律律">Borel 强大数定律律</a></li>
+  <li><a href="#borel-强大数定律证明" id="toc-borel-强大数定律证明" class="nav-link" data-scroll-target="#borel-强大数定律证明">Borel 强大数定律证明</a></li>
+  <li><a href="#borel强大数定律的备注" id="toc-borel强大数定律的备注" class="nav-link" data-scroll-target="#borel强大数定律的备注">Borel强大数定律的备注</a></li>
+  <li><a href="#一般独立同分布情形下的强大数定律" id="toc-一般独立同分布情形下的强大数定律" class="nav-link" data-scroll-target="#一般独立同分布情形下的强大数定律">一般独立同分布情形下的强大数定律</a></li>
+  <li><a href="#分析" id="toc-分析" class="nav-link" data-scroll-target="#分析">分析</a></li>
+  <li><a href="#分析续" id="toc-分析续" class="nav-link" data-scroll-target="#分析续">分析(续)</a></li>
+  <li><a href="#分析续-1" id="toc-分析续-1" class="nav-link" data-scroll-target="#分析续-1">分析(续)</a></li>
+  <li><a href="#分析续-2" id="toc-分析续-2" class="nav-link" data-scroll-target="#分析续-2">分析(续)</a></li>
+  <li><a href="#分析续-3" id="toc-分析续-3" class="nav-link" data-scroll-target="#分析续-3">分析(续)</a></li>
+  <li><a href="#证明" id="toc-证明" class="nav-link" data-scroll-target="#证明">证明</a></li>
+  <li><a href="#伯努利大数定律的应用蒙特卡罗法计算定积分" id="toc-伯努利大数定律的应用蒙特卡罗法计算定积分" class="nav-link" data-scroll-target="#伯努利大数定律的应用蒙特卡罗法计算定积分">伯努利大数定律的应用:蒙特卡罗法计算定积分</a></li>
+  <li><a href="#蒙特卡罗法计算定积分的具体步骤" id="toc-蒙特卡罗法计算定积分的具体步骤" class="nav-link" data-scroll-target="#蒙特卡罗法计算定积分的具体步骤">蒙特卡罗法计算定积分的具体步骤</a></li>
+  <li><a href="#一般区间上的定积分的计算" id="toc-一般区间上的定积分的计算" class="nav-link" data-scroll-target="#一般区间上的定积分的计算">一般区间上的定积分的计算</a></li>
+  <li><a href="#kolmogorov-极大不等式" id="toc-kolmogorov-极大不等式" class="nav-link" data-scroll-target="#kolmogorov-极大不等式">Kolmogorov 极大不等式</a></li>
+  <li><a href="#kolmogorov-极大不等式的证明" id="toc-kolmogorov-极大不等式的证明" class="nav-link" data-scroll-target="#kolmogorov-极大不等式的证明">Kolmogorov 极大不等式的证明</a></li>
+  <li><a href="#kolmogorov极大不等式的证明" id="toc-kolmogorov极大不等式的证明" class="nav-link" data-scroll-target="#kolmogorov极大不等式的证明">Kolmogorov极大不等式的证明</a></li>
+  <li><a href="#一个引理-1" id="toc-一个引理-1" class="nav-link" data-scroll-target="#一个引理-1">一个引理</a></li>
+  <li><a href="#引理证明" id="toc-引理证明" class="nav-link" data-scroll-target="#引理证明">引理证明</a></li>
+  <li><a href="#引理证明-1" id="toc-引理证明-1" class="nav-link" data-scroll-target="#引理证明-1">引理证明</a></li>
+  <li><a href="#kolmogorov强大数定律" id="toc-kolmogorov强大数定律" class="nav-link" data-scroll-target="#kolmogorov强大数定律">Kolmogorov强大数定律</a></li>
+  <li><a href="#kolmogorov强大数定律证明" id="toc-kolmogorov强大数定律证明" class="nav-link" data-scroll-target="#kolmogorov强大数定律证明">Kolmogorov强大数定律证明</a></li>
+  <li><a href="#kolmogorov强大数定律证明-1" id="toc-kolmogorov强大数定律证明-1" class="nav-link" data-scroll-target="#kolmogorov强大数定律证明-1">Kolmogorov强大数定律证明</a></li>
+  <li><a href="#kolmogorov强大数定律证明-2" id="toc-kolmogorov强大数定律证明-2" class="nav-link" data-scroll-target="#kolmogorov强大数定律证明-2">Kolmogorov强大数定律证明</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -749,8 +792,8 @@ window.Quarto = {
 <p>证明大数定律的基本路线包括用方差和 Chebyshev 不等式控制偏差概率,以及用截断,最大不等式与 Borel-Cantelli 引理获得几乎处处结论.应用时必须确认被平均量的期望是否存在,并区分定理保证的渐近稳定性与有限样本下的具体误差界.</p>
 </div>
 </div>
-<section id="概率及频率" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="概率及频率">概率及频率</h3>
+<section id="概率及频率" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="概率及频率">概率及频率</h2>
 <p>记 <span class="math inline">S_n</span> 为 <span class="math inline">n</span> 重伯努利试验中事件 <span class="math inline">A</span> 出现次数,称 <span class="math inline">\dfrac{S_n}{n}</span> 为事件 <span class="math inline">A</span> 出现的频率; 同时,记 <span class="math inline">p</span> 为一次试验中 <span class="math inline">A</span> 发生的概率; 此外,概率是频率的稳定值,何谓稳定值?似乎与频率的极限有关; 相应地,考虑 <span class="math inline">|\dfrac{S_n}{n}-p|</span>, 如果能类似于函数列极限情形即对任意的 <span class="math inline">\epsilon&gt;0</span>, 存在 <span class="math inline">N</span> 使得当 <span class="math inline">n\ge N</span> 时</p>
 <p><span class="math display">
 \begin{aligned}
@@ -766,8 +809,8 @@ window.Quarto = {
 \end{aligned}
 </span></p>
 </section>
-<section id="伯努利大数定律" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="伯努利大数定律">伯努利大数定律</h3>
+<section id="伯努利大数定律" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="伯努利大数定律">伯努利大数定律</h2>
 <div id="thm-ch4-011" class="theorem">
 <p><span class="theorem-title"><strong>定理 1</strong></span> 设 <span class="math inline">S_n</span> 为 <span class="math inline">n</span> 重伯努利试验中事件 <span class="math inline">A</span> 出现次数,<span class="math inline">p</span> 为一次试验中 <span class="math inline">A</span> 发生的概率,则对任意的 <span class="math inline">\epsilon&gt;0</span>, 有</p>
 <p><span class="math display">
@@ -789,8 +832,8 @@ window.Quarto = {
 \end{aligned}
 </span></p>
 </section>
-<section id="伯努利大数定律的含义" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="伯努利大数定律的含义">伯努利大数定律的含义</h3>
+<section id="伯努利大数定律的含义" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="伯努利大数定律的含义">伯努利大数定律的含义</h2>
 <p>首先,随着 <span class="math inline">n</span> 的增大,事件 <span class="math inline">A</span> 发生的频率 <span class="math inline">\dfrac{S_n}{n}</span> 与其概率 <span class="math inline">p</span> 的偏差大于预先给定的精度 <span class="math inline">\epsilon</span> 的可能性越来越小,要多小有多小,这便是频率稳定于概率的含义; 接着,事实上,由切比雪夫不等式可得</p>
 <p><span class="math display">
 \begin{aligned}
@@ -799,8 +842,8 @@ P(|\frac{S_n}{n}-p|\ge\epsilon)\le \dfrac{D(\frac{S_n}{n})}{\epsilon^2}=\frac{p(
 </span></p>
 <p>另一方面,伯努利大数定律提供了用频率来确定概率的理论依据; 最后,比如要估计某种产品的不合格品率 <span class="math inline">p</span>, 则可从该种产品中随机抽取 <span class="math inline">n</span> 件,当 <span class="math inline">n</span> 很大时,这 <span class="math inline">n</span> 件产品中的不合格品的比例可作为不合格品率 <span class="math inline">p</span> 的估计值.</p>
 </section>
-<section id="伯努利大数定律的另一形式" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="伯努利大数定律的另一形式">伯努利大数定律的另一形式</h3>
+<section id="伯努利大数定律的另一形式" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="伯努利大数定律的另一形式">伯努利大数定律的另一形式</h2>
 <p>注意到,在伯努利大数定律中,如果记 <span class="math inline">X_i=\bigg\{
         \begin{array}{ll}
             1,&amp; \text{第} i\text{试验} A\text{发生}\\
@@ -824,8 +867,8 @@ P(|\frac{S_n}{n}-p|\ge\epsilon)\le \dfrac{D(\frac{S_n}{n})}{\epsilon^2}=\frac{p(
 \end{aligned}
 </span></p>
 </section>
-<section id="强-大数定律的一般形式" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="强-大数定律的一般形式">(强) 大数定律的一般形式</h3>
+<section id="强-大数定律的一般形式" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="强-大数定律的一般形式">(强) 大数定律的一般形式</h2>
 <div id="def-ch4-003" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 1</strong></span> 设有一随机变量序列 <span class="math inline">\{X_n\}</span>, 如果对任意的 <span class="math inline">\epsilon&gt;0</span>, 有</p>
 <p><span class="math display">
@@ -842,8 +885,8 @@ P(|\frac{S_n}{n}-p|\ge\epsilon)\le \dfrac{D(\frac{S_n}{n})}{\epsilon^2}=\frac{p(
 <p>则称 <span class="math inline">\{X_n\}</span> 满足强大数定律.</p>
 </div>
 </section>
-<section id="切比雪夫大数定律" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="切比雪夫大数定律">切比雪夫大数定律</h3>
+<section id="切比雪夫大数定律" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="切比雪夫大数定律">切比雪夫大数定律</h2>
 <div id="thm-ch4-012" class="theorem">
 <p><span class="theorem-title"><strong>定理 2</strong></span> 设 <span class="math inline">\{X_n\}</span> 为一列两两不相关的随机变量序列,若每个 <span class="math inline">X_i</span> 的方差存在且有共同的上界 <span class="math inline">M</span>, 即 <span class="math inline">D (X_i)\le M, \forall i\in \mathbb{N}</span>, 则 <span class="math inline">\{X_n\}</span> 服从大数定律,即对任意的 <span class="math inline">\epsilon&gt;0</span>, 有</p>
 <p><span class="math display">
@@ -862,8 +905,8 @@ P(|\frac{1}{n}\sum_{i=1}^nX_i-\frac{1}{n}\sum_{i=1}^nE(X_i)|\ge\epsilon)&amp;\le
 \end{aligned}
 </span></p>
 </section>
-<section id="马尔科夫大数定律" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="马尔科夫大数定律">马尔科夫大数定律</h3>
+<section id="马尔科夫大数定律" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="马尔科夫大数定律">马尔科夫大数定律</h2>
 <div id="thm-ch4-013" class="theorem">
 <p><span class="theorem-title"><strong>定理 3</strong></span> 设随机变量序列 <span class="math inline">\{X_n\}</span> 满足如下马尔科夫条件</p>
 <p><span class="math display">
@@ -879,8 +922,8 @@ P(|\frac{1}{n}\sum_{i=1}^nX_i-\frac{1}{n}\sum_{i=1}^nE(X_i)|\ge\epsilon)&amp;\le
 </span></p>
 </div>
 </section>
-<section id="辛钦大数定律" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="辛钦大数定律">辛钦大数定律</h3>
+<section id="辛钦大数定律" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="辛钦大数定律">辛钦大数定律</h2>
 <div id="thm-ch4-014" class="theorem">
 <p><span class="theorem-title"><strong>定理 4</strong></span> 设 <span class="math inline">\{X_n\}</span> 为一列独立同分布随机变量序列,若每个 <span class="math inline">X_i</span> 的期望存在,则 <span class="math inline">\{X_n\}</span> 服从大数定律,即对任意的 <span class="math inline">\epsilon&gt;0</span>, 有</p>
 <p><span class="math display">
@@ -904,8 +947,8 @@ Y_n:=\dfrac{1}{n}\sum_{i=1}^nX_i\xlongrightarrow{P}a, \quad n\rightarrow \infty
 \end{aligned}
 </span></p>
 </section>
-<section id="borel-cantelli引理" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="borel-cantelli引理">Borel-Cantelli引理</h3>
+<section id="borel-cantelli引理" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="borel-cantelli引理">Borel-Cantelli引理</h2>
 <div id="thm-ch4-015" class="theorem">
 <p><span class="theorem-title"><strong>定理 5</strong></span> 对于事件列<span class="math inline">\{A_j\}</span>,有</p>
 <p>若<span class="math inline">\sum_{n=1}^\infty P(A_n)&lt;\infty</span>,则 <span class="math display">P(\limsup_{n\rightarrow\infty}A_n)=\lim_{k\rightarrow\infty}P(\cup_{n=k}^\infty A_n)=0</span> 若<span class="math inline">\{A_n\}</span>相互独立,则<span class="math inline">\sum_{n=1}^\infty P(A_n)=\infty</span>当且仅当 <span class="math display">P(\limsup_{n\rightarrow\infty}A_n)=\lim_{k\rightarrow\infty}P(\cup_{n=k}^\infty A_n)=1</span></p>
@@ -920,8 +963,8 @@ P(\cup_{n=k}^\infty A_n)&amp;=&amp; \lim_{m\rightarrow\infty}P(\cup_{n=k}^m A_n)
 \end{aligned}
 </span></p>
 </section>
-<section id="borel-强大数定律律" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="borel-强大数定律律">Borel 强大数定律律</h3>
+<section id="borel-强大数定律律" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="borel-强大数定律律">Borel 强大数定律律</h2>
 <div id="thm-ch4-016" class="theorem">
 <p><span class="theorem-title"><strong>定理 6</strong></span> (Borel 强大数定律) 设 <span class="math inline">S_n</span> 为 <span class="math inline">n</span> 重伯努利试验中事件 <span class="math inline">A</span> 出现次数,<span class="math inline">p</span> 为一次试验中 <span class="math inline">A</span> 发生的概率,则</p>
 <p><span class="math display">
@@ -934,8 +977,8 @@ P(\cup_{n=k}^\infty A_n)&amp;=&amp; \lim_{m\rightarrow\infty}P(\cup_{n=k}^m A_n)
 <p>再Borel-Cantelli引理可知, 只需证明 <span class="math display">\sum_{n=1}^{\infty} P\left(A_{n}\right)&lt;+\infty.</span></p>
 <p>若像证明弱大数定律那样用切贝谢夫不等式,我们只能得到 <span class="math display">P\left(A_{n}\right) \leq \frac{1}{\varepsilon^{2}} D\left(\frac{S_n}{n}\right)=\frac{p q}{n \varepsilon^{2}} \leq \frac{1}{4 n \varepsilon^{2}} .</span></p>
 </section>
-<section id="borel-强大数定律证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="borel-强大数定律证明">Borel 强大数定律证明</h3>
+<section id="borel-强大数定律证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="borel-强大数定律证明">Borel 强大数定律证明</h2>
 <p>首先,用<span class="math inline">{r=4}</span>时的马尔科夫不等式可得<span class="math inline">P\left(A_{n}\right) \leq \dfrac{1}{\varepsilon^{4}} E\left|\frac{S_n}{n}-p\right|^{4}.</span>. 接着,将<span class="math inline">{S_n}</span>写为<span class="math inline">{n}</span>个独立伯努利分布随机变量之和<span class="math inline">{S_n=\sum_{k=1}^{n} X_{k}}</span>, 从而 <span class="math display">E\left[\left|\frac{S_n}{n}-p\right|^{4}\right]=\frac{1}{n^{4}} \sum_{1 \leq i, j, k, l \leq n} E\left[\left(X_{i}-p\right)\left(X_{j}-p\right)\left(X_{k}-p\right)\left(X_{l}-p\right)\right] .</span> 另一方面,注意<span class="math inline">{X_{1}, \cdots, X_{n}}</span>相互独立,故上式和号中仅有</p>
 <p><span class="math display">
 \begin{aligned}
@@ -945,14 +988,14 @@ P(\cup_{n=k}^\infty A_n)&amp;=&amp; \lim_{m\rightarrow\infty}P(\cup_{n=k}^m A_n)
 </span></p>
 <p>注意到前者共<span class="math inline">{n}</span>项,后者共<span class="math inline">C_n^2C_4^2=3 n(n-1)</span>项,故我们有 <span class="math display">E\left[\left|\frac{S_n}{n}-p\right|^{4} =\frac{p q}{n^{4}}\left[n\left(p^{3}+q^{3}\right)+3 p q\left(n^{2}-n\right)\right]&lt;\frac{1}{4 n^{2}} .\right.</span> 最后,代入马等科夫不等式右方可得<span class="math inline">P\left(A_{n}\right) \leq \dfrac{1}{4 n^{2} \varepsilon^{4}}</span>, 定理得证.</p>
 </section>
-<section id="borel强大数定律的备注" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="borel强大数定律的备注">Borel强大数定律的备注</h3>
+<section id="borel强大数定律的备注" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="borel强大数定律的备注">Borel强大数定律的备注</h2>
 <div id="rem-ch4-003" class="proof remark">
 <p><span class="proof-title"><em>注记 1</em>. </span>上述定理证明,本质上只用到独立同分布序列的四阶中心矩 <span class="math inline">{E\left[\left(X_{k}-p\right)^{4}\right]}</span>以及<span class="math inline">{E\left[\left(X_{k}-p\right)^{2}\left(X_{j}-p\right)^{2}\right]}</span>有限, 并没有用到伯努利情形的其它特性. 所以,在四阶中心矩有限的前提下,其证明可以照搬到一般独立同分布情形. 同时,在如下定理中, 我们在明显减弱的条件下,得到一般独立同分布场合的强大数定律. 其中,证明中采用恰当选取子序列的方法,仅用切比雪夫不等式就得到了满足Borel-Cantelli引理要求的估计式.; 而且运用著名的 截尾法, 连切比雪夫不等式中方差有限的要求都可以绕过.</p>
 </div>
 </section>
-<section id="一般独立同分布情形下的强大数定律" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="一般独立同分布情形下的强大数定律">一般独立同分布情形下的强大数定律</h3>
+<section id="一般独立同分布情形下的强大数定律" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="一般独立同分布情形下的强大数定律">一般独立同分布情形下的强大数定律</h2>
 <div id="thm-ch4-017" class="theorem">
 <p><span class="theorem-title"><strong>定理 7</strong></span> 假定 <span class="math inline">\{X_n\}</span> 是相互独立同分布的随机变量序列,如果它们有有限的期望 <span class="math inline">E (X_n)=a</span>, 则强大数定律成立,即 <span class="math inline">n\rightarrow\infty</span> 时有</p>
 <p><span class="math display">
@@ -962,8 +1005,8 @@ P(\cup_{n=k}^\infty A_n)&amp;=&amp; \lim_{m\rightarrow\infty}P(\cup_{n=k}^m A_n)
 </span></p>
 </div>
 </section>
-<section id="分析" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="分析">分析</h3>
+<section id="分析" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="分析">分析</h2>
 <p>记部分和<span class="math inline">{S_{n}=\sum_{k=1}^{n} X_{k}}</span>. 如非负情形成立, 则有 <span class="math display">\frac{S_{n}}{n}=\frac{1}{n} \sum_{k=1}^{n} X_{k}^{+}-\frac{1}{n} \sum_{k=1}^{n} X_{k}^{-} \stackrel{a.s.}{\longrightarrow} E\left(X_{1}^{+}\right)-E\left(X_{1}^{-}\right)=a .</span> 故不妨假定<span class="math inline">{\left\{X_{k}\right\}}</span>是非负随机变量列. 注意到</p>
 <p><span class="math display">
 \begin{aligned}
@@ -979,8 +1022,8 @@ P\left\{\frac{1}{n}\left|S_{n}-E\left(S_{n}\right)\right| \geq \varepsilon\right
         0, &amp;     X_{n}(\omega)&gt;n .
         \end{array}=X_{n}(\omega) 1_{[0, n]}\left(X_{n}(\omega)\right) .\right.}</span>; <span class="math inline">S_n^*=\sum_{i=1}^nX_i^*</span>.</p>
 </section>
-<section id="分析续" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="分析续">分析(续)</h3>
+<section id="分析续" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="分析续">分析(续)</h2>
 <p>对截断方法1: 若 <span class="math inline">P\left\{X_{1}&gt;M\right\} &gt;0</span>, 则</p>
 <p><span class="math display">
 \begin{aligned}
@@ -995,8 +1038,8 @@ P\left\{\frac{1}{n}\left|S_{n}-E\left(S_{n}\right)\right| \geq \varepsilon\right
 </span></p>
 <p><span class="math inline">E(X_n^*)=E[X_{n}(\omega) 1_{[0, n]}\left(X_{n}(\omega)\right)]=E[X_{1}(\omega) 1_{[0, n]}\left(X_{1}(\omega)\right)]\stackrel{n\rightarrow \infty}{\longrightarrow} E(X_1)</span>; 从而<span class="math inline">\dfrac{E(S_n^*)}{n}=\dfrac{\sum_{i=1}^nE(X_i^*)}{n}\rightarrow E(X_1)=a</span>.</p>
 </section>
-<section id="分析续-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="分析续-1">分析(续)</h3>
+<section id="分析续-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="分析续-1">分析(续)</h2>
 <p>只需证</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1018,8 +1061,8 @@ P\left\{\frac{1}{n}\left|S_{n}-E\left(S_{n}\right)\right| \geq \varepsilon\right
 </span></p>
 <p>若 <span class="math inline">\sum_{n=1}^\infty \dfrac{1}{n}1_{[0,n]}(x)&lt;\dfrac{M}{x}</span>, 则由<span class="math inline">X_i</span>期望存在可知上式小于<span class="math inline">\infty</span>, 问题得证.</p>
 </section>
-<section id="分析续-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="分析续-2">分析(续)</h3>
+<section id="分析续-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="分析续-2">分析(续)</h2>
 <p>遗憾的是, 我们无法做到 <span class="math inline">\sum_{n=1}^\infty \dfrac{1}{n}1_{[0,n]}(x)&lt;\dfrac{M}{x}</span>. 同时,但我们如果将<span class="math inline">n</span>换成特定的子列<span class="math inline">u_n=[\theta^n]\geq \frac{\theta^n}{2}</span>, 并令<span class="math inline">N</span>是使<span class="math inline">u_{n} \geq x</span>的最小自然数, 我们则有可能做到</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1039,12 +1082,12 @@ P\left\{\frac{1}{n}\left|S_{n}-E\left(S_{n}\right)\right| \geq \varepsilon\right
 \end{aligned}
 </span></p>
 </section>
-<section id="分析续-3" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="分析续-3">分析(续)</h3>
+<section id="分析续-3" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="分析续-3">分析(续)</h2>
 <p>若 <span class="math inline">u_{n} \leq k \leq u_{n+1}</span>, 则由 <span class="math inline">X_{k}</span> 的非负性知 <span class="math display">\frac{u_{n}}{u_{n+1}} \frac{S_{u_{n}}}{u_{n}} \leq \frac{S_{k}}{k} \leq \frac{u_{n+1}}{u_{n}} \frac{S_{u_{n+1}}}{u_{n+1}}</span> 同时,注意 <span class="math inline">u_{n+1} / u_{n} \rightarrow \theta</span>, 故令 <span class="math inline">n</span> 及相应的 <span class="math inline">k</span> 趋于无穷可得, 以概率 1 有 <span class="math display">\frac{1}{\theta} \cdot a \leq \liminf_{k\rightarrow\infty} \frac{S_{k}}{k} \leq \limsup_{k\rightarrow\infty} \frac{S_{k}}{k} \leq \theta\cdot a.</span> 此外,上式对任意<span class="math inline">\theta&gt;1</span>均成立, 特别的取 <span class="math inline">\theta=(\ell+1) / \ell</span>, 则以概率 1 有 <span class="math display">\frac{\ell}{\ell+1} \cdot a  \leq \liminf_{k\rightarrow\infty} \frac{S_{k}}{k} \leq \limsup_{k\rightarrow\infty} \frac{S_{k}}{k} \leq \frac{\ell+1}{\ell} \cdot a .</span> 相应地,对每个 <span class="math inline">\ell \geq 1</span>, 记上式不成立的例外集为 <span class="math inline">E_{\ell}</span>, 且取 <span class="math inline">E=\bigcup_{\ell=1}^{\infty} E_{\ell}</span>. 相应地,显然 <span class="math inline">P(E)=0</span>, 且对任意的 <span class="math inline">\omega\notin E</span>, 上式对一切 <span class="math inline">\ell \geq 1</span> 成立. 令 <span class="math inline">\ell \rightarrow \infty</span> 便得证对任意的<span class="math inline">\omega\in \bar{E}</span> 恒有 <span class="math display">\lim _{k} \frac{S_{k}}{k}=\lim _{n} \frac{1}{n} \sum_{k=1}^{n} X_{k}=a</span></p>
 </section>
-<section id="证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="证明">证明</h3>
+<section id="证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="证明">证明</h2>
 <p>首先,不妨假定<span class="math inline">{\left\{X_{k}\right\}}</span>是非负随机变量列. 接着,截断: <span class="math inline">X_{n}^{*}(\omega)={\left\{\begin{array}{ll}
         X_{n}(\omega), &amp;     X_{n}(\omega) \leq n, \\
         0, &amp;     X_{n}(\omega)&gt;n .
@@ -1056,8 +1099,8 @@ P\left\{\frac{1}{n}\left|S_{n}-E\left(S_{n}\right)\right| \geq \varepsilon\right
 </span></p>
 <p>由<span class="math inline">\theta</span>的任意性证明 <span class="math display">\frac{S_{n}}{n}\stackrel{a.s.}{\rightarrow} a.</span></p>
 </section>
-<section id="伯努利大数定律的应用蒙特卡罗法计算定积分" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="伯努利大数定律的应用蒙特卡罗法计算定积分">伯努利大数定律的应用:蒙特卡罗法计算定积分</h3>
+<section id="伯努利大数定律的应用蒙特卡罗法计算定积分" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="伯努利大数定律的应用蒙特卡罗法计算定积分">伯努利大数定律的应用:蒙特卡罗法计算定积分</h2>
 <div id="exr-ch4-001" class="theorem exercise">
 <p><span class="theorem-title"><strong>习题 1</strong></span> 设 <span class="math inline">0\le f (x)\le 1</span>, 计算 <span class="math inline">f (x)</span> 在区间 <span class="math inline">[0,1]</span> 上的积分近似值</p>
 <p><span class="math display">
@@ -1075,16 +1118,16 @@ J=\int_0^1f(x)dx=\int_0^1\int_0^{f(x)}dydx=P(Y\le f(X)):=p
 <p>其中 <span class="math inline">(X,Y)</span> 为方形区域 <span class="math inline">[0,1]\times [0,1]</span> 上的均匀分布.此时我们有</p>
 <p><span class="math inline">X,Y</span> 分别服从 <span class="math inline">[0,1]</span> 上的均匀分布且 <span class="math inline">X,Y</span> 独立; 故计算积分的值实际上就是计算事件 <span class="math inline">A=\{Y\le f (X)\}</span> 的概率 <span class="math inline">p</span>; 此外,<span class="math inline">(X,Y)</span> 为方形区域 <span class="math inline">[0,1]\times [0,1]</span> 均匀分布,因此可以看成在方形区域内的随机投点试验; 由伯努利大数定律知,我们可以用重复随机投点试验中事件 <span class="math inline">A</span> 出现的频率:即随机点 <span class="math inline">(X,Y)</span> 落入区域 <span class="math inline">\{(x,y):y\le f (x)\}</span> 中的频率作为 <span class="math inline">p</span> 的估计值.</p>
 </section>
-<section id="蒙特卡罗法计算定积分的具体步骤" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="蒙特卡罗法计算定积分的具体步骤">蒙特卡罗法计算定积分的具体步骤</h3>
+<section id="蒙特卡罗法计算定积分的具体步骤" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="蒙特卡罗法计算定积分的具体步骤">蒙特卡罗法计算定积分的具体步骤</h2>
 <ol type="1">
 <li><p>先用计算机产生 <span class="math inline">(0,1)</span> 均匀分布的 <span class="math inline">2n</span> 个随机数,组成 <span class="math inline">n</span> 对随机数 <span class="math inline">(x_i,y_i),i=1,\cdots,n</span>, 这里的 <span class="math inline">n</span> 可以很大;</p></li>
 <li><p>对 <span class="math inline">n</span> 对数据 <span class="math inline">(x_i,y_i), i=1,\cdots,n</span>, 记录满足 <span class="math inline">y_i\le f (x_i)</span> 的次数,即事件 <span class="math inline">A</span> 发生的频数 <span class="math inline">S_n</span>;</p></li>
 <li><p>根据频数 <span class="math inline">S_n</span>, 计算频率 <span class="math inline">\dfrac{S_n}{n}</span>, 即为积分 <span class="math inline">J</span> 的近似值.</p></li>
 </ol>
 </section>
-<section id="一般区间上的定积分的计算" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="一般区间上的定积分的计算">一般区间上的定积分的计算</h3>
+<section id="一般区间上的定积分的计算" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="一般区间上的定积分的计算">一般区间上的定积分的计算</h2>
 <div id="exr-ch4-002" class="theorem exercise">
 <p><span class="theorem-title"><strong>习题 2</strong></span> 设 <span class="math inline">c\le g (x)\le d, x\in [a,b]</span>, 计算 <span class="math inline">g (x)</span> 在区间 <span class="math inline">[a,b]</span> 上的积分近似值</p>
 <p><span class="math display">
@@ -1108,8 +1151,8 @@ S_0=(b-a)(d-c), \quad f(y)=\frac{g(a+(b-a)y)-c}{d-c}
 \end{aligned}
 </span></p>
 </section>
-<section id="kolmogorov-极大不等式" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="kolmogorov-极大不等式">Kolmogorov 极大不等式</h3>
+<section id="kolmogorov-极大不等式" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="kolmogorov-极大不等式">Kolmogorov 极大不等式</h2>
 <div id="thm-ch4-018" class="theorem">
 <p><span class="theorem-title"><strong>定理 8</strong></span> (Kolmogorov 极大不等式) 设随机变量 <span class="math inline">X_1,\cdots, X_n</span> 相互独立,它们都有零期望与有限方差.令 <span class="math inline">S_n=\sum_{k=1}^nX_k</span>, 则对任意的 <span class="math inline">\epsilon&gt;0</span> 有</p>
 <p><span id="eq-ch4-klie"><span class="math display">
@@ -1119,8 +1162,8 @@ P(\max_{1\leq k\leq n}|S_k|\geq \epsilon)\leq \dfrac{1}{\epsilon^2}E(S_n^2)=\dfr
 \tag{1}</span></span></p>
 </div>
 </section>
-<section id="kolmogorov-极大不等式的证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="kolmogorov-极大不等式的证明">Kolmogorov 极大不等式的证明</h3>
+<section id="kolmogorov-极大不等式的证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="kolmogorov-极大不等式的证明">Kolmogorov 极大不等式的证明</h2>
 <p>对 <span class="math inline">k=1, \cdots, n</span>, 令 <span class="math display">A_{k}=\left\{\omega:\left|S_{k}\right| \geq \varepsilon \text {; 但 }\left|S_{j}\right|&lt;\varepsilon, j=1, \cdots, k-1\right\} \text {. }</span> 同时,则 <span class="math inline">A_{k}</span> 两两不相容, 且 <span class="math display">A:=\left\{\max _{I \leq k \leq n}\left|S_{k}\right| \geq \varepsilon\right\}=\bigcup_{k=1}^{n} A_{k}</span> 故由 <span class="math inline">P\left(A_{k}\right)=E\left(1_{A_k}\right)</span> 及 <span class="math inline">A_{k}</span> 的定义可推出</p>
 <p><span id="eq-ch4-ki"><span class="math display">
 \begin{aligned}
@@ -1129,16 +1172,16 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{k}\right| \geq \varepsilon\right\}=\sum_
 \tag{2}</span></span></p>
 <p>注意到 <span class="math inline">S_{k}^{2} 1_{A_k}</span> 是 <span class="math inline">\xi_{1}, \cdots, X_{k}</span> 的函数,它与 <span class="math inline">S_{n}-S_{k}=\sum_{i=k+1}^{n} X_{i}</span> 相互独立. 故 <span class="math display">E\left[\left(S_{n}-S_{k}\right) S_{k} 1_{A_k}\right]=E\left[S_n-S_{k}\right] E\left[S_{k} 1_{A_k}\right]=0 .</span></p>
 </section>
-<section id="kolmogorov极大不等式的证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="kolmogorov极大不等式的证明">Kolmogorov极大不等式的证明</h3>
+<section id="kolmogorov极大不等式的证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="kolmogorov极大不等式的证明">Kolmogorov极大不等式的证明</h2>
 <p>于是 <a href="#eq-ch4-ki" class="quarto-xref"><span>2</span></a> 式可进一步化为 <span class="math display">\begin{aligned}
         &amp; P\left\{\max _{1 \leq k \leq n}\left|S_{k}\right| \geq \varepsilon\right\} \\
         \leq &amp; \frac{1}{\varepsilon^{2}} \sum_{k=1}^{n}\left\{E\left(S_{k}^{2} 1_{A_k}\right)+2 E\left[\left(S_{n}-S_{k}\right) S_{k} 1_{A_k}\right]+E\left[\left(S_{n}-S_{k}\right)^{2} 1_{A_k}\right]\right\} \\
         = &amp; \frac{1}{\varepsilon^{2}} E\left[S_{n}^{2} \sum_{k=1}^{n} 1_{A_k}\right]= \frac{1}{\varepsilon^{2}} E\left[S_{n}^{2} 1_A\right]\leq \frac{1}{\varepsilon^{2}} E\left(S_{n}^{2}\right)=\frac{1}{\varepsilon^{2}} D\left(S_{n}\right) .
     \end{aligned}</span></p>
 </section>
-<section id="一个引理-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="一个引理-1">一个引理</h3>
+<section id="一个引理-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="一个引理-1">一个引理</h2>
 <div id="lem-ch4-002" class="theorem lemma">
 <p><span class="theorem-title"><strong>引理 1</strong></span> 考虑实数列 <span class="math inline">\left\{c_{n}\right\}</span> 及其部分和数列 <span class="math inline">s_{n}=\sum_{k=1}^{n} c_{k}</span>.</p>
 <ol type="1">
@@ -1148,8 +1191,8 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{k}\right| \geq \varepsilon\right\}=\sum_
 </ol>
 </div>
 </section>
-<section id="引理证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="引理证明">引理证明</h3>
+<section id="引理证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="引理证明">引理证明</h2>
 <ol type="1">
 <li>首先,对任 <span class="math inline">\varepsilon&gt;0</span>, 选 <span class="math inline">n_{1}</span> 使 <span class="math inline">n&gt;n_{1}</span> 时 <span class="math inline">\left|c_{n}-c\right|&lt;\varepsilon / 2</span>; 接着,再选 <span class="math inline">n_{2}&gt;n_{1}</span> 使 <span class="math inline">n&gt;n_{2}</span> 则 <span class="math inline">\sum_{k=1}^{n_{1}}\left|c_{k}-c\right| / n&lt;\varepsilon / 2</span>. 最后,当 <span class="math inline">n&gt;n_{2}</span> 时有</li>
 </ol>
@@ -1163,8 +1206,8 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{k}\right| \geq \varepsilon\right\}=\sum_
 <li>若 <span class="math inline">b=0</span>, 则对任意 <span class="math inline">\varepsilon&gt;0</span>, 存在 <span class="math inline">n_{1}</span> 使 <span class="math inline">b_{n_{1}}&lt;\varepsilon</span>. 从而对一切 <span class="math inline">k \geq 1</span> 有 <span class="math display">\left|s_{n_{1}+k}-s_{n_{1}}\right|&lt;\varepsilon.</span> 最后,这表明 <span class="math inline">\sum_{n=1}^{\infty} c_{n}</span> 收敛.逆命题证明类似.</li>
 </ol>
 </section>
-<section id="引理证明-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="引理证明-1">引理证明</h3>
+<section id="引理证明-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="引理证明-1">引理证明</h2>
 <ol type="1">
 <li>令 <span class="math display">t_{0}=0, \quad t_{n}=\sum_{k=1}^{n} \frac{c_{k}}{k},  n \geq 1</span> 由 <span class="math inline">c_{k}=k\left(t_{k}-t_{k-1}\right)</span> 可得 <span class="math display">s_{n+1}=\sum_{k=1}^{n+1} k t_{k}-\sum_{k=1}^{n+1} k t_{k-1}=-\sum_{k=1}^{n} t_{k}+(n+1) t_{n+1},\  n \geq 1</span> 故</li>
 </ol>
@@ -1175,8 +1218,8 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{k}\right| \geq \varepsilon\right\}=\sum_
 \tag{3}</span></span></p>
 <p>于是,现设 <span class="math inline">\sum_{n=1}^{\infty} c_{n} / n</span> 收敛,即其部分利序列 <span class="math inline">\left\{t_{n}\right\}</span> 收敛到有穷的极限 <span class="math inline">t</span>. 由已证得的 <span class="math inline">1</span> 知序列 <span class="math inline">\left\{\dfrac{1}{n} \sum_{k=1}^{n} t_{k}\right\}</span> 收敛到 <span class="math inline">t</span>. 由此在@eq-ch4-sn-1 式中令 <span class="math inline">n \rightarrow \infty</span> 便得证 <span class="math inline">s_{n} / n \rightarrow 0</span>.</p>
 </section>
-<section id="kolmogorov强大数定律" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="kolmogorov强大数定律">Kolmogorov强大数定律</h3>
+<section id="kolmogorov强大数定律" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="kolmogorov强大数定律">Kolmogorov强大数定律</h2>
 <div id="thm-ch4-019" class="theorem">
 <p><span class="theorem-title"><strong>定理 9</strong></span> (Kolmogorov强大数定律)设<span class="math inline">\{X_n\}</span>是独立随机变量序列, 满足</p>
 <p><span id="eq-ch4-kllc"><span class="math display">
@@ -1192,8 +1235,8 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{k}\right| \geq \varepsilon\right\}=\sum_
 </span></p>
 </div>
 </section>
-<section id="kolmogorov强大数定律证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="kolmogorov强大数定律证明">Kolmogorov强大数定律证明</h3>
+<section id="kolmogorov强大数定律证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="kolmogorov强大数定律证明">Kolmogorov强大数定律证明</h2>
 <p>令 <span class="math inline">X_{k}'=X_{k}-E\left(X_{k}\right)</span>, 则 <span class="math inline">E\left(X_{k}'\right)=0, D\left(X_{k}'\right)=D\left(X_{k}\right)</span>. 接着,条件 <a href="#eq-ch4-kllc" class="quarto-xref"><span>4</span></a> 式对独立序列 <span class="math inline">\left\{X_{k}'\right\}</span> 仍成立. 另一方面,问题化为证明 <span class="math inline">n \rightarrow \infty</span> 时有 <span class="math display">\frac{1}{n} \sum_{k=1}^{n} X_{k}' \stackrel{a . s}{\longrightarrow} 0 \text {. }</span> 于是,取 <span class="math inline">S_{n}=\sum_{k=1}^{n} X_{k}' / k</span>, 并令</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1208,12 +1251,12 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \geq \varepsilon\right
 \end{aligned}
 \tag{5}</span></span></p>
 </section>
-<section id="kolmogorov强大数定律证明-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="kolmogorov强大数定律证明-1">Kolmogorov强大数定律证明</h3>
+<section id="kolmogorov强大数定律证明-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="kolmogorov强大数定律证明-1">Kolmogorov强大数定律证明</h2>
 <p>注意到 <span class="math inline">{n \rightarrow \infty}</span> 时, <span class="math display">\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \uparrow b_{m} \geq b, (m \geq 1)</span> 故对一切 <span class="math inline">m \geq 1</span> 有 <span class="math display">\{b&gt;\varepsilon\} \subset\left\{b_{m}&gt;\varepsilon\right\} \subset \bigcup_{n=1}^{\infty}\left\{\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \geq \varepsilon\right\} .</span> 于是用概率的下连续性及 <a href="#eq-ch4-klie-2" class="quarto-xref"><span>5</span></a> 式可得 <span class="math display">P\{b&gt;\varepsilon\} \leq P\left\{b_{m}&gt;\varepsilon\right\} \leq \frac{1}{\varepsilon^{2}} \sum_{k=m+1}^{\infty} \frac{D\left(X_{k}'\right)}{k^{2}} .</span> 由条件 <a href="#eq-ch4-kllc" class="quarto-xref"><span>4</span></a> 式以及在上式中令 <span class="math inline">m \rightarrow \infty</span> 可得: <span class="math inline">{P\{b&gt;\varepsilon\}=0}</span>.</p>
 </section>
-<section id="kolmogorov强大数定律证明-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="kolmogorov强大数定律证明-2">Kolmogorov强大数定律证明</h3>
+<section id="kolmogorov强大数定律证明-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="kolmogorov强大数定律证明-2">Kolmogorov强大数定律证明</h2>
 <p>首先,取 <span class="math inline">{\varepsilon=1 / \ell}</span>, 并记使 <span class="math inline">{b&gt;1 / \ell}</span> 成立的零概集为 <span class="math inline">E_{\ell}</span>. 令<span class="math inline">E=\bigcup_{\ell=1}^{\infty} E_{\ell}</span>, 则 <span class="math inline">{P(E)=0}</span>, 且对任意的<span class="math inline">\omega\notin E</span>均有 <span class="math display">{b(\omega) \leq 1 / \ell}, \forall l\geq 1.</span> 故对任意的 <span class="math inline">\omega \notin {E}</span> 恒有 <span class="math inline">b(\omega)=0</span>. 进而, 在<span class="math inline">{\bar{E}}</span> 上 <span class="math inline">{\sum_{k=1}^{\infty} X_{k}'/ k}</span> 收敛. 故在 <span class="math inline">{\overline{E}}</span> 上 <span class="math display">{\lim _{n \rightarrow \infty} \dfrac{1}{n} \sum_{k=1}^{n} X_{k}'=0}.</span></p>
 
 
@@ -1241,7 +1284,7 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \geq \varepsilon\right
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1274,9 +1317,9 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \geq \varepsilon\right
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1284,7 +1327,7 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \geq \varepsilon\right
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1308,7 +1351,7 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \geq \varepsilon\right
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1321,13 +1364,13 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \geq \varepsilon\right
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1337,11 +1380,12 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \geq \varepsilon\right
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1362,6 +1406,20 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \geq \varepsilon\right
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1379,9 +1437,15 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \geq \varepsilon\right
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1439,9 +1503,16 @@ P\left\{\max _{1 \leq k \leq n}\left|S_{m+k}-S_{m}\right| \geq \varepsilon\right
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -752,7 +758,7 @@ window.Quarto = {
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -785,9 +791,9 @@ window.Quarto = {
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -795,7 +801,7 @@ window.Quarto = {
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -819,7 +825,7 @@ window.Quarto = {
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -832,13 +838,13 @@ window.Quarto = {
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -848,11 +854,12 @@ window.Quarto = {
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -873,6 +880,20 @@ window.Quarto = {
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -890,9 +911,15 @@ window.Quarto = {
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -950,9 +977,16 @@ window.Quarto = {
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

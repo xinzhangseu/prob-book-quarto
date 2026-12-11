@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -696,8 +702,35 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#一维离散型随机变量函数的分布" id="toc-一维离散型随机变量函数的分布" class="nav-link active" data-scroll-target="#一维离散型随机变量函数的分布">一维离散型随机变量函数的分布</a></li>
+  <li><a href="#yf-x-f-x-严格单调且-x-为连续型随机变量" id="toc-yf-x-f-x-严格单调且-x-为连续型随机变量" class="nav-link" data-scroll-target="#yf-x-f-x-严格单调且-x-为连续型随机变量"><span class="math inline">Y=f (X): f (x)</span> 严格单调且 <span class="math inline">X</span> 为连续型随机变量</a></li>
+  <li><a href="#几个常见的函数形式-f" id="toc-几个常见的函数形式-f" class="nav-link" data-scroll-target="#几个常见的函数形式-f">几个常见的函数形式 <span class="math inline">f</span></a></li>
+  <li><a href="#标准正态分布随机变量函数的分布" id="toc-标准正态分布随机变量函数的分布" class="nav-link" data-scroll-target="#标准正态分布随机变量函数的分布">标准正态分布随机变量函数的分布</a></li>
+  <li><a href="#多维随机变量函数的分布离散情形" id="toc-多维随机变量函数的分布离散情形" class="nav-link" data-scroll-target="#多维随机变量函数的分布离散情形">多维随机变量函数的分布:离散情形</a></li>
+  <li><a href="#泊松分布的可加性" id="toc-泊松分布的可加性" class="nav-link" data-scroll-target="#泊松分布的可加性">泊松分布的可加性</a></li>
+  <li><a href="#泊松分布的可加性-1" id="toc-泊松分布的可加性-1" class="nav-link" data-scroll-target="#泊松分布的可加性-1">泊松分布的可加性</a></li>
+  <li><a href="#二项分布的可加性" id="toc-二项分布的可加性" class="nav-link" data-scroll-target="#二项分布的可加性">二项分布的可加性</a></li>
+  <li><a href="#多维随机变量函数的分布连续情形的一般方法" id="toc-多维随机变量函数的分布连续情形的一般方法" class="nav-link" data-scroll-target="#多维随机变量函数的分布连续情形的一般方法">多维随机变量函数的分布:连续情形的一般方法</a></li>
+  <li><a href="#二维随机变量和的分布-卷积公式-zxy" id="toc-二维随机变量和的分布-卷积公式-zxy" class="nav-link" data-scroll-target="#二维随机变量和的分布-卷积公式-zxy">二维随机变量和的分布 (卷积公式): <span class="math inline">Z=X+Y</span></a></li>
+  <li><a href="#正态分布的可加性" id="toc-正态分布的可加性" class="nav-link" data-scroll-target="#正态分布的可加性">正态分布的可加性</a></li>
+  <li><a href="#正态分布的可加性-1" id="toc-正态分布的可加性-1" class="nav-link" data-scroll-target="#正态分布的可加性-1">正态分布的可加性</a></li>
+  <li><a href="#gamma-分布的可加性" id="toc-gamma-分布的可加性" class="nav-link" data-scroll-target="#gamma-分布的可加性">Gamma 分布的可加性</a></li>
+  <li><a href="#二维随机变量商的分布-zxy" id="toc-二维随机变量商的分布-zxy" class="nav-link" data-scroll-target="#二维随机变量商的分布-zxy">二维随机变量商的分布: <span class="math inline">Z=X/Y</span></a></li>
+  <li><a href="#多维独立随机变量的最大-小-值分布" id="toc-多维独立随机变量的最大-小-值分布" class="nav-link" data-scroll-target="#多维独立随机变量的最大-小-值分布">多维独立随机变量的最大 (小) 值分布</a></li>
+  <li><a href="#独立同分布情形下的最大最小值分布" id="toc-独立同分布情形下的最大最小值分布" class="nav-link" data-scroll-target="#独立同分布情形下的最大最小值分布">独立同分布情形下的最大最小值分布</a></li>
+  <li><a href="#多维独立随机变量的最大最小值的联合分布" id="toc-多维独立随机变量的最大最小值的联合分布" class="nav-link" data-scroll-target="#多维独立随机变量的最大最小值的联合分布">多维独立随机变量的最大最小值的联合分布</a></li>
+  <li><a href="#最大最小值分布的应用" id="toc-最大最小值分布的应用" class="nav-link" data-scroll-target="#最大最小值分布的应用">最大最小值分布的应用</a></li>
+  <li><a href="#随机向量函数的联合分布一般情形" id="toc-随机向量函数的联合分布一般情形" class="nav-link" data-scroll-target="#随机向量函数的联合分布一般情形">随机向量函数的联合分布:一般情形</a></li>
+  <li><a href="#随机向量函数的联合分布一般情形-1" id="toc-随机向量函数的联合分布一般情形-1" class="nav-link" data-scroll-target="#随机向量函数的联合分布一般情形-1">随机向量函数的联合分布:一般情形</a></li>
+  <li><a href="#随机向量函数的联合分布一般情形-2" id="toc-随机向量函数的联合分布一般情形-2" class="nav-link" data-scroll-target="#随机向量函数的联合分布一般情形-2">随机向量函数的联合分布:一般情形</a></li>
+  <li><a href="#随机变量积的分布" id="toc-随机变量积的分布" class="nav-link" data-scroll-target="#随机变量积的分布">随机变量积的分布</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -749,8 +782,8 @@ window.Quarto = {
 <p>对非一一变换,目标点可能有多个原像,密度必须汇总所有分支的贡献;对二维及更高维变换,还要核对支撑区域,逆变换和 Jacobi 行列式.独立随机变量之和的卷积公式来源于联合密度的乘积分解与区域积分,若不独立则必须使用实际的联合分布.</p>
 </div>
 </div>
-<section id="一维离散型随机变量函数的分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="一维离散型随机变量函数的分布">一维离散型随机变量函数的分布</h3>
+<section id="一维离散型随机变量函数的分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="一维离散型随机变量函数的分布">一维离散型随机变量函数的分布</h2>
 <div id="thm-ch2-030" class="theorem">
 <p><span class="theorem-title"><strong>定理 1</strong></span> 设 <span class="math inline">X\sim \{p_k\}</span> 为一维离散型随机变量,若 <span class="math inline">Z=f (X)</span>, 则对随机变量 <span class="math inline">Z</span> 的所有可能值 <span class="math inline">z_k</span> 有</p>
 <p><span class="math display">
@@ -772,8 +805,8 @@ P(Z=z_k)=\sum_{i:f(x_i)=z_k}p_i
 <p><strong>解.</strong>&nbsp;<span class="math inline">P(Z=1)=\sum_{i:x_i^2=1}p_i=P(X=1)+P(X=-1)=0.5</span><br>
 <span class="math display">P(Z=0)=P(X=0)=0.5</span></p>
 </section>
-<section id="yf-x-f-x-严格单调且-x-为连续型随机变量" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="yf-x-f-x-严格单调且-x-为连续型随机变量"><span class="math inline">Y=f (X): f (x)</span> 严格单调且 <span class="math inline">X</span> 为连续型随机变量</h3>
+<section id="yf-x-f-x-严格单调且-x-为连续型随机变量" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="yf-x-f-x-严格单调且-x-为连续型随机变量"><span class="math inline">Y=f (X): f (x)</span> 严格单调且 <span class="math inline">X</span> 为连续型随机变量</h2>
 <div id="thm-ch2-031" class="theorem">
 <p><span class="theorem-title"><strong>定理 2</strong></span> 设 <span class="math inline">X</span> 是连续随机变量,其密度函数为 <span class="math inline">p_X (x)</span>. <span class="math inline">Y=f (X)</span> 是另一个随机变量.若 <span class="math inline">y=f (x)</span> 严格单调,其反函数 <span class="math inline">h (y)</span> 有连续导数,则 <span class="math inline">Y=f (X)</span> 的密度函数为</p>
 <p><span class="math display">
@@ -803,8 +836,8 @@ F_Y(y)&amp;=&amp; P(Y\le y)=P(f(X)\le y)\\
 \end{aligned}
 </span></p>
 </section>
-<section id="几个常见的函数形式-f" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="几个常见的函数形式-f">几个常见的函数形式 <span class="math inline">f</span></h3>
+<section id="几个常见的函数形式-f" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="几个常见的函数形式-f">几个常见的函数形式 <span class="math inline">f</span></h2>
 <p>首先,<span class="math inline">f (x)=ax+b</span> : 当 <span class="math inline">X</span> 为均匀分布,正态分布,伽玛分布时,求 <span class="math inline">Y=f (X)</span> 的分布密度; 接着,当 <span class="math inline">X\sim N (\mu,\sigma^2)</span> 时,可以验证 <span class="math inline">aX+b\sim N (a\mu+b, a^2\sigma^2)</span>; 另一方面,<span class="math inline">f (x)=e^x</span> : 当 <span class="math inline">X</span> 为均匀分布,正态分布,伽玛分布时,<br>
 求 <span class="math inline">Y=f (X)</span> 的分布密度; 于是,对无单调性的函数 <span class="math inline">f (x)</span>, 我们一般根据 <span class="math inline">X</span> 的分布密度想法求出 <span class="math inline">Y</span> 的分布函数 <span class="math inline">F_Y (y)</span>,</p>
 <p><span class="math display">
@@ -815,8 +848,8 @@ F_Y(y)&amp;=&amp;P(Y\le y)=P(f(X)\le y)=P(X\in f^{-1}((-\infty, y]))\\
 </span></p>
 <p>最后,然后对 <span class="math inline">F_Y (y)</span> 关于 <span class="math inline">y</span> 求导即可得到其分布密度 <span class="math inline">p_Y (y)</span>.</p>
 </section>
-<section id="标准正态分布随机变量函数的分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="标准正态分布随机变量函数的分布">标准正态分布随机变量函数的分布</h3>
+<section id="标准正态分布随机变量函数的分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="标准正态分布随机变量函数的分布">标准正态分布随机变量函数的分布</h2>
 <div id="exm-ch2-025" class="theorem example">
 <p><span class="theorem-title"><strong>例 2</strong></span> 设 <span class="math inline">X</span> 服从正态分布 <span class="math inline">N(0,1)</span>, 求 <span class="math inline">Y=X^{2}</span> 的分布.</p>
 </div>
@@ -830,8 +863,8 @@ F(y)&amp;=P(X^2\leq y)=P(|X| \leqslant \sqrt{y})\\
 </span></p>
 <p>故 <span class="math inline">Y</span> 的密度函数为 <span class="math display">p(y)=\frac{1}{\sqrt{2 \pi y}} \mathrm{e}^{-\frac{y}{2}},  y&gt;0</span> 最后,显然, <span class="math inline">Y\sim \chi^2(1)</span>.</p>
 </section>
-<section id="多维随机变量函数的分布离散情形" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="多维随机变量函数的分布离散情形">多维随机变量函数的分布:离散情形</h3>
+<section id="多维随机变量函数的分布离散情形" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="多维随机变量函数的分布离散情形">多维随机变量函数的分布:离散情形</h2>
 <div id="thm-ch2-032" class="theorem">
 <p><span class="theorem-title"><strong>定理 3</strong></span> 设 <span class="math inline">X</span> 与 <span class="math inline">Y</span> 为相互独立的非负整值随机变量,各有分布 <span class="math inline">\{a_k\}</span> 与 <span class="math inline">\{b_k\}</span>. 则其和有分布</p>
 <p><span class="math display">
@@ -849,8 +882,8 @@ P(X+Y=n)=\sum_{k=0}^na_kb_{n-k}, n=0,1,2,\cdots.
 \end{aligned}
 </span></p>
 </section>
-<section id="泊松分布的可加性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="泊松分布的可加性">泊松分布的可加性</h3>
+<section id="泊松分布的可加性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="泊松分布的可加性">泊松分布的可加性</h2>
 <div id="exm-ch2-026" class="theorem example">
 <p><span class="theorem-title"><strong>例 3</strong></span> 设随机变量 <span class="math inline">X\sim P (\lambda_1), Y\sim P (\lambda_2)</span>, 且 <span class="math inline">X,Y</span> 相互独立,则 <span class="math inline">Z=X+Y\sim P (\lambda_1+\lambda_2)</span></p>
 </div>
@@ -865,8 +898,8 @@ P(Z=k)&amp;=&amp; P(X+Y=k)= \sum_{i=0}^\infty P(X=i, X+Y=k)\\
 \end{aligned}
 </span></p>
 </section>
-<section id="泊松分布的可加性-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="泊松分布的可加性-1">泊松分布的可加性</h3>
+<section id="泊松分布的可加性-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="泊松分布的可加性-1">泊松分布的可加性</h2>
 <p>首先,泊松分布的上述性质可以叙述为:泊松分布的卷积仍是泊松分布,并记为</p>
 <p><span class="math display">
 \begin{aligned}
@@ -886,14 +919,14 @@ P(\lambda)*P(\lambda)*\cdots *P(\lambda)=P(n\lambda);
 \end{aligned}
 </span></p>
 </section>
-<section id="二项分布的可加性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二项分布的可加性">二项分布的可加性</h3>
+<section id="二项分布的可加性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二项分布的可加性">二项分布的可加性</h2>
 <div id="exm-ch2-027" class="theorem example">
 <p><span class="theorem-title"><strong>例 4</strong></span> 设随机变量 <span class="math inline">X\sim B (n,p), Y\sim B (m,p)</span>, 且 <span class="math inline">X,Y</span> 独立,则 <span class="math inline">X+Y\sim B (n+m,p)</span>. 特别的,若 <span class="math display">X_i\sim B (1,p), i=1,2,\cdots, n, \text{则} X_1+X_2+\cdots+X_n\sim B (n,p).</span></p>
 </div>
 </section>
-<section id="多维随机变量函数的分布连续情形的一般方法" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="多维随机变量函数的分布连续情形的一般方法">多维随机变量函数的分布:连续情形的一般方法</h3>
+<section id="多维随机变量函数的分布连续情形的一般方法" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="多维随机变量函数的分布连续情形的一般方法">多维随机变量函数的分布:连续情形的一般方法</h2>
 <p>若 <span class="math inline">Z=f (X_1,X_2,\cdots,X_n)</span>, <span class="math inline">(X_1,X_2,\cdots,X_n)</span> 的密度函数为 <span class="math inline">p (x_1,x_2,\cdots,x_n)</span>, 则 <span class="math inline">Y</span> 的分布函数为</p>
 <p><span class="math display">
 \begin{aligned}
@@ -901,8 +934,8 @@ G(z)=P(Z\le z)=\int\cdots\int_{f(x_1,x_2,\cdots,x_n)\le z}p(x_1,x_2,\cdots,x_n)d
 \end{aligned}
 </span></p>
 </section>
-<section id="二维随机变量和的分布-卷积公式-zxy" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维随机变量和的分布-卷积公式-zxy">二维随机变量和的分布 (卷积公式): <span class="math inline">Z=X+Y</span></h3>
+<section id="二维随机变量和的分布-卷积公式-zxy" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二维随机变量和的分布-卷积公式-zxy">二维随机变量和的分布 (卷积公式): <span class="math inline">Z=X+Y</span></h2>
 <div id="thm-ch2-033" class="theorem">
 <p><span class="theorem-title"><strong>定理 4</strong></span> 若 <span class="math inline">Z=X+Y</span>, 而 <span class="math inline">(X,Y)</span> 的联合密度函数为 <span class="math inline">p (x,y)</span>, 则</p>
 <p><span class="math display">
@@ -922,8 +955,8 @@ F(z)&amp;=&amp; \int_{-\infty}^{+\infty}dx\int_{-\infty}^{z-x}p_1(x)p_2(y)dy\\
 <p>故其密度函数为 <span class="math inline">p (z)=\int_{-\infty}^{+\infty} p_1 (x) p_2 (z-x) dx=\int_{-\infty}^{+\infty} p_1 (z-y) p_2 (y) dy</span></p>
 </div>
 </section>
-<section id="正态分布的可加性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="正态分布的可加性">正态分布的可加性</h3>
+<section id="正态分布的可加性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="正态分布的可加性">正态分布的可加性</h2>
 <div id="exm-ch2-028" class="theorem example">
 <p><span class="theorem-title"><strong>例 5</strong></span> 设随机变量 <span class="math inline">X\sim N (\mu_1,\sigma_1^2), Y\sim N (\mu_2,\sigma_2^2)</span>, 且 <span class="math inline">X,Y</span> 独立,则 <span class="math inline">X+Y\sim N (\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)</span>.</p>
 </div>
@@ -938,8 +971,8 @@ F(z)&amp;=&amp; \int_{-\infty}^{+\infty}dx\int_{-\infty}^{z-x}p_1(x)p_2(y)dy\\
 \end{aligned}
 </span></p>
 </section>
-<section id="正态分布的可加性-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="正态分布的可加性-1">正态分布的可加性</h3>
+<section id="正态分布的可加性-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="正态分布的可加性-1">正态分布的可加性</h2>
 <p>若 <span class="math inline">X\sim N (\mu,\sigma^2)</span>, 则对任意非零常数 <span class="math inline">a</span> 有,<span class="math inline">aX\sim N (a\mu,a^2\sigma^2)</span>; 若 <span class="math inline">X_i\sim N (\mu_i,\sigma_i^2), i=1,2,\cdots, n</span> 为 <span class="math inline">n</span> 个独立的正态随机变量,则其线性组合仍服从正态分布,即</p>
 <p><span class="math display">
 \begin{aligned}
@@ -948,8 +981,8 @@ a_1X_1+a_2X_2+\cdots+a_nX_n\sim N(\mu_0,\sigma_0^2)
 </span></p>
 <p>其中 <span class="math inline">\mu_0=\sum_{i=1}^na_i\mu_i, \sigma_0^2=\sum_{i=1}^na_i^2\sigma_i^2</span>.</p>
 </section>
-<section id="gamma-分布的可加性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="gamma-分布的可加性">Gamma 分布的可加性</h3>
+<section id="gamma-分布的可加性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="gamma-分布的可加性">Gamma 分布的可加性</h2>
 <div id="exm-ch2-029" class="theorem example">
 <p><span class="theorem-title"><strong>例 6</strong></span> 若 <span class="math inline">X\sim \Gamma (\alpha_1,\lambda), Y\sim \Gamma (\alpha_2,\lambda)</span>, 且 <span class="math inline">X,Y</span> 独立,则 <span class="math display">Z=X+Y\sim \Gamma (\alpha_1+\alpha_2,\lambda).</span></p>
 </div>
@@ -979,8 +1012,8 @@ X_1^2+X_2^2+\cdots+X_m^2 \sim \chi^2(m)
 </span></p>
 </div>
 </section>
-<section id="二维随机变量商的分布-zxy" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维随机变量商的分布-zxy">二维随机变量商的分布: <span class="math inline">Z=X/Y</span></h3>
+<section id="二维随机变量商的分布-zxy" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二维随机变量商的分布-zxy">二维随机变量商的分布: <span class="math inline">Z=X/Y</span></h2>
 <div id="thm-ch2-034" class="theorem">
 <p><span class="theorem-title"><strong>定理 5</strong></span> 如果随机变量 <span class="math inline">(X,Y)</span> 的联合密度函数为 <span class="math inline">p (x,y)</span>, 则它们的商 <span class="math inline">Z:=X/Y</span> 仍为连续型,且其密度为</p>
 <p><span class="math display">
@@ -1000,8 +1033,8 @@ F(z)&amp;=&amp; P(X/Y\le z)= \iint_{x/y\le z}p(x,y)dxdy\\
 \end{aligned}
 </span></p>
 </section>
-<section id="多维独立随机变量的最大-小-值分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="多维独立随机变量的最大-小-值分布">多维独立随机变量的最大 (小) 值分布</h3>
+<section id="多维独立随机变量的最大-小-值分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="多维独立随机变量的最大-小-值分布">多维独立随机变量的最大 (小) 值分布</h2>
 <div id="thm-ch2-035" class="theorem">
 <p><span class="theorem-title"><strong>定理 6</strong></span> 若 <span class="math inline">X_1,X_2,\cdots,X_n</span> 是相互独立的随机变量,其各自的分布为 <span class="math inline">F_k (x), k=1,2,
         \cdots, n</span>, 若记</p>
@@ -1027,8 +1060,8 @@ F_{\overline{X}}(x)&amp;=&amp;P(\overline{X}\le x)= P(X_1\le x,X_2\le x,\cdots, 
 \end{aligned}
 </span></p>
 </section>
-<section id="独立同分布情形下的最大最小值分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="独立同分布情形下的最大最小值分布">独立同分布情形下的最大最小值分布</h3>
+<section id="独立同分布情形下的最大最小值分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="独立同分布情形下的最大最小值分布">独立同分布情形下的最大最小值分布</h2>
 <div id="cor-ch2-001" class="theorem corollary">
 <p><span class="theorem-title"><strong>推论 1</strong></span> 若上述定理中的 <span class="math inline">F_k</span> 均相同为 <span class="math inline">F (x)</span>, 并且假设 <span class="math inline">F (x)</span> 具有分布密度 <span class="math inline">p (x)</span>, 则 <span class="math inline">\overline{X},\underline{X}</span> 分布密度分别为</p>
 <p><span class="math display">
@@ -1040,8 +1073,8 @@ p_{\overline{X}}(x)&amp;=&amp;n[F(x)]^{n-1}p(x),\\
 </div>
 <p><span style="color: red">思考</span>: 计算 <span class="math inline">(\overline{X},\underline{X})</span> 的联合分布函数.</p>
 </section>
-<section id="多维独立随机变量的最大最小值的联合分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="多维独立随机变量的最大最小值的联合分布">多维独立随机变量的最大最小值的联合分布</h3>
+<section id="多维独立随机变量的最大最小值的联合分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="多维独立随机变量的最大最小值的联合分布">多维独立随机变量的最大最小值的联合分布</h2>
 <div id="thm-ch2-036" class="theorem">
 <p><span class="theorem-title"><strong>定理 7</strong></span> 若 <span class="math inline">X_1,X_2,\cdots,X_n</span> 是相互独立的随机变量,其各自的分布为 <span class="math inline">F_k (x), k=1,2,
         \cdots, n</span>, 若记 <span class="math inline">\overline{X}:=\max_{k=1}^nX_k, \underline{X}=\min_{k=1}^nX_k</span>, 则其联合分布函数为</p>
@@ -1071,8 +1104,8 @@ F_{\overline{X}, \underline{X}}(x,y)&amp;=&amp;P(\overline{X}\le x, \underline{X
 \end{aligned}
 </span></p>
 </section>
-<section id="最大最小值分布的应用" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="最大最小值分布的应用">最大最小值分布的应用</h3>
+<section id="最大最小值分布的应用" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="最大最小值分布的应用">最大最小值分布的应用</h2>
 <div id="exm-ch2-033" class="theorem example">
 <p><span class="theorem-title"><strong>例 10</strong></span> 向区间 <span class="math inline">(0,1)</span> 中独立地随机投掷 <span class="math inline">n</span> 个点.求这些个点全分布在长为 <span class="math inline">1 / 2</span>的子区间内的概率.</p>
 </div>
@@ -1085,8 +1118,8 @@ F_{\overline{X}, \underline{X}}(x,y)&amp;=&amp;P(\overline{X}\le x, \underline{X
 \end{aligned}
 </span></p>
 </section>
-<section id="随机向量函数的联合分布一般情形" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机向量函数的联合分布一般情形">随机向量函数的联合分布:一般情形</h3>
+<section id="随机向量函数的联合分布一般情形" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机向量函数的联合分布一般情形">随机向量函数的联合分布:一般情形</h2>
 <p>求连续型随机向量的函数的分布最一般的提法是:</p>
 <p>设已知 <span class="math inline">(X_1,X_2,\cdots,X_n)</span> 的联合密度函数 <span class="math inline">p (x_1,x_2,\cdots, x_n)</span>, 而</p>
 <p><span id="eq-ch2-yfx"><span class="math display">
@@ -1104,8 +1137,8 @@ F_{\overline{X}, \underline{X}}(x,y)&amp;=&amp;P(\overline{X}\le x, \underline{X
 <p>求随机变量 <span class="math inline">(Y_1,Y_2,\cdots,Y_m)</span> 的分布.</p>
 <p>保证 <span class="math inline">(Y_1,Y_2,\cdots, Y_n)</span> 是随机向量:只需 <span class="math inline">f_i, i=1,2,\cdots, m</span> 是 Borel 函数即可; 同时,我们需要利用 <span class="math inline">(X_1,\cdots, X_n)</span> 的分布密度计算 <span class="math inline">(Y_1,\cdots,Y_n)</span>, 故我们需要从 <a href="#eq-ch2-yfx" class="quarto-xref"><span>1</span></a> 中反解出 <span class="math inline">(X_1,\cdots,X_n)</span> 即要求方程组 <a href="#eq-ch2-yfx" class="quarto-xref"><span>1</span></a> 有解: 若 <span class="math inline">m&gt;n</span>, 既使对线性函数 <span class="math inline">f_i</span> 也不能保证方程组有解; 若 <span class="math inline">m&lt;n</span>, 我们可以增补 <span class="math inline">Y_j=X_j, j=m+1,\cdots, n</span> 化为 <span class="math inline">m=n</span> 的情形; 故我们只考虑 <span class="math inline">m=n</span> 的情形.</p>
 </section>
-<section id="随机向量函数的联合分布一般情形-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机向量函数的联合分布一般情形-1">随机向量函数的联合分布:一般情形</h3>
+<section id="随机向量函数的联合分布一般情形-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机向量函数的联合分布一般情形-1">随机向量函数的联合分布:一般情形</h2>
 <div id="thm-ch2-037" class="theorem">
 <p><span class="theorem-title"><strong>定理 8</strong></span> 设随机向量 <span class="math inline">(X_1,X_2,\cdots,X_n)</span> 的联合密度函数 <span class="math inline">p (x_1,x_2,\cdots, x_n)</span>, 而 <span class="math inline">Y_k=f_k (X_1,\cdots,X_n), k=1,2,\cdots,n</span>.</p>
 <p>若假设每个 <span class="math inline">f_k</span> 均为 <span class="math inline">n</span> 维 Borel 函数,并且对 <span class="math inline">(Y_1,\cdots, Y_n)</span> 的每一组可能值 <span class="math inline">(y_1,\cdots,y_n)</span>, 方程组</p>
@@ -1145,8 +1178,8 @@ q(y_1,\cdots,y_n)=\left\{
 <p>其中 <span class="math inline">J</span> 为变换 <a href="#eq-ch2-yxf3" class="quarto-xref"><span>3</span></a> 的 Jacobi 行列式.</p>
 </div>
 </section>
-<section id="随机向量函数的联合分布一般情形-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机向量函数的联合分布一般情形-2">随机向量函数的联合分布:一般情形</h3>
+<section id="随机向量函数的联合分布一般情形-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机向量函数的联合分布一般情形-2">随机向量函数的联合分布:一般情形</h2>
 <p><strong>证明.</strong>&nbsp;<span class="math inline">(Y_1,\cdots,Y_n)</span> 的联合分布函数为</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1169,8 +1202,8 @@ q(y_1,\cdots,y_n)=\left\{
 </span></p>
 <p><span style="color: red">注:</span> 若 Jacobi 行列式 <span class="math inline">J</span> 不易计算时,可计算 <span class="math inline">J^{-1}</span> 即变换 <a href="#eq-ch2-yxf2" class="quarto-xref"><span>2</span></a> 的 Jacobi 行列式.</p>
 </section>
-<section id="随机变量积的分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量积的分布">随机变量积的分布</h3>
+<section id="随机变量积的分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量积的分布">随机变量积的分布</h2>
 <div id="exm-ch2-034" class="theorem example">
 <p><span class="theorem-title"><strong>例 11</strong></span> 设随机向量 <span class="math inline">(X,Y)</span> 的联合密度函数为 <span class="math inline">p (x,y)</span>. 则 <span class="math inline">U=XY</span> 的密度函数为</p>
 <p><span class="math display">
@@ -1228,7 +1261,7 @@ J=\left|
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1261,9 +1294,9 @@ J=\left|
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1271,7 +1304,7 @@ J=\left|
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1295,7 +1328,7 @@ J=\left|
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1308,13 +1341,13 @@ J=\left|
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1324,11 +1357,12 @@ J=\left|
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1349,6 +1383,20 @@ J=\left|
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1366,9 +1414,15 @@ J=\left|
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1426,9 +1480,16 @@ J=\left|
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

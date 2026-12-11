@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,13 +706,15 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#总能存在的分布变换" id="toc-总能存在的分布变换" class="nav-link active" data-scroll-target="#总能存在的分布变换">总能存在的分布变换</a></li>
   <li><a href="#基本性质及其证明" id="toc-基本性质及其证明" class="nav-link" data-scroll-target="#基本性质及其证明">基本性质及其证明</a></li>
   <li><a href="#特征函数的导数与矩" id="toc-特征函数的导数与矩" class="nav-link" data-scroll-target="#特征函数的导数与矩">特征函数的导数与矩</a></li>
   <li><a href="#常见分布与计算例子" id="toc-常见分布与计算例子" class="nav-link" data-scroll-target="#常见分布与计算例子">常见分布与计算例子</a></li>
   <li><a href="#反演与唯一性" id="toc-反演与唯一性" class="nav-link" data-scroll-target="#反演与唯一性">反演与唯一性</a></li>
+  <li><a href="#进阶区间反演公式的证明" id="toc-进阶区间反演公式的证明" class="nav-link" data-scroll-target="#进阶区间反演公式的证明">进阶：区间反演公式的证明</a></li>
   <li><a href="#可积特征函数给出连续密度" id="toc-可积特征函数给出连续密度" class="nav-link" data-scroll-target="#可积特征函数给出连续密度">可积特征函数给出连续密度</a></li>
+  <li><a href="#cauchy-特征函数的推导" id="toc-cauchy-特征函数的推导" class="nav-link" data-scroll-target="#cauchy-特征函数的推导">Cauchy 特征函数的推导</a></li>
   <li><a href="#通向下一章独立和为什么出现正态极限" id="toc-通向下一章独立和为什么出现正态极限" class="nav-link" data-scroll-target="#通向下一章独立和为什么出现正态极限">通向下一章：独立和为什么出现正态极限</a></li>
   <li><a href="#本节习题" id="toc-本节习题" class="nav-link" data-scroll-target="#本节习题">本节习题</a></li>
   </ul>
@@ -861,8 +869,9 @@ window.Quarto = {
 <p><span class="theorem-title"><strong>定理 4 (特征函数唯一决定分布)</strong></span> 若对所有 <span class="math inline">t\in\mathbb R</span>，<span class="math inline">\varphi_X(t)=\varphi_Y(t)</span>，则 <span class="math inline">X\overset d=Y</span>。</p>
 </div>
 <p><strong>证明。</strong> 两个分布函数的不连续点分别至多可数，故它们的共同连续点稠密。对共同连续的端点 <span class="math inline">a&lt;b</span>，区间反演公式给出相同的增量。先令共同连续点 <span class="math inline">a\to-\infty</span>，得到在每个共同连续点 <span class="math inline">b</span> 上 <span class="math inline">F_X(b)=F_Y(b)</span>；再从右侧用共同连续点逼近任意 <span class="math inline">x</span>，由右连续性得到处处相等。证毕。</p>
-<section id="进阶区间反演公式的证明" class="level3">
-<h3 class="anchored" data-anchor-id="进阶区间反演公式的证明">进阶：区间反演公式的证明</h3>
+</section>
+<section id="进阶区间反演公式的证明" class="level2">
+<h2 class="anchored" data-anchor-id="进阶区间反演公式的证明">进阶：区间反演公式的证明</h2>
 <p>所需的分析事实是 Dirichlet 积分 <span class="math display">
 D_T(u)=\int_0^T\frac{\sin(tu)}{t}\,dt
 \longrightarrow\frac\pi2\operatorname{sgn}(u).
@@ -879,7 +888,6 @@ I_T=E\left[\frac1\pi\{D_T(X-a)-D_T(X-b)\}\right].
 \mathbf1_{\{a&lt;X&lt;b\}}+\tfrac12\mathbf1_{\{X=a\}}+\tfrac12\mathbf1_{\{X=b\}}.
 </span> 因而由控制收敛定理得到区间反演公式。注意，不能只写“把极限移入积分”：恰恰是 Dirichlet 积分的一致有界性使这一步成立。</p>
 </section>
-</section>
 <section id="可积特征函数给出连续密度" class="level2">
 <h2 class="anchored" data-anchor-id="可积特征函数给出连续密度">可积特征函数给出连续密度</h2>
 <div id="thm-ch3-038" class="theorem">
@@ -891,13 +899,13 @@ f(x)=\frac1{2\pi}\int_{\mathbb R}e^{-itx}\varphi_X(t)\,dt.
 \int_a^bf(x)\,dx=F_X(b)-F_X(a).
 </span> 若某点 <span class="math inline">f(x_0)&lt;0</span>，由连续性可在其附近选取两个分布连续点，使左边为负，矛盾。所以 <span class="math inline">f\ge0</span>。再令连续端点分别趋向正负无穷，得到 <span class="math inline">\int f=1</span>。由这些连续端点区间上的积分相同及分布函数右连续性，<span class="math inline">f</span> 所定义的分布就是 <span class="math inline">P_X</span>。证毕。</p>
 <p>这一定理不仅对“已经有密度的分布”有效，还保证密度的存在。结论给出的是一个连续版本；同一分布的密度若在零测集上任意改动，当然不能要求被改动后的每一点仍满足反演等式。</p>
-<section id="cauchy-特征函数的推导" class="level3">
-<h3 class="anchored" data-anchor-id="cauchy-特征函数的推导">Cauchy 特征函数的推导</h3>
+</section>
+<section id="cauchy-特征函数的推导" class="level2">
+<h2 class="anchored" data-anchor-id="cauchy-特征函数的推导">Cauchy 特征函数的推导</h2>
 <p>先考虑密度 <span class="math inline">g(x)=e^{-|x|}/2</span> 的对称 Laplace 分布。直接分段积分给出特征函数 <span class="math inline">\psi(t)=1/(1+t^2)</span>。它在实轴绝对可积，故由密度反演公式， <span class="math display">
 \frac12e^{-|x|}=\frac1{2\pi}\int_{\mathbb R}\frac{e^{-itx}}{1+t^2}\,dt.
 </span> 交换积分变量的名称，并利用偶对称性，得到标准 Cauchy 密度 <span class="math inline">1/[\pi(1+x^2)]</span> 的特征函数为 <span class="math inline">e^{-|t|}</span>。缩放变量给出尺度为 <span class="math inline">\gamma</span> 的情形 <span class="math inline">e^{-\gamma|t|}</span>。</p>
 <p>特征函数在所有 <span class="math inline">t</span> 上存在，而 Cauchy 均值不存在；在零点出现的尖角正提示了矩与光滑性之间的关系。矩母函数没有原点邻域的有限性时，特征函数仍然可用。</p>
-</section>
 </section>
 <section id="通向下一章独立和为什么出现正态极限" class="level2">
 <h2 class="anchored" data-anchor-id="通向下一章独立和为什么出现正态极限">通向下一章：独立和为什么出现正态极限</h2>
@@ -946,7 +954,7 @@ P(X=k)=\frac1{2\pi}\int_{-\pi}^{\pi}e^{-itk}\varphi_X(t)\,dt.
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -979,9 +987,9 @@ P(X=k)=\frac1{2\pi}\int_{-\pi}^{\pi}e^{-itk}\varphi_X(t)\,dt.
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -989,7 +997,7 @@ P(X=k)=\frac1{2\pi}\int_{-\pi}^{\pi}e^{-itk}\varphi_X(t)\,dt.
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1013,7 +1021,7 @@ P(X=k)=\frac1{2\pi}\int_{-\pi}^{\pi}e^{-itk}\varphi_X(t)\,dt.
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1026,13 +1034,13 @@ P(X=k)=\frac1{2\pi}\int_{-\pi}^{\pi}e^{-itk}\varphi_X(t)\,dt.
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1042,11 +1050,12 @@ P(X=k)=\frac1{2\pi}\int_{-\pi}^{\pi}e^{-itk}\varphi_X(t)\,dt.
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1067,6 +1076,20 @@ P(X=k)=\frac1{2\pi}\int_{-\pi}^{\pi}e^{-itk}\varphi_X(t)\,dt.
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1084,9 +1107,15 @@ P(X=k)=\frac1{2\pi}\int_{-\pi}^{\pi}e^{-itk}\varphi_X(t)\,dt.
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1144,9 +1173,16 @@ P(X=k)=\frac1{2\pi}\int_{-\pi}^{\pi}e^{-itk}\varphi_X(t)\,dt.
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

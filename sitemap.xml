@@ -2,222 +2,226 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://your-site.example.com/index.html</loc>
-    <lastmod>2026-12-11T14:06:19.804Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.028Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P1.html</loc>
-    <lastmod>2026-12-11T14:06:19.768Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.997Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P1/01.html</loc>
-    <lastmod>2026-12-11T14:06:19.768Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P1/02.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P1/03.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P1/04.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P1/05.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P1/06.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P1/07.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P1/08.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P1/review.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P2.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P2/01.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P2/02.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P2/03.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P2/04.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P2/05.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P2/06.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P2/07.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P2/review.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P3.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P3/01.html</loc>
-    <lastmod>2026-12-11T14:06:19.770Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.998Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-site.example.com/chapter/P3/02-properties.html</loc>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P3/02.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P3/03.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P3/04.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P3/05.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P3/06.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P3/07.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P3/08.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P3/09.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P3/review.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P4.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P4/01.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:25.999Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P4/02.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.000Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P4/03.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.000Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/P4/review.html</loc>
-    <lastmod>2026-12-11T14:06:19.771Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.000Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/template_chapter1.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter1/01.html</loc>
-    <lastmod>2026-12-11T14:06:19.801Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.026Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter1/02.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter1/03.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter1/04.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter1/05.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter1/06.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter1/07.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter1/08.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter1/09.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter1/10.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter1/11.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chap1.html</loc>
-    <lastmod>2026-12-11T14:06:19.801Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.026Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter2/01.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter2/02.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chap2.html</loc>
-    <lastmod>2026-12-11T14:06:19.801Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.026Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/chapter3/01.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/template_references.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
   <url>
     <loc>https://your-site.example.com/chapter/ref.html</loc>
-    <lastmod>2026-12-11T14:06:19.803Z</lastmod>
+    <lastmod>2026-12-11T14:50:26.027Z</lastmod>
   </url>
 </urlset>

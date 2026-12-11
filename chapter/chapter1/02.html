@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -696,8 +702,18 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#定义环境" id="toc-定义环境" class="nav-link active" data-scroll-target="#定义环境">定义环境</a></li>
+  <li><a href="#定理环境" id="toc-定理环境" class="nav-link" data-scroll-target="#定理环境">定理环境</a></li>
+  <li><a href="#引理环境" id="toc-引理环境" class="nav-link" data-scroll-target="#引理环境">引理环境</a></li>
+  <li><a href="#推论环境" id="toc-推论环境" class="nav-link" data-scroll-target="#推论环境">推论环境</a></li>
+  <li><a href="#命题环境" id="toc-命题环境" class="nav-link" data-scroll-target="#命题环境">命题环境</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -722,14 +738,14 @@ window.Quarto = {
 </header>
 
 
-<section id="定义环境" class="level3">
-<h3 class="anchored" data-anchor-id="定义环境">定义环境</h3>
+<section id="定义环境" class="level2">
+<h2 class="anchored" data-anchor-id="定义环境">定义环境</h2>
 <div id="def-continuous" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 1 (连续性)</strong></span> 设函数 <span class="math inline">f: D \subseteq \mathbb{R} \to \mathbb{R}</span>，<span class="math inline">x_0 \in D</span>。如果对于任意 <span class="math inline">\epsilon &gt; 0</span>，存在 <span class="math inline">\delta &gt; 0</span>，使得当 <span class="math inline">|x - x_0| &lt; \delta</span> 且 <span class="math inline">x \in D</span> 时，有 <span class="math inline">|f(x) - f(x_0)| &lt; \epsilon</span>，则称 <span class="math inline">f</span> 在 <span class="math inline">x_0</span> 处连续。</p>
 </div>
 </section>
-<section id="定理环境" class="level3">
-<h3 class="anchored" data-anchor-id="定理环境">定理环境</h3>
+<section id="定理环境" class="level2">
+<h2 class="anchored" data-anchor-id="定理环境">定理环境</h2>
 <div id="thm-mvt" class="theorem">
 <p><span class="theorem-title"><strong>定理 1 (中值定理)</strong></span> 设函数 <span class="math inline">f: [a,b] \to \mathbb{R}</span> 连续，在 <span class="math inline">(a,b)</span> 内可导。则存在 <span class="math inline">\xi \in (a,b)</span>，使得</p>
 <p><span id="eq-einstein"><span class="math display">
@@ -738,20 +754,20 @@ f'(\xi) = \frac{f(b) - f(a)}{b - a}
 </div>
 <p>参考定理 <a href="#thm-mvt" class="quarto-xref">定理&nbsp;<span>1</span></a> 可知…</p>
 </section>
-<section id="引理环境" class="level3">
-<h3 class="anchored" data-anchor-id="引理环境">引理环境</h3>
+<section id="引理环境" class="level2">
+<h2 class="anchored" data-anchor-id="引理环境">引理环境</h2>
 <div id="lem-fermat" class="theorem lemma">
 <p><span class="theorem-title"><strong>引理 1 (费马引理)</strong></span> 设函数 <span class="math inline">f</span> 在 <span class="math inline">x_0</span> 处可导，由公式 <a href="#eq-einstein" class="quarto-xref"><span>1</span></a> 知 <span class="math inline">x_0</span> 是 <span class="math inline">f</span> 的极值点，则 <span class="math inline">f'(x_0) = 0</span>。</p>
 </div>
 </section>
-<section id="推论环境" class="level3">
-<h3 class="anchored" data-anchor-id="推论环境">推论环境</h3>
+<section id="推论环境" class="level2">
+<h2 class="anchored" data-anchor-id="推论环境">推论环境</h2>
 <div id="cor-zero" class="theorem corollary">
 <p><span class="theorem-title"><strong>推论 1 (导数零点定理)</strong></span> 若函数 <span class="math inline">f</span> 在区间 <span class="math inline">I</span> 上可导且 <span class="math inline">f'(x) = 0</span> 对所有 <span class="math inline">x \in I</span> 成立，则 <span class="math inline">f</span> 在 <span class="math inline">I</span> 上为常数函数。</p>
 </div>
 </section>
-<section id="命题环境" class="level3">
-<h3 class="anchored" data-anchor-id="命题环境">命题环境</h3>
+<section id="命题环境" class="level2">
+<h2 class="anchored" data-anchor-id="命题环境">命题环境</h2>
 <div id="prp-extreme" class="theorem proposition">
 <p><span class="theorem-title"><strong>命题 1 (极值必要条件)</strong></span> 设函数 <span class="math inline">f</span> 在 <span class="math inline">x_0</span> 处可导，且 <span class="math inline">x_0</span> 是 <span class="math inline">f</span> 的局部极值点，则 <span class="math inline">f'(x_0) = 0</span>。</p>
 </div>
@@ -781,7 +797,7 @@ f'(\xi) = \frac{f(b) - f(a)}{b - a}
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -814,9 +830,9 @@ f'(\xi) = \frac{f(b) - f(a)}{b - a}
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -824,7 +840,7 @@ f'(\xi) = \frac{f(b) - f(a)}{b - a}
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -848,7 +864,7 @@ f'(\xi) = \frac{f(b) - f(a)}{b - a}
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -861,13 +877,13 @@ f'(\xi) = \frac{f(b) - f(a)}{b - a}
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -877,11 +893,12 @@ f'(\xi) = \frac{f(b) - f(a)}{b - a}
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -902,6 +919,20 @@ f'(\xi) = \frac{f(b) - f(a)}{b - a}
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -919,9 +950,15 @@ f'(\xi) = \frac{f(b) - f(a)}{b - a}
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -979,9 +1016,16 @@ f'(\xi) = \frac{f(b) - f(a)}{b - a}
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

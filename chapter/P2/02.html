@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,9 +706,33 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
-  <li><a href="#随机变量分布类型" id="toc-随机变量分布类型" class="nav-link active" data-scroll-target="#随机变量分布类型">随机变量分布类型</a></li>
+  <ul>
+  <li><a href="#分布与分布函数" id="toc-分布与分布函数" class="nav-link active" data-scroll-target="#分布与分布函数">分布与分布函数</a></li>
+  <li><a href="#随机变量的分布函数" id="toc-随机变量的分布函数" class="nav-link" data-scroll-target="#随机变量的分布函数">随机变量的分布函数</a></li>
+  <li><a href="#分布函数的性质" id="toc-分布函数的性质" class="nav-link" data-scroll-target="#分布函数的性质">分布函数的性质</a></li>
+  <li><a href="#分布函数性质的证明" id="toc-分布函数性质的证明" class="nav-link" data-scroll-target="#分布函数性质的证明">分布函数性质的证明</a></li>
+  <li><a href="#事件概率的分布函数表示" id="toc-事件概率的分布函数表示" class="nav-link" data-scroll-target="#事件概率的分布函数表示">事件概率的分布函数表示</a></li>
+  <li><a href="#随机变量与其分布函数之间的关系" id="toc-随机变量与其分布函数之间的关系" class="nav-link" data-scroll-target="#随机变量与其分布函数之间的关系">随机变量与其分布(函数)之间的关系</a></li>
+  <li><a href="#分布函数表示与borel域上概率测度之间的关系" id="toc-分布函数表示与borel域上概率测度之间的关系" class="nav-link" data-scroll-target="#分布函数表示与borel域上概率测度之间的关系">分布函数表示与Borel域上概率测度之间的关系</a></li>
+  <li><a href="#随机变量分布类型" id="toc-随机变量分布类型" class="nav-link" data-scroll-target="#随机变量分布类型">随机变量分布类型</a></li>
+  <li><a href="#离散型随机变量及分布" id="toc-离散型随机变量及分布" class="nav-link" data-scroll-target="#离散型随机变量及分布">离散型随机变量及分布</a></li>
+  <li><a href="#离散型随机变量的概率分布及其分布函数" id="toc-离散型随机变量的概率分布及其分布函数" class="nav-link" data-scroll-target="#离散型随机变量的概率分布及其分布函数">离散型随机变量的概率分布及其分布函数</a></li>
+  <li><a href="#退化随机变量" id="toc-退化随机变量" class="nav-link" data-scroll-target="#退化随机变量">退化随机变量</a></li>
+  <li><a href="#xy-和-i-的概率质量函数图" id="toc-xy-和-i-的概率质量函数图" class="nav-link" data-scroll-target="#xy-和-i-的概率质量函数图"><span class="math inline">X,Y</span> 和 <span class="math inline">I</span> 的概率质量函数图</a></li>
+  <li><a href="#连续型随机变量及分布" id="toc-连续型随机变量及分布" class="nav-link" data-scroll-target="#连续型随机变量及分布">连续型随机变量及分布</a></li>
+  <li><a href="#密度函数的性质" id="toc-密度函数的性质" class="nav-link" data-scroll-target="#密度函数的性质">密度函数的性质</a></li>
+  <li><a href="#连续型随机变量分布的一些常见性质" id="toc-连续型随机变量分布的一些常见性质" class="nav-link" data-scroll-target="#连续型随机变量分布的一些常见性质">连续型随机变量分布的一些常见性质</a></li>
+  <li><a href="#一个连续型随机变量的例子" id="toc-一个连续型随机变量的例子" class="nav-link" data-scroll-target="#一个连续型随机变量的例子">一个连续型随机变量的例子</a></li>
+  <li><a href="#勒贝格分解" id="toc-勒贝格分解" class="nav-link" data-scroll-target="#勒贝格分解">勒贝格分解</a></li>
   <li><a href="#随机变量的存在性" id="toc-随机变量的存在性" class="nav-link" data-scroll-target="#随机变量的存在性">随机变量的存在性</a></li>
+  <li><a href="#分布函数与随机变量" id="toc-分布函数与随机变量" class="nav-link" data-scroll-target="#分布函数与随机变量">分布函数与随机变量</a></li>
+  <li><a href="#随机变量的存在性问题分析" id="toc-随机变量的存在性问题分析" class="nav-link" data-scroll-target="#随机变量的存在性问题分析">随机变量的存在性问题分析</a></li>
+  <li><a href="#随机变量的存在性问题分析-1" id="toc-随机变量的存在性问题分析-1" class="nav-link" data-scroll-target="#随机变量的存在性问题分析-1">随机变量的存在性问题分析</a></li>
+  <li><a href="#单调逆-一般逆-的定义" id="toc-单调逆-一般逆-的定义" class="nav-link" data-scroll-target="#单调逆-一般逆-的定义">单调逆 (一般逆) 的定义</a></li>
+  <li><a href="#随机变量存在性的证明" id="toc-随机变量存在性的证明" class="nav-link" data-scroll-target="#随机变量存在性的证明">随机变量存在性的证明</a></li>
+  <li><a href="#单调逆-一般逆-的性质" id="toc-单调逆-一般逆-的性质" class="nav-link" data-scroll-target="#单调逆-一般逆-的性质">单调逆 (一般逆) 的性质</a></li>
+  <li><a href="#单调逆-一般逆-的性质-1" id="toc-单调逆-一般逆-的性质-1" class="nav-link" data-scroll-target="#单调逆-一般逆-的性质-1">单调逆 (一般逆) 的性质</a></li>
+  <li><a href="#思考" id="toc-思考" class="nav-link" data-scroll-target="#思考">思考</a></li>
   </ul>
 </nav>
     </div>
@@ -756,8 +786,8 @@ window.Quarto = {
 <p>离散型和连续型只是两类重要而非穷尽一切的分布.离散分布由点质量描述,绝对连续分布由密度描述,一般分布还可能同时含有跳跃部分与连续部分.计算时应区分分布函数,概率质量函数和概率密度:密度值本身不是概率,点处的分布函数跳跃量才等于相应点概率.</p>
 </div>
 </div>
-<section id="分布与分布函数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="分布与分布函数">分布与分布函数</h3>
+<section id="分布与分布函数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="分布与分布函数">分布与分布函数</h2>
 <div id="thm-ch2-005" class="theorem">
 <p><span class="theorem-title"><strong>定理 1</strong></span> 设 <span class="math inline">X</span> 为 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的随机变量,对于 Borel 集 <span class="math inline">B</span>, 定义集函数 <span class="math inline">\mathbf{F}(B)</span> 如下:</p>
 <p><span id="eq-ch2-rvprob"><span class="math display">
@@ -772,8 +802,8 @@ window.Quarto = {
 </div>
 <p>给定概率空间 <span class="math inline">(\Omega,\mathcal{F},P)</span>,任给随机变量均可在 <span class="math inline">(R,\mathcal{B})</span> 上诱导出一个概率测度.由此可见,在同一个可测空间上可以定义不同的概率测度. 同时,对于任意的 <span class="math inline">B\in \mathcal{B}</span>,随机变量 <span class="math inline">X</span> 落入 <span class="math inline">B</span> 中的概率可通过 <span class="math inline">B</span> 的概率测度 <span class="math inline">\mathbf{F}(B)</span> 得出.这也就是说,概率分布 <span class="math inline">\mathbf{F}(\cdot)</span> 完全刻画了随机变量 <span class="math inline">X</span> 取值的概率规律.</p>
 </section>
-<section id="随机变量的分布函数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的分布函数">随机变量的分布函数</h3>
+<section id="随机变量的分布函数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的分布函数">随机变量的分布函数</h2>
 <p>如果我们将 <span class="math inline">(R,\mathcal{B})</span> 上的测度仅局限于集类 <span class="math inline">\mathcal{P}:=\{(-\infty,x],x\in R\}</span> 上,由于 <span class="math inline">\mathcal{P}</span> 中的每条半直线被它的右端点 <span class="math inline">x</span> 所决定,于是集函数 <span class="math inline">F</span> 就化为 <span class="math inline">R</span> 上的点函数.</p>
 <div id="def-ch2-011" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 2</strong></span> 对于随机变量 <span class="math inline">X</span> 而言,称 <span class="math inline">x</span> 的函数</p>
@@ -793,8 +823,8 @@ F(x):=\mathbf{F}((-\infty,x))=P(X&lt;x)
 </span></p>
 </div>
 </section>
-<section id="分布函数的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="分布函数的性质">分布函数的性质</h3>
+<section id="分布函数的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="分布函数的性质">分布函数的性质</h2>
 <div id="thm-ch2-006" class="theorem">
 <p><span class="theorem-title"><strong>定理 2</strong></span> 任一分布函数 <span class="math inline">F (x)</span> 都具有以下三条基本性质</p>
 <ol type="1">
@@ -820,8 +850,8 @@ F(-\infty)=\lim_{x\rightarrow-\infty}F(x)=0\\
 <p><span class="proof-title"><em>注记 2</em>. </span>在函数论中, 我们一般不从随机变量出发来定义分布函数, 而是直接定义满足上面三条性质的函数为分布函数.</p>
 </div>
 </section>
-<section id="分布函数性质的证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="分布函数性质的证明">分布函数性质的证明</h3>
+<section id="分布函数性质的证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="分布函数性质的证明">分布函数性质的证明</h2>
 <ol type="1">
 <li><p>对任意的 <span class="math inline">x&lt;y</span>, <span class="math inline">F (y)-F (x)=P (x&lt; X\le y)\ge 0</span>;</p></li>
 <li><p>因 <span class="math inline">F (x)</span> 是单调有界非降函数,所以其任一点 <span class="math inline">x_0</span> 的右极限 <span class="math inline">F (x_0+)</span> 必存在,为证其连续性,只需证对单调上下降且收敛至 <span class="math inline">x_0</span> 的数列 <span class="math inline">\{x_n\}</span> 有 <span class="math inline">\lim_{n\rightarrow\infty} F (x_n)=F (x_0)</span> 即可.注意到</p></li>
@@ -843,8 +873,8 @@ F(+\infty)&amp;=&amp; \lim_{n\rightarrow +\infty}F(n)=\lim_{n\rightarrow +\infty
 </span></p>
 <p>同理可证 <span class="math inline">F (-\infty)=0</span>.</p>
 </section>
-<section id="事件概率的分布函数表示" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="事件概率的分布函数表示">事件概率的分布函数表示</h3>
+<section id="事件概率的分布函数表示" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="事件概率的分布函数表示">事件概率的分布函数表示</h2>
 <ul>
 <li><p><span class="math inline">P(X&gt; b)=1-F(b)</span>;</p></li>
 <li><p><span class="math inline">P(a&lt; X\le b)=F(b)-F(a)</span>;</p></li>
@@ -858,15 +888,15 @@ F(+\infty)&amp;=&amp; \lim_{n\rightarrow +\infty}F(n)=\lim_{n\rightarrow +\infty
 <li><p>一般的,<span class="math inline">P (X\in B)=\int_BdF (x)</span>.</p></li>
 </ul>
 </section>
-<section id="随机变量与其分布函数之间的关系" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量与其分布函数之间的关系">随机变量与其分布(函数)之间的关系</h3>
+<section id="随机变量与其分布函数之间的关系" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量与其分布函数之间的关系">随机变量与其分布(函数)之间的关系</h2>
 <p>分布函数是随机变量最基本的性质,也是对随机变量概率特性最全面的描述.为清晰起见,通常记随机变量 <span class="math inline">X</span> 的分布函数为 <span class="math inline">F_{X}(x)</span>. 同时,分布函数和随机变量密不可分. 每个随机变量都有自己的分布函数; 反过来, 每个分布函数都能找到与之相对应的随机变量. 此外,尽管随机变量与其分布函数密切关联,但是两者间并没有一一对应关系.一个随机变量只能有唯一的分布函数, 不同的随机变量却可能具有相同的分布函数.</p>
 <div id="exm-ch2-004" class="theorem example">
 <p><span class="theorem-title"><strong>例 1</strong></span> 考虑随机变量 <span class="math inline">X</span>, 其分布满足 <span class="math display">P(X=1)=P(X=-1)=\frac{1}{2}.</span> 设随机变量 <span class="math inline">Y=-X</span>, 那么 <span class="math inline">Y</span> 的分布为 <span class="math display">P(Y=1)=P(Y=-1)=\frac{1}{2}</span> 显然, <span class="math inline">X</span>和<span class="math inline">Y</span>的分布函数完全相同, 但明显是两个不同的随机变量.</p>
 </div>
 </section>
-<section id="分布函数表示与borel域上概率测度之间的关系" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="分布函数表示与borel域上概率测度之间的关系">分布函数表示与Borel域上概率测度之间的关系</h3>
+<section id="分布函数表示与borel域上概率测度之间的关系" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="分布函数表示与borel域上概率测度之间的关系">分布函数表示与Borel域上概率测度之间的关系</h2>
 <div id="thm-ch2-007" class="theorem">
 <p><span class="theorem-title"><strong>定理 3</strong></span> 任给一个定义在 Borel 域 <span class="math inline">\mathcal{B}(\mathbb{R})</span> 上的概率 <span class="math inline">\bar{P}</span>, 都存在如下定义的分布函数 <span class="math inline">F</span> 与之相对应:<span class="math inline">F(x)=\bar{P}((-\infty, x])</span>. 反过来, 任给一个定义于实数轴上的分布函数 <span class="math inline">F</span>, 都存在定义在 Borel 域 <span class="math inline">\mathcal{B}(\mathbb{R})</span> 上的概率 <span class="math inline">\bar{P}</span> 与之相对应.</p>
 </div>
@@ -882,8 +912,9 @@ F(+\infty)&amp;=&amp; \lim_{n\rightarrow +\infty}F(n)=\lim_{n\rightarrow +\infty
 </section>
 <section id="随机变量分布类型" class="level2">
 <h2 class="anchored" data-anchor-id="随机变量分布类型">随机变量分布类型</h2>
-<section id="离散型随机变量及分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="离散型随机变量及分布">离散型随机变量及分布</h3>
+</section>
+<section id="离散型随机变量及分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="离散型随机变量及分布">离散型随机变量及分布</h2>
 <div id="def-ch2-012" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 3</strong></span> 如果随机变量 <span class="math inline">X</span> 只取有限个值 <span class="math inline">x_1,x_2,\cdots, x_n</span> 或可列个值 <span class="math inline">x_1,x_2,\cdots,</span> 就称 <span class="math inline">X</span> 为离散型随机变量,简称离散随机变量,其分布函数称之为离散型的.</p>
 </div>
@@ -910,8 +941,8 @@ p_k:=p(x_k)=P(X=x_k), k=1,2,\cdots,
 <li><p>正则性:<span class="math inline">\sum_{k} p_k=1</span></p></li>
 </ol>
 </section>
-<section id="离散型随机变量的概率分布及其分布函数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="离散型随机变量的概率分布及其分布函数">离散型随机变量的概率分布及其分布函数</h3>
+<section id="离散型随机变量的概率分布及其分布函数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="离散型随机变量的概率分布及其分布函数">离散型随机变量的概率分布及其分布函数</h2>
 <p>由概率分布的定义,对任意的 <span class="math inline">B\in \mathcal{B}</span>,我们有</p>
 <p><span class="math display">
 \begin{aligned}
@@ -932,8 +963,8 @@ F(x)&amp;=&amp;P(X\le x)=P(\cup_{k:x_k\le x}\{X=x_k\})\\
                 0, &amp; x&lt;0,
                 \end{array}\right.</span>为阶跃函数. 此外,易见离散型随机变量 <span class="math inline">X</span> 的分布函数是一个纯跳跃函数:在 <span class="math inline">X</span> 的每个可能取值 <span class="math inline">x_k</span> 上有跃度 <span class="math inline">p_k</span>, 在每个不含 <span class="math inline">x_k</span> 的区间上恒取常值.</p>
 </section>
-<section id="退化随机变量" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="退化随机变量">退化随机变量</h3>
+<section id="退化随机变量" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="退化随机变量">退化随机变量</h2>
 <div id="exm-ch2-005" class="theorem example">
 <p><span class="theorem-title"><strong>例 2</strong></span> 常数 <span class="math inline">c</span> 可看作仅取一个值的随机变量 <span class="math inline">X</span>, 即</p>
 <p><span class="math display">
@@ -978,8 +1009,8 @@ F(x)=\left\{
 </span></p>
 </div>
 </section>
-<section id="xy-和-i-的概率质量函数图" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="xy-和-i-的概率质量函数图"><span class="math inline">X,Y</span> 和 <span class="math inline">I</span> 的概率质量函数图</h3>
+<section id="xy-和-i-的概率质量函数图" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="xy-和-i-的概率质量函数图"><span class="math inline">X,Y</span> 和 <span class="math inline">I</span> 的概率质量函数图</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/ch2-img-001.png" class="img-fluid figure-img" style="width:12cm"></p>
@@ -1037,8 +1068,8 @@ F(x)=\left\{
 \end{aligned}
 </span></p>
 </section>
-<section id="连续型随机变量及分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="连续型随机变量及分布">连续型随机变量及分布</h3>
+<section id="连续型随机变量及分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="连续型随机变量及分布">连续型随机变量及分布</h2>
 <div id="def-ch2-014" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 5</strong></span> 设 <span class="math inline">X</span> 为一随机变量,<span class="math inline">F (x)</span> 为随机变量 <span class="math inline">X</span> 的分布函数,如果存在非负可积函数 <span class="math inline">p (x)</span> 使得</p>
 <p><span id="eq-ch2-contrvdist"><span class="math display">
@@ -1052,16 +1083,16 @@ F(x)=\int_{-\infty}^xp(y)dy
 <p><span class="proof-title"><em>注记 3</em>. </span>能够表为 <a href="#eq-ch2-contrvdist" class="quarto-xref"><span>2</span></a> 式变上限积分的函数 <span class="math inline">F (x)</span> 在分析中称为绝对连续函数.绝对连续函数必为连续函数. 同时,在若干个点上或零测集上改变密度函数 <span class="math inline">p (x)</span> 的值并不影响其积分的值,从而不影响分布函数 <span class="math inline">F (x)</span> 的值,这意味着连续分布的密度函数不唯一.</p>
 </div>
 </section>
-<section id="密度函数的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="密度函数的性质">密度函数的性质</h3>
+<section id="密度函数的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="密度函数的性质">密度函数的性质</h2>
 <p>容易验证,随机变量 <span class="math inline">X</span> 的密度函数有以下性质</p>
 <ol type="1">
 <li><p>非负性:<span class="math inline">p (x)\ge 0</span>;</p></li>
 <li><p>正则性:<span class="math inline">\int_{-\infty}^\infty p (x) dx=1</span>.</p></li>
 </ol>
 </section>
-<section id="连续型随机变量分布的一些常见性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="连续型随机变量分布的一些常见性质">连续型随机变量分布的一些常见性质</h3>
+<section id="连续型随机变量分布的一些常见性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="连续型随机变量分布的一些常见性质">连续型随机变量分布的一些常见性质</h2>
 <p><span class="math inline">p(x)=F^\prime (x)</span>; 同时,<span class="math inline">P(a&lt; X\le b)=F(b)-F(a)=\int_a^bp(x)dx</span>; 此外,<span class="math inline">0\le P (X=a)\le P (X\in (a-\epsilon,a))=\int_{a-\epsilon}^ap (x) dx\stackrel{\epsilon\rightarrow 0}{\longrightarrow} 0</span>, 故 <span class="math inline">P (X=a)=0</span>,即连续型随机变量取值单点的概率为 0; 相应地,<span class="math inline">P(a&lt;X\le b)=P(a\le X&lt;b)=P(a\le X\le b)=P(a&lt;X&lt;b)</span>; 相应地,对任意的 Borel 集 <span class="math inline">B</span>,</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1070,8 +1101,8 @@ P(X\in B)=\int_Bp(x)dx
 </span></p>
 <p>相应地,<span class="math inline">P(X\in[x,x+\Delta x])=\int_x^{x+\Delta x}p(y)dy=p(\xi)\Delta x\approx p(x)\Delta x</span>.</p>
 </section>
-<section id="一个连续型随机变量的例子" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="一个连续型随机变量的例子">一个连续型随机变量的例子</h3>
+<section id="一个连续型随机变量的例子" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="一个连续型随机变量的例子">一个连续型随机变量的例子</h2>
 <div id="exm-ch2-008" class="theorem example">
 <p><span class="theorem-title"><strong>例 5</strong></span> 考虑概率空间<span class="math inline">(\Omega,\mathcal{F}, P)</span>, 其中<span class="math inline">\Omega:=[0,1], \mathcal{F}:=\mathcal{B}([0,1])</span>, <span class="math inline">P(A):=m(A)</span>即<span class="math inline">A</span>的Lebesgue测度. 定义 <span class="math display">\theta(\omega)=\omega, \ \forall \omega\in [0,1].</span> 显然, <span class="math inline">\theta(\omega)</span>是随机变量, 且其分布函数为</p>
 <p><span class="math display">
@@ -1130,8 +1161,8 @@ F_1(x)=\left\{
 </span></p>
 </div>
 </section>
-<section id="勒贝格分解" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="勒贝格分解">勒贝格分解</h3>
+<section id="勒贝格分解" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="勒贝格分解">勒贝格分解</h2>
 <div id="thm-ch2-008" class="theorem">
 <p><span class="theorem-title"><strong>定理 4</strong></span> 对任一分布函数 <span class="math inline">F (x)</span> 有如下分解</p>
 <p><span class="math display">
@@ -1143,11 +1174,11 @@ F(x)=c_1F_1(x)+c_2F_2(x)+c_3F_3(x),
 </div>
 <p>上述定理中奇异函数的含义及定理的证明可参见一般的实变函数论教科书,这里我们不再详述,仅指出几种特殊情况: 在分解式中取 <span class="math inline">c_1=1,c_2=c_3=0</span> 便得到我们所讨论的离散型分布函数; 在分解式中取 <span class="math inline">c_2=1,c_1=c_3=0</span> 便得到连续型分布函数; 若取 <span class="math inline">c_3=0, c_1\neq 0, c_2\neq 0, c_1+c_2=1</span> 便得到离散与连续混合分布. 同时,从上面分析可看出,随机变量除了离散型与连续型外还有很多其他类型.</p>
 </section>
-</section>
 <section id="随机变量的存在性" class="level2">
 <h2 class="anchored" data-anchor-id="随机变量的存在性">随机变量的存在性</h2>
-<section id="分布函数与随机变量" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="分布函数与随机变量">分布函数与随机变量</h3>
+</section>
+<section id="分布函数与随机变量" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="分布函数与随机变量">分布函数与随机变量</h2>
 <p><span class="math display">
 \begin{aligned}
 &amp;  \left. \begin{array}{c}
@@ -1173,8 +1204,8 @@ F(x)=c_1F_1(x)+c_2F_2(x)+c_3F_3(x),
 \end{aligned}
 </span></p>
 </section>
-<section id="随机变量的存在性问题分析" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的存在性问题分析">随机变量的存在性问题分析</h3>
+<section id="随机变量的存在性问题分析" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的存在性问题分析">随机变量的存在性问题分析</h2>
 <div id="thm-sec-ch2-existofrv" class="theorem">
 <p><span class="theorem-title"><strong>定理 5</strong></span> 若 <span class="math inline">F (x)</span> 是右连续,单调非降函数,且 <span class="math inline">F (-\infty)=0, F (+\infty)=1</span>, 则存在一个概率空间 <span class="math inline">(\Omega,\mathcal{F},P)</span> 及其上的随机变量 <span class="math inline">X (\omega)</span>, 使 <span class="math inline">X (\omega)</span> 的分布函数恰好是 <span class="math inline">F (x)</span>.</p>
 </div>
@@ -1199,12 +1230,12 @@ P(F^{-1}(\theta(\omega))\le x)=    P(\theta(\omega)\le F(x))= F(x);
 </span></p>
 <p>相应地,考虑 <span class="math inline">X (\omega):=F^{-1}(\theta (\omega))</span>, 则 <span class="math inline">F_X (x)= P (F^{-1}(\theta (\omega))\le x)= F (x)</span>;</p>
 </section>
-<section id="随机变量的存在性问题分析-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的存在性问题分析-1">随机变量的存在性问题分析</h3>
+<section id="随机变量的存在性问题分析-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的存在性问题分析-1">随机变量的存在性问题分析</h2>
 <p><span class="math inline">F (x)</span><span style="color: red">不一定可逆</span>, 能否定义一个函数 <span class="math inline">G</span> 使得 <span class="math display">\{\theta(\omega)\le F(x)\}=\{G(\theta(\omega))\le x\}?</span> 同时,上述等式也即寻求如下等价性 <span class="math display">G(\theta)\leq x \Leftrightarrow F(x)\ge \theta</span> 因此,若函数 <span class="math inline">G</span> 存在,则对任意给定的 <span class="math inline">\theta</span> 必须满足 <span class="math display">G(\theta)\leq x, \quad  \forall x\in \{x: F(x)\ge\theta\}</span> 故所寻找的函数 <span class="math inline">G</span> 需有以下性质 <span class="math display">G(\theta)\leq \inf\{x:F(x)\geq \theta\}</span> 相应地,上述不等式右侧的下确界也是 <span class="math inline">G</span> 的一种选择,可以证明选此下确界作为函数 <span class="math inline">G</span> 的定义的确具有我们所要求的性质.</p>
 </section>
-<section id="单调逆-一般逆-的定义" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="单调逆-一般逆-的定义">单调逆 (一般逆) 的定义</h3>
+<section id="单调逆-一般逆-的定义" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="单调逆-一般逆-的定义">单调逆 (一般逆) 的定义</h2>
 <div id="def-ch2-015" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 6</strong></span> 设 <span class="math inline">F (x)</span> 是右连续,单调非降函数,且 <span class="math inline">F (-\infty)=0, F (+\infty)=1</span>. 对任意的 <span class="math inline">p\in (0,1)</span>, 我们称</p>
 <p><span class="math display">
@@ -1223,8 +1254,8 @@ F^{-1}(p):=\inf\{x: F(x)\geq p\},
 <p><strong>证明.</strong>&nbsp;令 <span class="math inline">A:=\{y: F (y)\geq p\}</span>, 则</p>
 <p>首先,<span class="math inline">\Leftarrow</span>: <span class="math inline">F (x)\geq p</span> 蕴含 <span class="math inline">F^{-1}(p):=\inf A\leq x</span>. 最后,<span class="math inline">\Rightarrow</span>: <span class="math inline">F^{-1}(p)\leq x</span> 即 <span class="math inline">x\geq F^{-1}(p):=\inf A=:x_0</span> 其中,若 <span class="math inline">x_0\in A</span>, 则显然 <span class="math inline">F (x)\geq F (x_0)\geq p</span>; 若 <span class="math inline">x_0\notin A</span>, 则存在 <span class="math inline">\{x_n\}_{n\geq 1}\subset A</span> 使得 <span class="math inline">x_n&gt;x_0</span> 且 <span class="math inline">\lim_{n\rightarrow \infty} x_n=x_0</span>, 从而 <span class="math display">F(x)\geq F(x_0)=F(\lim_{n\rightarrow \infty}x_n)= \lim_{n\rightarrow \infty}F(x_n)\geq p;</span></p>
 </section>
-<section id="随机变量存在性的证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量存在性的证明">随机变量存在性的证明</h3>
+<section id="随机变量存在性的证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量存在性的证明">随机变量存在性的证明</h2>
 <p>首先,取 <span class="math inline">\Omega=[0,1]</span>, <span class="math inline">\mathcal{F}</span> 为 <span class="math inline">[0,1]</span> 上的 Borel 集全体,取 <span class="math inline">P</span> 为直线上的 Lebesgue 测度 (是长度概念的推广,但对一切 Borel 集有定义); 接着,定义: <span class="math inline">\theta (\omega)=\omega</span>, 则 <span class="math inline">\theta (\omega)</span> 是 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的随机变量,并且,对一切的 <span class="math inline">0\le x\le 1</span>,</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1238,8 +1269,8 @@ F_X(x)=P(X\le x)= P(F^{-1}(\theta(\omega))\le x) \xlongequal[p\le F(x)]{F^{-1}(p
 \end{aligned}
 </span></p>
 </section>
-<section id="单调逆-一般逆-的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="单调逆-一般逆-的性质">单调逆 (一般逆) 的性质</h3>
+<section id="单调逆-一般逆-的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="单调逆-一般逆-的性质">单调逆 (一般逆) 的性质</h2>
 <p>首先,<span class="math inline">F^{-1}(F (x))\leq x, \forall x\in R</span> :&nbsp;设 <span class="math inline">x_0\in R</span> 任意给定且 <span class="math inline">F (x_0)=p_0</span>, 则</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1255,17 +1286,16 @@ F^{-1}(p_0)=x_0=\inf\{x: F(x)\geq p_0\}=:\inf A,
 </span></p>
 <p>其中,若 <span class="math inline">x_0\in A</span>, 则显然有 <span class="math inline">F (F^{-1}(p_0))=F (x_0)\geq p_0</span>; 若 <span class="math inline">x_0\notin A</span>, 则 存在 <span class="math inline">\{x_n\}_{n\geq 1}\subset A</span> 使得 <span class="math inline">x_n&gt;x_0</span> 且 <span class="math inline">\lim_{n\rightarrow \infty} x_n=x_0</span>, 从而由函数 <span class="math inline">F (x)</span> 的右连续性可知 <span class="math display">F(F^{-1}(p_0))=F(x_0)=F(\lim_{n\rightarrow \infty}x_n)= \lim_{n\rightarrow \infty}F(x_n)\geq p_0;</span> 最后,<span class="math inline">F^{-1}(p)</span> 关于 <span class="math inline">p</span> 单调非降:集合 <span class="math inline">\{x:F (x)\geq p\}</span> 关于 <span class="math inline">p</span> 单调不增,故其下确界也关于 <span class="math inline">p</span> 单调非降.</p>
 </section>
-<section id="单调逆-一般逆-的性质-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="单调逆-一般逆-的性质-1">单调逆 (一般逆) 的性质</h3>
+<section id="单调逆-一般逆-的性质-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="单调逆-一般逆-的性质-1">单调逆 (一般逆) 的性质</h2>
 <p>下面的几条性质</p>
 <p><span class="math inline">F^{-1}(p)</span> 关于 <span class="math inline">p</span> 是左连续的; 同时,<span class="math inline">F^{-1}(p):=\inf\{x: F(x)\geq p\}=\sup\{x:F(x)&lt;p\}</span>. 此外,<span class="math inline">x&lt;F^{-1}(p)\Leftrightarrow F(x)&lt;p</span></p>
 </section>
-<section id="思考" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="思考">思考</h3>
+<section id="思考" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="思考">思考</h2>
 <p>若 <span class="math inline">F (x)</span> 是左连续,单调非降函数,且 <span class="math inline">F (-\infty)=0, F (+\infty)=1</span>, 是否存在一个概率空间 <span class="math inline">(\Omega,\mathcal{F},P)</span> 及其上的随机变量 <span class="math inline">X (\omega)</span>, 使得 <span class="math display">F(x)=P(X&lt;x).</span></p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -1290,7 +1320,7 @@ F^{-1}(p_0)=x_0=\inf\{x: F(x)\geq p_0\}=:\inf A,
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1323,9 +1353,9 @@ F^{-1}(p_0)=x_0=\inf\{x: F(x)\geq p_0\}=:\inf A,
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1333,7 +1363,7 @@ F^{-1}(p_0)=x_0=\inf\{x: F(x)\geq p_0\}=:\inf A,
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1357,7 +1387,7 @@ F^{-1}(p_0)=x_0=\inf\{x: F(x)\geq p_0\}=:\inf A,
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1370,13 +1400,13 @@ F^{-1}(p_0)=x_0=\inf\{x: F(x)\geq p_0\}=:\inf A,
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1386,11 +1416,12 @@ F^{-1}(p_0)=x_0=\inf\{x: F(x)\geq p_0\}=:\inf A,
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1411,6 +1442,20 @@ F^{-1}(p_0)=x_0=\inf\{x: F(x)\geq p_0\}=:\inf A,
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1428,9 +1473,15 @@ F^{-1}(p_0)=x_0=\inf\{x: F(x)\geq p_0\}=:\inf A,
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1488,9 +1539,16 @@ F^{-1}(p_0)=x_0=\inf\{x: F(x)\geq p_0\}=:\inf A,
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -696,8 +702,37 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#随机变量的几种收敛性" id="toc-随机变量的几种收敛性" class="nav-link active" data-scroll-target="#随机变量的几种收敛性">随机变量的几种收敛性</a></li>
+  <li><a href="#几乎必然收敛的刻划与性质" id="toc-几乎必然收敛的刻划与性质" class="nav-link" data-scroll-target="#几乎必然收敛的刻划与性质">几乎必然收敛的刻划与性质</a></li>
+  <li><a href="#依概率收敛不能推出几乎必然收敛" id="toc-依概率收敛不能推出几乎必然收敛" class="nav-link" data-scroll-target="#依概率收敛不能推出几乎必然收敛">依概率收敛不能推出几乎必然收敛</a></li>
+  <li><a href="#r-阶收敛与依概率收敛" id="toc-r-阶收敛与依概率收敛" class="nav-link" data-scroll-target="#r-阶收敛与依概率收敛"><span class="math inline">r</span> 阶收敛与依概率收敛</a></li>
+  <li><a href="#依分布收敛-弱收敛" id="toc-依分布收敛-弱收敛" class="nav-link" data-scroll-target="#依分布收敛-弱收敛">依分布收敛 (弱收敛)</a></li>
+  <li><a href="#为何要求分布函数在连续点收敛而不是每一点收敛" id="toc-为何要求分布函数在连续点收敛而不是每一点收敛" class="nav-link" data-scroll-target="#为何要求分布函数在连续点收敛而不是每一点收敛">为何要求分布函数在连续点收敛,而不是每一点收敛</a></li>
+  <li><a href="#依概率收敛与依分布收敛的关系" id="toc-依概率收敛与依分布收敛的关系" class="nav-link" data-scroll-target="#依概率收敛与依分布收敛的关系">依概率收敛与依分布收敛的关系</a></li>
+  <li><a href="#依分布收敛无法推出依概率收敛" id="toc-依分布收敛无法推出依概率收敛" class="nav-link" data-scroll-target="#依分布收敛无法推出依概率收敛">依分布收敛无法推出依概率收敛</a></li>
+  <li><a href="#若-x_n-依分布收敛至常数-c-则-x_n-概率收敛至常数-c" id="toc-若-x_n-依分布收敛至常数-c-则-x_n-概率收敛至常数-c" class="nav-link" data-scroll-target="#若-x_n-依分布收敛至常数-c-则-x_n-概率收敛至常数-c">若 <span class="math inline">X_n</span> 依分布收敛至常数 <span class="math inline">c</span>, 则 <span class="math inline">X_n</span> 概率收敛至常数 <span class="math inline">c</span></a></li>
+  <li><a href="#弱收敛的充分条件" id="toc-弱收敛的充分条件" class="nav-link" data-scroll-target="#弱收敛的充分条件">弱收敛的充分条件</a></li>
+  <li><a href="#helly-第一定理" id="toc-helly-第一定理" class="nav-link" data-scroll-target="#helly-第一定理">Helly 第一定理</a></li>
+  <li><a href="#helly-第一定理证明" id="toc-helly-第一定理证明" class="nav-link" data-scroll-target="#helly-第一定理证明">Helly 第一定理证明</a></li>
+  <li><a href="#helly-第一定理证明ii" id="toc-helly-第一定理证明ii" class="nav-link" data-scroll-target="#helly-第一定理证明ii">Helly 第一定理证明II</a></li>
+  <li><a href="#胎紧tight" id="toc-胎紧tight" class="nav-link" data-scroll-target="#胎紧tight">胎紧(tight)</a></li>
+  <li><a href="#胎紧与分布函数列收敛" id="toc-胎紧与分布函数列收敛" class="nav-link" data-scroll-target="#胎紧与分布函数列收敛">胎紧与分布函数列收敛</a></li>
+  <li><a href="#定理证明续" id="toc-定理证明续" class="nav-link" data-scroll-target="#定理证明续">定理证明续</a></li>
+  <li><a href="#helly-第二定理" id="toc-helly-第二定理" class="nav-link" data-scroll-target="#helly-第二定理">Helly 第二定理</a></li>
+  <li><a href="#一个引理" id="toc-一个引理" class="nav-link" data-scroll-target="#一个引理">一个引理</a></li>
+  <li><a href="#引理证明续" id="toc-引理证明续" class="nav-link" data-scroll-target="#引理证明续">引理证明(续)</a></li>
+  <li><a href="#helly-第二定理证明" id="toc-helly-第二定理证明" class="nav-link" data-scroll-target="#helly-第二定理证明">Helly 第二定理证明</a></li>
+  <li><a href="#helly-第二定理证明-1" id="toc-helly-第二定理证明-1" class="nav-link" data-scroll-target="#helly-第二定理证明-1">Helly 第二定理证明</a></li>
+  <li><a href="#连续性定理及证明" id="toc-连续性定理及证明" class="nav-link" data-scroll-target="#连续性定理及证明">连续性定理及证明</a></li>
+  <li><a href="#连续性定理证明续" id="toc-连续性定理证明续" class="nav-link" data-scroll-target="#连续性定理证明续">连续性定理证明(续)</a></li>
+  <li><a href="#连续性定理证明续-1" id="toc-连续性定理证明续-1" class="nav-link" data-scroll-target="#连续性定理证明续-1">连续性定理证明(续)</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -749,8 +784,8 @@ window.Quarto = {
 <p>一般而言,<span class="math inline">L^p</span> 收敛和几乎处处收敛都蕴含依概率收敛,依概率收敛蕴含依分布收敛;反向通常不成立.依概率收敛可以抽取几乎处处收敛子列,而当极限为常数时,依分布收敛与依概率收敛等价.讨论任何蕴含关系时,都应同时说明条件并准备反例.</p>
 </div>
 </div>
-<section id="随机变量的几种收敛性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的几种收敛性">随机变量的几种收敛性</h3>
+<section id="随机变量的几种收敛性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的几种收敛性">随机变量的几种收敛性</h2>
 <p><span style="color: red">几乎必然收敛:</span> 如果</p>
 <p><span class="math display">
 \begin{aligned}
@@ -771,8 +806,8 @@ P(\{\omega:\lim_{n\rightarrow\infty}X_n(\omega)=X(\omega)\})=1,
 </span></p>
 <p>则称 <span class="math inline">\{X_n\}</span> 为 <span class="math inline">r</span> 阶平均收敛到 <span class="math inline">X</span>, 简称 <span class="math inline">r</span> 阶收敛,记作 <span class="math inline">X_n\stackrel{L^r}{\rightarrow} X</span>.</p>
 </section>
-<section id="几乎必然收敛的刻划与性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="几乎必然收敛的刻划与性质">几乎必然收敛的刻划与性质</h3>
+<section id="几乎必然收敛的刻划与性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="几乎必然收敛的刻划与性质">几乎必然收敛的刻划与性质</h2>
 <p>若记 <span class="math inline">E:=\{\omega: \lim_{n\rightarrow\infty} X_n (\omega)=X (\omega)\}</span>, 则</p>
 <p><span class="math display">
 \begin{aligned}
@@ -787,8 +822,8 @@ E=\cap_{m=1}^\infty\cup_{k=1}^\infty\cap_{n=k}^\infty\{\omega:|X_n(\omega)-X(\om
 </span></p>
 <p>若 <span class="math inline">X_n\stackrel{a.s.}{\rightarrow} X</span>, 则 <span class="math inline">X_n\stackrel{P}{\rightarrow} X</span>.</p>
 </section>
-<section id="依概率收敛不能推出几乎必然收敛" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="依概率收敛不能推出几乎必然收敛">依概率收敛不能推出几乎必然收敛</h3>
+<section id="依概率收敛不能推出几乎必然收敛" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="依概率收敛不能推出几乎必然收敛">依概率收敛不能推出几乎必然收敛</h2>
 <div id="exm-ch4-001" class="theorem example">
 <p><span class="theorem-title"><strong>例 1</strong></span> 取 <span class="math inline">\Omega=[0,1), \mathcal{F}</span> 为区间 <span class="math inline">[0,1)</span> 上的Borel 集类,<span class="math inline">P</span> 为Lebesgue 测度.令</p>
 <p><span class="math display">
@@ -834,8 +869,8 @@ P(|X_{ki}(\omega)|\geq \epsilon)\leq \dfrac{1}{k}\rightarrow 0,
 <p>但是收敛的点集 <span class="math inline">E=\emptyset</span>, 即 <span class="math inline">Y_n</span> 不几乎必然收敛.</p>
 </div>
 </section>
-<section id="r-阶收敛与依概率收敛" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="r-阶收敛与依概率收敛"><span class="math inline">r</span> 阶收敛与依概率收敛</h3>
+<section id="r-阶收敛与依概率收敛" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="r-阶收敛与依概率收敛"><span class="math inline">r</span> 阶收敛与依概率收敛</h2>
 <div id="lem-ch4-001" class="theorem lemma">
 <p><span class="theorem-title"><strong>引理 1</strong></span> (Markov 不等式) 设随机变量 <span class="math inline">X</span> 的 <span class="math inline">r</span> 阶矩有限,则对任意 <span class="math inline">\epsilon&gt;0</span> 有</p>
 <p><span class="math display">
@@ -862,8 +897,8 @@ X_n(\omega)=\left\{
 <p>易知 <span class="math inline">X_n\stackrel{a.s.}{\rightarrow} X</span>, 从而 <span class="math inline">X_n\stackrel{P}{\rightarrow} X</span>, 但 <span class="math inline">X_n\stackrel{L^r}{\nrightarrow} X</span>.</p>
 </div>
 </section>
-<section id="依分布收敛-弱收敛" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="依分布收敛-弱收敛">依分布收敛 (弱收敛)</h3>
+<section id="依分布收敛-弱收敛" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="依分布收敛-弱收敛">依分布收敛 (弱收敛)</h2>
 <div id="def-ch4-001" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 1</strong></span> 设随机变量 <span class="math inline">X,X_1, X_2,\cdots,</span> 的分布函数分别为 <span class="math inline">F (x), F_1 (x),F_2 (x),\cdots,</span>, 如果对 <span class="math inline">F (x)</span> 的任一连续点 <span class="math inline">x</span> 均有</p>
 <p><span id="eq-ch4-weakdefn"><span class="math display">
@@ -877,8 +912,8 @@ X_n(\omega)=\left\{
 <p><span class="proof-title"><em>注记 1</em>. </span>后面我们用<span class="math inline">C_F</span>表示函数<span class="math inline">F(x)</span>的连续点集, 即 <span class="math display">C_F:=\{x: x\text{为}F(x)\text{的连续点}  \}</span></p>
 </div>
 </section>
-<section id="为何要求分布函数在连续点收敛而不是每一点收敛" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="为何要求分布函数在连续点收敛而不是每一点收敛">为何要求分布函数在连续点收敛,而不是每一点收敛</h3>
+<section id="为何要求分布函数在连续点收敛而不是每一点收敛" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="为何要求分布函数在连续点收敛而不是每一点收敛">为何要求分布函数在连续点收敛,而不是每一点收敛</h2>
 <div id="exm-ch4-003" class="theorem example">
 <p><span class="theorem-title"><strong>例 3</strong></span> 考虑随机变量序列 <span class="math inline">\{X_n\}</span> 服从如下退化分布</p>
 <p><span class="math display">
@@ -911,8 +946,8 @@ g(x)=\left\{
             \right.</span>. 但是对任意的 <span class="math inline">n</span>, 有 <span class="math inline">F_n (0)=0</span>, 而 <span class="math inline">F (0)=1</span>, 所以 <span class="math inline">\lim_{n\rightarrow\infty} F_n (0)=0\neq 1=F (0)</span>, 而这个不收敛的点恰为 <span class="math inline">F (x)</span> 的不连续点.</p>
 </div>
 </section>
-<section id="依概率收敛与依分布收敛的关系" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="依概率收敛与依分布收敛的关系">依概率收敛与依分布收敛的关系</h3>
+<section id="依概率收敛与依分布收敛的关系" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="依概率收敛与依分布收敛的关系">依概率收敛与依分布收敛的关系</h2>
 <div id="thm-ch4-002" class="theorem">
 <p><span class="theorem-title"><strong>定理 2</strong></span> 若 <span class="math inline">X_n\stackrel{P}{\rightarrow} X</span>, 则 <span class="math inline">X_n\stackrel{W}{\rightarrow} X</span>.</p>
 </div>
@@ -937,8 +972,8 @@ F(x')\le \liminf_{n\rightarrow\infty}F_n(x)  \Rightarrow F(x-0)\le \liminf_{n\ri
 </span></p>
 <p>类似可证,当 <span class="math inline">x''&gt;x</span> 时,<span class="math inline">\limsup_{n\rightarrow\infty} F_n (x)\le F (x+0)</span>.</p>
 </section>
-<section id="依分布收敛无法推出依概率收敛" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="依分布收敛无法推出依概率收敛">依分布收敛无法推出依概率收敛</h3>
+<section id="依分布收敛无法推出依概率收敛" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="依分布收敛无法推出依概率收敛">依分布收敛无法推出依概率收敛</h2>
 <div id="exm-ch4-004" class="theorem example">
 <p><span class="theorem-title"><strong>例 4</strong></span> 设随机变量 <span class="math inline">X</span> 的分布列为</p>
 <p><span class="math display">
@@ -954,8 +989,8 @@ P(|X_n-X|\ge \epsilon)= P(2|X|\ge \epsilon)=1\nrightarrow 0
 </span></p>
 </div>
 </section>
-<section id="若-x_n-依分布收敛至常数-c-则-x_n-概率收敛至常数-c" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="若-x_n-依分布收敛至常数-c-则-x_n-概率收敛至常数-c">若 <span class="math inline">X_n</span> 依分布收敛至常数 <span class="math inline">c</span>, 则 <span class="math inline">X_n</span> 概率收敛至常数 <span class="math inline">c</span></h3>
+<section id="若-x_n-依分布收敛至常数-c-则-x_n-概率收敛至常数-c" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="若-x_n-依分布收敛至常数-c-则-x_n-概率收敛至常数-c">若 <span class="math inline">X_n</span> 依分布收敛至常数 <span class="math inline">c</span>, 则 <span class="math inline">X_n</span> 概率收敛至常数 <span class="math inline">c</span></h2>
 <div id="thm-ch4-003" class="theorem">
 <p><span class="theorem-title"><strong>定理 3</strong></span> 若 <span class="math inline">c</span> 为常数,则 <span class="math inline">X_n\stackrel{P}{\rightarrow} c\Leftrightarrow X_n\stackrel{W}{\rightarrow} c</span></p>
 </div>
@@ -974,8 +1009,8 @@ P(|X_n-c|\ge \epsilon)&amp;=&amp; P(X_n\ge c+\epsilon)+P(X_n\le c-\epsilon)\\
 </span></p>
 <p>从而 <span class="math inline">X_n\stackrel{P}{\rightarrow} c</span>.</p>
 </section>
-<section id="弱收敛的充分条件" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="弱收敛的充分条件">弱收敛的充分条件</h3>
+<section id="弱收敛的充分条件" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="弱收敛的充分条件">弱收敛的充分条件</h2>
 <div id="thm-ch4-004" class="theorem">
 <p><span class="theorem-title"><strong>定理 4</strong></span> 设 <span class="math inline">F (x), F_n (x)(n\geq 1)</span> 均为分布函数,如果对于 <span class="math inline">F(x)</span>的连续点集<span class="math inline">C_F</span> 的某个稠密子集 <span class="math inline">D</span> 上的一切 <span class="math inline">x</span> 均有</p>
 <p><span id="eq-ch4-wchou"><span class="math display">
@@ -994,8 +1029,8 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
 <p>上式令 <span class="math inline">n \rightarrow \infty</span>并利用@eq-ch4-wchou 式可得 <span class="math display">F(y)=\lim _{n} F_{n}(y) \leq \varliminf_{n} F_{n}(x) \leq \varlimsup_{n} F_{n}(x) \leq \lim _{n} F_{n}(z)=F(z) .</span></p>
 <p>再令 <span class="math inline">y \uparrow x</span> 及 <span class="math inline">z \downarrow x</span> 便得证@eq-ch4-weakdefn 式. 即 <span class="math inline">F_{n} \xrightarrow{W} F</span> .证毕.</p>
 </section>
-<section id="helly-第一定理" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="helly-第一定理">Helly 第一定理</h3>
+<section id="helly-第一定理" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="helly-第一定理">Helly 第一定理</h2>
 <div id="thm-ch4-005" class="theorem">
 <p><span class="theorem-title"><strong>定理 5</strong></span> (Helly 第一定理)任意分布函数列 <span class="math inline">F_n(x)</span> 均存在子列<span class="math inline">F_{n(k)}(x)</span>以及一个有界,非降,右连续的函数<span class="math inline">F(x)</span>使得对任意的<span class="math inline">x\in C_F</span>, 均有 <span class="math display">\lim _{k \rightarrow \infty} F_{n(k)}(x)=F(x).</span></p>
 </div>
@@ -1003,19 +1038,19 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
 <p><span class="proof-title"><em>注记 2</em>. </span>极限函数 <span class="math inline">F(x)</span> 不一定为分布函数. 比如, 若<span class="math inline">a+b+c=1</span>, <span class="math inline">G(x)</span>为分布函数, 令<span class="math inline">F_{n}(x)=a 1_{(x \geq n)}+b 1_{(x \geq-n)}+c G(x)</span>, 则易知 <span class="math display">F_{n}(x) \rightarrow F(x)=b+c G(x),</span> 但 <span class="math display">\lim _{x \downarrow-\infty} F(x)=b\neq 0, \quad  \lim _{x \uparrow \infty} F(x)=b+c=1-a\neq 1</span></p>
 </div>
 </section>
-<section id="helly-第一定理证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="helly-第一定理证明">Helly 第一定理证明</h3>
+<section id="helly-第一定理证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="helly-第一定理证明">Helly 第一定理证明</h2>
 <p>令 <span class="math inline">q_{1}, q_{2}, \ldots</span> 为有理数排列, <span class="math inline">m_{0}(j) \equiv j</span>. 由于对每个<span class="math inline">k</span>, <span class="math display">F_{m}\left(q_{k}\right) \in[0,1], \quad \forall m\geq 1.</span> 因此, 存在<span class="math inline">m_{k-1}(j)</span>的子列<span class="math inline">m_{k}(j)</span>使得 <span class="math display">\lim_{j \rightarrow \infty}F_{m_{k}(j)}(q_{k}) = G(q_{k}).</span> 令 <span class="math inline">F_{n(k)}(x):=F_{m_k(k)}(x)</span>, 则 <span class="math display">\lim_{k \rightarrow \infty}F_{n(k)}(q) = G(q),\quad  \forall q \in \mathbb{Q}.</span> 令<span class="math inline">F(x)=\inf \{G(q): q \in \mathbb{Q}, q&gt;x\}</span>, 则易知<span class="math inline">F(x)</span>右连续. 事实上, <span class="math display">\begin{aligned}
     \lim _{x_{n} \downarrow x} F\left(x_{n}\right) &amp; = \inf \left\{G(q): q \in \mathbb{Q}, q&gt;x_{n} \text { 对某个 } n\right\} \\
     &amp; = \inf \{G(q): q \in \mathbb{Q}, q&gt;x\}= F(x)
     \end{aligned}</span></p>
 </section>
-<section id="helly-第一定理证明ii" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="helly-第一定理证明ii">Helly 第一定理证明II</h3>
+<section id="helly-第一定理证明ii" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="helly-第一定理证明ii">Helly 第一定理证明II</h2>
 <p>首先,右连续性证明方法2:对任何 <span class="math inline">\varepsilon&gt;0</span>, 总存在 <span class="math inline">q_{k}&gt;x</span> 使 <span class="math inline">G\left(q_{k}\right)&lt;F(x)+\varepsilon</span>, 且对于一切 <span class="math inline">y \in\left(x, q_{k}\right)</span> 有 <span class="math display">F(x)\leq F(y)\leq G\left(q_{k}\right)&lt;F(x)+\varepsilon .</span> 先令 <span class="math inline">y \downarrow x</span> ,再令 <span class="math inline">\varepsilon \downarrow 0</span> 得 <span class="math inline">F(x)\leq F(x+0) \leq F(x)</span>. 右连续得证. 令<span class="math inline">x\in C_F</span>并取<span class="math inline">r_1,r_2,r_3\in\mathbb{Q}</span>使得<span class="math inline">r_{1}&lt;r_{2}&lt;x&lt;r_3</span>, 则 <span class="math display">F(x)-\epsilon&lt;F\left(r_{1}\right) \leq F\left(r_{2}\right) \leq F(x) \leq F(r_3)&lt;F(x)+\epsilon</span> 由于 <span class="math display">F_{n(k)}\left(r_{2}\right) \rightarrow G\left(r_{2}\right) \geq F\left(r_{1}\right), \quad  F_{n(k)}(r_3) \rightarrow G(r_3) \leq F(r_3),</span> 因此, 当<span class="math inline">k</span>充分大时, <span class="math display">F(x)-\epsilon&lt;F_{n(k)}\left(r_{2}\right) \leq F_{n(k)}(x) \leq F_{n(k)}(r_3)&lt;F(x)+\epsilon</span> 综上可知 <span class="math display">\lim_{k \rightarrow \infty}F_{n(k)}(x) = F(x), \quad x\in C_F.</span></p>
 </section>
-<section id="胎紧tight" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="胎紧tight">胎紧(tight)</h3>
+<section id="胎紧tight" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="胎紧tight">胎紧(tight)</h2>
 <div id="def-ch4-002" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 2</strong></span> 设随机变量<span class="math inline">X_n</span>的分布函数为<span class="math inline">F_n(x)</span>, 我们称分布函数列<span class="math inline">\{F_n(x)\}_{n\geq 1}</span>为胎紧的(tight), 如果对任意的<span class="math inline">\epsilon&gt;0</span>, 存<span class="math inline">M_{\epsilon}</span>使得 <span class="math display">\sup_{n\geq 1}P(|X_n|&gt;M_{\epsilon})\leq\epsilon.</span></p>
 </div>
@@ -1037,8 +1072,8 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
 \end{aligned}
 </span></p>
 </section>
-<section id="胎紧与分布函数列收敛" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="胎紧与分布函数列收敛">胎紧与分布函数列收敛</h3>
+<section id="胎紧与分布函数列收敛" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="胎紧与分布函数列收敛">胎紧与分布函数列收敛</h2>
 <div id="thm-ch4-007" class="theorem">
 <p><span class="theorem-title"><strong>定理 7</strong></span> 分布函数列<span class="math inline">\{F_n(x)\}_{n\geq 1}</span>的子序列收敛到某个分布函数<span class="math inline">F(x)</span>当且仅当<span class="math inline">\{F_n(x)\}_{n\geq 1}</span>是胎紧的.</p>
 </div>
@@ -1049,8 +1084,8 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
 &amp;\leq  \sup_{n\geq 1} \big(1-F_{n}\left(M_{\epsilon}\right)+F_{n}\left(-M_{\epsilon}\right)\big) \leq  \epsilon
 \end{aligned}</span> 令<span class="math inline">r\rightarrow-\infty, s\rightarrow\infty</span>后再令<span class="math inline">\epsilon\rightarrow 0</span>可得<span class="math inline">F(+\infty)-F(-\infty)=1</span></p>
 </section>
-<section id="定理证明续" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="定理证明续">定理证明续</h3>
+<section id="定理证明续" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="定理证明续">定理证明续</h2>
 <p>若极限函数是分布函数,下面用反证法证明<span class="math inline">\{F_n(x)\}_{n\geq 1}</span>是胎紧的. 若<span class="math inline">\{F_n(x)\}_{n\geq 1}</span>不是胎紧的, 则存在<span class="math inline">\epsilon&gt;0</span>以及子列<span class="math inline">n(k)</span>使得对任意的<span class="math inline">k</span>均有 <span class="math display">1-F_{n(k)}(k)+F_{n(k)}(-k) \geq \epsilon,</span> 由Helly第一定理可知, <span class="math inline">\{F_{n(k)}(x)\}_{k\geq 1}</span> 存在子列<span class="math inline">\{F_{n\left(k_{j}\right)}\}_{j\geq 1}\rightarrow F(x)</span>. 令<span class="math inline">r, s\in C_F</span>, <span class="math inline">r&lt;0&lt;s</span>, 则</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1061,8 +1096,8 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
 </span></p>
 <p>令<span class="math inline">s \rightarrow \infty, r \rightarrow-\infty</span>可知<span class="math inline">F(x)</span>不是分布函数, 与假设矛盾.</p>
 </section>
-<section id="helly-第二定理" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="helly-第二定理">Helly 第二定理</h3>
+<section id="helly-第二定理" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="helly-第二定理">Helly 第二定理</h2>
 <div id="thm-ch4-008" class="theorem">
 <p><span class="theorem-title"><strong>定理 8</strong></span> (Helly 第二定理) 设分布函数列 <span class="math inline">\{F_n(x)\}</span> 弱收敛于分布函数 <span class="math inline">F (x)</span>当且仅当对任何有界连续函数 <span class="math inline">g(x)</span> 有</p>
 <p><span class="math display">
@@ -1073,8 +1108,8 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
 <p>或等价的 <span class="math display">E[g(X_n)]\rightarrow E[g(X)].</span></p>
 </div>
 </section>
-<section id="一个引理" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="一个引理">一个引理</h3>
+<section id="一个引理" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="一个引理">一个引理</h2>
 <div id="thm-ch4-009" class="theorem">
 <p><span class="theorem-title"><strong>定理 9</strong></span> 若分布函数列 <span class="math inline">\{F_n(x)\}_{n\geq 1}</span> 弱收敛于分布函数 <span class="math inline">F (x)</span>, 则存在分布函数为<span class="math inline">F_n(x)</span>的随机变量序列<span class="math inline">\{Y_n\}_{n\geq 1}</span>及分布函数为<span class="math inline">F(x)</span>的随机变量<span class="math inline">Y</span>, 使得<span class="math inline">Y_n\rightarrow Y, a.s.</span>.</p>
 </div>
@@ -1090,16 +1125,16 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
 </span></p>
 <p>由于<span class="math inline">\left(a_{y}, b_{y}\right)</span>互不相交且每个非空区间均包含不同的有理数, 因此可知 <span class="math inline">\Omega-\Omega_0</span> 中的元素个数可数, 从而<span class="math inline">P(\Omega-\Omega_0)=0</span>.</p>
 </section>
-<section id="引理证明续" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="引理证明续">引理证明(续)</h3>
+<section id="引理证明续" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="引理证明续">引理证明(续)</h2>
 <p>首先,下证, 对任意的<span class="math inline">y \in \Omega_{0}</span>, 我们有<span class="math inline">F_{n}^{-1}(y) \rightarrow F^{-1}(y)</span>. 首先, 证明<span class="math inline">{\liminf _{n \rightarrow \infty} F_{n}^{-1}(y) \geq F^{-1}(y)}</span>, 其中,令 <span class="math inline">x\in C_F</span>使得<span class="math inline">x&lt;F^{-1}(y)</span>, 则由<span class="math inline">y\in \Omega_0</span>知<span class="math inline">F(x)&lt;y</span>; 由<span class="math inline">x\in C_F</span>以及<span class="math inline">F_n(x)\rightarrow F(x)</span>可知, 当<span class="math inline">n</span>充分大时, <span class="math inline">F_n(x)&lt;y</span>, 也即 <span class="math inline">F_n^{-1}(y)\geq x</span>; 令<span class="math inline">n\rightarrow\infty</span>取下极限后再令<span class="math inline">x\rightarrow F^{-1}(y)</span>可得本结果. 其次, 证明<span class="math inline">{\lim \sup _{n \rightarrow \infty} F_{n}^{-1}(y) \leq F^{-1}(y)}</span> 其中,令 <span class="math inline">x\in C_F</span>使得<span class="math inline">x&gt;F^{-1}(y)</span>, 则由<span class="math inline">y\in \Omega_0</span>知<span class="math inline">F(x)&gt;y</span>; 由<span class="math inline">x\in C_F</span>以及<span class="math inline">F_n(x)\rightarrow F(x)</span>可知, 当<span class="math inline">n</span>充分大时, <span class="math inline">F_n(x)&gt;y</span>, 也即 <span class="math inline">F_n^{-1}(y)\leq x</span>; 令<span class="math inline">n\rightarrow\infty</span>取上极限后再令<span class="math inline">x\rightarrow F^{-1}(y)</span>可得本结果.</p>
 </section>
-<section id="helly-第二定理证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="helly-第二定理证明">Helly 第二定理证明</h3>
+<section id="helly-第二定理证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="helly-第二定理证明">Helly 第二定理证明</h2>
 <p>首先,必要性 其中,由引理可知, 存在<span class="math inline">\{Y_n\}_{n\geq 1}</span>及<span class="math inline">Y</span>使得<span class="math inline">Y_n\rightarrow Y,    a.s.</span>; 由于<span class="math inline">g(x)</span>是连续函数, 从而<span class="math inline">g(Y_n)\rightarrow g(Y), a.s.</span>; 从而由控制收敛定理可知 <span class="math display">E[g(X_n)]=E[g(Y_n)]\rightarrow E[g(Y)]=E[g(X)],</span> 也即 <span class="math display">\int_{\mathbb{R}}g(x)dF_n(x)\rightarrow\int_{\mathbb{R}}g(x)dF(x).</span></p>
 </section>
-<section id="helly-第二定理证明-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="helly-第二定理证明-1">Helly 第二定理证明</h3>
+<section id="helly-第二定理证明-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="helly-第二定理证明-1">Helly 第二定理证明</h2>
 <p>首先,充分性 其中,令<span class="math display">g_{x, \epsilon}(y)=\left\{\begin{array}{ll}
             1 &amp; y \leq x \\
             0 &amp; y \geq x+\epsilon \\
@@ -1120,8 +1155,8 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
 </span></p>
 <p>由上可得, 对任意的<span class="math inline">x\in C_F</span>, 我们有 <span class="math display">\lim _{n\rightarrow \infty} F_{n}(x)=F(x).</span></p>
 </section>
-<section id="连续性定理及证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="连续性定理及证明">连续性定理及证明</h3>
+<section id="连续性定理及证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="连续性定理及证明">连续性定理及证明</h2>
 <div id="thm-ch4-010" class="theorem">
 <p><span class="theorem-title"><strong>定理 10</strong></span> (连续性定理) 分布函数列 <span class="math inline">\{F_n (x)\}</span> 弱收敛到分布函数 <span class="math inline">F (x)</span> 的充分必要条件是:相应的特征函数列 <span class="math inline">\{\varphi_n (t)\}</span> 逐点收敛到相应的特征函数 <span class="math inline">\varphi (t)</span>.</p>
 </div>
@@ -1140,8 +1175,8 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
 \end{aligned}
 </span></p>
 </section>
-<section id="连续性定理证明续" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="连续性定理证明续">连续性定理证明(续)</h3>
+<section id="连续性定理证明续" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="连续性定理证明续">连续性定理证明(续)</h2>
 <p>下证充分性. 先证<span class="math inline">\{F_n(x)\}_{n\geq 1}</span>是胎紧的.</p>
 <p>注意到</p>
 <p><span class="math display">
@@ -1159,8 +1194,8 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
 </span></p>
 <p>从而 <span class="math display">P(|X_n|\geq \frac{2}{u})\leq  u^{-1} \int_{-u}^{u}\left(1-\varphi_{n}(t)\right) d t \leq  2 \epsilon</span></p>
 </section>
-<section id="连续性定理证明续-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="连续性定理证明续-1">连续性定理证明(续)</h3>
+<section id="连续性定理证明续-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="连续性定理证明续-1">连续性定理证明(续)</h2>
 <p>其次, 证明对任意的有界连续函数<span class="math inline">g(x)</span>均有 <span class="math inline">E[g(X_n)]\rightarrow E[g(X)]</span>.</p>
 <p>首先注意到, 对于<span class="math inline">\{F_n(x)\}_{n\geq 1}</span>的任一子列<span class="math inline">\{F_{n(k)}(x)\}_{k\geq 1}</span>, 若<span class="math inline">F_{n(k)} (x)\stackrel{W}{\rightarrow} F (x)</span>, 则分布函数<span class="math inline">F(x)</span>的特征函数必为<span class="math inline">\varphi(t)</span>. 由<span class="math inline">\{F_n(x)\}_{n\geq 1}</span>的胎紧性可知, <span class="math inline">\{F_n(x)\}_{n\geq 1}</span>的任一子列<span class="math inline">\{F_{n(k)}(x)\}_{k\geq 1}</span>均存在子列<span class="math inline">\{F_{n(k_j)}(x)\}_{j\geq 1}</span>弱收敛到某个分布函数<span class="math inline">F(x)</span>, 且<span class="math inline">F(x)</span>的特征函数为<span class="math inline">\varphi(t)</span>. 由于<span class="math inline">\{F_{n(k_j)}(x)\}_{j\geq 1}</span>弱收敛到某个分布函数<span class="math inline">F(x)</span>, 故由Helly第二定理可知, 对任意的有界连续函数<span class="math inline">g(x)</span>均有 <span class="math display">\int g(x)dF_{n(k_j)}(x)\rightarrow \int g(x)dF(x)</span> 故综上可知, <span class="math inline">\int g(x)dF_{n}(x)</span>的任一子列<span class="math inline">\int g(x)dF_{n(k)}(x)</span>均存在子列<span class="math inline">\int g(x)dF_{n(k_j)}(x)\rightarrow \int g(x)dF(x)</span>. 从而, <span class="math inline">\int g(x)dF_{n}(x)\rightarrow \int g(x)dF(x)</span>, 即 <span class="math display">E[g(X_n)]\rightarrow E[g(X)].</span></p>
 
@@ -1189,7 +1224,7 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1222,9 +1257,9 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1232,7 +1267,7 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1256,7 +1291,7 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1269,13 +1304,13 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1285,11 +1320,12 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1310,6 +1346,20 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1327,9 +1377,15 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1387,9 +1443,16 @@ F_{n}(y) \leq F_{n}(x) \leq F_{n}(z).
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

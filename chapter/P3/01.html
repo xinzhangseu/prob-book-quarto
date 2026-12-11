@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>数学期望：从平均到积分 – ElegantBook PDF Template</title>
+<title>数学期望的由来与定义 – ElegantBook PDF Template</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -35,7 +54,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../chapter/P3/02.html" rel="next">
+<link href="../../chapter/P3/02-properties.html" rel="next">
 <link href="../../chapter/P3.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -308,7 +327,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P3/01.html">数学期望：从平均到积分</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P3/01.html">数学期望的由来与定义</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
@@ -490,13 +509,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,13 +725,10 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
-  <li><a href="#为什么需要期望" id="toc-为什么需要期望" class="nav-link active" data-scroll-target="#为什么需要期望">为什么需要期望</a></li>
-  <li><a href="#简单随机变量和非负随机变量" id="toc-简单随机变量和非负随机变量" class="nav-link" data-scroll-target="#简单随机变量和非负随机变量">简单随机变量和非负随机变量</a></li>
-  <li><a href="#正负部分广义期望与可积性" id="toc-正负部分广义期望与可积性" class="nav-link" data-scroll-target="#正负部分广义期望与可积性">正负部分、广义期望与可积性</a></li>
-  <li><a href="#期望的基本性质" id="toc-期望的基本性质" class="nav-link" data-scroll-target="#期望的基本性质">期望的基本性质</a></li>
-  <li><a href="#用分布计算期望" id="toc-用分布计算期望" class="nav-link" data-scroll-target="#用分布计算期望">用分布计算期望</a></li>
-  <li><a href="#本节习题" id="toc-本节习题" class="nav-link" data-scroll-target="#本节习题">本节习题</a></li>
+  <ul>
+  <li><a href="#sec-ch3-expectation-history" id="toc-sec-ch3-expectation-history" class="nav-link active" data-scroll-target="#sec-ch3-expectation-history">从公平分赌注到概率加权平均</a></li>
+  <li><a href="#sec-ch3-stieltjes-expectation" id="toc-sec-ch3-stieltjes-expectation" class="nav-link" data-scroll-target="#sec-ch3-stieltjes-expectation">从离散求和到关于分布函数的斯蒂尔茨积分</a></li>
+  <li><a href="#sec-ch3-probability-integral" id="toc-sec-ch3-probability-integral" class="nav-link" data-scroll-target="#sec-ch3-probability-integral">关于概率测度的积分及两种定义的等价性</a></li>
   </ul>
 </nav>
     </div>
@@ -716,7 +738,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-ch3-lecture-16" class="quarto-section-identifier">数学期望：从平均到积分</span></h1>
+<h1 class="title"><span id="sec-ch3-lecture-16" class="quarto-section-identifier">数学期望的由来与定义</span></h1>
 </div>
 
 
@@ -733,152 +755,123 @@ window.Quarto = {
 </header>
 
 
-<section id="为什么需要期望" class="level2">
-<h2 class="anchored" data-anchor-id="为什么需要期望">为什么需要期望</h2>
-<p>设一次测量的误差 <span class="math inline">X</span> 以概率 <span class="math inline">1/4,1/2,1/4</span> 分别取 <span class="math inline">-1,0,1</span>。如果用一个数概括误差的位置，按概率加权的平均值是 <span class="math display">
-(-1)\frac14+0\frac12+1\frac14=0.
-</span> 这说明误差的中心在零附近，却不表示每次测量都没有误差。若另一个仪器的误差恒为零，它的平均误差也为零，稳定性却显然不同。我们先定义“平均”，再在后面的节中补上波动和依赖的信息。</p>
-<p>对于有限个可能结果，加权求和即可。一般随机变量可能具有连续分布、混合分布或奇异分布，求和的统一推广是积分。构造积分时应先处理非负变量，再讨论正负相消；这个顺序可以避免把没有意义的 <span class="math inline">\infty-\infty</span> 写成一个数。</p>
-</section>
-<section id="简单随机变量和非负随机变量" class="level2">
-<h2 class="anchored" data-anchor-id="简单随机变量和非负随机变量">简单随机变量和非负随机变量</h2>
-<div id="def-ch3-simple" class="theorem definition">
-<p><span class="theorem-title"><strong>定义 1 (简单随机变量的期望)</strong></span> 若 <span class="math display">
-S=\sum_{j=1}^m a_j\mathbf1_{A_j},
-</span> 其中 <span class="math inline">A_1,\ldots,A_m</span> 是 <span class="math inline">\Omega</span> 的可测划分，<span class="math inline">a_j</span> 为有限实数，定义 <span class="math display">
-ES=\sum_{j=1}^m a_jP(A_j).
-</span></p>
-</div>
-<p>同一个简单随机变量可以有不同表示。对两组划分取公共细分 <span class="math inline">A_j\cap B_k</span>，再用概率的有限可加性，就能证明定义不依赖表示。特别地，<span class="math inline">E\mathbf1_A=P(A)</span>、<span class="math inline">Ec=c</span>；简单变量的线性和单调性也由同一细分直接得到。</p>
-<div id="def-ch3-nonnegative" class="theorem definition">
-<p><span class="theorem-title"><strong>定义 2 (非负随机变量的期望)</strong></span> 对非负随机变量 <span class="math inline">X</span>，定义 <span class="math display">
-EX=\sup\{ES:S\text{ 是简单随机变量，且 }0\le S\le X\}\in[0,\infty].
-</span> 这个数也记为 <span class="math inline">\int_\Omega X\,dP</span>，允许取 <span class="math inline">+\infty</span>。</p>
-</div>
-<p>第二章的简单函数逼近使这个定义具有可计算的形式。例如，令 <span class="math display">
-S_n=2^{-n}\left\lfloor 2^n(X\wedge n)\right\rfloor.
-</span> 则 <span class="math inline">S_n</span> 只取有限多个值，且 <span class="math inline">0\le S_n\uparrow X</span>。第 3.2 节的单调收敛定理将证明 <span class="math inline">ES_n\uparrow EX</span>。因此，简单函数积分是一般积分的起点，而不是只适用于离散分布的另一套定义。</p>
-<p>直接由上确界定义可知：若 <span class="math inline">0\le X\le Y</span>，则 <span class="math inline">EX\le EY</span>；若 <span class="math inline">c\ge0</span>，则 <span class="math inline">E(cX)=cEX</span>，其中积分意义下约定 <span class="math inline">0\cdot\infty=0</span>。</p>
-<div id="thm-ch3-001" class="theorem">
-<p><span class="theorem-title"><strong>定理 1 (非负变量期望为零的判别)</strong></span> 若 <span class="math inline">X\ge0</span>，则 <span class="math inline">EX=0</span> 当且仅当 <span class="math inline">X=0</span> 几乎处处。</p>
-</div>
-<p><strong>证明。</strong> 若 <span class="math inline">EX=0</span>，对任意正整数 <span class="math inline">n</span>，由 <span class="math display">
-X\ge \frac1n\mathbf1_{\{X\ge1/n\}}
-</span> 得到 <span class="math inline">P(X\ge1/n)=0</span>。由于 <span class="math inline">\{X&gt;0\}=\bigcup_{n\ge1}\{X\ge1/n\}</span>，可数次可加性给出 <span class="math inline">P(X&gt;0)=0</span>。反过来，若 <span class="math inline">X=0</span> 几乎处处，则所有满足 <span class="math inline">0\le S\le X</span> 的简单变量也几乎处处为零，故 <span class="math inline">EX=0</span>。证毕。</p>
-<p>这一结论说明：非负量没有正负抵消的可能。它将在证明方差为零、条件期望唯一性和不等式等号条件时反复使用。</p>
-</section>
-<section id="正负部分广义期望与可积性" class="level2">
-<h2 class="anchored" data-anchor-id="正负部分广义期望与可积性">正负部分、广义期望与可积性</h2>
-<div id="def-ch3-003" class="theorem definition">
-<p><span class="theorem-title"><strong>定义 3 (一般实随机变量的期望)</strong></span> 记 <span class="math display">
-X^+=\max(X,0),\qquad X^-=\max(-X,0).
-</span> 于是 <span class="math inline">X=X^+-X^-</span>，<span class="math inline">|X|=X^++X^-</span>。如果 <span class="math inline">EX^+</span> 与 <span class="math inline">EX^-</span> 不同时为无穷，定义 <span class="math display">
-EX=EX^+-EX^-.
-</span> 它可以是有限实数、<span class="math inline">+\infty</span> 或 <span class="math inline">-\infty</span>。如果二者都是无穷，则称 <span class="math inline">X</span> 的期望不存在。</p>
-<p>若 <span class="math inline">E|X|&lt;\infty</span>，称 <span class="math inline">X</span> <strong>可积</strong>，记 <span class="math inline">X\in L^1</span>。这等价于 <span class="math inline">EX^+&lt;\infty</span> 且 <span class="math inline">EX^-&lt;\infty</span>，也等价于期望按上述定义存在且为有限实数。</p>
-</div>
-<p>必须区分下面三种情况：</p>
+<section id="sec-ch3-expectation-history" class="level2">
+<h2 class="anchored" data-anchor-id="sec-ch3-expectation-history">从公平分赌注到概率加权平均</h2>
+<p>1654 年，Pascal 与 Fermat 通信讨论中断比赛后怎样分配赌注。假设两人原先约定先赢三局的一方获得全部奖金。比赛在甲赢两局、乙赢一局时中断，每一局仍独立且双方胜率各为一半。若比赛继续，乙必须连赢两局才会拿到奖金，概率为 <span class="math inline">1/4</span>。因此，若总奖金是 <span class="math inline">B</span>，按仍有机会赢得的奖金比例分配，甲应得 <span class="math inline">3B/4</span>，乙应得 <span class="math inline">B/4</span>。这道题问的是一个不确定收益现在值多少，由此引出了按概率加权的思想 <span class="citation" data-cites="oconnor1996pascal">(参见 <a href="../ref.html#ref-oconnor1996pascal" role="doc-biblioref">O’Connor 和 Robertson 1996年</a>)</span>。</p>
+<p>Huygens 在 1657 年发表的 <em>De ratiociniis in ludo aleae</em> 中系统地讨论了公平游戏的价值。如果有 <span class="math inline">p</span> 种等可能情形得到 <span class="math inline">a</span>、有 <span class="math inline">q</span> 种等可能情形得到 <span class="math inline">b</span>，则游戏的公平价值是 <span class="math inline">(pa+qb)/(p+q)</span>。将它写成 <span class="math inline">a\,p/(p+q)+b\,q/(p+q)</span>，就得到现代的概率加权平均 <span class="citation" data-cites="huygens1657chance">(见 <a href="../ref.html#ref-huygens1657chance" role="doc-biblioref">Huygens 1657年</a>，命题 I 与 III)</span>。今天也用期望描述测量误差、产量或等待时间的平均水平。若要把期望解释为重复试验的样本平均所趋近的量，需用下一章的大数定律说明所需条件。</p>
+<div id="exm-ch3-scores" class="theorem example">
+<p><span class="theorem-title"><strong>例 1 (以平均得分比较两种分布)</strong></span> 甲、乙两位选手单次得分的分布如下。</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>情况</th>
-<th>正负部分</th>
-<th>结论</th>
+<th>得分</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">9</th>
+<th style="text-align: right;">10</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><span class="math inline">X\in L^1</span></td>
-<td>两个期望都有限</td>
-<td><span class="math inline">EX\in\mathbb R</span></td>
+<td>甲的概率</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.6</td>
 </tr>
 <tr class="even">
-<td>只有一侧发散</td>
-<td>一侧为无穷，另一侧有限</td>
-<td>广义期望为 <span class="math inline">+\infty</span> 或 <span class="math inline">-\infty</span></td>
-</tr>
-<tr class="odd">
-<td>两侧都发散</td>
-<td><span class="math inline">EX^+=EX^-=\infty</span></td>
-<td>期望不存在</td>
+<td>乙的概率</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.3</td>
 </tr>
 </tbody>
 </table>
-<p>本书中不加说明地写“<span class="math inline">X</span> 有有限期望”或“<span class="math inline">X</span> 可积”，均指第一种情况。对可积变量的所有通常代数运算都可以放心进行；对广义期望则必须排除无穷减无穷。</p>
-<div id="exm-ch3-existence" class="theorem example">
-<p><span class="theorem-title"><strong>例 1 (无穷期望与不存在的期望)</strong></span> 若 <span class="math inline">P(X=n)=1/[n(n+1)]</span>，<span class="math inline">n\ge1</span>，则概率之和为 <span class="math inline">1</span>，但 <span class="math display">
-EX=\sum_{n=1}^\infty\frac1{n+1}=\infty.
-</span> 这是一个非负变量的无穷期望。</p>
-<p>若 <span class="math inline">X</span> 服从标准 Cauchy 分布，密度为 <span class="math inline">f(x)=1/[\pi(1+x^2)]</span>，则 <span class="math display">
-EX^+=EX^-=\frac1\pi\int_0^\infty\frac{x}{1+x^2}\,dx=\infty.
-</span> 所以 <span class="math inline">EX</span> 不存在。虽然对任意 <span class="math inline">R&gt;0</span> 都有 <span class="math inline">\int_{-R}^Rxf(x)\,dx=0</span>，这只是对称截断积分，不能把它当作数学期望。</p>
+<p>以各项概率为权求和，甲的期望得分为 <span class="math inline">9.3</span>，乙为 <span class="math inline">9.1</span>。按平均得分评判，甲占优；若评判标准改为「至少得九分」，乙的达标概率为 <span class="math inline">0.8</span>，高于甲的 <span class="math inline">0.7</span>。期望概括了分布的一个方面，评判标准决定应比较哪一个量。</p>
 </div>
 </section>
-<section id="期望的基本性质" class="level2">
-<h2 class="anchored" data-anchor-id="期望的基本性质">期望的基本性质</h2>
-<div id="thm-ch3-linearity" class="theorem">
-<p><span class="theorem-title"><strong>定理 2 (线性、单调性与绝对值估计)</strong></span> 设 <span class="math inline">X,Y\in L^1</span>，<span class="math inline">a,b\in\mathbb R</span>。则 <span class="math inline">aX+bY\in L^1</span>，并且 <span class="math display">
-E(aX+bY)=aEX+bEY.
-</span> 若 <span class="math inline">X\le Y</span> 几乎处处，则 <span class="math inline">EX\le EY</span>；此外， <span class="math display">
-|EX|\le E|X|.
-</span> 这些结论都不要求 <span class="math inline">X,Y</span> 独立。若 <span class="math inline">X=Y</span> 几乎处处，则它们的期望相等。</p>
+<section id="sec-ch3-stieltjes-expectation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-ch3-stieltjes-expectation">从离散求和到关于分布函数的斯蒂尔茨积分</h2>
+<p>若 <span class="math inline">X</span> 取有限个或可数个值 <span class="math inline">x_i</span>，记 <span class="math inline">p_i=P(X=x_i)</span>。当 <span class="math inline">\sum_i|x_i|p_i&lt;\infty</span> 时，定义有限期望 <span class="math display">
+EX=\sum_i x_i p_i.
+</span> 绝对收敛保证结果与枚举次序无关。非负项之和允许为无穷。一般情形须分别求正、负部分的和，只有两侧不同时为无穷时才能作差。</p>
+<p>现在设 <span class="math inline">X</span> 可有任意分布，<span class="math inline">F(x)=P(X\le x)</span>。先考察 <span class="math inline">a&lt;X\le b</span> 的部分。把 <span class="math inline">(a,b]</span> 划分成小区间 <span class="math inline">(t_{j-1},t_j]</span>，在第 <span class="math inline">j</span> 组用代表值 <span class="math inline">\xi_j\in[t_{j-1},t_j]</span> 近似 <span class="math inline">X</span>，区间外暂记为零。这时近似变量取有限个值，其加权平均是 <span class="math display">
+\sum_j \xi_j P(t_{j-1}&lt;X\le t_j)
+=\sum_j \xi_j [F(t_j)-F(t_{j-1})].
+</span> 这里用的权重是分布函数的增量，每个端点上的概率质量都恰好分给一个区间。若 <span class="math inline">F</span> 有密度，这些增量等于各小区间上的密度积分。除此之外，增量也可包含点质量或没有密度的连续概率质量。</p>
+<div id="def-ch3-riemann-stieltjes" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 1 (有限区间上的 Riemann–Stieltjes 积分)</strong></span> 设 <span class="math inline">F</span> 单调不减、右连续，<span class="math inline">g</span> 在 <span class="math inline">[a,b]</span> 上连续。令分割网格宽度 <span class="math inline">\max_j(t_j-t_{j-1})</span> 趋于零，下式极限称为 <span class="math inline">g</span> 关于 <span class="math inline">F</span> 的 Riemann–Stieltjes 积分，这里采用 <span class="math inline">(a,b]</span> 的端点约定： <span class="math display">
+\int_{(a,b]}g(x)\,dF(x)
+=\lim_{\max_j(t_j-t_{j-1})\to0}
+\sum_j g(\xi_j)[F(t_j)-F(t_{j-1})].
+</span></p>
 </div>
-<p><strong>证明。</strong> 简单变量的结论已由公共细分证明。对非负变量作递增简单逼近，利用第 3.2 节证明的单调收敛定理，得到非负变量的可加性。对可积变量分别使用正负部分，再由 <span class="math inline">|aX+bY|\le |a||X|+|b||Y|</span>，即得可积性与线性。若 <span class="math inline">Y-X\ge0</span>，则 <span class="math inline">EY-EX=E(Y-X)\ge0</span>。最后由 <span class="math inline">-|X|\le X\le |X|</span> 得到绝对值估计。几乎处处相等的变量只在零概率集合上不同，简单逼近及其积分不受该集合影响。证毕。</p>
-<p>这里提前使用了单调收敛定理。该定理下一节的证明只依赖非负积分的定义、简单变量的性质与概率的下连续性，因此没有循环论证。</p>
-<p>一个很有用的应用是<strong>示性函数法</strong>。若 <span class="math inline">N=\sum_{j=1}^m\mathbf1_{A_j}</span> 表示发生事件的个数，则 <span class="math display">
-EN=\sum_{j=1}^mP(A_j).
-</span> 事件之间可以依赖。遇到“满足某种性质的对象有多少个”的问题，先把个数写成示性函数之和，往往比先求整个分布容易。</p>
-<div id="exm-ch3-matching" class="theorem example">
-<p><span class="theorem-title"><strong>例 2 (随机排列中的固定点)</strong></span> 把 <span class="math inline">n</span> 封信随机放入 <span class="math inline">n</span> 个信封，每种排列等可能。令 <span class="math inline">N</span> 表示放入正确信封的信件数。对第 <span class="math inline">j</span> 封信，正确放置信件的事件 <span class="math inline">A_j</span> 满足 <span class="math inline">P(A_j)=1/n</span>，所以 <span class="math display">
-EN=\sum_{j=1}^n\frac1n=1.
-</span> 不同信件是否放对并不独立，线性性质仍然适用。这个计算给出均值，却没有给出 <span class="math inline">N</span> 的分布或方差。</p>
-</div>
-</section>
-<section id="用分布计算期望" class="level2">
-<h2 class="anchored" data-anchor-id="用分布计算期望">用分布计算期望</h2>
-<div id="thm-ch3-004" class="theorem">
-<p><span class="theorem-title"><strong>定理 3 (分布积分公式)</strong></span> 设 <span class="math inline">X</span> 为实随机变量，<span class="math inline">g:\mathbb R\to\mathbb R</span> 为 Borel 可测函数。若 <span class="math inline">g\ge0</span>，或者 <span class="math inline">E|g(X)|&lt;\infty</span>，则 <span class="math display">
-E[g(X)]=\int_{\mathbb R}g(x)\,P_X(dx)
-       =\int_{\mathbb R}g(x)\,dF_X(x).
-</span> 在允许广义期望且排除 <span class="math inline">\infty-\infty</span> 的情形，同一公式仍成立。特别地， <span class="math display">
-EX=\int_{\mathbb R}x\,P_X(dx)
-</span> 只取决于 <span class="math inline">X</span> 的分布。</p>
-</div>
-<p><strong>证明。</strong> 对 <span class="math inline">g=\mathbf1_B</span>，等式就是像测度的定义：<span class="math inline">P_X(B)=P(X\in B)</span>。利用简单函数的线性推广到非负简单 <span class="math inline">g</span>，再对一般非负 <span class="math inline">g</span> 作递增简单逼近，使用单调收敛定理。最后把 <span class="math inline">g</span> 分为正负部分。证毕。</p>
-<p>这里的 <span class="math inline">\int g\,dF_X</span> 是关于 <span class="math inline">F_X</span> 所诱导的 Lebesgue–Stieltjes 测度的积分。它既适用于有密度的分布，也适用于没有密度的分布；不能仅凭“<span class="math inline">F_X</span> 几乎处处可导”就把它替换为 <span class="math inline">\int g(x)F_X'(x)\,dx</span>。后者还要求分布对 Lebesgue 测度绝对连续。</p>
-<p>公式给出两种熟悉的计算方式： <span class="math display">
-E[g(X)]=
+<p>极限存在并且与代表点无关。事实上，按每个小区间闭包上 <span class="math inline">g</span> 的最小值和最大值构造下和与上和，细分使下和增大、上和减小。对任意两个分割取共同细分，可知任一下和都不大于任一上和。若网格宽度至多为 <span class="math inline">\delta</span>，两和之差至多是 <span class="math inline">\omega_g(\delta)[F(b)-F(a)]</span>，其中 <span class="math inline">\omega_g(\delta)=\sup_{|x-y|\le\delta}|g(x)-g(y)|</span>（<span class="math inline">x,y\in[a,b]</span>）。由一致连续性，该差趋于零。取 <span class="math inline">g(x)=x</span> 时，<span class="math inline">\omega_g(\delta)\le\delta</span>，所以分组误差至多为 <span class="math inline">\delta[F(b)-F(a)]</span>。</p>
+<p>为积任意 Borel 函数并处理无界区间，使用 <strong>Lebesgue–Stieltjes 积分</strong>。分布函数 <span class="math inline">F</span> 决定 <span class="math inline">\mathbb R</span> 上唯一的 Borel 概率测度 <span class="math inline">\mu_F</span>，满足 <span class="math inline">\mu_F((a,b])=F(b)-F(a)</span>。对随机变量的分布函数，可以直接取 <span class="math inline">\mu_F=P_X</span>，因为像测度 <span class="math inline">P_X(B)=P(X\in B)</span> 有这些区间质量，而半开区间生成 Borel 集并确定有限测度。若只给出满足分布函数条件的 <span class="math inline">F</span>，同一测度也可由区间质量借助测度扩张定理构造。定义 <span class="math display">
+\int_B g(x)\,dF(x):=\int_B g(x)\,\mu_F(dx).
+</span> 右边的积分按下一小节的测度积分框架在 <span class="math inline">(\mathbb R,\mathcal B(\mathbb R),\mu_F)</span> 上构造。对紧区间上的连续 <span class="math inline">g</span>，分组得到的简单函数与 <span class="math inline">g</span> 在 <span class="math inline">(a,b]</span> 上至多相差 <span class="math inline">\omega_g(\delta)</span>，用上下界积分即可验证两种 Stieltjes 积分一致。</p>
+<p>区间约定决定是否计入端点原子。具体地， <span class="math display">
+\int_{(a,b]}dF=F(b)-F(a),\qquad
+\int_{(-\infty,x]}dF=F(x),\qquad
+\int_{\{x\}}dF=F(x)-F(x-).
+</span> 对非负 <span class="math inline">g</span>，积分非负。可积函数的积分具有线性、单调性，并满足 <span class="math inline">\big|\int g\,dF\big|\le\int|g|\,dF</span>，这些都是下一节期望性质在概率空间 <span class="math inline">(\mathbb R,\mathcal B(\mathbb R),\mu_F)</span> 上的应用。</p>
+<p>在分布值域上定义期望为 <span class="math display">
+EX=\int_{\mathbb R}x\,dF(x).
+</span> 要把有限区间推广到全实轴，对 <span class="math inline">x^+</span>、<span class="math inline">x^-</span> 分别在 <span class="math inline">(-R,R]</span> 上积分，再令 <span class="math inline">R\uparrow\infty</span>（由 <a href="02.html#thm-ch3-010" class="quarto-xref">定理&nbsp;<span>1</span></a>）。若两个极限都有限，就得到有限期望。若仅一侧为无穷，差是广义期望。若两侧都为无穷，期望不存在。对称截断的有符号积分会让两侧相互抵消，因此不能代替这个判据。</p>
+<p>两类常用公式由积分测度直接给出： <span class="math display">
+\int_{\mathbb R}g\,dF=
 \begin{cases}
-\displaystyle\sum_jg(x_j)p_j,&amp;P(X=x_j)=p_j,\\[4pt]
-\displaystyle\int_{\mathbb R}g(x)f_X(x)\,dx,&amp;X\text{ 有密度 }f_X.
+\displaystyle\sum_i g(x_i)p_i,&amp;\mu_F=\sum_i p_i\delta_{x_i},\\[5pt]
+\displaystyle\int_{\mathbb R}g(x)f(x)\,dx,&amp; F(x)=\displaystyle\int_{-\infty}^x f(t)\,dt .
 \end{cases}
-</span> 有限期望的判别应把 <span class="math inline">g</span> 换成 <span class="math inline">|g|</span>。离散情形要求绝对收敛；不能通过重新排列正负项赋予期望不同的值。</p>
-<div id="exm-ch3-lotus" class="theorem example">
-<p><span class="theorem-title"><strong>例 3 (不必先求变换后的分布)</strong></span> 设 <span class="math inline">X</span> 在 <span class="math inline">[-1,1]</span> 上均匀分布。直接对原分布积分可得 <span class="math display">
-E(X^2)=\frac12\int_{-1}^1x^2\,dx=\frac13,
-\qquad E|X|=\frac12\int_{-1}^1|x|\,dx=\frac12.
-</span> 这两个结果不需要先求 <span class="math inline">X^2</span> 或 <span class="math inline">|X|</span> 的分布。</p>
-</div>
-<p>同样，对随机向量 <span class="math inline">\boldsymbol X=(X_1,\ldots,X_d)</span>，只要 <span class="math inline">g\ge0</span> 或 <span class="math inline">E|g(\boldsymbol X)|&lt;\infty</span>，就有 <span class="math display">
-E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\boldsymbol x).
-</span> 各分量可积时，定义期望向量 <span class="math inline">E\boldsymbol X=(EX_1,\ldots,EX_d)^{\mathsf T}</span>。向量等式应逐分量理解。</p>
+</span> 公式适用于非负 <span class="math inline">g</span>，也适用于正负两侧积分不同时为无穷的情形。第二式要求分布具有密度，<span class="math inline">F</span> 几乎处处可导本身不够。例如，若 <span class="math inline">\mu_F=\tfrac12\delta_0+\tfrac12\operatorname{Uniform}(0,1)</span>，则对可积的 <span class="math inline">g</span>， <span class="math display">
+\int_{\mathbb R}g\,dF=\tfrac12g(0)+\tfrac12\int_0^1g(x)\,dx .
+</span> 取 <span class="math inline">g(x)=x</span> 得 <span class="math inline">EX=1/4</span>。取 <span class="math inline">g(x)=\mathbf1_{(-\infty,1/2]}(x)</span> 得 <span class="math inline">P(X\le1/2)=3/4</span>，其中原点贡献了 <span class="math inline">1/2</span>。</p>
 </section>
-<section id="本节习题" class="level2">
-<h2 class="anchored" data-anchor-id="本节习题">本节习题</h2>
-<ol type="1">
-<li>设 <span class="math inline">P(X=2^n)=2^{-n}</span>，<span class="math inline">n\ge1</span>。证明这是一个概率分布，求 <span class="math inline">EX</span> 与 <span class="math inline">E(1/X)</span>。说明前者应归入上面的哪一种情况。</li>
-<li>某班 <span class="math inline">n</span> 名学生各自独立、等可能地选择 <span class="math inline">m</span> 个报告主题之一。求无人选择的主题个数的期望。计算时是否需要先求空主题数的分布？</li>
-<li>对任意 <span class="math inline">X\in L^1</span>，证明 <span class="math inline">|EX|=E|X|</span> 当且仅当 <span class="math inline">X\ge0</span> 几乎处处或 <span class="math inline">X\le0</span> 几乎处处。</li>
-<li>设 <span class="math inline">X</span> 的分布为：以概率 <span class="math inline">1/2</span> 取 <span class="math inline">0</span>，以概率 <span class="math inline">1/2</span> 在 <span class="math inline">(0,1)</span> 上均匀分布。求 <span class="math inline">EX</span>、<span class="math inline">E(X^2)</span> 和 <span class="math inline">P(X\le1/2)</span>。说明为什么只使用连续密度会漏掉部分概率。</li>
-</ol>
-<p><strong>提示。</strong> 第 2 题对每个主题引入“无人选择”的示性函数。第 3 题分别比较 <span class="math inline">EX^+</span> 与 <span class="math inline">EX^-</span>。第 4 题按两个混合成分分别计算。</p>
+<section id="sec-ch3-probability-integral" class="level2">
+<h2 class="anchored" data-anchor-id="sec-ch3-probability-integral">关于概率测度的积分及两种定义的等价性</h2>
+<p>现在在样本空间 <span class="math inline">(\Omega,\mathcal F,P)</span> 上构造积分。分布积分只需要知道数值的分布。样本空间积分还保留了同一 <span class="math inline">\omega</span> 下各随机变量的对应关系，便于讨论求和、独立性及逐点极限。</p>
+<div id="def-ch3-simple" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 2 (示性函数与简单随机变量的积分)</strong></span> 对事件 <span class="math inline">A\in\mathcal F</span>，定义 <span class="math inline">\int_\Omega\mathbf1_A\,dP=P(A)</span>。若简单随机变量写为 <span class="math inline">S=\sum_{j=1}^m a_j\mathbf1_{A_j}</span>，其中 <span class="math inline">a_j\in\mathbb R</span>、<span class="math inline">A_j</span> 构成有限可测划分，则定义 <span class="math display">
+\int_\Omega S\,dP=\sum_{j=1}^m a_jP(A_j).
+</span></p>
+</div>
+<p>若 <span class="math inline">S</span> 还有另一种划分表示，用两组划分的交集细分。每块上的函数值一致，概率的有限可加性使细分前后的加权和相等。用同一方法把两个简单变量写在公共划分上，即可逐块验证线性与单调性。常数 <span class="math inline">c</span> 的积分为 <span class="math inline">c</span>，因为 <span class="math inline">P(\Omega)=1</span>。</p>
+<div id="def-ch3-nonnegative" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 3 (非负可测函数的积分)</strong></span> 设 <span class="math inline">X</span> 非负可测，允许取 <span class="math inline">+\infty</span>。定义 <span class="math display">
+\int_\Omega X\,dP=
+\sup\left\{\int_\Omega S\,dP: S\text{ 为简单随机变量且 }0\le S\le X\right\}
+\in[0,\infty].
+</span></p>
+</div>
+<p>当 <span class="math inline">X</span> 本身简单时，取 <span class="math inline">S=X</span> 并用简单积分的单调性，两个定义一致。这个上确界定义还立即给出非负积分的单调性与非负齐次性。具体逼近可取 <span class="math display">
+S_n=2^{-n}\lfloor 2^n(X\wedge n)\rfloor .
+</span> 每个 <span class="math inline">S_n</span> 取值有限且可测。截断上限随 <span class="math inline">n</span> 增大，网格也逐次细分，因此 <span class="math inline">S_n</span> 单调上升到 <span class="math inline">X</span>。</p>
+<p>任取一列非负简单变量 <span class="math inline">T_n\uparrow X</span>，其积分也收敛到上述上确界。为看清逼近列的选择为何无关，固定简单变量 <span class="math inline">0\le S\le X</span> 和 <span class="math inline">0&lt;c&lt;1</span>。在 <span class="math inline">\{S&gt;0\}</span> 上，事件 <span class="math inline">A_n=\{T_n\ge cS\}</span> 最终发生。由简单积分公式及概率的下连续性，<span class="math inline">\int S\mathbf1_{A_n}\,dP\uparrow\int S\,dP</span>。因为 <span class="math inline">T_n\ge cS\mathbf1_{A_n}</span>，积分极限至少为 <span class="math inline">c\int S\,dP</span>。令 <span class="math inline">c\uparrow1</span>，再对 <span class="math inline">S</span> 取上确界，即得所需下界。反向不等式由 <span class="math inline">T_n\le X</span> 得出。第 3.3 节把这个论证推广到任意非负可测函数序列。</p>
+<div id="def-ch3-003" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 4 (有符号积分、可积性与期望)</strong></span> 令 <span class="math inline">X^+=\max(X,0)</span>、<span class="math inline">X^-=\max(-X,0)</span>。在两个非负积分不同时为无穷时，定义 <span class="math display">
+EX=\int_\Omega X\,dP
+=\int_\Omega X^+\,dP-\int_\Omega X^-\,dP .
+</span> 若两个非负积分都有限，称 <span class="math inline">X</span> 可积，记 <span class="math inline">X\in L^1(P)</span>。等价地，<span class="math inline">\int_\Omega|X|\,dP&lt;\infty</span>。若一侧无穷而另一侧有限，则期望取 <span class="math inline">+\infty</span> 或 <span class="math inline">-\infty</span>；若两侧都无穷，则差无定义。</p>
+</div>
+<p>上述可积性判别用到 <span class="math inline">\int|X|\,dP=\int X^+\,dP+\int X^-\,dP</span>。这一等式可把两侧的非负部分分别用简单函数递增逼近，对每对逼近使用简单积分的可加性，再用已经证明的逼近结论。对事件 <span class="math inline">A</span> 上的积分，约定 <span class="math inline">\int_A X\,dP=\int_\Omega X\mathbf1_A\,dP</span>，乘积在 <span class="math inline">A</span> 外取零。</p>
+<div id="thm-ch3-two-expectation-definitions" class="theorem">
+<p><span class="theorem-title"><strong>定理 1 (两种期望定义给出同一结果)</strong></span> 设 <span class="math inline">F</span> 是 <span class="math inline">X</span> 的分布函数。样本空间上的积分 <span class="math inline">\int_\Omega X\,dP</span> 与实轴上的 <span class="math inline">\int_{\mathbb R}x\,dF(x)</span> 具有相同的存在条件，且在有定义时相等。</p>
+</div>
+<p><strong>证明。</strong> 对实轴上的示性函数 <span class="math inline">\mathbf1_B</span>，两边相应的积分都是 <span class="math inline">P(X\in B)</span>。对非负简单函数 <span class="math inline">s=\sum_j a_j\mathbf1_{B_j}</span>，将相应等式逐项相加，得到 <span class="math inline">\int_\Omega s(X)\,dP=\int_{\mathbb R}s\,dF</span>。分别取递增简单函数逼近 <span class="math inline">x^+</span> 与 <span class="math inline">x^-</span>，再用上面的逼近结论。两侧正部积分相同、负部积分也相同，因此有限性判据、广义值以及无定义的情况完全一致。下一节将同样的论证用于任意 Borel 函数。证毕。</p>
+<div id="exm-ch3-existence" class="theorem example">
+<p><span class="theorem-title"><strong>例 2 (无穷期望与不存在的期望)</strong></span> 若 <span class="math inline">P(X=n)=1/[n(n+1)]</span>（<span class="math inline">n\ge1</span>），则 <span class="math inline">EX=\sum_{n\ge1}1/(n+1)=+\infty</span>。若 <span class="math inline">X</span> 服从标准 Cauchy 分布，则 <span class="math display">
+EX^+=EX^-=\frac1\pi\int_0^\infty \frac{x}{1+x^2}\,dx=+\infty.
+</span> 所以 Cauchy 期望不存在，尽管在任何对称区间 <span class="math inline">[-R,R]</span> 上积分都为零。</p>
+</div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-huygens1657chance" class="csl-entry" role="listitem">
+Huygens, Christiaan. 1657年. <span>《De ratiociniis in ludo aleae》</span>. 收入 <em>Exercitationum mathematicarum libri quinque</em>. Johannis Elsevirii. <a href="https://math.dartmouth.edu/~doyle/docs/huygens/huygens/">https://math.dartmouth.edu/~doyle/docs/huygens/huygens/</a>.
+</div>
+<div id="ref-oconnor1996pascal" class="csl-entry" role="listitem">
+O’Connor, J. J., 和 E. F. Robertson. 1996年. <em>Blaise Pascal</em>. MacTutor History of Mathematics, University of St Andrews. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/">https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -903,7 +896,7 @@ E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\bold
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -936,9 +929,9 @@ E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\bold
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -946,7 +939,7 @@ E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\bold
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -970,7 +963,7 @@ E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\bold
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -983,13 +976,13 @@ E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\bold
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -999,11 +992,12 @@ E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\bold
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1024,6 +1018,20 @@ E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\bold
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1041,9 +1049,15 @@ E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\bold
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1101,9 +1115,16 @@ E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\bold
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {
@@ -1726,8 +1747,8 @@ E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\bold
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../chapter/P3/02.html" class="pagination-link" aria-label="积分、求和与极限的交换">
-        <span class="nav-page-text">积分、求和与极限的交换</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../chapter/P3/02-properties.html" class="pagination-link" aria-label="期望的性质与计算">
+        <span class="nav-page-text">期望的性质与计算</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

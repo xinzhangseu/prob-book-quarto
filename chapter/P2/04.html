@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -696,8 +702,24 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#均匀分布" id="toc-均匀分布" class="nav-link active" data-scroll-target="#均匀分布">均匀分布</a></li>
+  <li><a href="#正态分布-高斯分布" id="toc-正态分布-高斯分布" class="nav-link" data-scroll-target="#正态分布-高斯分布">正态分布 (高斯分布)</a></li>
+  <li><a href="#正态分布的定义" id="toc-正态分布的定义" class="nav-link" data-scroll-target="#正态分布的定义">正态分布的定义</a></li>
+  <li><a href="#正态分布的性质" id="toc-正态分布的性质" class="nav-link" data-scroll-target="#正态分布的性质">正态分布的性质</a></li>
+  <li><a href="#标准正态分布与一般正态分布之间的关系" id="toc-标准正态分布与一般正态分布之间的关系" class="nav-link" data-scroll-target="#标准正态分布与一般正态分布之间的关系">标准正态分布与一般正态分布之间的关系</a></li>
+  <li><a href="#正态分布函数的简单性质" id="toc-正态分布函数的简单性质" class="nav-link" data-scroll-target="#正态分布函数的简单性质">正态分布函数的简单性质</a></li>
+  <li><a href="#伽玛函数-gamma-函数" id="toc-伽玛函数-gamma-函数" class="nav-link" data-scroll-target="#伽玛函数-gamma-函数">伽玛函数 (Gamma 函数)</a></li>
+  <li><a href="#伽玛分布" id="toc-伽玛分布" class="nav-link" data-scroll-target="#伽玛分布">伽玛分布</a></li>
+  <li><a href="#指数分布与-chi2卡方-分布" id="toc-指数分布与-chi2卡方-分布" class="nav-link" data-scroll-target="#指数分布与-chi2卡方-分布">指数分布与 <span class="math inline">\chi^2</span>(卡方) 分布</a></li>
+  <li><a href="#泊松分布与伽玛分布" id="toc-泊松分布与伽玛分布" class="nav-link" data-scroll-target="#泊松分布与伽玛分布">泊松分布与伽玛分布</a></li>
+  <li><a href="#随机变量x的分布与分布函数的总结" id="toc-随机变量x的分布与分布函数的总结" class="nav-link" data-scroll-target="#随机变量x的分布与分布函数的总结">随机变量<span class="math inline">X</span>的分布与分布函数的总结</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -749,8 +771,8 @@ window.Quarto = {
 <p>均匀分布强调给定区间上的平移对称性,指数分布刻画无记忆等待时间,正态分布则与线性变换,误差叠加和极限定理紧密相关.建模时应先说明变量的取值范围与生成机制,再选择分布;参数化公式只有与具体机制相联系,才具有可解释性.</p>
 </div>
 </div>
-<section id="均匀分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="均匀分布">均匀分布</h3>
+<section id="均匀分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="均匀分布">均匀分布</h2>
 <div id="def-ch2-017" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 1</strong></span> 任给参数 <span class="math inline">a&lt;b</span>, 函数</p>
 <p><span class="math display">
@@ -793,8 +815,8 @@ P(x&lt;X\le y)= \int_x^y\dfrac{1}{b-a}dt= \dfrac{y-x}{b-a}
 <p><em>高斯</em></p>
 <p>卡尔.弗里德里希.高斯 1777 年出生于布伦瑞克; 同时,11 岁时就发现了二项式定理; 此外,19 岁发现正十七边形的尺规作图法,解决了困扰数学家们两千多年的难题; 相应地,1809 年提出 最小二乘法 并在此基础上建立的正态分布方程,是概率统计中一个非常重要的工具,广泛应用于数学,物理学等领域; 相应地,一生发表了 155 篇论文,对数论,代数学,非欧几何,复变函数和微分几何等领域都做出了开创性的贡献,被誉为数学王子.</p>
 </section>
-<section id="正态分布-高斯分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="正态分布-高斯分布">正态分布 (高斯分布)</h3>
+<section id="正态分布-高斯分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="正态分布-高斯分布">正态分布 (高斯分布)</h2>
 <p>考虑下述函数</p>
 <p><span class="math display">
 \begin{aligned}
@@ -814,8 +836,8 @@ I^2&amp;=&amp; \int_{-\infty}^\infty \dfrac{1}{\sqrt{2\pi}\sigma}e^{-\dfrac{(x-\
 \end{aligned}
 </span></p>
 </section>
-<section id="正态分布的定义" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="正态分布的定义">正态分布的定义</h3>
+<section id="正态分布的定义" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="正态分布的定义">正态分布的定义</h2>
 <div id="def-ch2-018" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 2</strong></span> 若随机变量 <span class="math inline">X</span> 的密度函数为</p>
 <p><span class="math display">
@@ -826,8 +848,8 @@ p_{\mu,\sigma}(x):=\dfrac{1}{\sqrt{2\pi}\sigma}e^{-\dfrac{(x-\mu)^2}{2\sigma^2}}
 <p>则称 <span class="math inline">X</span> 服从参数为 <span class="math inline">(\mu,\sigma^2)</span> 的正态分布,记作 <span class="math inline">X\sim N (\mu,\sigma^2)</span>. 特别的称 <span class="math inline">N (0,1)</span> 分布为标准正态分布,并简写 <span class="math inline">p_{0,1}(x)</span> 为 <span class="math inline">\varphi (x)</span>. 正态分布又称高斯分布.</p>
 </div>
 </section>
-<section id="正态分布的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="正态分布的性质">正态分布的性质</h3>
+<section id="正态分布的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="正态分布的性质">正态分布的性质</h2>
 <p>分布密度关于参数 <span class="math inline">\mu</span> 对称,即有</p>
 <p><span class="math display">
 \begin{aligned}
@@ -860,8 +882,8 @@ P(|X-\mu|&lt;3\sigma)&amp;=&amp; P(\mu-3\sigma&lt;X&lt;\mu+3\sigma)\\
 </span></p>
 <p>这表明,尽管正态分布的取值范围是 <span class="math inline">(-\infty,+\infty)</span>, 但是其取值落在区间 <span class="math inline">(\mu-3\sigma,\mu+3\sigma)</span> 的概率高达 <span class="math inline">99.73\%</span></p>
 </section>
-<section id="标准正态分布与一般正态分布之间的关系" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="标准正态分布与一般正态分布之间的关系">标准正态分布与一般正态分布之间的关系</h3>
+<section id="标准正态分布与一般正态分布之间的关系" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="标准正态分布与一般正态分布之间的关系">标准正态分布与一般正态分布之间的关系</h2>
 <div id="exm-ch2-017" class="theorem example">
 <p><span class="theorem-title"><strong>例 2</strong></span> 若 <span class="math inline">X\sim N (\mu,\sigma^2)</span>, 则 <span class="math inline">Y:=\dfrac{X-\mu}{\sigma}\sim N (0,1)</span>; 反之,若 <span class="math inline">X\sim N (0,1)</span>, 则 <span class="math inline">Y:=\sigma X+\mu\sim N (\mu,\sigma^2)</span>.</p>
 </div>
@@ -885,13 +907,13 @@ p_Y(x)=F_Y'(x)=\dfrac{1}{\sqrt{2\pi}}e^{-\dfrac{x^2}{2}}=\varphi(x)
 \end{aligned}
 </span></p>
 </section>
-<section id="正态分布函数的简单性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="正态分布函数的简单性质">正态分布函数的简单性质</h3>
+<section id="正态分布函数的简单性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="正态分布函数的简单性质">正态分布函数的简单性质</h2>
 <p>记 <span class="math inline">\Phi (x)</span> 为标准正态分布的分布函数,<span class="math inline">U\sim N (0,1)</span>, <span class="math inline">\Phi_{\mu,\sigma}(x)</span> 为 <span class="math inline">N (\mu,\sigma^2)</span> 分布的分布函数,<span class="math inline">X\sim N (\mu,\sigma^2)</span>, 则</p>
 <p><span class="math inline">\Phi(0)=\dfrac{1}{2}</span>; 同时,<span class="math inline">\Phi_{\mu,\sigma}(\mu)=\dfrac{1}{2}</span>; 此外,<span class="math inline">\Phi(-x)=1-\Phi(x)</span>; 相应地,<span class="math inline">P(|U|&lt;x)=P(-x&lt;U&lt;x)= P(U&lt;x)-P(U\le -x)</span> <span class="math inline">= \Phi(x)-(1-\Phi(x))= 2\Phi(x)-1</span>; 相应地,<span class="math inline">\Phi_{\mu,\sigma}(x)= P(X\le x)= P(\dfrac{X-\mu}{\sigma}\le \dfrac{x-\mu}{\sigma})= \Phi(\dfrac{x-\mu}{\sigma})</span>. 相应地,<span class="math inline">P(a&lt;X\le b)=\Phi(\dfrac{b-\mu}{\sigma})-\Phi(\dfrac{a-\mu}{\sigma})</span>.</p>
 </section>
-<section id="伽玛函数-gamma-函数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="伽玛函数-gamma-函数">伽玛函数 (Gamma 函数)</h3>
+<section id="伽玛函数-gamma-函数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="伽玛函数-gamma-函数">伽玛函数 (Gamma 函数)</h2>
 <div id="def-ch2-019" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 3</strong></span> 称以下函数</p>
 <p><span class="math display">
@@ -910,8 +932,8 @@ p_Y(x)=F_Y'(x)=\dfrac{1}{\sqrt{2\pi}}e^{-\dfrac{x^2}{2}}=\varphi(x)
 \end{aligned}
 </span></p>
 </section>
-<section id="伽玛分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="伽玛分布">伽玛分布</h3>
+<section id="伽玛分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="伽玛分布">伽玛分布</h2>
 <div id="def-ch2-020" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 4</strong></span> 若随机变量 <span class="math inline">X</span> 的密度函数为</p>
 <p><span class="math display">
@@ -927,8 +949,8 @@ p(x)=\left\{
 <p>则称 <span class="math inline">X</span> 服从参数为 <span class="math inline">(\alpha,\lambda)</span> 的 Gamma 分布,记作 <span class="math inline">X\sim \Gamma (\alpha,\lambda)</span>.</p>
 </div>
 </section>
-<section id="指数分布与-chi2卡方-分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="指数分布与-chi2卡方-分布">指数分布与 <span class="math inline">\chi^2</span>(卡方) 分布</h3>
+<section id="指数分布与-chi2卡方-分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="指数分布与-chi2卡方-分布">指数分布与 <span class="math inline">\chi^2</span>(卡方) 分布</h2>
 <div id="def-ch2-021" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 5</strong></span> 称 <span class="math inline">\Gamma (1,\lambda)</span> 分布为指数分布,其密度函数与分布函数分别为</p>
 <p><span class="math display">
@@ -962,8 +984,8 @@ p(x)=\left\{
 </span></p>
 </div>
 </section>
-<section id="泊松分布与伽玛分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="泊松分布与伽玛分布">泊松分布与伽玛分布</h3>
+<section id="泊松分布与伽玛分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="泊松分布与伽玛分布">泊松分布与伽玛分布</h2>
 <div id="exm-ch2-018" class="theorem example">
 <p><span class="theorem-title"><strong>例 3</strong></span> 假定有一个于随机时刻陆续到来的质点流,我们若以 <span class="math inline">N (t)</span> 表示在 <span class="math inline">[0,t]</span> 时间内到来的质点的个数,并假设其服从参数为 <span class="math inline">\lambda t</span> 的泊松分布.试证明第 <span class="math inline">n</span> 个质点到达的时间 <span class="math inline">S_n</span> 服从 <span class="math inline">\Gamma (n,\lambda)</span> 分布.</p>
 </div>
@@ -982,8 +1004,8 @@ p(t)=F'(t)&amp;=&amp; \sum_{k=n}^\infty\left[ \dfrac{\lambda(\lambda t)^{k-1}}{(
 \end{aligned}
 </span></p>
 </section>
-<section id="随机变量x的分布与分布函数的总结" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量x的分布与分布函数的总结">随机变量<span class="math inline">X</span>的分布与分布函数的总结</h3>
+<section id="随机变量x的分布与分布函数的总结" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量x的分布与分布函数的总结">随机变量<span class="math inline">X</span>的分布与分布函数的总结</h2>
 <p>首先,随机变量 <span class="math inline">X</span> 的分布 <span class="math inline">\mu</span> 定义为 <span class="math inline">\mu(B):=P(X\in B), \forall B\in \mathcal{B}(\mathbb{R})</span>; 接着,随机变量 <span class="math inline">X</span> 的分布函数 <span class="math inline">F(x):=P(X\leq x), \forall x\in \mathbb{R}</span>; 另一方面,离散型分布: <span class="math inline">\displaystyle \mu(B)=\sum_{i:x_i\in B}P(X=x_i), \forall B\in \mathcal{B}(\mathbb{R});</span>; <span class="math inline">\displaystyle F(x)=\sum_{i:x_i\leq x}P(X=x_i),\forall x\in \mathbb{R}</span>. 最后,连续型分布: <span class="math inline">\displaystyle \mu(B)=\int_{B}p_X(x)dx, \forall B\in \mathcal{B}(\mathbb{R});</span>; <span class="math inline">\displaystyle F(x)=\int_{-\infty}^x p_X(t)dt,\forall x\in \mathbb{R}</span>.</p>
 
 
@@ -1011,7 +1033,7 @@ p(t)=F'(t)&amp;=&amp; \sum_{k=n}^\infty\left[ \dfrac{\lambda(\lambda t)^{k-1}}{(
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1044,9 +1066,9 @@ p(t)=F'(t)&amp;=&amp; \sum_{k=n}^\infty\left[ \dfrac{\lambda(\lambda t)^{k-1}}{(
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1054,7 +1076,7 @@ p(t)=F'(t)&amp;=&amp; \sum_{k=n}^\infty\left[ \dfrac{\lambda(\lambda t)^{k-1}}{(
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1078,7 +1100,7 @@ p(t)=F'(t)&amp;=&amp; \sum_{k=n}^\infty\left[ \dfrac{\lambda(\lambda t)^{k-1}}{(
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1091,13 +1113,13 @@ p(t)=F'(t)&amp;=&amp; \sum_{k=n}^\infty\left[ \dfrac{\lambda(\lambda t)^{k-1}}{(
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1107,11 +1129,12 @@ p(t)=F'(t)&amp;=&amp; \sum_{k=n}^\infty\left[ \dfrac{\lambda(\lambda t)^{k-1}}{(
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1132,6 +1155,20 @@ p(t)=F'(t)&amp;=&amp; \sum_{k=n}^\infty\left[ \dfrac{\lambda(\lambda t)^{k-1}}{(
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1149,9 +1186,15 @@ p(t)=F'(t)&amp;=&amp; \sum_{k=n}^\infty\left[ \dfrac{\lambda(\lambda t)^{k-1}}{(
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1209,9 +1252,16 @@ p(t)=F'(t)&amp;=&amp; \sum_{k=n}^\infty\left[ \dfrac{\lambda(\lambda t)^{k-1}}{(
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

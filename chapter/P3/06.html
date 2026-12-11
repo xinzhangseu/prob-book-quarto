@@ -509,13 +509,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -719,9 +725,10 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#从给定事件的平均开始" id="toc-从给定事件的平均开始" class="nav-link active" data-scroll-target="#从给定事件的平均开始">从给定事件的平均开始</a></li>
   <li><a href="#可测性表示允许使用的信息" id="toc-可测性表示允许使用的信息" class="nav-link" data-scroll-target="#可测性表示允许使用的信息">可测性表示允许使用的信息</a></li>
+  <li><a href="#进阶一般存在性" id="toc-进阶一般存在性" class="nav-link" data-scroll-target="#进阶一般存在性">进阶：一般存在性</a></li>
   <li><a href="#从定义推出的基本性质" id="toc-从定义推出的基本性质" class="nav-link" data-scroll-target="#从定义推出的基本性质">从定义推出的基本性质</a></li>
   <li><a href="#给定随机变量与条件密度" id="toc-给定随机变量与条件密度" class="nav-link" data-scroll-target="#给定随机变量与条件密度">给定随机变量与条件密度</a></li>
   <li><a href="#条件-jensen-不等式" id="toc-条件-jensen-不等式" class="nav-link" data-scroll-target="#条件-jensen-不等式">条件 Jensen 不等式</a></li>
@@ -789,16 +796,16 @@ E|Z|\le\sum_jE(|X|\mathbf1_{B_j})=E|X|&lt;\infty,
 </div>
 <p><strong>证明。</strong> 事件 <span class="math inline">A=\{Z_1&gt;Z_2\}</span> 属于 <span class="math inline">\mathcal G</span>，且 <span class="math display">
 E[(Z_1-Z_2)\mathbf1_A]=0.
-</span> 被积变量非负，因此由 <a href="01.html#thm-ch3-001" class="quarto-xref">定理&nbsp;<span>1</span></a>，它几乎处处为零，从而 <span class="math inline">P(A)=0</span>。交换二者，再排除 <span class="math inline">\{Z_2&gt;Z_1\}</span>。证毕。</p>
-<section id="进阶一般存在性" class="level3">
-<h3 class="anchored" data-anchor-id="进阶一般存在性">进阶：一般存在性</h3>
+</span> 被积变量非负，因此由 <a href="02-properties.html#thm-ch3-001" class="quarto-xref">定理&nbsp;<span>2</span></a>，它几乎处处为零，从而 <span class="math inline">P(A)=0</span>。交换二者，再排除 <span class="math inline">\{Z_2&gt;Z_1\}</span>。证毕。</p>
+</section>
+<section id="进阶一般存在性" class="level2">
+<h2 class="anchored" data-anchor-id="进阶一般存在性">进阶：一般存在性</h2>
 <p>有限或可数划分时，我们已经直接构造了条件期望。一般子 <span class="math inline">\sigma</span>-代数未必由可数划分生成，不能用同一个求和式代替一般证明。</p>
 <p>这里使用测度论的 <strong>Radon–Nikodym 定理</strong>：在有限测度空间上，若有限正测度 <span class="math inline">\nu</span> 对 <span class="math inline">P</span> 绝对连续，即 <span class="math inline">P(A)=0</span> 蕴含 <span class="math inline">\nu(A)=0</span>，则存在非负可积可测函数 <span class="math inline">g</span>，使 <span class="math inline">\nu(A)=\int_Ag\,dP</span>，且 <span class="math inline">g</span> 几乎处处唯一。该基础定理的证明超出本章的本科主线，可进一步阅读 <span class="citation" data-cites="billingsley1995measure">Billingsley (<a href="../ref.html#ref-billingsley1995measure" role="doc-biblioref">1995年</a>)</span> 或 <span class="citation" data-cites="durrett2019probability">Durrett (<a href="../ref.html#ref-durrett2019probability" role="doc-biblioref">2019年</a>)</span> 的测度论部分。</p>
 <p>在 <span class="math inline">(\Omega,\mathcal G)</span> 上定义 <span class="math display">
 \nu_+(G)=E(X^+\mathbf1_G),\qquad
 \nu_-(G)=E(X^-\mathbf1_G).
 </span> 二者都是有限正测度，并对 <span class="math inline">P|_{\mathcal G}</span> 绝对连续。分别取 Radon–Nikodym 密度 <span class="math inline">Z_+,Z_-</span>，令 <span class="math inline">Z=Z_+-Z_-</span>，就得到满足定义的可积 <span class="math inline">\mathcal G</span>-可测变量。结合唯一性，说明每个 <span class="math inline">X\in L^1</span> 的条件期望都存在且几乎处处唯一。这里把所用的基础定理明确列出，而不是把存在性隐藏在符号定义中。</p>
-</section>
 </section>
 <section id="从定义推出的基本性质" class="level2">
 <h2 class="anchored" data-anchor-id="从定义推出的基本性质">从定义推出的基本性质</h2>
@@ -920,7 +927,7 @@ Durrett, Rick. 2019年. <em>Probability: Theory and Examples</em>. 5 版. Cambri
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -953,9 +960,9 @@ Durrett, Rick. 2019年. <em>Probability: Theory and Examples</em>. 5 版. Cambri
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -963,7 +970,7 @@ Durrett, Rick. 2019年. <em>Probability: Theory and Examples</em>. 5 版. Cambri
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -987,7 +994,7 @@ Durrett, Rick. 2019年. <em>Probability: Theory and Examples</em>. 5 版. Cambri
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1000,13 +1007,13 @@ Durrett, Rick. 2019年. <em>Probability: Theory and Examples</em>. 5 版. Cambri
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1016,11 +1023,12 @@ Durrett, Rick. 2019年. <em>Probability: Theory and Examples</em>. 5 版. Cambri
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1041,6 +1049,20 @@ Durrett, Rick. 2019年. <em>Probability: Theory and Examples</em>. 5 版. Cambri
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1058,9 +1080,15 @@ Durrett, Rick. 2019年. <em>Probability: Theory and Examples</em>. 5 版. Cambri
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1118,9 +1146,16 @@ Durrett, Rick. 2019年. <em>Probability: Theory and Examples</em>. 5 版. Cambri
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

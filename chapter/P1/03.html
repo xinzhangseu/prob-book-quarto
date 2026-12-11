@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,10 +706,22 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#古典概型" id="toc-古典概型" class="nav-link active" data-scroll-target="#古典概型">古典概型</a></li>
+  <li><a href="#古典概型-1" id="toc-古典概型-1" class="nav-link" data-scroll-target="#古典概型-1">古典概型</a></li>
+  <li><a href="#古典概型的两个重要方面" id="toc-古典概型的两个重要方面" class="nav-link" data-scroll-target="#古典概型的两个重要方面">古典概型的两个重要方面</a></li>
+  <li><a href="#计数原理" id="toc-计数原理" class="nav-link" data-scroll-target="#计数原理">计数原理</a></li>
+  <li><a href="#冰淇淋甜筒购方案计数" id="toc-冰淇淋甜筒购方案计数" class="nav-link" data-scroll-target="#冰淇淋甜筒购方案计数">冰淇淋甜筒购方案计数</a></li>
   <li><a href="#排列组合计数" id="toc-排列组合计数" class="nav-link" data-scroll-target="#排列组合计数">排列组合计数</a></li>
+  <li><a href="#排列组合" id="toc-排列组合" class="nav-link" data-scroll-target="#排列组合">排列组合</a></li>
+  <li><a href="#生日问题" id="toc-生日问题" class="nav-link" data-scroll-target="#生日问题">生日问题</a></li>
+  <li><a href="#多组组合与排列模式" id="toc-多组组合与排列模式" class="nav-link" data-scroll-target="#多组组合与排列模式">多组组合与排列模式</a></li>
+  <li><a href="#球-盒计数问题" id="toc-球-盒计数问题" class="nav-link" data-scroll-target="#球-盒计数问题">球-盒计数问题</a></li>
   <li><a href="#几何概型" id="toc-几何概型" class="nav-link" data-scroll-target="#几何概型">几何概型</a></li>
+  <li><a href="#几何概型的基本思想" id="toc-几何概型的基本思想" class="nav-link" data-scroll-target="#几何概型的基本思想">几何概型的基本思想</a></li>
+  <li><a href="#随机模拟" id="toc-随机模拟" class="nav-link" data-scroll-target="#随机模拟">随机模拟</a></li>
+  <li><a href="#会面问题" id="toc-会面问题" class="nav-link" data-scroll-target="#会面问题">会面问题</a></li>
+  <li><a href="#贝特朗奇论" id="toc-贝特朗奇论" class="nav-link" data-scroll-target="#贝特朗奇论">贝特朗奇论</a></li>
   </ul>
 </nav>
     </div>
@@ -759,8 +777,9 @@ window.Quarto = {
 </div>
 <section id="古典概型" class="level2">
 <h2 class="anchored" data-anchor-id="古典概型">古典概型</h2>
-<section id="古典概型-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="古典概型-1">古典概型</h3>
+</section>
+<section id="古典概型-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="古典概型-1">古典概型</h2>
 <div id="def-ch1-012" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 1</strong></span> 有两个条件,</p>
 <ol type="1">
@@ -776,8 +795,8 @@ P(A)=\dfrac{|A|}{|\Omega|}, \ \forall A\in \mathcal{F}
 </span></p>
 <p>其中,<span class="math inline">|B|</span> 表示事件 <span class="math inline">B</span> 所包含的基本事件的个数.</p>
 </section>
-<section id="古典概型的两个重要方面" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="古典概型的两个重要方面">古典概型的两个重要方面</h3>
+<section id="古典概型的两个重要方面" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="古典概型的两个重要方面">古典概型的两个重要方面</h2>
 <p>确定样本空间与样本点</p>
 <div id="exm-ch1-010" class="theorem example">
 <p><span class="theorem-title"><strong>例 1</strong></span> 掷两个均匀硬币,出现正,反两面的概率是多少?</p>
@@ -788,27 +807,27 @@ P(A)=\dfrac{|A|}{|\Omega|}, \ \forall A\in \mathcal{F}
 </div>
 <p>. 同时,如何计数: 见下面计数原理.</p>
 </section>
-<section id="计数原理" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="计数原理">计数原理</h3>
+<section id="计数原理" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="计数原理">计数原理</h2>
 <p>考虑试验 <span class="math inline">A</span> 和 <span class="math inline">B</span>, 若试验 <span class="math inline">A</span> 有 <span class="math inline">a</span> 种可能结果,试验 <span class="math inline">B</span> 有 <span class="math inline">b</span> 种可能结果,则试验 <span class="math inline">A</span> 或 <span class="math inline">B</span> 共有 <span class="math inline">a+b</span> 种结果<br>
 考虑一个复合试验,它由两个子试验 <span class="math inline">A</span> 和 <span class="math inline">B</span> 构成.假设试验 <span class="math inline">A</span> 有 <span class="math inline">a</span> 种可能结 果,每一种情况又都对应于试验 <span class="math inline">B</span> 的 <span class="math inline">b</span> 种可能结果.那么这个复合试验共有 <span class="math inline">ab</span> 种可能结果.</p>
 </section>
-<section id="冰淇淋甜筒购方案计数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="冰淇淋甜筒购方案计数">冰淇淋甜筒购方案计数</h3>
+<section id="冰淇淋甜筒购方案计数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="冰淇淋甜筒购方案计数">冰淇淋甜筒购方案计数</h2>
 <div id="exm-ch1-012" class="theorem example">
 <p><span class="theorem-title"><strong>例 3</strong></span> (冰淇淋甜筒) 假没某人正在购买一支冰淇淋甜筒,甜筒有蛋卷或华夫饼两种选择,冰淇淋有巧克力 (C),草莓 (S) 和香草 (V) 三种口味可选.考虑以下问题:</p>
 <p>该随机试验共有 6 种可能购买方案:无论是先决定甜简类型还是冰淇淋口味类型,试验都是总共有 <span class="math inline">2\times 3=3\times 2=6</span> 种可能. 同时,假设怀特先生某天上下午各买一支冰淇淋甜筒,则该试验共有 <span class="math inline">6^2=36</span> 种可能结果. 此外,如果只关注这天吃了何种类型的冰淇淋,而不在乎吃冰淇淋的顺序,即 <span class="math inline">(cakeC, waffleV)</span> 和 <span class="math inline">(waffleV, cakeC)</span> 之间没有区别, 则共有 <span class="math display">6*5/2+6=21</span></p>
 </div>
 </section>
-</section>
 <section id="排列组合计数" class="level2">
 <h2 class="anchored" data-anchor-id="排列组合计数">排列组合计数</h2>
-<section id="排列组合" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="排列组合">排列组合</h3>
+</section>
+<section id="排列组合" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="排列组合">排列组合</h2>
 <p>从 <span class="math inline">n</span> 个不同的元素中,有放回的取出 <span class="math inline">r</span> 个元素组成的排列种数为 种; 同时,从 <span class="math inline">n</span> 个不同的元素中,不放回的取出 <span class="math inline">r</span> 个元素组成的排列种数为 此外,从 <span class="math inline">n</span> 个不同的元素中,不放回的取出 <span class="math inline">r</span> 个元素组成的组合,种数为 相应地,从 <span class="math inline">n</span> 个不同的元素中,有放回的取出 <span class="math inline">r</span> 个元素组成的组合,种数为 <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 </section>
-<section id="生日问题" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="生日问题">生日问题</h3>
+<section id="生日问题" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="生日问题">生日问题</h2>
 <div id="exm-ch1-013" class="theorem example">
 <p><span class="theorem-title"><strong>例 4</strong></span> 若屋子里有 <span class="math inline">k</span> 个人,假设每个人的生日都等可能为一年 365 天中的一天 (不考虑 2 月 29 日的情况),而且每个人的生日是相互独立的 (假设这里不存在双胞胎).试问:屋内有两个及以上的人在同一天过生日的概率是多少?</p>
 </div>
@@ -851,8 +870,8 @@ C_6^2\cdot C_4^2= \dfrac{6!}{4!\cdot 2!}\dfrac{4!}{2!\cdot 2!}  = \dfrac{6!}{2! 
 </span></p>
 <p>种分组方式. 为了适应这种分为多个 不同的 组的问题需求,人们总结出如 下的 多组组合模式:</p>
 </section>
-<section id="多组组合与排列模式" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="多组组合与排列模式">多组组合与排列模式</h3>
+<section id="多组组合与排列模式" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="多组组合与排列模式">多组组合与排列模式</h2>
 <p>有 <span class="math inline">n</span> 个不同元素,要把它们分为 <span class="math inline">k</span> 个不同的组,使得各组依次有 <span class="math inline">n_1, n_2,\cdots, n_k</span> 个元素,其中 <span class="math inline">n_1+n_2+\cdots+n_k = n</span>, 则一共有</p>
 <p><span class="math display">
 \begin{aligned}
@@ -892,8 +911,8 @@ P(A)=\dfrac{C_M^mC_{N-M}^{n-m}}{C_N^n}
 <p><span style="color: cyan">方法三</span>:仅考虑前 <span class="math inline">k</span> 只出笼猫的排列情况</p>
 <p><span class="math inline">|\Omega|=C_{10}^k\cdot k!=\dfrac{10!}{(10-k) !}</span>. 同时,<span class="math inline">\left|A_{k}\right|=C_{3}^1\cdot C_{9}^{k-1}\cdot (k-1)!=\dfrac{3 \cdot 9!}{(10-k) !}</span>. 此外,<span class="math inline">P\left(A_{k}\right)=\dfrac{3 \cdot 9 !}{10 !}=\dfrac{3}{10}, \quad k=1,2, \cdots, 10</span>.</p>
 </section>
-<section id="球-盒计数问题" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="球-盒计数问题">球-盒计数问题</h3>
+<section id="球-盒计数问题" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="球-盒计数问题">球-盒计数问题</h2>
 <p><span class="math inline">S(n,k)</span>:第二类Stirling数, 表示将<span class="math inline">n</span>个元素的集合分解为<span class="math inline">k</span>个非空子集的分法数目;</p>
 <p>同时,不难验证<span class="math inline">S(n+1, k)=k S(n, k)+S(n, k-1)</span>, 并可以证明(枚举空盒的个数,剩下的随便放,盒子是相同的最后要除以<span class="math inline">m!</span>) <span class="math display">S(n, k)=\frac{1}{k!} \sum_{j=0}^{k}(-1)^{j}C_k^j (k-j)^{n}</span> 此外,<span class="math inline">{p(n, k)}</span>: 表示将<span class="math inline">{n}</span>分解为<span class="math inline">{k}</span>个正整数之和的分法数目. <span class="math inline">{(p(n, k)}</span>的计算相当复杂, 涉及整数以及集合分拆的问题, 有兴趣的可参阅组合计数方面的文献).</p>
 <table class="caption-top table">
@@ -931,11 +950,11 @@ P(A)=\dfrac{C_M^mC_{N-M}^{n-m}}{C_N^n}
 </tbody>
 </table>
 </section>
-</section>
 <section id="几何概型" class="level2">
 <h2 class="anchored" data-anchor-id="几何概型">几何概型</h2>
-<section id="几何概型的基本思想" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="几何概型的基本思想">几何概型的基本思想</h3>
+</section>
+<section id="几何概型的基本思想" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="几何概型的基本思想">几何概型的基本思想</h2>
 <ol type="1">
 <li><p>可度量性.样本空间 <span class="math inline">\Omega</span> 充满某个区域,其度量 (长度,面积,体积) 大小可用 <span class="math inline">S_{\Omega}</span> 表示;</p></li>
 <li><p>等可能性.任意一点落在度量相等的子区域内是等可能的,即任一子区域 <span class="math inline">A</span> 的概率,只与子区域的度量 <span class="math inline">S_A</span> 有关, 而与子区域的位置无关;</p></li>
@@ -977,8 +996,8 @@ P(A)=\frac{S_A}{S_{\Omega}}
 </span></p>
 <p>由几何概型知 <span class="math display">P(A)=\frac{S_A}{S_\Omega}=\frac{\int_0^{\pi/2}\frac{l}{2}\sin\varphi d\varphi}{\frac{d}{2}\cdot \frac{\pi}{2}}=\frac{2l}{d\pi}.</span></p>
 </section>
-<section id="随机模拟" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机模拟">随机模拟</h3>
+<section id="随机模拟" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机模拟">随机模拟</h2>
 <p><span class="math inline">l,d</span> 已知,将 <span class="math inline">\pi</span> 的值代入即可计算 <span class="math inline">P (A)</span> 的值; 若我们以频率近似概率 <span class="math inline">P (A)</span>, 即</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1039,8 +1058,8 @@ P(A)=\frac{S_A}{S_{\Omega}}
 </tbody>
 </table>
 </section>
-<section id="会面问题" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="会面问题">会面问题</h3>
+<section id="会面问题" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="会面问题">会面问题</h2>
 <div id="exm-ch1-020" class="theorem example">
 <p><span class="theorem-title"><strong>例 11</strong></span> 甲乙约定在下午 6 点到 7 点之间在某处会面,并约定先到者等候另一个人 20 分钟,过时即可离去,求两人能会面的概率.</p>
 </div>
@@ -1065,8 +1084,8 @@ P(A)=\frac{S_A}{S_\Omega}=\frac{60^2-40^2}{60^2}=\frac{5}{9}.
 </figure>
 </div>
 </section>
-<section id="贝特朗奇论" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="贝特朗奇论">贝特朗奇论</h3>
+<section id="贝特朗奇论" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="贝特朗奇论">贝特朗奇论</h2>
 <div id="exm-ch1-021" class="theorem example">
 <p><span class="theorem-title"><strong>例 12</strong></span> 在半径为<span class="math inline">R</span>的圆上任作一弦, 求<span class="math inline">E=\{\text{弦长大于} \sqrt{3}R\}</span>的概率.</p>
 </div>
@@ -1084,7 +1103,6 @@ P(A)=\frac{S_A}{S_\Omega}=\frac{60^2-40^2}{60^2}=\frac{5}{9}.
 </ol>
 
 
-</section>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
@@ -1115,7 +1133,7 @@ P(A)=\frac{S_A}{S_\Omega}=\frac{60^2-40^2}{60^2}=\frac{5}{9}.
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1148,9 +1166,9 @@ P(A)=\frac{S_A}{S_\Omega}=\frac{60^2-40^2}{60^2}=\frac{5}{9}.
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1158,7 +1176,7 @@ P(A)=\frac{S_A}{S_\Omega}=\frac{60^2-40^2}{60^2}=\frac{5}{9}.
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1182,7 +1200,7 @@ P(A)=\frac{S_A}{S_\Omega}=\frac{60^2-40^2}{60^2}=\frac{5}{9}.
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1195,13 +1213,13 @@ P(A)=\frac{S_A}{S_\Omega}=\frac{60^2-40^2}{60^2}=\frac{5}{9}.
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1211,11 +1229,12 @@ P(A)=\frac{S_A}{S_\Omega}=\frac{60^2-40^2}{60^2}=\frac{5}{9}.
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1236,6 +1255,20 @@ P(A)=\frac{S_A}{S_\Omega}=\frac{60^2-40^2}{60^2}=\frac{5}{9}.
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1253,9 +1286,15 @@ P(A)=\frac{S_A}{S_\Omega}=\frac{60^2-40^2}{60^2}=\frac{5}{9}.
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1313,9 +1352,16 @@ P(A)=\frac{S_A}{S_\Omega}=\frac{60^2-40^2}{60^2}=\frac{5}{9}.
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

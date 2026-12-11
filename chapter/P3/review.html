@@ -509,13 +509,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -719,10 +725,13 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#sec-ch3-summary" id="toc-sec-ch3-summary" class="nav-link active" data-scroll-target="#sec-ch3-summary">本章小结</a></li>
   <li><a href="#容易混淆的八件事" id="toc-容易混淆的八件事" class="nav-link" data-scroll-target="#容易混淆的八件事">容易混淆的八件事</a></li>
   <li><a href="#sec-ch3-exercises" id="toc-sec-ch3-exercises" class="nav-link" data-scroll-target="#sec-ch3-exercises">综合习题</a></li>
+  <li><a href="#基础题" id="toc-基础题" class="nav-link" data-scroll-target="#基础题">基础题</a></li>
+  <li><a href="#综合题" id="toc-综合题" class="nav-link" data-scroll-target="#综合题">综合题</a></li>
+  <li><a href="#进阶题" id="toc-进阶题" class="nav-link" data-scroll-target="#进阶题">进阶题</a></li>
   <li><a href="#sec-ch3-hints" id="toc-sec-ch3-hints" class="nav-link" data-scroll-target="#sec-ch3-hints">部分答案与证明提示</a></li>
   <li><a href="#sec-ch3-reading" id="toc-sec-ch3-reading" class="nav-link" data-scroll-target="#sec-ch3-reading">进一步阅读</a></li>
   </ul>
@@ -840,8 +849,9 @@ G_{S_N}(s)=G_N(G_{X_1}(s)),\qquad
 <section id="sec-ch3-exercises" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="sec-ch3-exercises">综合习题</h2>
 <p>以下题目按基础、综合和进阶分组。证明题应在运算之前写出可积性或非负性条件；计算题应在结束时检查结果的取值范围和量纲。</p>
-<section id="基础题" class="level3">
-<h3 class="anchored" data-anchor-id="基础题">基础题</h3>
+</section>
+<section id="基础题" class="level2">
+<h2 class="anchored" data-anchor-id="基础题">基础题</h2>
 <ol type="1">
 <li><strong>混合分布的矩。</strong> 设 <span class="math inline">X</span> 以概率 <span class="math inline">1/3</span> 取值 <span class="math inline">0</span>，以概率 <span class="math inline">2/3</span> 服从率参数为 <span class="math inline">2</span> 的指数分布。求 <span class="math inline">EX</span>、<span class="math inline">EX^2</span>、<span class="math inline">\operatorname{Var}(X)</span> 和 <span class="math inline">P(X&gt;1)</span>。</li>
 <li><strong>稀有事件的总次数。</strong> 设事件 <span class="math inline">A_n</span> 满足 <span class="math inline">P(A_n)\le1/n^2</span>，不要求独立。令 <span class="math inline">N=\sum_{n\ge1}\mathbf1_{A_n}</span>。证明 <span class="math inline">EN&lt;\infty</span>，并说明为什么 <span class="math inline">N&lt;\infty</span> 几乎处处。</li>
@@ -849,8 +859,8 @@ G_{S_N}(s)=G_N(G_{X_1}(s)),\qquad
 <li><strong>两两独立不等于相互独立。</strong> 令 <span class="math inline">U,V</span> 独立且等概率取 <span class="math inline">-1,1</span>，<span class="math inline">W=UV</span>。证明三者两两独立，计算其协方差矩阵，并说明它们不相互独立。</li>
 </ol>
 </section>
-<section id="综合题" class="level3">
-<h3 class="anchored" data-anchor-id="综合题">综合题</h3>
+<section id="综合题" class="level2">
+<h2 class="anchored" data-anchor-id="综合题">综合题</h2>
 <ol start="5" type="1">
 <li><strong>正态边缘的反例。</strong> 设 <span class="math inline">Z\sim N(0,1)</span>，<span class="math inline">S</span> 独立于 <span class="math inline">Z</span> 且等概率取 <span class="math inline">-1,1</span>。令 <span class="math inline">X=Z</span>、<span class="math inline">Y=SZ</span>。证明两个边缘都标准正态、协方差为零，但二者不独立。指出哪项联合正态条件失败。</li>
 <li><strong>条件预测的误差。</strong> 若 <span class="math inline">f_{X,Y}(x,y)=2\mathbf1_{\{0&lt;x&lt;y&lt;1\}}</span>，求预测 <span class="math inline">X</span> 的最优常数、根据 <span class="math inline">Y</span> 的最优平方可积预测及两种最小均方误差。求信息带来的误差减少量。</li>
@@ -860,8 +870,8 @@ G_{S_N}(s)=G_N(G_{X_1}(s)),\qquad
 <li><strong>不同率参数的指数和。</strong> 设 <span class="math inline">X,Y</span> 独立，分别服从率参数 <span class="math inline">\lambda\ne\mu</span> 的指数分布。用矩母函数或特征函数识别 <span class="math inline">X+Y</span> 的密度，并核对积分为一以及均值、方差。</li>
 </ol>
 </section>
-<section id="进阶题" class="level3">
-<h3 class="anchored" data-anchor-id="进阶题">进阶题</h3>
+<section id="进阶题" class="level2">
+<h2 class="anchored" data-anchor-id="进阶题">进阶题</h2>
 <ol start="11" type="1">
 <li><strong>特征函数模长等于一。</strong> 对固定 <span class="math inline">t\ne0</span>，证明 <span class="math inline">|\varphi_X(t)|=1</span> 当且仅当存在 <span class="math inline">c\in\mathbb R</span>，使 <span class="math inline">P(X\in c+(2\pi/t)\mathbb Z)=1</span>。进一步说明：若有两个比值为无理数的非零参数 <span class="math inline">s,t</span>，使两个模长都为一，则 <span class="math inline">X</span> 几乎处处为常数。</li>
 <li><strong>所有矩都相同，分布仍不同。</strong> 令 <span class="math display">
@@ -870,7 +880,6 @@ f_0(x)=\frac1{x\sqrt{2\pi}}\exp[-(\log x)^2/2]\mathbf1_{\{x&gt;0\}},
 f_a(x)=f_0(x)[1+a\sin(2\pi\log x)].
 </span> 证明每个 <span class="math inline">f_a</span> 都是概率密度，所有非负整数阶矩都与 <span class="math inline">f_0</span> 相同，而不同 <span class="math inline">a</span> 对应不同分布。说明这为什么不与矩母函数唯一性定理矛盾。</li>
 </ol>
-</section>
 </section>
 <section id="sec-ch3-hints" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="sec-ch3-hints">部分答案与证明提示</h2>
@@ -948,7 +957,7 @@ Williams, David. 1991年. <em>Probability with Martingales</em>. Cambridge Unive
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -981,9 +990,9 @@ Williams, David. 1991年. <em>Probability with Martingales</em>. Cambridge Unive
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -991,7 +1000,7 @@ Williams, David. 1991年. <em>Probability with Martingales</em>. Cambridge Unive
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1015,7 +1024,7 @@ Williams, David. 1991年. <em>Probability with Martingales</em>. Cambridge Unive
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1028,13 +1037,13 @@ Williams, David. 1991年. <em>Probability with Martingales</em>. Cambridge Unive
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1044,11 +1053,12 @@ Williams, David. 1991年. <em>Probability with Martingales</em>. Cambridge Unive
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1069,6 +1079,20 @@ Williams, David. 1991年. <em>Probability with Martingales</em>. Cambridge Unive
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1086,9 +1110,15 @@ Williams, David. 1991年. <em>Probability with Martingales</em>. Cambridge Unive
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1146,9 +1176,16 @@ Williams, David. 1991年. <em>Probability with Martingales</em>. Cambridge Unive
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

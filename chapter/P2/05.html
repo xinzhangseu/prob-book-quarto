@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,12 +706,40 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#随机向量与联合分布" id="toc-随机向量与联合分布" class="nav-link active" data-scroll-target="#随机向量与联合分布">随机向量与联合分布</a></li>
+  <li><a href="#n-维随机向量的定义" id="toc-n-维随机向量的定义" class="nav-link" data-scroll-target="#n-维随机向量的定义"><span class="math inline">n</span> 维随机向量的定义</a></li>
+  <li><a href="#n-维随机向量的定义-1" id="toc-n-维随机向量的定义-1" class="nav-link" data-scroll-target="#n-维随机向量的定义-1"><span class="math inline">n</span> 维随机向量的定义</a></li>
+  <li><a href="#博雷尔函数与随机向量的复合" id="toc-博雷尔函数与随机向量的复合" class="nav-link" data-scroll-target="#博雷尔函数与随机向量的复合">博雷尔函数与随机向量的复合</a></li>
   <li><a href="#联合分布函数及其性质" id="toc-联合分布函数及其性质" class="nav-link" data-scroll-target="#联合分布函数及其性质">联合分布函数及其性质</a></li>
+  <li><a href="#多维分布及联合分布函数" id="toc-多维分布及联合分布函数" class="nav-link" data-scroll-target="#多维分布及联合分布函数">多维分布及联合分布函数</a></li>
+  <li><a href="#差分算子" id="toc-差分算子" class="nav-link" data-scroll-target="#差分算子">差分算子</a></li>
+  <li><a href="#复合差分算子的表达式" id="toc-复合差分算子的表达式" class="nav-link" data-scroll-target="#复合差分算子的表达式">复合差分算子的表达式</a></li>
+  <li><a href="#复合差分算子与随机变量取值概率之间的联系" id="toc-复合差分算子与随机变量取值概率之间的联系" class="nav-link" data-scroll-target="#复合差分算子与随机变量取值概率之间的联系">复合差分算子与随机变量取值概率之间的联系</a></li>
+  <li><a href="#复合差分算子与随机变量取值概率之间的联系-1" id="toc-复合差分算子与随机变量取值概率之间的联系-1" class="nav-link" data-scroll-target="#复合差分算子与随机变量取值概率之间的联系-1">复合差分算子与随机变量取值概率之间的联系</a></li>
+  <li><a href="#复合差分算子与随机变量取值概率之间的联系-2" id="toc-复合差分算子与随机变量取值概率之间的联系-2" class="nav-link" data-scroll-target="#复合差分算子与随机变量取值概率之间的联系-2">复合差分算子与随机变量取值概率之间的联系</a></li>
+  <li><a href="#联合分布函数与边缘分布函数" id="toc-联合分布函数与边缘分布函数" class="nav-link" data-scroll-target="#联合分布函数与边缘分布函数">联合分布(函数)与边缘分布(函数)</a></li>
+  <li><a href="#n-维随机向量分布函数的性质" id="toc-n-维随机向量分布函数的性质" class="nav-link" data-scroll-target="#n-维随机向量分布函数的性质"><span class="math inline">n</span> 维随机向量分布函数的性质</a></li>
+  <li><a href="#二维-联合-分布函数" id="toc-二维-联合-分布函数" class="nav-link" data-scroll-target="#二维-联合-分布函数">二维 (联合) 分布函数</a></li>
+  <li><a href="#二维-联合-分布函数的性质" id="toc-二维-联合-分布函数的性质" class="nav-link" data-scroll-target="#二维-联合-分布函数的性质">二维 (联合) 分布函数的性质</a></li>
+  <li><a href="#二维离散型分布" id="toc-二维离散型分布" class="nav-link" data-scroll-target="#二维离散型分布">二维离散型分布</a></li>
   <li><a href="#二维离散及连续型分布" id="toc-二维离散及连续型分布" class="nav-link" data-scroll-target="#二维离散及连续型分布">二维离散及连续型分布</a></li>
+  <li><a href="#二维离散型分布列的基本性质" id="toc-二维离散型分布列的基本性质" class="nav-link" data-scroll-target="#二维离散型分布列的基本性质">二维离散型分布列的基本性质</a></li>
+  <li><a href="#计算联合分布列的方法" id="toc-计算联合分布列的方法" class="nav-link" data-scroll-target="#计算联合分布列的方法">计算联合分布列的方法</a></li>
+  <li><a href="#二维连续型分布" id="toc-二维连续型分布" class="nav-link" data-scroll-target="#二维连续型分布">二维连续型分布</a></li>
+  <li><a href="#联合分布密度与概率分布之间的关系" id="toc-联合分布密度与概率分布之间的关系" class="nav-link" data-scroll-target="#联合分布密度与概率分布之间的关系">联合分布密度与概率分布之间的关系</a></li>
   <li><a href="#边缘分布" id="toc-边缘分布" class="nav-link" data-scroll-target="#边缘分布">边缘分布</a></li>
+  <li><a href="#边缘分布随机向量的分量各自的概率分布" id="toc-边缘分布随机向量的分量各自的概率分布" class="nav-link" data-scroll-target="#边缘分布随机向量的分量各自的概率分布">边缘分布:随机向量的分量各自的概率分布</a></li>
+  <li><a href="#边缘分布的离散情形" id="toc-边缘分布的离散情形" class="nav-link" data-scroll-target="#边缘分布的离散情形">边缘分布的离散情形</a></li>
+  <li><a href="#边缘分布的连续情形" id="toc-边缘分布的连续情形" class="nav-link" data-scroll-target="#边缘分布的连续情形">边缘分布的连续情形</a></li>
+  <li><a href="#二维连续与分量连续之间的关系" id="toc-二维连续与分量连续之间的关系" class="nav-link" data-scroll-target="#二维连续与分量连续之间的关系">二维连续与分量连续之间的关系</a></li>
   <li><a href="#常见的多维分布" id="toc-常见的多维分布" class="nav-link" data-scroll-target="#常见的多维分布">常见的多维分布</a></li>
+  <li><a href="#常见的多维离散型分布多项分布" id="toc-常见的多维离散型分布多项分布" class="nav-link" data-scroll-target="#常见的多维离散型分布多项分布">常见的多维离散型分布:多项分布</a></li>
+  <li><a href="#常见的多维离散型分布多维超几何分布" id="toc-常见的多维离散型分布多维超几何分布" class="nav-link" data-scroll-target="#常见的多维离散型分布多维超几何分布">常见的多维离散型分布:多维超几何分布</a></li>
+  <li><a href="#多维均匀分布" id="toc-多维均匀分布" class="nav-link" data-scroll-target="#多维均匀分布">多维均匀分布</a></li>
+  <li><a href="#二维正态分布" id="toc-二维正态分布" class="nav-link" data-scroll-target="#二维正态分布">二维正态分布</a></li>
+  <li><a href="#二维正态分布密度图像" id="toc-二维正态分布密度图像" class="nav-link" data-scroll-target="#二维正态分布密度图像">二维正态分布密度图像</a></li>
+  <li><a href="#二维正态分布的边缘分布" id="toc-二维正态分布的边缘分布" class="nav-link" data-scroll-target="#二维正态分布的边缘分布">二维正态分布的边缘分布</a></li>
   </ul>
 </nav>
     </div>
@@ -761,8 +795,9 @@ window.Quarto = {
 </div>
 <section id="随机向量与联合分布" class="level2">
 <h2 class="anchored" data-anchor-id="随机向量与联合分布">随机向量与联合分布</h2>
-<section id="n-维随机向量的定义" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="n-维随机向量的定义"><span class="math inline">n</span> 维随机向量的定义</h3>
+</section>
+<section id="n-维随机向量的定义" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="n-维随机向量的定义"><span class="math inline">n</span> 维随机向量的定义</h2>
 <div id="def-ch2-023" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 1</strong></span> 如果 <span class="math inline">X_1,\cdots, X_n</span> 是定义在同一个概率空间 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的 <span class="math inline">n</span> 个随机变量,即</p>
 <p><span class="math display">
@@ -776,23 +811,23 @@ window.Quarto = {
 <p><span class="proof-title"><em>注记 1</em>. </span>如果 <span class="math inline">\left (X_1,\cdots ,X_n \right)</span> 是一个 <span class="math inline">n</span> 维随机向量,则对任何不超过 <span class="math inline">n</span> 的正整数 <span class="math inline">k</span> 和 <span class="math inline">1\leqslant j_1&lt;\cdots &lt;j_k\leqslant n</span>, <span class="math inline">\left ( X_{j_1},\cdots ,X_{j_k} \right)</span> 都是一个 <span class="math inline">k</span> 维随机向量; 同时,特别地,当 <span class="math inline">k=1</span> 时就是随机变量.</p>
 </div>
 </section>
-<section id="n-维随机向量的定义-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="n-维随机向量的定义-1"><span class="math inline">n</span> 维随机向量的定义</h3>
+<section id="n-维随机向量的定义-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="n-维随机向量的定义-1"><span class="math inline">n</span> 维随机向量的定义</h2>
 <div id="thm-ch2-018" class="theorem">
 <p><span class="theorem-title"><strong>定理 1</strong></span> <span class="math inline">X (\omega)=(X_1 (\omega),\cdots,X_n (\omega))</span> 是定义在某个概率空间 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的 <span class="math inline">n</span> 维随机向量当且仅当对任意的 <span class="math inline">(x_1,\cdots, x_n)\in \mathbb{R}^ n</span> 均有 <span class="math display">\{\omega: X_1(\omega)\leq x_1,\cdots, X_n(\omega)\leq x_n\}=\{X_1\leq x_1,\cdots, X_n\leq x_n\}\in\mathcal{F},</span> 或等价的有对任意的 <span class="math inline">B\in\mathcal{B}(\mathbb{R}^ n)</span> <span class="math display">\{\omega: X(\omega)\in B\}=\{\omega: (X_1(\omega),\cdots,X_n(\omega))\in B\}\in\mathcal{F}.</span></p>
 </div>
 </section>
-<section id="博雷尔函数与随机向量的复合" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="博雷尔函数与随机向量的复合">博雷尔函数与随机向量的复合</h3>
+<section id="博雷尔函数与随机向量的复合" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="博雷尔函数与随机向量的复合">博雷尔函数与随机向量的复合</h2>
 <div id="thm-ch2-019" class="theorem">
 <p><span class="theorem-title"><strong>定理 2</strong></span> 设 <span class="math inline">X=\left(X_{1}, X_{2}, \cdots, X_{d}\right)</span> 为 <span class="math inline">\Omega</span> 上的 <span class="math inline">n</span> 维向量值函数, <span class="math inline">f</span> 为 <span class="math inline">\mathbb{R}^{n}</span> 上的博雷尔可测函数, 则 <span class="math inline">Y:=f(X)</span> 关于 <span class="math inline">\Omega</span> 上的 <span class="math inline">\sigma</span> 代数 <span class="math inline">\sigma\left(X_{1}, X_{2}, \cdots, X_{n}\right)</span> 可测. 特别地,若 <span class="math inline">X</span> 为 <span class="math inline">(\Omega, \mathcal{F}, P)</span> 上的 <span class="math inline">n</span> 维随机向量,则 <span class="math inline">Y</span> 为 <span class="math inline">(\Omega, \mathcal{F}, P)</span> 上的随机变量.</p>
 </div>
 </section>
-</section>
 <section id="联合分布函数及其性质" class="level2">
 <h2 class="anchored" data-anchor-id="联合分布函数及其性质">联合分布函数及其性质</h2>
-<section id="多维分布及联合分布函数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="多维分布及联合分布函数">多维分布及联合分布函数</h3>
+</section>
+<section id="多维分布及联合分布函数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="多维分布及联合分布函数">多维分布及联合分布函数</h2>
 <div id="def-ch2-024" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 2</strong></span> 设 <span class="math inline">X=\left (X_1,\cdots ,X_n \right)</span> 是定义在某个概率空间 <span class="math inline">\left ( \varOmega ,\mathcal{F},P   \right)</span> 上的 <span class="math inline">n</span> 维随机向量,则对任意的 <span class="math inline">B\in\mathcal{B}(\mathbb{R}^n)</span>, 称 <span class="math display">\mu(B):=P(X\in B)=P((X_1,\cdots, X_n)\in B)</span> 为 <span class="math inline">n</span> 维随机向量 <span class="math inline">X=\left (X_1,\cdots ,X_n \right)</span> 的分布.</p>
 </div>
@@ -803,8 +838,8 @@ window.Quarto = {
 <p><span class="proof-title"><em>注记 2</em>. </span><span class="math inline">n</span> 维随机向量的分布函数 <span class="math inline">F (x_1,\cdots,x_n)</span> 是定义在 <span class="math inline">\mathbb{R}^n</span> 上的 <span class="math inline">n</span> 元函数; 同时,称一个 <span class="math inline">n</span> 元函数 <span class="math inline">F (x_1,\cdots,x_n)</span> 为 <span class="math inline">n</span> 维分布函数,如果存在某个随机向量以它作为分布函数.</p>
 </div>
 </section>
-<section id="差分算子" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="差分算子">差分算子</h3>
+<section id="差分算子" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="差分算子">差分算子</h2>
 <p>对于 <span class="math inline">\mathbb{R}^{n}</span> 上的函数 <span class="math inline">F(x_1,\cdots,x_n)</span>, 定义如下差分算子 <span class="math inline">\Delta_{\alpha_{i}, b_{i}}</span>:</p>
 <p><span class="math display">
 \begin{aligned}
@@ -823,8 +858,8 @@ window.Quarto = {
 \end{aligned}
 </span></p>
 </section>
-<section id="复合差分算子的表达式" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="复合差分算子的表达式">复合差分算子的表达式</h3>
+<section id="复合差分算子的表达式" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="复合差分算子的表达式">复合差分算子的表达式</h2>
 <div id="thm-ch2-020" class="theorem">
 <p><span class="theorem-title"><strong>定理 3</strong></span> 对于复合差分算子 <span class="math inline">\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)}</span>,有如下表达式: <span class="math display">\Delta_{\left(a_{1}, \cdots, a_{n}\right)}^{\left(b_{1}, \cdots, b_{n}\right)} F(x_1,\cdots,x_n)=\sum_{\boldsymbol{x}=(x_1,\cdots, x_n)\in\mathcal{O}} \operatorname{sgn}(\boldsymbol{x}) F(\boldsymbol{x}),</span> 其中</p>
 <p><span class="math display">
@@ -845,8 +880,8 @@ I(x_1,\cdots,x_n)&amp;:= (-\infty, x_1]\times\cdots\times (-\infty, x_n]\\
 \end{aligned}
 </span></p>
 </section>
-<section id="复合差分算子与随机变量取值概率之间的联系" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="复合差分算子与随机变量取值概率之间的联系">复合差分算子与随机变量取值概率之间的联系</h3>
+<section id="复合差分算子与随机变量取值概率之间的联系" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="复合差分算子与随机变量取值概率之间的联系">复合差分算子与随机变量取值概率之间的联系</h2>
 <div id="thm-ch2-021" class="theorem">
 <p><span class="theorem-title"><strong>定理 4</strong></span> 令 <span class="math inline">F(x_1,\cdots,x_n)</span> 是随机向量 <span class="math inline">X:=\left (X_1,\cdots ,X_n \right)</span> 的分布函数, 即 <span class="math display">F\left( x_1,\cdots ,x_n \right) =P\big( X\in I(x_1,\cdots,x_n) \big),</span> 则我们有:</p>
 <p><span class="math display">
@@ -858,8 +893,8 @@ I(x_1,\cdots,x_n)&amp;:= (-\infty, x_1]\times\cdots\times (-\infty, x_n]\\
 </span></p>
 </div>
 </section>
-<section id="复合差分算子与随机变量取值概率之间的联系-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="复合差分算子与随机变量取值概率之间的联系-1">复合差分算子与随机变量取值概率之间的联系</h3>
+<section id="复合差分算子与随机变量取值概率之间的联系-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="复合差分算子与随机变量取值概率之间的联系-1">复合差分算子与随机变量取值概率之间的联系</h2>
 <p><strong>证明.</strong>&nbsp;注意到</p>
 <p><span class="math display">
 \begin{aligned}
@@ -882,8 +917,8 @@ I(x_1,\cdots,x_n)&amp;:= (-\infty, x_1]\times\cdots\times (-\infty, x_n]\\
 \end{aligned}
 </span></p>
 </section>
-<section id="复合差分算子与随机变量取值概率之间的联系-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="复合差分算子与随机变量取值概率之间的联系-2">复合差分算子与随机变量取值概率之间的联系</h3>
+<section id="复合差分算子与随机变量取值概率之间的联系-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="复合差分算子与随机变量取值概率之间的联系-2">复合差分算子与随机变量取值概率之间的联系</h2>
 <p>故</p>
 <p><span class="math display">
 \begin{aligned}
@@ -903,12 +938,12 @@ I(x_1,\cdots,x_n)&amp;:= (-\infty, x_1]\times\cdots\times (-\infty, x_n]\\
 \end{aligned}
 </span></p>
 </section>
-<section id="联合分布函数与边缘分布函数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="联合分布函数与边缘分布函数">联合分布(函数)与边缘分布(函数)</h3>
+<section id="联合分布函数与边缘分布函数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="联合分布函数与边缘分布函数">联合分布(函数)与边缘分布(函数)</h2>
 <p>首先,随机向量 <span class="math inline">X</span> 的 第 <span class="math inline">k</span> (<span class="math inline">1\leq k\leq n</span>) 个分量 <span class="math inline">X_k</span> 的分布称之为边缘分布: <span class="math display">\mu_{k}(B):=P\left(X_{k} \in B\right)=\mu(\mathbb{R} \times \cdots \times \mathbb{R} \times B \times \mathbb{R} \times \cdots \times \mathbb{R}), \quad  B \in \mathcal{B}(\mathbb{R})</span> 接着,随机向量 <span class="math inline">X</span> 的 第 <span class="math inline">k</span> (<span class="math inline">1\leq k\leq n</span>) 个分量 <span class="math inline">X_k</span> 的分布函数称之为边缘分布函数: <span class="math display">F_{k}(x):=P\left(X_{k} \leqslant x\right)=F(\infty, \cdots, \infty, x, \infty, \cdots, \infty), \quad x \in \mathbb{R}.</span> 最后,显然联合分布函数可以确定边缘分布函数,反之是否成立? 即是否存在边缘分布函数相同但联合分布函数不同的情况?</p>
 </section>
-<section id="n-维随机向量分布函数的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="n-维随机向量分布函数的性质"><span class="math inline">n</span> 维随机向量分布函数的性质</h3>
+<section id="n-维随机向量分布函数的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="n-维随机向量分布函数的性质"><span class="math inline">n</span> 维随机向量分布函数的性质</h2>
 <div id="thm-ch2-022" class="theorem">
 <p><span class="theorem-title"><strong>定理 5</strong></span> <span class="math inline">n</span> 维随机向量 <span class="math inline">X=\left (X_1,\cdots ,X_n \right)</span> 的分布函数 <span class="math inline">F\left ( x_1,\cdots ,x_n \right)</span> 具有下述性质:</p>
 <ol type="1">
@@ -922,8 +957,8 @@ I(x_1,\cdots,x_n)&amp;:= (-\infty, x_1]\times\cdots\times (-\infty, x_n]\\
 </ol>
 </div>
 </section>
-<section id="二维-联合-分布函数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维-联合-分布函数">二维 (联合) 分布函数</h3>
+<section id="二维-联合-分布函数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二维-联合-分布函数">二维 (联合) 分布函数</h2>
 <div id="def-ch2-026" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 4</strong></span> 设 <span class="math inline">(X,Y)</span> 为 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的随机向量,称</p>
 <p><span class="math display">
@@ -940,8 +975,8 @@ F(x,y):=P(X\le x, Y\le y)
 </figure>
 </div>
 </section>
-<section id="二维-联合-分布函数的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维-联合-分布函数的性质">二维 (联合) 分布函数的性质</h3>
+<section id="二维-联合-分布函数的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二维-联合-分布函数的性质">二维 (联合) 分布函数的性质</h2>
 <div id="thm-ch2-023" class="theorem">
 <p><span class="theorem-title"><strong>定理 6</strong></span> <span class="math inline">F (x,y)</span> 具有性质</p>
 <ol type="1">
@@ -957,8 +992,8 @@ F(x,y):=P(X\le x, Y\le y)
 </span></p>
 </div>
 </section>
-<section id="二维离散型分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维离散型分布">二维离散型分布</h3>
+<section id="二维离散型分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二维离散型分布">二维离散型分布</h2>
 <div id="def-ch2-027" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 5</strong></span> 若随机向量 <span class="math inline">(X,Y)</span> 有至多可列对可能值 <span class="math inline">(x_i,y_i), i,j=1,2,\cdots,</span>, 则称随机向量及其联合分布是离散型的,而</p>
 <p><span class="math display">
@@ -975,11 +1010,11 @@ p_{ij}:=p(x_i,y_j)=P(X=x_i,Y=y_j), \quad i, j=1,2,\cdots,
 </figure>
 </div>
 </section>
-</section>
 <section id="二维离散及连续型分布" class="level2">
 <h2 class="anchored" data-anchor-id="二维离散及连续型分布">二维离散及连续型分布</h2>
-<section id="二维离散型分布列的基本性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维离散型分布列的基本性质">二维离散型分布列的基本性质</h3>
+</section>
+<section id="二维离散型分布列的基本性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二维离散型分布列的基本性质">二维离散型分布列的基本性质</h2>
 <p>非负性: <span class="math inline">p_{ij}\ge 0, i,j=1,2,\cdots</span>; 同时,正则性: <span class="math inline">\sum_i\sum_jp_{ij}=1</span>; 此外,与一维情形类似,对任意的 <span class="math inline">B\in \mathcal{B}^2</span>,</p>
 <p><span class="math display">
 \begin{aligned}
@@ -988,15 +1023,15 @@ P((X,Y)\in B)=\sum_{i, j: (x_i,y_j)\in B}p_{ij}.
 </span></p>
 <p>相应地,特别的, <span class="math display">F(x, y)=P(X\leqslant x, Y \leqslant y)=\sum_{x_{i} \leqslant x} \sum_{y_{j} \leqslant y} p\left(x_{i}, y_{j}\right)=\sum_{x_{i} \leqslant x} \sum_{y_{j} \leqslant y} p_{ij}, (x, y) \in \mathbb{R}^{2}.</span></p>
 </section>
-<section id="计算联合分布列的方法" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="计算联合分布列的方法">计算联合分布列的方法</h3>
+<section id="计算联合分布列的方法" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="计算联合分布列的方法">计算联合分布列的方法</h2>
 <p>确定随机变量 <span class="math inline">(X, Y)</span> 的所有取值数对; 同时,计算取每个数值对的概率; 此外,列出表格.</p>
 <div id="exm-ch2-019" class="theorem example">
 <p><span class="theorem-title"><strong>例 1</strong></span> 从 <span class="math inline">1,2,3,4</span> 中任取一数记为 <span class="math inline">X</span>, 再从 <span class="math inline">1,\cdots,X</span> 中任取一数记作 <span class="math inline">Y</span>, 求 <span class="math inline">(X,Y)</span> 的联合分布列及 <span class="math inline">P (X=Y)</span>.</p>
 </div>
 </section>
-<section id="二维连续型分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维连续型分布">二维连续型分布</h3>
+<section id="二维连续型分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二维连续型分布">二维连续型分布</h2>
 <div id="def-ch2-028" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 6</strong></span> 若存在二元非负可积函数 <span class="math inline">p (x,y)</span> 使得 <span class="math inline">(X,Y)</span> 的二维 (联合) 分布函数</p>
 <p><span class="math display">
@@ -1012,8 +1047,8 @@ F(x,y)=\int_{-\infty}^x\int_{-\infty}^yp(u,v)dudv, \forall (x,y)\in\mathbb{R}^2
 <li><p>正则性: <span class="math inline">\int_{-\infty}^\infty\int_{-\infty}^\infty p (x,y) dxdy=1</span>.</p></li>
 </ol>
 </section>
-<section id="联合分布密度与概率分布之间的关系" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="联合分布密度与概率分布之间的关系">联合分布密度与概率分布之间的关系</h3>
+<section id="联合分布密度与概率分布之间的关系" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="联合分布密度与概率分布之间的关系">联合分布密度与概率分布之间的关系</h2>
 <p><span class="math inline">p(x,y)=\dfrac{\partial^2F(x,y)}{\partial x\partial y}</span>. 同时,对于连续型随机变量,对任意的 <span class="math inline">B\in \mathcal{B}^2</span> 有</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1057,11 +1092,11 @@ P(2X+3Y&lt;6)&amp;=&amp;P((X,Y)\in D)=\iint_D p(x,y)dxdy\\
 </figure>
 </div>
 </section>
-</section>
 <section id="边缘分布" class="level2">
 <h2 class="anchored" data-anchor-id="边缘分布">边缘分布</h2>
-<section id="边缘分布随机向量的分量各自的概率分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="边缘分布随机向量的分量各自的概率分布">边缘分布:随机向量的分量各自的概率分布</h3>
+</section>
+<section id="边缘分布随机向量的分量各自的概率分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="边缘分布随机向量的分量各自的概率分布">边缘分布:随机向量的分量各自的概率分布</h2>
 <div id="def-ch2-029" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 7</strong></span> 在 <span class="math inline">(X,Y)</span> 的联合分布函数中,令 <span class="math inline">y\uparrow +\infty</span> 可得</p>
 <p><span class="math display">
@@ -1086,8 +1121,8 @@ Y\sim F_2(y)=F(+\infty, y)
 \end{aligned}
 </span></p>
 </section>
-<section id="边缘分布的离散情形" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="边缘分布的离散情形">边缘分布的离散情形</h3>
+<section id="边缘分布的离散情形" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="边缘分布的离散情形">边缘分布的离散情形</h2>
 <p>边缘一词源于离散型情形.在二维离散型概率分布 <span class="math inline">\{p_{ij}\}</span> 的列表中,将各行求和写在表的最右一列,再将各列求和写在表的最下一行. 若 <span class="math inline">(X,Y)</span> 的联合分布列为 <span class="math inline">\{p_{ij}\}</span>, 则</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1165,8 +1200,8 @@ Y\sim F_2(y)=F(+\infty, y)
 </tbody>
 </table>
 </section>
-<section id="边缘分布的连续情形" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="边缘分布的连续情形">边缘分布的连续情形</h3>
+<section id="边缘分布的连续情形" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="边缘分布的连续情形">边缘分布的连续情形</h2>
 <p>注意到</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1183,15 +1218,15 @@ F_2(y)&amp;=&amp;P(Y\le y)= F(+\infty,y)= \int_{-\infty}^y\int_{-\infty}^{+\inft
 </span></p>
 <p>同时,对于连续型随机向量,其分量仍为连续型,相应的边缘密度分别为 <span class="math display">p_1 (x)=\int_{-\infty}^{+\infty} p (x,y) dy,\quad  p_2 (y)=\int_{-\infty}^{+\infty} p (x,y) dx</span></p>
 </section>
-<section id="二维连续与分量连续之间的关系" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维连续与分量连续之间的关系">二维连续与分量连续之间的关系</h3>
+<section id="二维连续与分量连续之间的关系" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二维连续与分量连续之间的关系">二维连续与分量连续之间的关系</h2>
 <p>若 <span class="math inline">(X, Y)</span> 为二维连续型分布, 则分量 <span class="math inline">X</span> 与 <span class="math inline">Y</span> 也均为连续型分布. 若 <span class="math inline">X</span> 与 <span class="math inline">Y</span> 均为连续型分布, <span class="math inline">(X,Y)</span> 是否为二维连续型分布? 其中,设 <span class="math inline">X</span> 服从均匀分布 <span class="math inline">U(0,1)</span>, 并令 <span class="math inline">Y=\sqrt{X}</span>; <span class="math inline">Y</span> 也服从绝对连续型分布且有分布密度 <span class="math inline">p_{Y}(y)=2 y, 0&lt;y&lt;1</span>; 记 <span class="math inline">E=\{(x, \sqrt{x}): 0&lt;x&lt;1\}</span>, 则显然有 <span class="math inline">P\{(X, Y) \in E\}=1</span>; 由于集合 <span class="math inline">E</span> 的二维勒贝格测度为零,随机向量 <span class="math inline">(X, Y)</span> 不是绝对连续型的.; 可见,随机向量的边缘分布是绝对连续型的并不能保证其联合分布是绝对连续型的.</p>
-</section>
 </section>
 <section id="常见的多维分布" class="level2">
 <h2 class="anchored" data-anchor-id="常见的多维分布">常见的多维分布</h2>
-<section id="常见的多维离散型分布多项分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="常见的多维离散型分布多项分布">常见的多维离散型分布:多项分布</h3>
+</section>
+<section id="常见的多维离散型分布多项分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="常见的多维离散型分布多项分布">常见的多维离散型分布:多项分布</h2>
 <p>多项分布:进行 <span class="math inline">n</span> 次独立重复试验,每次试验有 <span class="math inline">r</span> 个互不相容的结果:<span class="math inline">A_1,\cdots, A_r</span> 之一发生; 同时,每次试验中 <span class="math inline">A_i</span> 发生的概率为 <span class="math inline">p_i=P (A_i), i=1,\cdots,  r</span> 且 <span class="math inline">p_1+\cdots +p_r=1</span>; 此外,记 <span class="math inline">X_i</span> 为 <span class="math inline">n</span> 次独立试验中 <span class="math inline">A_i</span> 出现的次数,则 <span class="math inline">(X_1,X_2,\cdots,X_r)</span> 取值 <span class="math inline">(n_1,n_2,\cdots,n_r)</span> 的概率,即 <span class="math inline">A_i,i=1,\cdots, r</span> 出现 <span class="math inline">n_i</span> 次的概率为</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1200,8 +1235,8 @@ P(X_1=n_1,\cdots, X_r=n_r)=\dfrac{n!}{n_1!n_2!\cdots n_r!}p_1^{n_1}p_2^{n_2}\cdo
 </span></p>
 <p>其中 <span class="math inline">n=n_1+\cdots+n_r</span>; 相应地,这个联合分布列称为 <span class="math inline">r</span> 项分布,又称多项分布,记作 <span class="math inline">M (n,p_1,\cdots,p_r)</span>. 相应地,上述概率是多项式 <span class="math inline">(p_1+p_2+\cdots+p_r)^n</span> 的一项,故其和为 1. 相应地,<span class="math inline">r=2</span> 时即为二项分布.</p>
 </section>
-<section id="常见的多维离散型分布多维超几何分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="常见的多维离散型分布多维超几何分布">常见的多维离散型分布:多维超几何分布</h3>
+<section id="常见的多维离散型分布多维超几何分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="常见的多维离散型分布多维超几何分布">常见的多维离散型分布:多维超几何分布</h2>
 <p>多维超几何分布:袋中有 <span class="math inline">N</span> 个球,其中有 <span class="math inline">N_i</span> 个 <span class="math inline">i</span> 号球,<span class="math inline">i=1,2,\cdots, r</span>, 且 <span class="math inline">N_1+N_2+\cdots +N_r=N</span>; 同时,从中任取 <span class="math inline">n</span> 个球,若记 <span class="math inline">X_i</span> 为取出的 <span class="math inline">n</span> 个球中 <span class="math inline">i</span> 号球的个数,<span class="math inline">i=1,2,\cdots, r</span>, 则</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1210,8 +1245,8 @@ P(X_1=n_1,X_2=n_2,\cdots, X_r=n_r)=\dfrac{C_{N_1}^{n_1}C_{N_2}^{n_2}\cdots C_{N_
 </span></p>
 <p>其中 <span class="math inline">n_1+n_2+\cdots+n_r=n</span>; 此外,<span class="math inline">r=2</span> 时即为超几何分布.</p>
 </section>
-<section id="多维均匀分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="多维均匀分布">多维均匀分布</h3>
+<section id="多维均匀分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="多维均匀分布">多维均匀分布</h2>
 <div id="def-ch2-030" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 8</strong></span> 设 <span class="math inline">D</span> 为 <span class="math inline">\mathbb{R}^ n</span> 中的一个有界区域,其度量为 <span class="math inline">S_D</span>, 如果多维随机变量 <span class="math inline">(X_1,\cdots, X_n)</span> 的联合密度函数为</p>
 <p><span class="math display">
@@ -1260,8 +1295,8 @@ p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}p(x,y)dy= \int_{-\sqrt{1-x^2}}^{\sqrt{
 </span></p>
 <p>类似可得 <span class="math inline">Y</span> 的密度为 <span class="math inline">p_2 (y)=\dfrac{2}{\pi}\sqrt{1-y^2}</span></p>
 </section>
-<section id="二维正态分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维正态分布">二维正态分布</h3>
+<section id="二维正态分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二维正态分布">二维正态分布</h2>
 <div id="def-ch2-031" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 9</strong></span> 设参数 <span class="math inline">\mu_1,\mu_2,\sigma_1,\sigma_2, \rho</span> 满足 <span class="math inline">\sigma_1&gt;0,\sigma_2&gt;0</span> 及 <span class="math inline">-1&lt;\rho&lt;1</span>, 称以</p>
 <p><span class="math display">
@@ -1280,8 +1315,8 @@ p(x,y)&amp;=&amp;\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1-\rho^2}}\times\\
 </span></p>
 <p>的证明.</p>
 </section>
-<section id="二维正态分布密度图像" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维正态分布密度图像">二维正态分布密度图像</h3>
+<section id="二维正态分布密度图像" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二维正态分布密度图像">二维正态分布密度图像</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/ch2-img-011.jpg" class="img-fluid figure-img" style="width:11cm"></p>
@@ -1289,8 +1324,8 @@ p(x,y)&amp;=&amp;\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1-\rho^2}}\times\\
 </figure>
 </div>
 </section>
-<section id="二维正态分布的边缘分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维正态分布的边缘分布">二维正态分布的边缘分布</h3>
+<section id="二维正态分布的边缘分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二维正态分布的边缘分布">二维正态分布的边缘分布</h2>
 <div id="thm-ch2-024" class="theorem">
 <p><span class="theorem-title"><strong>定理 7</strong></span> 若 <span class="math inline">(X,Y)</span> 为二维正态分布 <span class="math inline">N (\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)</span>, 则 <span class="math display">X\sim N (\mu_1,\sigma_1^2), \quad Y\sim N (\mu_2,\sigma_2^2)</span></p>
 </div>
@@ -1307,7 +1342,6 @@ p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1
 <p>类似的可得 <span class="math inline">Y\sim N (\mu_2,\sigma_2^2)</span>.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -1332,7 +1366,7 @@ p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1365,9 +1399,9 @@ p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1375,7 +1409,7 @@ p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1399,7 +1433,7 @@ p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1412,13 +1446,13 @@ p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1428,11 +1462,12 @@ p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1453,6 +1488,20 @@ p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1470,9 +1519,15 @@ p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1530,9 +1585,16 @@ p_1(x)&amp;=&amp; \int_{-\infty}^{+\infty}\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

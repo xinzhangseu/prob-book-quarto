@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,9 +706,24 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#条件分布" id="toc-条件分布" class="nav-link active" data-scroll-target="#条件分布">条件分布</a></li>
+  <li><a href="#条件分布-1" id="toc-条件分布-1" class="nav-link" data-scroll-target="#条件分布-1">条件分布</a></li>
+  <li><a href="#离散型条件分布" id="toc-离散型条件分布" class="nav-link" data-scroll-target="#离散型条件分布">离散型条件分布</a></li>
+  <li><a href="#离散型条件分布函数" id="toc-离散型条件分布函数" class="nav-link" data-scroll-target="#离散型条件分布函数">离散型条件分布函数</a></li>
+  <li><a href="#连续型条件分布" id="toc-连续型条件分布" class="nav-link" data-scroll-target="#连续型条件分布">连续型条件分布</a></li>
+  <li><a href="#连续随机变量的条件分布函数及条件密度函数" id="toc-连续随机变量的条件分布函数及条件密度函数" class="nav-link" data-scroll-target="#连续随机变量的条件分布函数及条件密度函数">连续随机变量的条件分布函数及条件密度函数</a></li>
+  <li><a href="#连续场合的全概率公式和贝叶斯公式" id="toc-连续场合的全概率公式和贝叶斯公式" class="nav-link" data-scroll-target="#连续场合的全概率公式和贝叶斯公式">连续场合的全概率公式和贝叶斯公式</a></li>
+  <li><a href="#连续场合的全概率公式和贝叶斯公式-1" id="toc-连续场合的全概率公式和贝叶斯公式-1" class="nav-link" data-scroll-target="#连续场合的全概率公式和贝叶斯公式-1">连续场合的全概率公式和贝叶斯公式</a></li>
   <li><a href="#随机变量的独立性" id="toc-随机变量的独立性" class="nav-link" data-scroll-target="#随机变量的独立性">随机变量的独立性</a></li>
+  <li><a href="#随机变量的独立性-1" id="toc-随机变量的独立性-1" class="nav-link" data-scroll-target="#随机变量的独立性-1">随机变量的独立性</a></li>
+  <li><a href="#随机变量的独立性-2" id="toc-随机变量的独立性-2" class="nav-link" data-scroll-target="#随机变量的独立性-2">随机变量的独立性</a></li>
+  <li><a href="#随机变量独立性的定义" id="toc-随机变量独立性的定义" class="nav-link" data-scroll-target="#随机变量独立性的定义">随机变量独立性的定义</a></li>
+  <li><a href="#两个随机变量独立性的另一定义" id="toc-两个随机变量独立性的另一定义" class="nav-link" data-scroll-target="#两个随机变量独立性的另一定义">两个随机变量独立性的另一定义</a></li>
+  <li><a href="#随机变量独立性的一些重要性质" id="toc-随机变量独立性的一些重要性质" class="nav-link" data-scroll-target="#随机变量独立性的一些重要性质">随机变量独立性的一些重要性质</a></li>
+  <li><a href="#随机变量独立性的一些重要性质-1" id="toc-随机变量独立性的一些重要性质-1" class="nav-link" data-scroll-target="#随机变量独立性的一些重要性质-1">随机变量独立性的一些重要性质</a></li>
+  <li><a href="#随机变量独立性的一些重要性质-2" id="toc-随机变量独立性的一些重要性质-2" class="nav-link" data-scroll-target="#随机变量独立性的一些重要性质-2">随机变量独立性的一些重要性质</a></li>
+  <li><a href="#多个随机变量独立性的定义及性质" id="toc-多个随机变量独立性的定义及性质" class="nav-link" data-scroll-target="#多个随机变量独立性的定义及性质">多个随机变量独立性的定义及性质</a></li>
   </ul>
 </nav>
     </div>
@@ -758,8 +779,9 @@ window.Quarto = {
 </div>
 <section id="条件分布" class="level2">
 <h2 class="anchored" data-anchor-id="条件分布">条件分布</h2>
-<section id="条件分布-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件分布-1">条件分布</h3>
+</section>
+<section id="条件分布-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件分布-1">条件分布</h2>
 <p>首先,<span class="math inline">(\Omega,\mathcal{F},P)</span> 为一概率空间,任意固定 <span class="math inline">B\in\mathcal{F}</span> 且 <span class="math inline">P (B)&gt;0</span>, <span class="math inline">P (\cdot|B)</span> 仍为 <span class="math inline">(\Omega,\mathcal{F})</span> 上的概率; 接着,对于 <span class="math inline">(\Omega,\mathcal{F})</span> 上的随机变量 <span class="math inline">X</span>, 考虑其关于条件概率 <span class="math inline">P (\cdot|B)</span> 的分布即在概率空间 <span class="math inline">(\Omega,\mathcal{F},P (\cdot|B))</span> 上考虑 <span class="math inline">X</span> 的分布:</p>
 <p><span class="math display">
 \begin{aligned}
@@ -768,8 +790,8 @@ F(x|B):=P(X\le x|B)=\dfrac{P(X\le x, B)}{P(B)}, x\in R
 </span></p>
 <p>最后,现假定有另一随机变量 <span class="math inline">Y</span>, 则当 <span class="math inline">P (Y=y)&gt;0</span> 时,<span class="math inline">F (x|Y=y)</span> 则为已知 <span class="math inline">Y=y</span> 时 <span class="math inline">X</span> 的条件分布函数.</p>
 </section>
-<section id="离散型条件分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="离散型条件分布">离散型条件分布</h3>
+<section id="离散型条件分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="离散型条件分布">离散型条件分布</h2>
 <div id="def-ch2-032" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 1</strong></span> 若离散型随机向量 <span class="math inline">(X,Y)</span> 的联合分布为 <span class="math inline">\{p_{ij}\}</span>, 则当 <span class="math display">P (Y=y_j)=p_{\cdot j}&gt;0</span> 时,称</p>
 <p><span class="math display">
@@ -786,8 +808,8 @@ p_{j|i}:=P(Y=y_j|X=x_i)=\dfrac{p_{ij}}{p_{i\cdot}}
 <p>为已知 <span class="math inline">X=x_i</span> 时 <span class="math inline">Y</span> 的条件分布.</p>
 </div>
 </section>
-<section id="离散型条件分布函数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="离散型条件分布函数">离散型条件分布函数</h3>
+<section id="离散型条件分布函数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="离散型条件分布函数">离散型条件分布函数</h2>
 <p>根据上面的定义,给定 <span class="math inline">Y=y_j</span> 条件下 <span class="math inline">X</span> 的条件分布函数为</p>
 <p><span class="math display">
 \begin{aligned}
@@ -801,8 +823,8 @@ F(y|x_i)=\sum_{j:y_j\le y}P(Y=y_j|X=x_i)=\sum_{j:y_j\le y}p_{j|i}
 \end{aligned}
 </span></p>
 </section>
-<section id="连续型条件分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="连续型条件分布">连续型条件分布</h3>
+<section id="连续型条件分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="连续型条件分布">连续型条件分布</h2>
 <p>设二维连续型随机变量 <span class="math inline">(X,Y)</span> 的联合密度函数为 <span class="math inline">p (x,y)</span>, 边际密度函数分别为 <span class="math inline">p_X (x), p_Y (y)</span>; 同时,条件分布函数 <span class="math inline">P (X\le x|Y=y)</span>: 因为 <span class="math inline">P (Y=y)=0</span>, 故无法通过条件概率直接计算; 此外,<span class="math inline">P(X\le x|Y=y):=\lim_{h\rightarrow 0}P(X\le x|Y\in[y,y+h])</span>; 根据如上定义:</p>
 <p><span class="math display">
 \begin{aligned}
@@ -814,8 +836,8 @@ F(x|y)&amp;:=&amp;P(X\le x|Y=y)= \lim_{h\rightarrow 0}\dfrac{P(X\le x, Y\in[y,y+
 </span></p>
 <p>相应地,这表明给定 <span class="math inline">Y=y</span> 时 <span class="math inline">X</span> 的条件分布仍为连续型,其密度函数为 <span class="math display">p (x|y)=p (x,y)/p_Y (y).</span></p>
 </section>
-<section id="连续随机变量的条件分布函数及条件密度函数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="连续随机变量的条件分布函数及条件密度函数">连续随机变量的条件分布函数及条件密度函数</h3>
+<section id="连续随机变量的条件分布函数及条件密度函数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="连续随机变量的条件分布函数及条件密度函数">连续随机变量的条件分布函数及条件密度函数</h2>
 <div id="def-ch2-033" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 2</strong></span> 对一切使 <span class="math inline">p_Y (y)&gt;0</span> 的 <span class="math inline">y</span>, 给定 <span class="math inline">Y=y</span> 条件下 <span class="math inline">X</span> 的条件分布函数和条件密度函数分别为</p>
 <p><span class="math display">
@@ -833,8 +855,8 @@ F(y|x)&amp;=&amp;\int_{-\infty}^y\dfrac{p(x,v)}{p_X(x)}dv,\\
 </span></p>
 </div>
 </section>
-<section id="连续场合的全概率公式和贝叶斯公式" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="连续场合的全概率公式和贝叶斯公式">连续场合的全概率公式和贝叶斯公式</h3>
+<section id="连续场合的全概率公式和贝叶斯公式" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="连续场合的全概率公式和贝叶斯公式">连续场合的全概率公式和贝叶斯公式</h2>
 <p>由条件密度函数的定义可得</p>
 <p><span class="math display">
 \begin{aligned}
@@ -851,8 +873,8 @@ p_X(x)&amp;=&amp; \int_{-\infty}^{+\infty}p_Y(y)p(x|y)dy \\
 \end{aligned}
 </span></p>
 </section>
-<section id="连续场合的全概率公式和贝叶斯公式-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="连续场合的全概率公式和贝叶斯公式-1">连续场合的全概率公式和贝叶斯公式</h3>
+<section id="连续场合的全概率公式和贝叶斯公式-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="连续场合的全概率公式和贝叶斯公式-1">连续场合的全概率公式和贝叶斯公式</h2>
 <p>类似推导可得</p>
 <p><span class="math display">
 \begin{aligned}
@@ -911,11 +933,11 @@ p(y|x)=\dfrac{p(x,y)}{p_X(x)}=\left\{
 \end{aligned}
 </span></p>
 </section>
-</section>
 <section id="随机变量的独立性" class="level2">
 <h2 class="anchored" data-anchor-id="随机变量的独立性">随机变量的独立性</h2>
-<section id="随机变量的独立性-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的独立性-1">随机变量的独立性</h3>
+</section>
+<section id="随机变量的独立性-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的独立性-1">随机变量的独立性</h2>
 <p>首先我们回顾一下事件的独立性: <span class="math display">P (AB)=P (A) P (B)\Leftrightarrow P (A|B)=P (A), \text{当} P (B)&gt;0;</span> 同时,二维离散型随机变量</p>
 <p><span class="math display">
 \begin{aligned}
@@ -936,8 +958,8 @@ p_{ij}=p_{i\cdot}p_{\cdot j}, \quad i,j=1,2,\cdots,
 \end{aligned}
 </span></p>
 </section>
-<section id="随机变量的独立性-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的独立性-2">随机变量的独立性</h3>
+<section id="随机变量的独立性-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的独立性-2">随机变量的独立性</h2>
 <p>二维连续型随机变量</p>
 <p><span class="math display">
 \begin{aligned}
@@ -954,8 +976,8 @@ F (x|y)&amp;=&amp;\int_{-\infty}^x\dfrac{p (u,y)}{p_Y (y)} du=P (X\le x|Y=y)\xlo
 \end{aligned}
 </span></p>
 </section>
-<section id="随机变量独立性的定义" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量独立性的定义">随机变量独立性的定义</h3>
+<section id="随机变量独立性的定义" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量独立性的定义">随机变量独立性的定义</h2>
 <div id="def-ch2-034" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 3</strong></span> 设 <span class="math inline">n</span> 维随机变量 <span class="math inline">(X_1,X_2,\cdots,X_n)</span> 的联合分布函数为 <span class="math inline">F (x_1,
         \cdots,x_n)</span>, <span class="math inline">F_i (x_i)</span> 为 <span class="math inline">X_i</span> 的边缘分布函数.如果对任意的 <span class="math inline">n</span> 个实数 <span class="math inline">x_1,x_2,\cdots, x_n</span>, 有</p>
@@ -985,15 +1007,15 @@ p(x_1,x_2,\cdots, x_n)=p_1(x_1)p_2(x_2)\cdots p_n(x_n)
 </span></p>
 <p>则称 <span class="math inline">X_1,X_2,\cdots, X_n</span> 相互独立.</p>
 </section>
-<section id="两个随机变量独立性的另一定义" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="两个随机变量独立性的另一定义">两个随机变量独立性的另一定义</h3>
+<section id="两个随机变量独立性的另一定义" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="两个随机变量独立性的另一定义">两个随机变量独立性的另一定义</h2>
 <p>事件独立性的定义: <span class="math inline">P(AB)=P(A)P(B)</span>; 事件族 <span class="math inline">\mathcal{A}</span> 和 <span class="math inline">\mathcal{B}</span> 的独立性: 若对任意的 <span class="math inline">A\in \mathcal{A}</span> 和 <span class="math inline">B\in \mathcal{B}</span> 都有 <span class="math display">P(AB)=P(A)P(B);</span> 随机变量 <span class="math inline">X</span> 和 <span class="math inline">Y</span> 的独立性: 与随机变量 <span class="math inline">X</span>, <span class="math inline">Y</span> 相关的事件族为: <span class="math display">\sigma(X)=X^{-1}(\mathcal{B}), \quad \sigma(Y)=Y^{-1}(\mathcal{B}), \quad \mathcal{B}:=\mathcal{B}(\mathbb{R});</span> 称 <span class="math inline">X</span> 和 <span class="math inline">Y</span> 独立,若它们生成的 <span class="math inline">\sigma</span>代数 <span class="math inline">\sigma(X)</span> 和 <span class="math inline">\sigma(Y)</span> 独立,</p>
 <div id="def-ch2-035" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 4</strong></span> 称概率空间 <span class="math inline">(\Omega, \mathcal{F}, P)</span> 上的随机变量 <span class="math inline">X</span> 和 <span class="math inline">Y</span> 独立, 如果它们生成的 <span class="math inline">\sigma</span>代数 <span class="math inline">\sigma(X)=X^{-1}(\mathcal{B})</span> 和 <span class="math inline">\sigma(Y)=Y^{-1}(\mathcal{B})</span> 独立,即对任意的 <span class="math inline">A, B \in \mathcal{B}</span> 都有 <span class="math display">P(X \in A, Y \in B)=P(X \in A) P(Y \in B)</span></p>
 </div>
 </section>
-<section id="随机变量独立性的一些重要性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量独立性的一些重要性质">随机变量独立性的一些重要性质</h3>
+<section id="随机变量独立性的一些重要性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量独立性的一些重要性质">随机变量独立性的一些重要性质</h2>
 <div id="thm-ch2-025" class="theorem">
 <p><span class="theorem-title"><strong>定理 1</strong></span> 设随机变量 <span class="math inline">X, Y</span> 相互独立, 并令 <span class="math inline">F_{X}</span> 和 <span class="math inline">F_{Y}</span> 为随机向量 <span class="math inline">(X, Y)</span> 的边缘分布函数, 则对 <span class="math inline">A, B \in \mathcal{B}</span>, 只要 <span class="math inline">P(X \in A)&gt;0, P(Y \in B)&gt;0</span> 就有 <span class="math display">F_{Y}(y | X \in A)=F_{Y}(y), \quad F_{X}(x | Y \in B)=F_{X}(x), \quad x, y\in \mathbb{R}.</span></p>
 </div>
@@ -1002,8 +1024,8 @@ p(x_1,x_2,\cdots, x_n)=p_1(x_1)p_2(x_2)\cdots p_n(x_n)
 </div>
 <p>&nbsp;</p>
 </section>
-<section id="随机变量独立性的一些重要性质-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量独立性的一些重要性质-1">随机变量独立性的一些重要性质</h3>
+<section id="随机变量独立性的一些重要性质-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量独立性的一些重要性质-1">随机变量独立性的一些重要性质</h2>
 <div id="thm-ch2-027" class="theorem">
 <p><span class="theorem-title"><strong>定理 3</strong></span> 设随机变量 <span class="math inline">X</span> 和 <span class="math inline">Y</span> 独立, 则对任何博雷尔可测函数 <span class="math inline">f</span> 和 <span class="math inline">g</span>, 随机变量 <span class="math inline">f(X)</span> 和 <span class="math inline">g(Y)</span> 也相互独立.</p>
 </div>
@@ -1014,8 +1036,8 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
 &amp;=P\{f(X) \in A\} P\{g(Y) \in B\}
 \end{aligned}</span> 最后,<span class="math inline">f(X)</span> 和 <span class="math inline">g(Y)</span> 相互独立.</p>
 </section>
-<section id="随机变量独立性的一些重要性质-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量独立性的一些重要性质-2">随机变量独立性的一些重要性质</h3>
+<section id="随机变量独立性的一些重要性质-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量独立性的一些重要性质-2">随机变量独立性的一些重要性质</h2>
 <div id="thm-ch2-028" class="theorem">
 <p><span class="theorem-title"><strong>定理 4</strong></span> 设 <span class="math inline">X_{1}</span> 和 <span class="math inline">Y_{2}</span> 分别是概率空间 <span class="math inline">\left(\Omega_{1}, \mathcal{F}_{1}, P_{1}\right)</span> 和 <span class="math inline">\left(\Omega_{2}, \mathcal{F}_{2}, P_{2}\right)</span> 上的随机变量. 令 <span class="math inline">(\Omega, \mathcal{F}, P)=\left(\Omega_{1} \times \Omega_{2}, \mathcal{F}_{1} \times \mathcal{F}_{2}, P_{\mathbf{1}} \times P_{2}\right)</span>, 并定义 <span class="math display">X(\omega)=X_{1}\left(\omega_{1}\right), \quad Y(\omega)=Y_{2}\left(\omega_{2}\right),  \omega=\left(\omega_{1}, \omega_{2}\right) \in \Omega .</span> 则如下性质成立:</p>
 <ol type="1">
@@ -1024,8 +1046,8 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
 </ol>
 </div>
 </section>
-<section id="多个随机变量独立性的定义及性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="多个随机变量独立性的定义及性质">多个随机变量独立性的定义及性质</h3>
+<section id="多个随机变量独立性的定义及性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="多个随机变量独立性的定义及性质">多个随机变量独立性的定义及性质</h2>
 <div id="def-ch2-036" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 5</strong></span> 称概率空间 <span class="math inline">(\Omega, \mathcal{F}, P)</span> 上的 <span class="math inline">n</span> 个随机变量 <span class="math inline">X_{1}, X_{2}, \cdots, X_{n}</span> 独立,如果它们生成的 <span class="math inline">\sigma</span> 代数 <span class="math inline">\sigma\left(X_{1}\right), \sigma\left(X_{2}\right), \cdots, \sigma\left(X_{n}\right)</span> 独立,即对于任意的 <span class="math inline">B_{1} \in \mathcal{B}, \cdots, B_{n} \in \mathcal{B}</span> 都有 <span class="math display">P\left(X_{1} \in B_{1}, \cdots, X_{n} \in B_{n}\right)=P\left(X_{1} \in B_{1}\right)  \cdots P\left(X_{n} \in B_{n}\right).</span></p>
 </div>
@@ -1037,7 +1059,6 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
 </div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -1062,7 +1083,7 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1095,9 +1116,9 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1105,7 +1126,7 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1129,7 +1150,7 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1142,13 +1163,13 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1158,11 +1179,12 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1183,6 +1205,20 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1200,9 +1236,15 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1260,9 +1302,16 @@ P\{f(X) \in A, g(Y) \in B\}  &amp;=P\left\{X \in f^{-1}(A), Y \in g^{-1}(B)\righ
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

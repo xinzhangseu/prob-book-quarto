@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,10 +706,15 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#方差怎样描述波动" id="toc-方差怎样描述波动" class="nav-link active" data-scroll-target="#方差怎样描述波动">方差怎样描述波动</a></li>
   <li><a href="#原点矩中心矩与标准化" id="toc-原点矩中心矩与标准化" class="nav-link" data-scroll-target="#原点矩中心矩与标准化">原点矩、中心矩与标准化</a></li>
   <li><a href="#常见分布的计算方法" id="toc-常见分布的计算方法" class="nav-link" data-scroll-target="#常见分布的计算方法">常见分布的计算方法</a></li>
+  <li><a href="#二项分布示性函数与有序对" id="toc-二项分布示性函数与有序对" class="nav-link" data-scroll-target="#二项分布示性函数与有序对">二项分布：示性函数与有序对</a></li>
+  <li><a href="#泊松分布移动求和指标" id="toc-泊松分布移动求和指标" class="nav-link" data-scroll-target="#泊松分布移动求和指标">泊松分布：移动求和指标</a></li>
+  <li><a href="#几何分布尾概率计算" id="toc-几何分布尾概率计算" class="nav-link" data-scroll-target="#几何分布尾概率计算">几何分布：尾概率计算</a></li>
+  <li><a href="#gamma-分布明确形状与率参数" id="toc-gamma-分布明确形状与率参数" class="nav-link" data-scroll-target="#gamma-分布明确形状与率参数">Gamma 分布：明确形状与率参数</a></li>
+  <li><a href="#常用结果一览" id="toc-常用结果一览" class="nav-link" data-scroll-target="#常用结果一览">常用结果一览</a></li>
   <li><a href="#数字摘要的局限" id="toc-数字摘要的局限" class="nav-link" data-scroll-target="#数字摘要的局限">数字摘要的局限</a></li>
   <li><a href="#本节习题" id="toc-本节习题" class="nav-link" data-scroll-target="#本节习题">本节习题</a></li>
   </ul>
@@ -754,7 +765,7 @@ X^2\le2(X-\mu)^2+2\mu^2.
 </div>
 <p><strong>证明。</strong> 展开平方后逐项取期望： <span class="math display">
 E(X-\mu)^2=EX^2-2\mu EX+\mu^2=EX^2-\mu^2.
-</span> 又 <span class="math inline">aX+b-E(aX+b)=a(X-EX)</span>，得到缩放公式。最后对非负变量 <span class="math inline">(X-EX)^2</span> 使用 <a href="01.html#thm-ch3-001" class="quarto-xref">定理&nbsp;<span>1</span></a>。证毕。</p>
+</span> 又 <span class="math inline">aX+b-E(aX+b)=a(X-EX)</span>，得到缩放公式。最后对非负变量 <span class="math inline">(X-EX)^2</span> 使用 <a href="02-properties.html#thm-ch3-001" class="quarto-xref">定理&nbsp;<span>2</span></a>。证毕。</p>
 <p>上面的两个对称分布分别有方差 <span class="math inline">1</span> 和 <span class="math inline">4</span>。若变量的单位是米，则方差的单位是平方米，标准差的单位仍是米；跨单位比较时应注意这个区别。</p>
 <div id="thm-ch3-best-constant" class="theorem">
 <p><span class="theorem-title"><strong>定理 2 (均值是最优常数预测)</strong></span> 若 <span class="math inline">X\in L^2</span>，对任意 <span class="math inline">c\in\mathbb R</span>， <span class="math display">
@@ -762,14 +773,14 @@ E(X-c)^2=\operatorname{Var}(X)+(c-EX)^2.
 </span> 因此均值是使平均平方误差最小的唯一常数，最小值为方差。</p>
 </div>
 <p><strong>证明。</strong> 把 <span class="math inline">X-c</span> 写成 <span class="math inline">(X-EX)+(EX-c)</span>。交叉项的期望为零，因为 <span class="math inline">E(X-EX)=0</span>。证毕。</p>
-<p>这个恒等式同时解释了方差与估计误差的关系。选错中心产生额外的平方偏差；第 3.7 节将把“选一个常数”推广为“根据已知信息选一个随机变量”。</p>
+<p>这个恒等式同时解释了方差与估计误差的关系。选错中心产生额外的平方偏差；第 3.8 节将把“选一个常数”推广为“根据已知信息选一个随机变量”。</p>
 </section>
 <section id="原点矩中心矩与标准化" class="level2">
 <h2 class="anchored" data-anchor-id="原点矩中心矩与标准化">原点矩、中心矩与标准化</h2>
 <div id="def-ch3-016" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 2 (矩)</strong></span> 对正整数 <span class="math inline">k</span>，若 <span class="math inline">E|X|^k&lt;\infty</span>，称 <span class="math inline">m_k=EX^k</span> 为 <span class="math inline">k</span> 阶原点矩；在相应矩有限时，<span class="math inline">\mu_k=E[(X-EX)^k]</span> 为 <span class="math inline">k</span> 阶中心矩。对任意 <span class="math inline">p&gt;0</span>，<span class="math inline">E|X|^p</span> 称为 <span class="math inline">p</span> 阶绝对矩。</p>
 </div>
-<p>有限高阶绝对矩蕴含有限低阶绝对矩。最直接的判断是 <span class="math inline">|x|^p\le1+|x|^q</span>（<span class="math inline">0&lt;p&lt;q</span>）；第 3.4 节将给出更精确的估计。</p>
+<p>有限高阶绝对矩蕴含有限低阶绝对矩。最直接的判断是 <span class="math inline">|x|^p\le1+|x|^q</span>（<span class="math inline">0&lt;p&lt;q</span>）；第 3.5 节将给出更精确的估计。</p>
 <p>当 <span class="math inline">0&lt;\sigma_X^2&lt;\infty</span> 时，标准化变量 <span class="math display">
 Z=\frac{X-EX}{\sigma_X}
 </span> 满足 <span class="math inline">EZ=0</span>、<span class="math inline">EZ^2=1</span>。若三阶、四阶绝对矩分别有限，则可定义偏度与峰度 <span class="math display">
@@ -778,31 +789,32 @@ Z=\frac{X-EX}{\sigma_X}
 </section>
 <section id="常见分布的计算方法" class="level2">
 <h2 class="anchored" data-anchor-id="常见分布的计算方法">常见分布的计算方法</h2>
-<section id="二项分布示性函数与有序对" class="level3">
-<h3 class="anchored" data-anchor-id="二项分布示性函数与有序对">二项分布：示性函数与有序对</h3>
+</section>
+<section id="二项分布示性函数与有序对" class="level2">
+<h2 class="anchored" data-anchor-id="二项分布示性函数与有序对">二项分布：示性函数与有序对</h2>
 <p>令 <span class="math inline">X=\sum_{j=1}^nI_j</span>，其中 <span class="math inline">I_j</span> 独立、<span class="math inline">P(I_j=1)=p</span>。由线性，<span class="math inline">EX=np</span>。又 <span class="math display">
 X(X-1)=\sum_{i\ne j}I_iI_j,
 </span> 所以由独立性，<span class="math inline">E[X(X-1)]=n(n-1)p^2</span>。利用 <span class="math inline">X^2=X(X-1)+X</span>， <span class="math display">
 \operatorname{Var}(X)=n(n-1)p^2+np-n^2p^2=np(1-p).
 </span> 线性用于第一步，独立性用于不同指标乘积的期望，两者的作用不同。</p>
 </section>
-<section id="泊松分布移动求和指标" class="level3">
-<h3 class="anchored" data-anchor-id="泊松分布移动求和指标">泊松分布：移动求和指标</h3>
+<section id="泊松分布移动求和指标" class="level2">
+<h2 class="anchored" data-anchor-id="泊松分布移动求和指标">泊松分布：移动求和指标</h2>
 <p>若 <span class="math inline">P(X=k)=e^{-\lambda}\lambda^k/k!</span>，<span class="math inline">k\ge0</span>，则非负级数计算给出 <span class="math display">
 EX=e^{-\lambda}\sum_{k=1}^\infty\frac{k\lambda^k}{k!}=\lambda,
 </span> 以及 <span class="math display">
 E[X(X-1)]=\lambda^2.
 </span> 于是 <span class="math inline">EX^2=\lambda^2+\lambda</span>，<span class="math inline">\operatorname{Var}(X)=\lambda</span>。均值等于方差是泊松分布的性质，但仅凭这两个数相等，并不能判定分布一定是泊松。</p>
 </section>
-<section id="几何分布尾概率计算" class="level3">
-<h3 class="anchored" data-anchor-id="几何分布尾概率计算">几何分布：尾概率计算</h3>
+<section id="几何分布尾概率计算" class="level2">
+<h2 class="anchored" data-anchor-id="几何分布尾概率计算">几何分布：尾概率计算</h2>
 <p>取 <span class="math inline">P(X=k)=p(1-p)^{k-1}</span>，<span class="math inline">k\ge1</span>。写 <span class="math inline">q=1-p</span>，利用 <span class="math inline">k^2=\sum_{j=1}^k(2j-1)</span> 及非负级数交换， <span class="math display">
 EX^2=\sum_{j=1}^\infty(2j-1)P(X\ge j)
 =\sum_{j=1}^\infty(2j-1)q^{j-1}=\frac{2-p}{p^2}.
 </span> 因此 <span class="math inline">EX=1/p</span>，<span class="math inline">\operatorname{Var}(X)=q/p^2</span>。若把变量改为“首次成功前的失败次数” <span class="math inline">X-1</span>，均值变为 <span class="math inline">q/p</span>，方差不变。</p>
 </section>
-<section id="gamma-分布明确形状与率参数" class="level3">
-<h3 class="anchored" data-anchor-id="gamma-分布明确形状与率参数">Gamma 分布：明确形状与率参数</h3>
+<section id="gamma-分布明确形状与率参数" class="level2">
+<h2 class="anchored" data-anchor-id="gamma-分布明确形状与率参数">Gamma 分布：明确形状与率参数</h2>
 <p>本书用 <span class="math inline">\Gamma(\alpha,\lambda)</span> 表示密度 <span class="math display">
 f(x)=\frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}\mathbf1_{\{x&gt;0\}},
 \qquad \alpha,\lambda&gt;0,
@@ -810,8 +822,8 @@ f(x)=\frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}\mathbf1_{\{
 EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
 </span> 取 <span class="math inline">r=1,2</span>，得到 <span class="math inline">EX=\alpha/\lambda</span>、<span class="math inline">\operatorname{Var}(X)=\alpha/\lambda^2</span>。若采用尺度参数 <span class="math inline">\theta=1/\lambda</span>，公式应改写为 <span class="math inline">\alpha\theta</span> 和 <span class="math inline">\alpha\theta^2</span>，不能混用两套参数。</p>
 </section>
-<section id="常用结果一览" class="level3">
-<h3 class="anchored" data-anchor-id="常用结果一览">常用结果一览</h3>
+<section id="常用结果一览" class="level2">
+<h2 class="anchored" data-anchor-id="常用结果一览">常用结果一览</h2>
 <p>下表中 <span class="math inline">n\ge1</span>、<span class="math inline">\lambda,\alpha&gt;0</span>、<span class="math inline">a&lt;b</span>、<span class="math inline">\sigma&gt;0</span>；Bernoulli 和二项分布允许 <span class="math inline">0\le p\le1</span>，几何分布要求 <span class="math inline">0&lt;p\le1</span>。</p>
 <table class="caption-top table">
 <colgroup>
@@ -871,11 +883,10 @@ EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
 </table>
 <p>均匀分布由直接积分得到；指数分布是 Gamma 分布 <span class="math inline">\alpha=1</span> 的特例；对标准正态分布，奇偶性给出均值零，分部积分给出二阶矩一，再用平移缩放得到一般正态结果。表格用于核对计算，不能替代推导或参数说明。</p>
 </section>
-</section>
 <section id="数字摘要的局限" class="level2">
 <h2 class="anchored" data-anchor-id="数字摘要的局限">数字摘要的局限</h2>
 <p>均值和方差不能唯一确定分布。例如，等概率取 <span class="math inline">-1,1</span> 的变量与标准正态变量都具有均值零、方差一，一个是两点分布，另一个有连续密度。</p>
-<p>更深一层的问题是：如果所有原点矩都存在，它们是否一定唯一确定分布？答案仍是否定的。第 3.8 节会看到，矩母函数在原点附近有限是一项更强的条件；章末的进阶习题给出所有矩相同而分布不同的例子。因此，数字特征是有目的的压缩，不是分布本身的无条件替代品。</p>
+<p>更深一层的问题是：如果所有原点矩都存在，它们是否一定唯一确定分布？答案仍是否定的。第 3.9 节会看到，矩母函数在原点附近有限是一项更强的条件；章末的进阶习题给出所有矩相同而分布不同的例子。因此，数字特征是有目的的压缩，不是分布本身的无条件替代品。</p>
 </section>
 <section id="本节习题" class="level2">
 <h2 class="anchored" data-anchor-id="本节习题">本节习题</h2>
@@ -912,7 +923,7 @@ EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -945,9 +956,9 @@ EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -955,7 +966,7 @@ EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -979,7 +990,7 @@ EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -992,13 +1003,13 @@ EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1008,11 +1019,12 @@ EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1033,6 +1045,20 @@ EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1050,9 +1076,15 @@ EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1110,9 +1142,16 @@ EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {
@@ -1730,8 +1769,8 @@ EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
   </script>
 <nav class="page-navigation" aria-label="页面">
   <div class="nav-page nav-page-previous">
-      <a href="../../chapter/P3/02.html" class="pagination-link" aria-label="积分、求和与极限的交换">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">积分、求和与极限的交换</span>
+      <a href="../../chapter/P3/02.html" class="pagination-link" aria-label="概率积分的极限定理">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">概率积分的极限定理</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

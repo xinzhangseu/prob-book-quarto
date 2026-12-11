@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>积分、求和与极限的交换 – ElegantBook PDF Template</title>
+<title>概率积分的极限定理 – ElegantBook PDF Template</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../chapter/P3/03.html" rel="next">
-<link href="../../chapter/P3/01.html" rel="prev">
+<link href="../../chapter/P3/02-properties.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -308,7 +308,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P3/02.html">积分、求和与极限的交换</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P3/02.html">概率积分的极限定理</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,12 +706,14 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#交换次序为什么需要条件" id="toc-交换次序为什么需要条件" class="nav-link active" data-scroll-target="#交换次序为什么需要条件">交换次序为什么需要条件</a></li>
   <li><a href="#单调收敛定理" id="toc-单调收敛定理" class="nav-link" data-scroll-target="#单调收敛定理">单调收敛定理</a></li>
-  <li><a href="#fatou-引理和控制收敛定理" id="toc-fatou-引理和控制收敛定理" class="nav-link" data-scroll-target="#fatou-引理和控制收敛定理">Fatou 引理和控制收敛定理</a></li>
-  <li><a href="#乘积积分与独立性" id="toc-乘积积分与独立性" class="nav-link" data-scroll-target="#乘积积分与独立性">乘积积分与独立性</a></li>
-  <li><a href="#尾积分公式与矩的存在条件" id="toc-尾积分公式与矩的存在条件" class="nav-link" data-scroll-target="#尾积分公式与矩的存在条件">尾积分公式与矩的存在条件</a></li>
+  <li><a href="#fatou-引理" id="toc-fatou-引理" class="nav-link" data-scroll-target="#fatou-引理">Fatou 引理</a></li>
+  <li><a href="#控制收敛定理" id="toc-控制收敛定理" class="nav-link" data-scroll-target="#控制收敛定理">控制收敛定理</a></li>
+  <li><a href="#期望与无穷级数的交换" id="toc-期望与无穷级数的交换" class="nav-link" data-scroll-target="#期望与无穷级数的交换">期望与无穷级数的交换</a></li>
+  <li><a href="#进阶乘积空间上的积分交换" id="toc-进阶乘积空间上的积分交换" class="nav-link" data-scroll-target="#进阶乘积空间上的积分交换">进阶：乘积空间上的积分交换</a></li>
+  <li><a href="#选择极限定理" id="toc-选择极限定理" class="nav-link" data-scroll-target="#选择极限定理">选择极限定理</a></li>
   <li><a href="#本节习题" id="toc-本节习题" class="nav-link" data-scroll-target="#本节习题">本节习题</a></li>
   </ul>
 </nav>
@@ -716,7 +724,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-ch3-integration-limits" class="quarto-section-identifier">积分、求和与极限的交换</span></h1>
+<h1 class="title"><span id="sec-ch3-integration-limits" class="quarto-section-identifier">概率积分的极限定理</span></h1>
 </div>
 
 
@@ -758,17 +766,22 @@ E\left(\sum_{n=1}^\infty Y_n\right)=\sum_{n=1}^\infty EY_n,
 <p><strong>证明。</strong> 对部分和应用单调收敛定理。证毕。</p>
 <p>若右边有限，则 <span class="math inline">\sum_nY_n&lt;\infty</span> 几乎处处。因为一个非负变量在正概率集合上等于无穷，会使它的期望为无穷。这个结论常用来把可求和的平均估计转化为逐样本点的结论。</p>
 </section>
-<section id="fatou-引理和控制收敛定理" class="level2">
-<h2 class="anchored" data-anchor-id="fatou-引理和控制收敛定理">Fatou 引理和控制收敛定理</h2>
+<section id="fatou-引理" class="level2">
+<h2 class="anchored" data-anchor-id="fatou-引理">Fatou 引理</h2>
 <div id="thm-ch3-011" class="theorem">
 <p><span class="theorem-title"><strong>定理 2 (Fatou 引理)</strong></span> 若 <span class="math inline">X_n\ge0</span>，则 <span class="math display">
 E\left(\liminf_{n\to\infty}X_n\right)\le\liminf_{n\to\infty}EX_n.
-</span> 若存在共同的可积下界 <span class="math inline">Y</span>，即 <span class="math inline">X_n\ge Y</span>，同一不等式仍成立。</p>
+</span> 若存在共同的可积下界 <span class="math inline">Y</span>，即 <span class="math inline">X_n\ge Y</span>，同一不等式仍成立。若反过来有共同可积上界 <span class="math inline">Y</span>，即 <span class="math inline">X_n\le Y</span>，则 <span class="math display">
+E\left(\limsup_{n\to\infty}X_n\right)\ge\limsup_{n\to\infty}EX_n.
+</span></p>
 </div>
 <p><strong>证明。</strong> 先考虑非负情形。令 <span class="math inline">Z_n=\inf_{k\ge n}X_k</span>，则 <span class="math inline">0\le Z_n\uparrow\liminf_kX_k</span>。由单调收敛定理及 <span class="math inline">Z_n\le X_k</span>（<span class="math inline">k\ge n</span>）， <span class="math display">
 E\liminf_kX_k=\lim_nEZ_n\le\lim_n\inf_{k\ge n}EX_k.
-</span> 有可积下界时对 <span class="math inline">X_n-Y</span> 使用上述结论，再消去有限数 <span class="math inline">EY</span>。证毕。</p>
+</span> 有可积下界时对 <span class="math inline">X_n-Y</span> 使用上述结论，再消去有限数 <span class="math inline">EY</span>。有可积上界时，对 <span class="math inline">-X_n</span> 应用有共同下界的情形，乘以 <span class="math inline">-1</span> 后得到上极限不等式。证毕。</p>
 <p>Fatou 引理给出的通常是不等式。开头的尖峰例子中，左边为 <span class="math inline">0</span>，右边为 <span class="math inline">1</span>，恰好出现严格不等式。</p>
+</section>
+<section id="控制收敛定理" class="level2">
+<h2 class="anchored" data-anchor-id="控制收敛定理">控制收敛定理</h2>
 <div id="thm-ch3-012" class="theorem">
 <p><span class="theorem-title"><strong>定理 3 (控制收敛定理)</strong></span> 设 <span class="math inline">X_n\to X</span> 几乎处处，并存在可积随机变量 <span class="math inline">Y\ge0</span>，使 <span class="math inline">|X_n|\le Y</span> 对所有 <span class="math inline">n</span> 几乎处处成立。则 <span class="math inline">X\in L^1</span>，且 <span class="math display">
 E|X_n-X|\longrightarrow0,\qquad EX_n\longrightarrow EX.
@@ -783,14 +796,17 @@ E|X_n-X|\longrightarrow0,\qquad EX_n\longrightarrow EX.
 E|X-X^{(m)}|\to0.
 </span> 证明可积变量的性质时，可以先对有界变量处理，再用这个结论去掉截断。与之相对，若 <span class="math inline">X\ge0</span> 不一定可积，<span class="math inline">X\wedge m\uparrow X</span> 仍可用单调收敛定理处理。</p>
 </div>
-<p>对于有正有负的级数，一个方便的充分条件是 <span class="math display">
+</section>
+<section id="期望与无穷级数的交换" class="level2">
+<h2 class="anchored" data-anchor-id="期望与无穷级数的交换">期望与无穷级数的交换</h2>
+<p>前面的非负级数结论使用的是单调收敛。对于有正有负的级数，一个方便的充分条件是 <span class="math display">
 \sum_nE|Y_n|&lt;\infty.
 </span> 此时由非负级数结论，<span class="math inline">\sum_n|Y_n|&lt;\infty</span> 几乎处处，而且 <span class="math display">
 E\left|\sum_{n&gt;m}Y_n\right|\le\sum_{n&gt;m}E|Y_n|\to0.
 </span> 因而 <span class="math inline">E\sum_nY_n=\sum_nEY_n</span>。注意这里使用的是绝对可积性，不只是 <span class="math inline">\sum_nEY_n</span> 在形式上收敛。</p>
 </section>
-<section id="乘积积分与独立性" class="level2">
-<h2 class="anchored" data-anchor-id="乘积积分与独立性">乘积积分与独立性</h2>
+<section id="进阶乘积空间上的积分交换" class="level2">
+<h2 class="anchored" data-anchor-id="进阶乘积空间上的积分交换">进阶：乘积空间上的积分交换</h2>
 <div id="thm-ch3-tonelli-fubini" class="theorem">
 <p><span class="theorem-title"><strong>定理 4 (Tonelli 与 Fubini 定理)</strong></span> 设 <span class="math inline">(S,\mu)</span>、<span class="math inline">(T,\nu)</span> 是 <span class="math inline">\sigma</span>-有限测度空间，<span class="math inline">h</span> 在乘积空间上可测。</p>
 <ul>
@@ -803,21 +819,6 @@ E\left|\sum_{n&gt;m}Y_n\right|\le\sum_{n&gt;m}E|Y_n|\to0.
 </ul>
 </div>
 <p><strong>证明思路。</strong> 对矩形的示性函数，等式是乘积测度的定义。用单调类定理把它推广到乘积可测集合的示性函数，再推广到简单函数；非负一般情形由单调收敛定理得到。对有正负的 <span class="math inline">h</span>，分别处理 <span class="math inline">h^+,h^-</span>，绝对可积性排除了无穷减无穷。一般乘积测度与单调类定理的细节属于测度论；这里明确把这一基础积分定理作为工具使用。离散求和与有密度的二重积分是它最常见的两个具体版本。</p>
-<div id="thm-ch3-008" class="theorem">
-<p><span class="theorem-title"><strong>定理 5 (独立变量乘积的期望)</strong></span> 若 <span class="math inline">X,Y</span> 独立且可积，则 <span class="math inline">XY</span> 可积，并且 <span class="math display">
-E(XY)=EX\,EY.
-</span> 更一般地，对独立的有限个可积变量，乘积的期望等于期望的乘积。</p>
-</div>
-<p><strong>证明。</strong> 独立性给出 <span class="math inline">P_{(X,Y)}=P_X\otimes P_Y</span>。先对非负函数 <span class="math inline">|xy|</span> 使用 Tonelli 定理： <span class="math display">
-E|XY|=\int|x|\,P_X(dx)\int|y|\,P_Y(dy)=E|X|E|Y|&lt;\infty.
-</span> 再对 <span class="math inline">xy</span> 使用 Fubini 定理即可。多变量情形用归纳法。证毕。</p>
-<p>这里必须把线性与乘法区别开。线性从来不要求独立；乘法公式通常需要独立。即使偶然有 <span class="math inline">E(XY)=EXEY</span>，也不能反过来断言独立。</p>
-<div id="thm-ch3-009" class="theorem">
-<p><span class="theorem-title"><strong>定理 6 (用期望刻画独立)</strong></span> <span class="math inline">X,Y</span> 独立，当且仅当对任意有界 Borel 函数 <span class="math inline">f,g</span> 都有 <span class="math display">
-E[f(X)g(Y)]=E[f(X)]E[g(Y)].
-</span></p>
-</div>
-<p><strong>证明。</strong> 独立时由上一结论成立。反过来，取 <span class="math inline">f=\mathbf1_A</span>、<span class="math inline">g=\mathbf1_B</span>，便得到所有 Borel 集合 <span class="math inline">A,B</span> 上的独立性定义。证毕。</p>
 <div class="callout callout-style-simple callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -834,30 +835,39 @@ h(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}.
 </div>
 </div>
 </section>
-<section id="尾积分公式与矩的存在条件" class="level2">
-<h2 class="anchored" data-anchor-id="尾积分公式与矩的存在条件">尾积分公式与矩的存在条件</h2>
-<div id="thm-ch3-theorem-4-2-5" class="theorem">
-<p><span class="theorem-title"><strong>定理 7 (尾积分公式)</strong></span> 若 <span class="math inline">X\ge0</span>，则 <span class="math display">
-EX=\int_0^\infty P(X&gt;t)\,dt.
-</span> 对一般实随机变量， <span class="math display">
-EX^+=\int_0^\infty P(X&gt;t)\,dt,\qquad
-EX^-=\int_0^\infty P(X&lt;-t)\,dt.
-</span> 只有当右边两个积分不同时无穷时，才能相减得到 <span class="math inline">EX</span>。</p>
-</div>
-<p><strong>证明。</strong> 逐点有 <span class="math inline">X=\int_0^\infty\mathbf1_{\{X&gt;t\}}dt</span>。被积函数非负，Tonelli 定理允许交换期望与积分。对 <span class="math inline">X^+</span>、<span class="math inline">X^-</span> 分别应用即可。证毕。</p>
-<p>用 <span class="math inline">P(X\le -t)</span> 代替 <span class="math inline">P(X&lt;-t)</span> 不改变最后一个积分，因为分布的原子至多可数，改变可数个 <span class="math inline">t</span> 上的函数值不影响 Lebesgue 积分。</p>
-<p>同理，对任意 <span class="math inline">p&gt;0</span>，由 <span class="math inline">x^p=\int_0^xp t^{p-1}dt</span> 得到 <span class="math display">
-E|X|^p=p\int_0^\infty t^{p-1}P(|X|&gt;t)\,dt.
-</span> 它把“某阶矩是否有限”转化为尾概率衰减是否足够快的问题。</p>
-<div id="exm-ch3-pareto" class="theorem example">
-<p><span class="theorem-title"><strong>例 2 (幂尾分布)</strong></span> 设 <span class="math inline">X</span> 的密度为 <span class="math inline">f(x)=\alpha x^{-\alpha-1}\mathbf1_{\{x\ge1\}}</span>，<span class="math inline">\alpha&gt;0</span>。于是 <span class="math inline">P(X&gt;t)=t^{-\alpha}</span>（<span class="math inline">t\ge1</span>）。对 <span class="math inline">p&gt;0</span>， <span class="math display">
-EX^p=1+p\int_1^\infty t^{p-\alpha-1}\,dt
-=\frac{\alpha}{\alpha-p},\qquad p&lt;\alpha,
-</span> 而 <span class="math inline">p\ge\alpha</span> 时该矩为无穷。因此 <span class="math inline">1&lt;\alpha\le2</span> 时均值有限、二阶矩却无穷；有限均值并不保证有限方差。</p>
-</div>
-<p>若 <span class="math inline">N</span> 取非负整数值，尾积分还可写成 <span class="math display">
-EN=\sum_{k=1}^\infty P(N\ge k).
-</span> 因为逐点有 <span class="math inline">N=\sum_{k\ge1}\mathbf1_{\{N\ge k\}}</span>。例如，<span class="math inline">N</span> 是成功概率 <span class="math inline">p</span> 的首次成功次数，取值 <span class="math inline">1,2,\ldots</span>，则 <span class="math inline">P(N\ge k)=(1-p)^{k-1}</span>，从而 <span class="math inline">EN=1/p</span>。</p>
+<section id="选择极限定理" class="level2">
+<h2 class="anchored" data-anchor-id="选择极限定理">选择极限定理</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>已验证的条件</th>
+<th>可用结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">0\le X_n\uparrow X</span> 几乎处处</td>
+<td><span class="math inline">EX_n\uparrow EX</span>，允许 <span class="math inline">EX=+\infty</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">X_n</span> 有共同可积下界</td>
+<td><span class="math inline">E(\liminf X_n)\le\liminf EX_n</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">X_n</span> 有共同可积上界</td>
+<td><span class="math inline">E(\limsup X_n)\ge\limsup EX_n</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">X_n\to X</span> 几乎处处，且 <span class="math inline">|X_n|\le Y\in L^1</span></td>
+<td><span class="math inline">E|X_n-X|\to0</span>，从而 <span class="math inline">EX_n\to EX</span></td>
+</tr>
+</tbody>
+</table>
+<p>例如，若 <span class="math inline">0\le X_n\downarrow X</span> 并且 <span class="math inline">EX_1&lt;\infty</span>，则 <span class="math inline">X_1</span> 本身就是可积控制量，故 <span class="math inline">EX_n\downarrow EX</span>。如果去掉 <span class="math inline">EX_1&lt;\infty</span>，以 <span class="math inline">U</span> 在 <span class="math inline">(0,1)</span> 上均匀、<span class="math inline">X_n=U^{-1}\mathbf1_{\{U&lt;1/n\}}</span> 为例，<span class="math inline">X_n\downarrow0</span>，但每个 <span class="math inline">EX_n=+\infty</span>。</p>
 </section>
 <section id="本节习题" class="level2">
 <h2 class="anchored" data-anchor-id="本节习题">本节习题</h2>
@@ -894,7 +904,7 @@ EN=\sum_{k=1}^\infty P(N\ge k).
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -927,9 +937,9 @@ EN=\sum_{k=1}^\infty P(N\ge k).
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -937,7 +947,7 @@ EN=\sum_{k=1}^\infty P(N\ge k).
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -961,7 +971,7 @@ EN=\sum_{k=1}^\infty P(N\ge k).
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -974,13 +984,13 @@ EN=\sum_{k=1}^\infty P(N\ge k).
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -990,11 +1000,12 @@ EN=\sum_{k=1}^\infty P(N\ge k).
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1015,6 +1026,20 @@ EN=\sum_{k=1}^\infty P(N\ge k).
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1032,9 +1057,15 @@ EN=\sum_{k=1}^\infty P(N\ge k).
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1092,9 +1123,16 @@ EN=\sum_{k=1}^\infty P(N\ge k).
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {
@@ -1712,8 +1750,8 @@ EN=\sum_{k=1}^\infty P(N\ge k).
   </script>
 <nav class="page-navigation" aria-label="页面">
   <div class="nav-page nav-page-previous">
-      <a href="../../chapter/P3/01.html" class="pagination-link" aria-label="数学期望：从平均到积分">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">数学期望：从平均到积分</span>
+      <a href="../../chapter/P3/02-properties.html" class="pagination-link" aria-label="期望的性质与计算">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">期望的性质与计算</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

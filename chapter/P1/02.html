@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,11 +706,33 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#样本空间与随机事件" id="toc-样本空间与随机事件" class="nav-link active" data-scroll-target="#样本空间与随机事件">样本空间与随机事件</a></li>
+  <li><a href="#概率-随机事件发生的可能性大小的度量" id="toc-概率-随机事件发生的可能性大小的度量" class="nav-link" data-scroll-target="#概率-随机事件发生的可能性大小的度量">概率: (随机)事件发生的可能性大小的度量</a></li>
+  <li><a href="#样本点与样本空间" id="toc-样本点与样本空间" class="nav-link" data-scroll-target="#样本点与样本空间">样本点与样本空间</a></li>
+  <li><a href="#事件" id="toc-事件" class="nav-link" data-scroll-target="#事件">事件</a></li>
+  <li><a href="#硬币抛-3-次的随机试验" id="toc-硬币抛-3-次的随机试验" class="nav-link" data-scroll-target="#硬币抛-3-次的随机试验">硬币抛 3 次的随机试验</a></li>
+  <li><a href="#样本空间示例" id="toc-样本空间示例" class="nav-link" data-scroll-target="#样本空间示例">样本空间示例</a></li>
+  <li><a href="#样本空间示例-1" id="toc-样本空间示例-1" class="nav-link" data-scroll-target="#样本空间示例-1">样本空间示例</a></li>
   <li><a href="#事件的运算与关系" id="toc-事件的运算与关系" class="nav-link" data-scroll-target="#事件的运算与关系">事件的运算与关系</a></li>
+  <li><a href="#事件间的并acup-b" id="toc-事件间的并acup-b" class="nav-link" data-scroll-target="#事件间的并acup-b">事件间的并:<span class="math inline">A\cup B</span></a></li>
+  <li><a href="#事件间的交acap-b" id="toc-事件间的交acap-b" class="nav-link" data-scroll-target="#事件间的交acap-b">事件间的交:<span class="math inline">A\cap B</span></a></li>
+  <li><a href="#事件的差a-b" id="toc-事件的差a-b" class="nav-link" data-scroll-target="#事件的差a-b">事件的差:<span class="math inline">A-B</span></a></li>
+  <li><a href="#对立事件overlinea" id="toc-对立事件overlinea" class="nav-link" data-scroll-target="#对立事件overlinea">对立事件:<span class="math inline">\overline{A}</span></a></li>
+  <li><a href="#对称差事件adelta-b" id="toc-对称差事件adelta-b" class="nav-link" data-scroll-target="#对称差事件adelta-b">对称差事件:<span class="math inline">A\Delta B</span></a></li>
+  <li><a href="#包含关系-asubset-b" id="toc-包含关系-asubset-b" class="nav-link" data-scroll-target="#包含关系-asubset-b">包含关系: <span class="math inline">A\subset B</span></a></li>
+  <li><a href="#相等关系-ab" id="toc-相等关系-ab" class="nav-link" data-scroll-target="#相等关系-ab">相等关系: <span class="math inline">A=B</span></a></li>
+  <li><a href="#互不相容关系-acap-bemptyset" id="toc-互不相容关系-acap-bemptyset" class="nav-link" data-scroll-target="#互不相容关系-acap-bemptyset">互不相容关系: <span class="math inline">A\cap B=\emptyset</span></a></li>
+  <li><a href="#对立事件与互不相容事件" id="toc-对立事件与互不相容事件" class="nav-link" data-scroll-target="#对立事件与互不相容事件">对立事件与互不相容事件</a></li>
+  <li><a href="#多个事件的运算" id="toc-多个事件的运算" class="nav-link" data-scroll-target="#多个事件的运算">多个事件的运算</a></li>
+  <li><a href="#事件运算的性质" id="toc-事件运算的性质" class="nav-link" data-scroll-target="#事件运算的性质">事件运算的性质</a></li>
   <li><a href="#事件列的上下极限及其性质" id="toc-事件列的上下极限及其性质" class="nav-link" data-scroll-target="#事件列的上下极限及其性质">事件列的上下极限及其性质</a></li>
+  <li><a href="#事件列的上下极限" id="toc-事件列的上下极限" class="nav-link" data-scroll-target="#事件列的上下极限">事件列的上下极限</a></li>
+  <li><a href="#单调事件列的极限" id="toc-单调事件列的极限" class="nav-link" data-scroll-target="#单调事件列的极限">单调事件列的极限</a></li>
+  <li><a href="#示性函数indicator-function" id="toc-示性函数indicator-function" class="nav-link" data-scroll-target="#示性函数indicator-function">示性函数(indicator function)</a></li>
+  <li><a href="#事件列上下极限的性质" id="toc-事件列上下极限的性质" class="nav-link" data-scroll-target="#事件列上下极限的性质">事件列上下极限的性质</a></li>
   <li><a href="#事件运算表及例子" id="toc-事件运算表及例子" class="nav-link" data-scroll-target="#事件运算表及例子">事件运算表及例子</a></li>
+  <li><a href="#事件运算表" id="toc-事件运算表" class="nav-link" data-scroll-target="#事件运算表">事件运算表</a></li>
   </ul>
 </nav>
     </div>
@@ -760,21 +788,22 @@ window.Quarto = {
 </div>
 <section id="样本空间与随机事件" class="level2">
 <h2 class="anchored" data-anchor-id="样本空间与随机事件">样本空间与随机事件</h2>
-<section id="概率-随机事件发生的可能性大小的度量" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="概率-随机事件发生的可能性大小的度量">概率: (随机)事件发生的可能性大小的度量</h3>
+</section>
+<section id="概率-随机事件发生的可能性大小的度量" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="概率-随机事件发生的可能性大小的度量">概率: (随机)事件发生的可能性大小的度量</h2>
 <p><span style="color: cyan">随机现象:</span> 一定条件下,并不总是出现相同结果的现象, 比如抛一枚硬币,掷一颗骰子等; 同时,<span style="color: cyan">随机试验:</span> 对随机现象的观测与分析; 常简称<span style="color: cyan">试验</span> 其中,随机试验在相同条件下可多次重复; 随机试验的结果至少 2 个且所有可能发生的结果构成的集合是确定不变的; 每次试验或观测得到其中的一个结果,在试验或观测之前不能预知是哪个结果发生.</p>
 <p>此外,随机试验举例: 伯努利(Bernoulli)试验: 只有两种可能结果的随机试验, 如抛一枚硬币,掷一颗骰子; 观测把硬币抛 <span class="math inline">n</span> 次后正面向上的次数; 高尔顿钉板试验.</p>
 </section>
-<section id="样本点与样本空间" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="样本点与样本空间">样本点与样本空间</h3>
+<section id="样本点与样本空间" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="样本点与样本空间">样本点与样本空间</h2>
 <p><span style="color: cyan">样本空间(Sample Space):</span> 随机试验的所有可能结果构成的(非空)集合, 常用<span style="color: red"><span class="math inline">\Omega</span></span>表示. 其中,一个试验的样本空间可能是有限的,可数无限的或不可数的; 当样本空间为有限的时, 我们可以将样本点可视化为圆点,做一次试验就等同于随机选取一个圆点; 如果所有的圆点都是相同的,那么所有的圆点被抽中的可能性就相同,即后面将要介绍的古典概型. 同时,<span style="color: cyan">样本点(Sample Point):</span> 样本空间中的元素, 也即随机试验的每个可能结果称为一个样本点,常用<span style="color: red"><span class="math inline">\omega</span></span>表示.</p>
 </section>
-<section id="事件" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="事件">事件</h3>
+<section id="事件" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="事件">事件</h2>
 <p><span style="color: cyan">随机事件:</span> 简称事件 (Event), 由部分样本点组成的试验结果 其中,通常指在随机试验中我们所关心的某一部分可能结果; 如果按照样本点可视化为圆点,则事件就是一些圆点的集合. 同时,<span style="color: cyan">基本事件:</span> 仅含有一个样本点的随机事件称为基本事件, 它犹如分子中的原子, 在化学反应中不能再分, 所以有 基本 两字. 此外,<span style="color: cyan">事件发生</span> 其中,<span style="color: cyan">事件<span class="math inline">A</span>发生</span>:事件<span class="math inline">A</span>包含的样本点在随机试验结果中出现即<span class="math inline">\omega\in A</span>; 通常把事件<span class="math inline">A</span>所包含的样本点构成的集合与事件<span class="math inline">A</span>视为等同,也记为<span class="math inline">A</span>,. 相应地,<span style="color: cyan">两个特殊的事件:</span> 其中,<span style="color: cyan">必然事件</span>(<span class="math inline">\Omega</span>):在随机试验中一定会发生的事件; <span style="color: cyan">不可能事件</span>(<span class="math inline">\emptyset</span>):在随机试验中不可能发生的事件;</p>
 </section>
-<section id="硬币抛-3-次的随机试验" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="硬币抛-3-次的随机试验">硬币抛 3 次的随机试验</h3>
+<section id="硬币抛-3-次的随机试验" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="硬币抛-3-次的随机试验">硬币抛 3 次的随机试验</h2>
 <p><span style="color: cyan">样本点:</span>正正正,正正反,正反正,反正正,正反反,反正反,反反正,反反反,共 8 种可能结果; 同时,<span style="color: cyan">基本事件:</span> {正正正},{正正反},{正反正}, {反正正},{正反反},{反正反},{反反正},{反反反}, 共 8 个基本事件; 此外, <span class="math display">\Omega:=\{\text{正正正,正正反,正反正,反正正,正反反,反正反,反反正,反反反}\}</span> 相应地,<span style="color: cyan">随机事件:</span></p>
 <p><span class="math display">
 \begin{aligned}
@@ -785,12 +814,12 @@ A&amp;:=&amp;\{\text{至少出现两次正面}\}\\
 \end{aligned}
 </span></p>
 </section>
-<section id="样本空间示例" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="样本空间示例">样本空间示例</h3>
+<section id="样本空间示例" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="样本空间示例">样本空间示例</h2>
 <p>掷一枚骰子, 观察出现的点数. 则 <span class="math inline">\Omega=\{1, 2, 3, 4, 5, 6\}</span>. 同时,考察某一地区的年降雨量,则<span class="math inline">\Omega=\{x|0\le x&lt;T\}</span>,这里<span class="math inline">T</span>表示某个常数, 表示降雨量不会超过<span class="math inline">T</span>. 此外,将一枚硬币抛两次,考察正反面出现的情况, 则 <span class="math display">\Omega=\{\text{正正,正反,反正,反反}\}.</span> 相应地,将一枚硬币抛两次,考察正面出现的次数, 则<span class="math inline">\Omega=\{0, 1, 2\}</span>. 相应地,先后掷两次骰子,考察两次骰子的点数, 则 <span class="math display">\Omega=\{(a_1, a_2), a_i\in \{1,2,\cdots, 6\}, i=1,2\}.</span></p>
 </section>
-<section id="样本空间示例-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="样本空间示例-1">样本空间示例</h3>
+<section id="样本空间示例-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="样本空间示例-1">样本空间示例</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/ch1-img-024.png" class="img-fluid figure-img" style="width:11.5cm"></p>
@@ -798,11 +827,11 @@ A&amp;:=&amp;\{\text{至少出现两次正面}\}\\
 </figure>
 </div>
 </section>
-</section>
 <section id="事件的运算与关系" class="level2">
 <h2 class="anchored" data-anchor-id="事件的运算与关系">事件的运算与关系</h2>
-<section id="事件间的并acup-b" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="事件间的并acup-b">事件间的并:<span class="math inline">A\cup B</span></h3>
+</section>
+<section id="事件间的并acup-b" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="事件间的并acup-b">事件间的并:<span class="math inline">A\cup B</span></h2>
 <div id="def-ch1-001" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 1</strong></span> 记为 <span class="math inline">A\cup B</span>, 其含义为:事件<span class="math inline">A</span>和事件<span class="math inline">B</span>至少有一个发生, 即由事件<span class="math inline">A</span>与<span class="math inline">B</span>中所有的样本点组成的新事件. 用数学符号来描述即为:</p>
 <p><span class="math display">
@@ -821,8 +850,8 @@ A\cup B:=\{\omega\in \Omega: \omega\in A, \text{ 或 } \omega\in B\}
 <p><span class="theorem-title"><strong>例 1</strong></span> 考虑掷一枚骰子, 观察出现的点数. 记事件<span class="math inline">A</span>为掷出的点数为奇数, 事件<span class="math inline">B</span>为掷出的点数不超过<span class="math inline">3</span>, 则 <span class="math display">A=\{1,3,5\},\quad  B=\{1,2,3\},\quad  A\cup B=\{1,2,3,5\}</span></p>
 </div>
 </section>
-<section id="事件间的交acap-b" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="事件间的交acap-b">事件间的交:<span class="math inline">A\cap B</span></h3>
+<section id="事件间的交acap-b" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="事件间的交acap-b">事件间的交:<span class="math inline">A\cap B</span></h2>
 <div id="def-ch1-002" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 2</strong></span> 记为 <span class="math inline">A\cap B</span>或 <span class="math inline">AB</span>, 其含义为:事件<span class="math inline">A</span>和事件<span class="math inline">B</span>同时发生, 即由事件<span class="math inline">A</span>与<span class="math inline">B</span>中公共的样本点组成的新事件. 用数学符号来描述即为:</p>
 <p><span class="math display">
@@ -841,8 +870,8 @@ A\cap B:=\{\omega\in \Omega: \omega\in A \text{ 且 } \omega\in B\}
 <p><span class="theorem-title"><strong>例 2</strong></span> 考虑掷一枚骰子, 观察出现的点数. 记事件<span class="math inline">A</span>为掷出的点数为奇数, 事件<span class="math inline">B</span>为掷出的点数不超过<span class="math inline">3</span>, 则 <span class="math display">A=\{1,3,5\},\quad  B=\{1,2,3\},\quad  A\cap B=\{1,3\}</span></p>
 </div>
 </section>
-<section id="事件的差a-b" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="事件的差a-b">事件的差:<span class="math inline">A-B</span></h3>
+<section id="事件的差a-b" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="事件的差a-b">事件的差:<span class="math inline">A-B</span></h2>
 <div id="def-ch1-003" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 3</strong></span> 记为<span class="math inline">A-B</span>或<span class="math inline">A\backslash B</span>, 其含义为:事件<span class="math inline">A</span>发生且事件<span class="math inline">B</span>不发生, 即由在<span class="math inline">A</span>中而不在<span class="math inline">B</span>中的样本点组成的新事件. 用数学符号来描述即为:</p>
 <p><span class="math display">
@@ -861,8 +890,8 @@ A-B:=\{\omega\in \Omega: \omega\in  A \text{ 且 } \omega\notin B\}
 <p><span class="theorem-title"><strong>例 3</strong></span> 考虑掷一枚骰子, 观察出现的点数. 记事件<span class="math inline">A</span>为掷出的点数为奇数, 事件<span class="math inline">B</span>为掷出的点数不超过<span class="math inline">3</span>, 则 <span class="math display">A=\{1,3,5\},\quad  B=\{1,2,3\},\quad  A-B=\{5\}</span></p>
 </div>
 </section>
-<section id="对立事件overlinea" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="对立事件overlinea">对立事件:<span class="math inline">\overline{A}</span></h3>
+<section id="对立事件overlinea" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="对立事件overlinea">对立事件:<span class="math inline">\overline{A}</span></h2>
 <div id="def-ch1-004" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 4</strong></span> 记为<span class="math inline">\overline{A}</span>或<span class="math inline">A^c</span>, 其含义为:事件<span class="math inline">A</span>不发生, 即由在<span class="math inline">\Omega</span>中而不在<span class="math inline">A</span>中的样本点组成的新事件. 用数学符号来描述即为:</p>
 <p><span class="math display">
@@ -881,8 +910,8 @@ A-B:=\{\omega\in \Omega: \omega\in  A \text{ 且 } \omega\notin B\}
 <p><span class="theorem-title"><strong>例 4</strong></span> 考虑掷一枚骰子, 观察出现的点数. 记事件<span class="math inline">A</span>为掷出的点数为奇数, 则 <span class="math display">A=\{1,3,5\},\quad \overline{A}=\{2,4,6\}</span></p>
 </div>
 </section>
-<section id="对称差事件adelta-b" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="对称差事件adelta-b">对称差事件:<span class="math inline">A\Delta B</span></h3>
+<section id="对称差事件adelta-b" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="对称差事件adelta-b">对称差事件:<span class="math inline">A\Delta B</span></h2>
 <div id="def-ch1-005" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 5</strong></span> 记为<span class="math inline">A\Delta B</span>, 其含义为:事件<span class="math inline">A</span>与<span class="math inline">B</span>中恰有一个事件发生. 用数学符号来描述即为:</p>
 <p><span class="math display">
@@ -892,8 +921,8 @@ A\Delta B:=\{\omega\in \Omega: \omega\in A\cup B \text{ 且 } \omega\notin A\cap
 </span></p>
 </div>
 </section>
-<section id="包含关系-asubset-b" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="包含关系-asubset-b">包含关系: <span class="math inline">A\subset B</span></h3>
+<section id="包含关系-asubset-b" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="包含关系-asubset-b">包含关系: <span class="math inline">A\subset B</span></h2>
 <div id="def-ch1-006" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 6</strong></span> 称事件<span class="math inline">A</span>包含于事件<span class="math inline">B</span>,或事件<span class="math inline">B</span>包含事件<span class="math inline">A</span>(记为), 如果事件<span class="math inline">A</span>发生必然导致事件<span class="math inline">B</span>发生, 即属于<span class="math inline">A</span>的样本点必然属于<span class="math inline">B</span>.</p>
 </div>
@@ -906,8 +935,8 @@ A=\{2,4\}\subset \{2,4,6\}=B
 </span></p>
 </div>
 </section>
-<section id="相等关系-ab" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="相等关系-ab">相等关系: <span class="math inline">A=B</span></h3>
+<section id="相等关系-ab" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="相等关系-ab">相等关系: <span class="math inline">A=B</span></h2>
 <div id="def-ch1-007" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 7</strong></span> 称事件<span class="math inline">A</span>与事件<span class="math inline">B</span>相等(记为), 如果<span class="math inline">A\subset B</span>且<span class="math inline">B\subset A</span>, 即事情件<span class="math inline">A,B</span>有相同的样本点.</p>
 </div>
@@ -920,8 +949,8 @@ A=\{2,4, 6\}=\{2,4,6\}=B
 </span></p>
 </div>
 </section>
-<section id="互不相容关系-acap-bemptyset" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="互不相容关系-acap-bemptyset">互不相容关系: <span class="math inline">A\cap B=\emptyset</span></h3>
+<section id="互不相容关系-acap-bemptyset" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="互不相容关系-acap-bemptyset">互不相容关系: <span class="math inline">A\cap B=\emptyset</span></h2>
 <div id="def-ch1-008" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 8</strong></span> 称事件<span class="math inline">A</span>与事件<span class="math inline">B</span>互不相容, 如果事件<span class="math inline">A, B</span>不能同时发生, 即事情件<span class="math inline">A,B</span>没有相同的样本点.</p>
 </div>
@@ -934,16 +963,16 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
 </span></p>
 </div>
 </section>
-<section id="对立事件与互不相容事件" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="对立事件与互不相容事件">对立事件与互不相容事件</h3>
+<section id="对立事件与互不相容事件" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="对立事件与互不相容事件">对立事件与互不相容事件</h2>
 <p><span class="math inline">\overline{\overline{A}}=A, A\cap \overline{A}=\emptyset, A\cup \overline{A}=\Omega</span>; 同时,<span class="math inline">A,B</span>互为对立事件的充要条件为<span class="math inline">A\cap B=\emptyset, A\cup B=\Omega</span>; 此外,对立事件一定是互不相容事件, 但互不相容事件不一定是对立事件; 相应地,<span class="math inline">A-B=A\cap \overline{B}=A\overline{B}</span>.</p>
 </section>
-<section id="多个事件的运算" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="多个事件的运算">多个事件的运算</h3>
+<section id="多个事件的运算" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="多个事件的运算">多个事件的运算</h2>
 <p>有限并事件:<span class="math inline">\bigcup_{k=1}^{n}A_{k}</span> 同时,有限交事件:<span class="math inline">\bigcap_{k=1}^{n}A_{k}</span> 此外,可列并事件:<span class="math inline">\bigcup_{k=1}^{\infty}A_{k}</span> 相应地,可列交事件:<span class="math inline">\bigcap_{k=1}^{\infty}A_{k}</span></p>
 </section>
-<section id="事件运算的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="事件运算的性质">事件运算的性质</h3>
+<section id="事件运算的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="事件运算的性质">事件运算的性质</h2>
 <ol type="1">
 <li><p><span class="math inline">A\cup B=B\cup A, AB=BA</span>;</p></li>
 <li><p><span class="math inline">A\cup (B\cup C)=(A\cup B)\cup C, (AB)C=A(BC)</span>;</p></li>
@@ -958,11 +987,11 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
 \end{aligned}
 </span></p>
 </section>
-</section>
 <section id="事件列的上下极限及其性质" class="level2">
 <h2 class="anchored" data-anchor-id="事件列的上下极限及其性质">事件列的上下极限及其性质</h2>
-<section id="事件列的上下极限" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="事件列的上下极限">事件列的上下极限</h3>
+</section>
+<section id="事件列的上下极限" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="事件列的上下极限">事件列的上下极限</h2>
 <div id="def-ch1-009" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 9</strong></span> 令<span class="math inline">A_n\subset \Omega, n\geq 1</span>为一列集合(事件), 记</p>
 <p><span class="math display">
@@ -986,8 +1015,8 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
 <p>则称<span class="math inline">A</span>为事件列<span class="math inline">\{A_n,n\geq 1\}</span>的极限,并记作<span class="math inline">\lim_{n\rightarrow\infty}A_n=A</span>.</p>
 </div>
 </section>
-<section id="单调事件列的极限" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="单调事件列的极限">单调事件列的极限</h3>
+<section id="单调事件列的极限" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="单调事件列的极限">单调事件列的极限</h2>
 <div id="def-ch1-010" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 10</strong></span> 事件列<span class="math inline">\{A_n\}</span>称为单调不减的,如果对任意的<span class="math inline">n</span>均有<span class="math inline">A_n\subset A_{n+1}</span>; 事件列<span class="math inline">\{A_n\}</span>称为单调不增的,如果对任意的<span class="math inline">n</span>均有<span class="math inline">A_{n+1}\subset A_n</span>;</p>
 </div>
@@ -999,8 +1028,8 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
 </ol>
 </div>
 </section>
-<section id="示性函数indicator-function" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="示性函数indicator-function">示性函数(indicator function)</h3>
+<section id="示性函数indicator-function" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="示性函数indicator-function">示性函数(indicator function)</h2>
 <div id="def-ch1-011" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 11</strong></span> 设<span class="math inline">A\subset \Omega</span>, 我们定义事件(集合)<span class="math inline">A</span>的示性函数如下</p>
 <p><span class="math display">
@@ -1018,8 +1047,8 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
 <p><span class="proof-title"><em>注记 1</em>. </span><span class="math inline">A=\{\omega: 1_A(\omega)=1\}</span>; 同时,<span class="math inline">1_A\leq 1_B\Leftrightarrow A\subset B</span>; 此外,<span class="math inline">1_{A\cap B}=1_A\cdot 1_B</span>; 相应地,<span class="math inline">1_{A\cup B}=1_A+1_B-1_{A\cap B}</span>;</p>
 </div>
 </section>
-<section id="事件列上下极限的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="事件列上下极限的性质">事件列上下极限的性质</h3>
+<section id="事件列上下极限的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="事件列上下极限的性质">事件列上下极限的性质</h2>
 <div id="lem-ch1-001" class="theorem lemma">
 <p><span class="theorem-title"><strong>引理 1</strong></span> 令<span class="math inline">\{A_n\}</span>为<span class="math inline">\Omega</span>的任一子集列,则</p>
 <p><span class="math display">
@@ -1034,11 +1063,11 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
 <p><strong>证明.</strong>&nbsp;由<span class="math inline">\omega\in \limsup_{n\rightarrow\infty}A_n=\cap_{n=1}^\infty \cup_{k=n}^\infty A_k</span>知,对任意的<span class="math inline">n</span>, 存在 <span class="math inline">k_n\geq n</span>使得<span class="math inline">\omega\in A_{k_n}</span>, 从而<span class="math inline">\sum_{n=1}^\infty 1_{A_n}\geq \sum_{n=1}^\infty 1_{A_{k_n}}=\infty</span>.</p>
 <p>反之,若 <span class="math inline">\omega\in \{\omega:\sum_{n=1}^\infty 1_{A_n}(\omega)=\infty\}</span>, 则存在<span class="math inline">k_n\rightarrow\infty</span>使得<span class="math inline">\omega\in A_{k_n}</span>, 从而对任意的<span class="math inline">n</span>, <span class="math inline">\omega\in\cup_{k=n}^\infty A_k</span>, 即 <span class="math display">\omega\in \cap_{n=1}^\infty \cup_{k=n}^\infty A_k=\limsup_{n\rightarrow\infty} A_n.</span></p>
 </section>
-</section>
 <section id="事件运算表及例子" class="level2">
 <h2 class="anchored" data-anchor-id="事件运算表及例子">事件运算表及例子</h2>
-<section id="事件运算表" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="事件运算表">事件运算表</h3>
+</section>
+<section id="事件运算表" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="事件运算表">事件运算表</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/ch1-img-029.png" class="img-fluid figure-img" style="width:12cm"></p>
@@ -1057,7 +1086,6 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
 </div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -1082,7 +1110,7 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1115,9 +1143,9 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1125,7 +1153,7 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1149,7 +1177,7 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1162,13 +1190,13 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1178,11 +1206,12 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1203,6 +1232,20 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1220,9 +1263,15 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1280,9 +1329,16 @@ A\cap B=\{1,3,5\}\cap \{2,4,6\}=\emptyset
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

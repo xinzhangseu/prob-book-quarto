@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,9 +706,30 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#随机变量的定义及性质" id="toc-随机变量的定义及性质" class="nav-link active" data-scroll-target="#随机变量的定义及性质">随机变量的定义及性质</a></li>
+  <li><a href="#随机变量的引入" id="toc-随机变量的引入" class="nav-link" data-scroll-target="#随机变量的引入">随机变量的引入</a></li>
+  <li><a href="#随机变量的引入-1" id="toc-随机变量的引入-1" class="nav-link" data-scroll-target="#随机变量的引入-1">随机变量的引入</a></li>
+  <li><a href="#随机变量的直观定义" id="toc-随机变量的直观定义" class="nav-link" data-scroll-target="#随机变量的直观定义">随机变量的直观定义</a></li>
+  <li><a href="#一个随机变量的例子" id="toc-一个随机变量的例子" class="nav-link" data-scroll-target="#一个随机变量的例子">一个随机变量的例子</a></li>
+  <li><a href="#与函数对比分析" id="toc-与函数对比分析" class="nav-link" data-scroll-target="#与函数对比分析">与函数对比分析</a></li>
+  <li><a href="#随机变量的严格数学定义" id="toc-随机变量的严格数学定义" class="nav-link" data-scroll-target="#随机变量的严格数学定义">随机变量的严格数学定义</a></li>
+  <li><a href="#随机变量两种定义的等价性" id="toc-随机变量两种定义的等价性" class="nav-link" data-scroll-target="#随机变量两种定义的等价性">随机变量两种定义的等价性</a></li>
+  <li><a href="#mathcalaax-1ain-mathcalf-为-sigma-代数" id="toc-mathcalaax-1ain-mathcalf-为-sigma-代数" class="nav-link" data-scroll-target="#mathcalaax-1ain-mathcalf-为-sigma-代数"><span class="math inline">\mathcal{A}:=\{A:X^{-1}(A)\in \mathcal{F}\}</span> 为 <span class="math inline">\sigma</span> 代数</a></li>
+  <li><a href="#随机变量的分类以及两个注记" id="toc-随机变量的分类以及两个注记" class="nav-link" data-scroll-target="#随机变量的分类以及两个注记">随机变量的分类以及两个注记</a></li>
+  <li><a href="#示性随机变量" id="toc-示性随机变量" class="nav-link" data-scroll-target="#示性随机变量">示性随机变量</a></li>
+  <li><a href="#随机变量的性质" id="toc-随机变量的性质" class="nav-link" data-scroll-target="#随机变量的性质">随机变量的性质</a></li>
+  <li><a href="#简单随机变量" id="toc-简单随机变量" class="nav-link" data-scroll-target="#简单随机变量">简单随机变量</a></li>
+  <li><a href="#随机变量的函数是否仍为随机变量" id="toc-随机变量的函数是否仍为随机变量" class="nav-link" data-scroll-target="#随机变量的函数是否仍为随机变量">随机变量的函数是否仍为随机变量?</a></li>
+  <li><a href="#随机变量的结构" id="toc-随机变量的结构" class="nav-link" data-scroll-target="#随机变量的结构">随机变量的结构</a></li>
+  <li><a href="#x_n-omega-的单调性" id="toc-x_n-omega-的单调性" class="nav-link" data-scroll-target="#x_n-omega-的单调性"><span class="math inline">X_n (\omega)</span> 的单调性</a></li>
+  <li><a href="#x_n-omega-的收敛性" id="toc-x_n-omega-的收敛性" class="nav-link" data-scroll-target="#x_n-omega-的收敛性"><span class="math inline">X_n (\omega)</span> 的收敛性</a></li>
+  <li><a href="#随机变量的简单随机逼近" id="toc-随机变量的简单随机逼近" class="nav-link" data-scroll-target="#随机变量的简单随机逼近">随机变量的简单随机逼近</a></li>
+  <li><a href="#随机变量的生成sigma-代数" id="toc-随机变量的生成sigma-代数" class="nav-link" data-scroll-target="#随机变量的生成sigma-代数">随机变量的生成<span class="math inline">\sigma</span>-代数</a></li>
+  <li><a href="#两个随机变量之间的关系" id="toc-两个随机变量之间的关系" class="nav-link" data-scroll-target="#两个随机变量之间的关系">两个随机变量之间的关系</a></li>
   <li><a href="#随机向量" id="toc-随机向量" class="nav-link" data-scroll-target="#随机向量">随机向量</a></li>
+  <li><a href="#随机向量-如何定义mathcalbmathbbrn" id="toc-随机向量-如何定义mathcalbmathbbrn" class="nav-link" data-scroll-target="#随机向量-如何定义mathcalbmathbbrn">随机向量: 如何定义<span class="math inline">\mathcal{B}(\mathbb{R}^n)</span></a></li>
+  <li><a href="#随机向量-1" id="toc-随机向量-1" class="nav-link" data-scroll-target="#随机向量-1">随机向量</a></li>
   </ul>
 </nav>
     </div>
@@ -758,22 +785,23 @@ window.Quarto = {
 </div>
 <section id="随机变量的定义及性质" class="level2">
 <h2 class="anchored" data-anchor-id="随机变量的定义及性质">随机变量的定义及性质</h2>
-<section id="随机变量的引入" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的引入">随机变量的引入</h3>
+</section>
+<section id="随机变量的引入" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的引入">随机变量的引入</h2>
 <p>考虑赌徒输光模型.设甲和乙的初始资金分别为 <span class="math inline">i, a-i</span> 元,每一局甲赢的概率为 <span class="math inline">p</span> 同时,在这一模型中,需要考察的问题包括:甲最终获胜的概率; 甲乙两人在任意时刻的剩余资产:<span class="math inline">k</span> 轮赌博后恰好剩下 <span class="math inline">j</span> 元; <span class="math inline">k</span> 轮赌博后甲乙两人资产的差额 <span class="math inline">Z</span>; 赌博持续时间 <span class="math inline">R</span>. 此外,为了准确描述这些问题,可以先作如下记号:<span class="math inline">E:=</span>{甲最终获胜 }, <span class="math inline">Q_i:=P</span>(E); <span class="math inline">A_{jk}:=</span>{甲在 <span class="math inline">k</span> 轮赌博后恰好剩下 <span class="math inline">j</span> 元 }; <span class="math inline">B_{jk}:=</span>{乙在 <span class="math inline">k</span> 轮赌博后恰好剩下 <span class="math inline">j</span> 元 }; <span class="math inline">k</span> 轮赌博后甲乙两人资产的差额如何表示? 赌博持续时间 <span class="math inline">R</span> 如何表示? 如果仍然只用事件描述这些数量,记号会变得十分复杂;这正是引入随机变量的直接动机.</p>
 </section>
-<section id="随机变量的引入-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的引入-1">随机变量的引入</h3>
+<section id="随机变量的引入-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的引入-1">随机变量的引入</h2>
 <p>令 <span class="math inline">X_k</span> 表示甲在 <span class="math inline">k</span> 轮赌博后的资产 其中,乙在 <span class="math inline">k</span> 轮赌博后的资产 <span class="math inline">Y_k=a-X_k</span>; 资产差额:<span class="math inline">Z=X_k-Y_k=2X_k-a</span>; 持续时间:<span class="math inline">R=\min\{n: X_n=0, \text{或} Y_n=0\}</span>. 同时,<span class="math inline">X_k</span> 的取值具有以下特点:依赖于前面 <span class="math inline">k</span> 次赌博这一 随机试验 的结果; 在 随机试验 完成之前,<span class="math inline">X_k</span> 取值不确定,因此具有不确定性; <span class="math inline">k</span> 次赌博 随机试验 一旦完成,<span class="math inline">X_k</span> 的值必然确定; 记 <span class="math inline">k</span> 次赌博 随机试验 样本空间为 <span class="math inline">\Omega</span>, 则给定 <span class="math inline">\omega\in\Omega</span>, 则 <span class="math inline">X_k</span> 值确定. 此外,为说明上述关系,以 <span class="math inline">k=2</span> 为例考察 <span class="math inline">X_2</span> 的取值,设 <span class="math inline">i\geq 2</span> 具体为:<span class="math inline">\Omega=\{\omega_1,\omega_2, \omega_3,\omega_4\}</span>, 其中 <span class="math inline">\omega_1=(\text{胜,胜}), \omega_2=(\text{胜,败}), \omega_3=(\text{败,胜}), \omega_4=(\text{败,败})</span>; <span class="math inline">X_2(\omega_1)=i+2,\  X_2(\omega_2)=X_2(\omega_3)=i,\  X_2(\omega_4)=i-2</span>. 相应地,<span class="math inline">X_k</span> 可以看作定义在样本空间 <span class="math inline">\Omega</span> 上的函数,即 <span class="math inline">X_k:\Omega\rightarrow \{0, 1,\cdots, a\}</span>. 由此可见,一般地,随机变量可以看作从样本空间到实数的映射:<span class="math inline">X:\Omega\rightarrow R</span>.</p>
 </section>
-<section id="随机变量的直观定义" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的直观定义">随机变量的直观定义</h3>
+<section id="随机变量的直观定义" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的直观定义">随机变量的直观定义</h2>
 <div id="def-ch2-001" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 1</strong></span> <span style="color: cyan">(直观定义)</span> 称 <span class="math inline">X</span> 为随机变量,如果 <span class="math inline">X</span> 是从样本空间 <span class="math inline">\Omega</span> 到实数的映射,即 <span class="math inline">X:\Omega\rightarrow R</span>.</p>
 </div>
 </section>
-<section id="一个随机变量的例子" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="一个随机变量的例子">一个随机变量的例子</h3>
+<section id="一个随机变量的例子" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="一个随机变量的例子">一个随机变量的例子</h2>
 <div id="exm-ch2-312" class="theorem example">
 <p><span class="theorem-title"><strong>例 1</strong></span> 考虑硬币抛掷两次的随机试验,其样本空间为 <span class="math display">\Omega=\{HH,HT,TH,TT\}.</span></p>
 <p>令<span class="math inline">X</span>表示正面朝上的次数,则<span class="math inline">X</span>是一个随机变量,相应的映射如下</p>
@@ -786,12 +814,12 @@ I(HH)=I(HT)=1,\quad I(TH)=I(TT)=0.
 <p>若正面记 1, 反面记 0, 此时 <span class="math inline">\Omega=\{(1,1),(1,0),(0,1),(0,0)\}</span>. 上述的 <span class="math inline">X,Y</span> 和 <span class="math inline">I</span> 可表示为:<span class="math display">X (\omega_1,\omega_2)=\omega_1+\omega_2,Y (\omega_1,\omega_2)=2-\omega_1-\omega_2,I (\omega_1,\omega_2)=\omega_1.</span></p>
 </div>
 </section>
-<section id="与函数对比分析" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="与函数对比分析">与函数对比分析</h3>
+<section id="与函数对比分析" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="与函数对比分析">与函数对比分析</h2>
 <p>在数学分析中,函数 <span class="math inline">f(x)</span> 的定义域和值域通常带有距离结构 其中,<span class="math inline">f (x):D\rightarrow R</span>, 其中 <span class="math inline">D\subset R</span>; <span class="math inline">R</span> 上可定义距离 <span class="math inline">d (x,y)=|x-y|</span>; 可根据距离 <span class="math inline">d</span> 定义函数的连续性 同时,与此不同,概率论中的随机变量 <span class="math inline">X</span> 建立在概率空间之上 其中,<span class="math inline">X(\omega):\Omega\rightarrow R</span>; 定义域 <span class="math inline">\Omega</span> 没有距离的定义, 但有事件域 <span class="math inline">\mathcal{F}</span> 及定义其上的概率 <span class="math inline">P</span>, 即具有结构 <span class="math inline">(\Omega, \mathcal{F}, P)</span>; 值域 <span class="math inline">R</span> 有距离, 但因定义域无距离,故无法考虑随机变量的连续性; 值域 <span class="math inline">R</span> 还有 <span class="math inline">\sigma</span>- 代数 <span class="math inline">\mathcal{B}:=\mathcal{B}(R)</span>, 有可测空间结构 <span class="math inline">(R,\mathcal{B})</span>. 此外,是否需要对 <span class="math inline">X (\omega):\Omega\rightarrow R</span> 做一些额外的限定,以便更好的研究 <span class="math inline">X</span>? 相应地,从赌徒输光问题可以看出,对随机变量 <span class="math inline">X</span>, 我们会关注 其中,<span class="math inline">X (\omega)=x</span> 的概率, <span class="math inline">X (\omega)\leq x, X (\omega)\in [b,c]</span> 的概率; 更一般的,<span class="math inline">\forall B\in\mathcal{B}(R), X (\omega)\in B</span> 的概率. 相应地,概率的定义域是 <span class="math inline">\mathcal{F}</span>, 要想计算 <span class="math inline">X (\omega)\in B</span> 的概率,当且仅当 <span class="math display">\forall B\in\mathcal{B}(R), \ X^{-1}(B):=\{\omega: X(\omega)\in B\}\in\mathcal{F}</span></p>
 </section>
-<section id="随机变量的严格数学定义" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的严格数学定义">随机变量的严格数学定义</h3>
+<section id="随机变量的严格数学定义" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的严格数学定义">随机变量的严格数学定义</h2>
 <div id="def-ch2-002" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 2</strong></span> 设 <span class="math inline">(\Omega,\mathcal{F})</span> 和 <span class="math inline">(E,\mathcal{E})</span> 为两个可测空间并令 <span class="math inline">X</span> 为从样本空间 <span class="math inline">\Omega</span> 到 <span class="math inline">E</span> 的映射,即 <span class="math inline">X (\omega):\Omega\rightarrow E</span>. 若对任意的 <span class="math inline">B\in \mathcal{E}</span> 均有</p>
 <p><span class="math display">
@@ -815,8 +843,8 @@ X^{-1}(B):=\{\omega: X(\omega)\in B\}\in \mathcal{F}
 <p>则称 <span class="math inline">X (\omega)</span> 是可测空间 <span class="math inline">(\Omega,\mathcal{F})</span> 上的随机变量,简称随机变量.</p>
 </div>
 </section>
-<section id="随机变量两种定义的等价性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量两种定义的等价性">随机变量两种定义的等价性</h3>
+<section id="随机变量两种定义的等价性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量两种定义的等价性">随机变量两种定义的等价性</h2>
 <p>由 <a href="#def-ch2-rvdefi2" class="quarto-xref">定义&nbsp;<span>4</span></a> 推出 <a href="#def-ch2-rvdefi1" class="quarto-xref">定义&nbsp;<span>3</span></a>：仅需说明若 <a href="#def-ch2-rvdefi2" class="quarto-xref">定义&nbsp;<span>4</span></a> 成立,则对任意 <span class="math inline">B\in\mathcal{B}</span> 均有 <span class="math display">X^{-1}(B):=\{\omega:X(\omega)\in B\}\in \mathcal{F}.</span> 即只需说明以下集合包含关系成立即可</p>
 <p><span class="math display">
 \begin{aligned}
@@ -830,8 +858,8 @@ X^{-1}(B):=\{\omega: X(\omega)\in B\}\in \mathcal{F}
 </ol>
 <p>再由 <span class="math inline">\mathcal{B}:=\sigma (O_1)</span> 知 <span class="math inline">\mathcal{B}\subset \mathcal{A}</span>.</p>
 </section>
-<section id="mathcalaax-1ain-mathcalf-为-sigma-代数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="mathcalaax-1ain-mathcalf-为-sigma-代数"><span class="math inline">\mathcal{A}:=\{A:X^{-1}(A)\in \mathcal{F}\}</span> 为 <span class="math inline">\sigma</span> 代数</h3>
+<section id="mathcalaax-1ain-mathcalf-为-sigma-代数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="mathcalaax-1ain-mathcalf-为-sigma-代数"><span class="math inline">\mathcal{A}:=\{A:X^{-1}(A)\in \mathcal{F}\}</span> 为 <span class="math inline">\sigma</span> 代数</h2>
 <p><span class="math inline">X^{-1}(R)=\{\omega:X (\omega)\in R\}=\Omega\in \mathcal{F}</span>, 故 <span class="math inline">R\in\mathcal{A}</span>; 若 <span class="math inline">A\in\mathcal{A}</span>, 即 <span class="math inline">X^{-1}(A)\in \mathcal{F}</span>, 则</p>
 <p><span class="math display">
 \begin{aligned}
@@ -848,16 +876,16 @@ X^{-1}(\cup_{j=1}^\infty A_j)&amp;=&amp; \{\omega:X(\omega)\in\cup_{j=1}^\infty 
 \end{aligned}
 </span></p>
 </section>
-<section id="随机变量的分类以及两个注记" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的分类以及两个注记">随机变量的分类以及两个注记</h3>
+<section id="随机变量的分类以及两个注记" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的分类以及两个注记">随机变量的分类以及两个注记</h2>
 <p>随机变量 <span class="math inline">X</span> 是从样本空间 <span class="math inline">\Omega</span> 到实数 <span class="math inline">R</span> 的映射,故根据其值域集合可粗略的分为两大类 其中,离散型随机变量:其值域集合是有限点集或可数点集即 <span class="math display">X(\Omega):=\{X(\omega):\omega\in \Omega\}=\{a_n\}_{n\geq 1}</span> 非离散型随机变量:其值域集合不是有限点集或可数点集.</p>
 <div id="rem-ch2-001" class="proof remark">
 <p><span class="proof-title"><em>注记 1</em>. </span>随机变量的两点注记:</p>
 <p>首先, 随机变量是确定性函数, 自身并没有随机性. 给定样本空间上的样本点, 有唯一确定的实数值与之相对应, 这种对应关系并没有不确定性. 所有的不确定性都体现在样本点是否在试验结果中出现, 和随机变量本身没有关系.随机变量的引入, 更多地是为了数学处理上的方便. 其次, 随机变量并不是概率论中独有的概念. 若将前面可测映射中的<span class="math inline">(\Omega, \mathcal{F}), (E, \mathcal{E})</span>均取为<span class="math inline">(R, \mathcal{B}(\mathbb{R}))</span>, 则可测映射的定义便退化为实分析中的 可测函数. 随机变量是一特殊的可测函数.</p>
 </div>
 </section>
-<section id="示性随机变量" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="示性随机变量">示性随机变量</h3>
+<section id="示性随机变量" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="示性随机变量">示性随机变量</h2>
 <div id="exm-ch2-002" class="theorem example">
 <p><span class="theorem-title"><strong>例 2</strong></span> 设 <span class="math inline">\Omega</span> 是某随机试验的样本空间,<span class="math inline">\mathcal{F}</span> 为其事件域 (<span class="math inline">\sigma</span> 代数),则对于任意的 <span class="math inline">A\in \mathcal{F}</span>, 示性函数 <span class="math inline">I_A(\omega):=\left\{
             \begin{array}{ll}
@@ -879,8 +907,8 @@ X^{-1}(\cup_{j=1}^\infty A_j)&amp;=&amp; \{\omega:X(\omega)\in\cup_{j=1}^\infty 
 </span></p>
 <p>显然,无论 <span class="math inline">x</span> 取何值,均有 <span class="math inline">\{\omega:I_A (\omega)\le x\}\in \mathcal{F}</span></p>
 </section>
-<section id="随机变量的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的性质">随机变量的性质</h3>
+<section id="随机变量的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的性质">随机变量的性质</h2>
 <div id="thm-ch2-001" class="theorem">
 <p><span class="theorem-title"><strong>定理 1</strong></span> 若 <span class="math inline">X,Y, \{X_n,n\ge 1\}</span> 都为概率空间 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的随机变量,则</p>
 <ol type="1">
@@ -932,8 +960,8 @@ XY=(X^+-X^-)(Y^+-Y^-)=(X^+Y^++X^-Y^-)-(X^+Y^-+X^-Y^+)
 \end{aligned}
 </span></p>
 </section>
-<section id="简单随机变量" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="简单随机变量">简单随机变量</h3>
+<section id="简单随机变量" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="简单随机变量">简单随机变量</h2>
 <div id="exm-ch2-003" class="theorem example">
 <p><span class="theorem-title"><strong>例 3</strong></span> 设 <span class="math inline">(\Omega,\mathcal{F},P)</span> 为一概率空间,<span class="math inline">A_i\in\mathcal{F}, i=1,\cdots,n</span> 为 <span class="math inline">\Omega</span> 的一个分割,<span class="math inline">a_i,i=1,\cdots, n</span> 为 <span class="math inline">n</span> 个不同的实数,则</p>
 <p><span id="eq-ch2-simplerv"><span class="math display">
@@ -944,8 +972,8 @@ X(\omega):=\sum_{i=1}^na_iI_{A_i}(\omega)
 <p>作为 <span class="math inline">n</span> 个示性随机变量的线性组合,仍为随机变量.我们称形如 <a href="#eq-ch2-simplerv" class="quarto-xref"><span>1</span></a> 的 <span class="math inline">X (\omega)</span> 为简单随机变量.</p>
 </div>
 </section>
-<section id="随机变量的函数是否仍为随机变量" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的函数是否仍为随机变量">随机变量的函数是否仍为随机变量?</h3>
+<section id="随机变量的函数是否仍为随机变量" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的函数是否仍为随机变量">随机变量的函数是否仍为随机变量?</h2>
 <div id="thm-ch2-002" class="theorem">
 <p><span class="theorem-title"><strong>定理 2</strong></span> 设 <span class="math inline">X</span> 是可测空间 <span class="math inline">(\Omega,\mathcal{F})</span> 上的随机变量,<span class="math inline">g (x)</span> 为 <span class="math inline">(R,\mathcal{B})\rightarrow (R,\mathcal{B})</span> 上的Borel可测函数,证 <span class="math inline">Y:=g (X)</span> 为 <span class="math inline">(\Omega,\mathcal{F})</span> 上的随机变量.</p>
 </div>
@@ -960,8 +988,8 @@ Y^{-1}(B) &amp; = \{\omega:Y(\omega)\in B\}         \\
 \end{aligned}
 </span></p>
 </section>
-<section id="随机变量的结构" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的结构">随机变量的结构</h3>
+<section id="随机变量的结构" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的结构">随机变量的结构</h2>
 <p>对于 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的任意非负随机变量 <span class="math inline">X</span> 及自然数 <span class="math inline">n</span>,我们可将 <span class="math inline">\Omega</span> 按 <span class="math inline">X</span> 的取值进行分割.即令</p>
 <p><span class="math display">
 \begin{aligned}
@@ -982,8 +1010,8 @@ X_n(\omega):=\sum_{k=0}^{n2^n}\frac{k}{2^n}I_{A_k}(\omega)
 \end{aligned}
 </span></p>
 </section>
-<section id="x_n-omega-的单调性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="x_n-omega-的单调性"><span class="math inline">X_n (\omega)</span> 的单调性</h3>
+<section id="x_n-omega-的单调性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="x_n-omega-的单调性"><span class="math inline">X_n (\omega)</span> 的单调性</h2>
 <p>注意到对任意的 <span class="math inline">k=0,1,\cdots,n2^n-1</span>,</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1006,8 +1034,8 @@ X_{n+1}(\omega)=
 </span></p>
 <p>而在 <span class="math inline">A_{n2^n}(\omega):=\{\omega:X (\omega)\ge n\}=\{\omega:X (\omega)\ge \frac{n2^{n+1}}{2^{n+1}}\}</span> 上,显然有 <span class="math display">X_{n+1}(\omega)\ge n=X_n(\omega).</span></p>
 </section>
-<section id="x_n-omega-的收敛性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="x_n-omega-的收敛性"><span class="math inline">X_n (\omega)</span> 的收敛性</h3>
+<section id="x_n-omega-的收敛性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="x_n-omega-的收敛性"><span class="math inline">X_n (\omega)</span> 的收敛性</h2>
 <p>注意到,对任意的 <span class="math inline">\omega</span>, 必定存在 <span class="math inline">k</span> 使得</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1027,8 +1055,8 @@ X_{n+1}(\omega)=
 \end{aligned}
 </span></p>
 </section>
-<section id="随机变量的简单随机逼近" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的简单随机逼近">随机变量的简单随机逼近</h3>
+<section id="随机变量的简单随机逼近" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的简单随机逼近">随机变量的简单随机逼近</h2>
 <div id="thm-ch2-003" class="theorem">
 <p><span class="theorem-title"><strong>定理 3</strong></span> 对 <span class="math inline">(\Omega,\mathcal{F},P)</span> 上的实值变量 <span class="math inline">X (\omega)</span> 为随机变量的充要条件是:存在简单随机变量序列 <span class="math inline">\{X_n (\omega),n\ge 1\}</span> 使得</p>
 <p><span class="math display">
@@ -1039,8 +1067,8 @@ X_{n+1}(\omega)=
 <p>而且当 <span class="math inline">X</span> 非负时,还可选取 <span class="math inline">\{X_n (\omega),n\ge 1\}</span> 为非负单调不减的简单随机变量序列.</p>
 </div>
 </section>
-<section id="随机变量的生成sigma-代数" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量的生成sigma-代数">随机变量的生成<span class="math inline">\sigma</span>-代数</h3>
+<section id="随机变量的生成sigma-代数" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机变量的生成sigma-代数">随机变量的生成<span class="math inline">\sigma</span>-代数</h2>
 <div id="def-ch2-005" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 5</strong></span> 设<span class="math inline">X</span>为定义在<span class="math inline">(\Omega,\mathcal{F})</span>上的随机变量并令 <span class="math inline">\mathcal{F}_X:=\{X^{-1}(A):A\in \mathcal{B}(\mathbb{R})\}</span>. 我们称<span class="math inline">\sigma(X):=\sigma\left(\mathcal{F}_{X}\right)</span>为随机变量<span class="math inline">X</span>的生成<span class="math inline">\sigma</span>-代数.</p>
 </div>
@@ -1049,8 +1077,8 @@ X_{n+1}(\omega)=
 </div>
 <p><span class="math inline">\mathcal{F}_{X}, \mathcal{F}_{X_k}</span>均为<span class="math inline">\sigma</span>-代数, 但<span class="math inline">\cup_{k=1}^n\mathcal{F}_{X_k}</span>不一定是<span class="math inline">\sigma</span>-代数, 因此 <span class="math display">\sigma(X)=\mathcal{F}_X, \quad \text{ 但  } \quad  \sigma(X_1,X_2,\cdots,X_n)\neq \cup_{k=1}^n\mathcal{F}_{X_k}.</span> 若<span class="math inline">X</span>是<span class="math inline">(\Omega,\mathcal{F})</span>上的随机变量,则必有<span class="math inline">\sigma(X):=\mathcal{F}_X\subset\mathcal{F}</span>, 即<span class="math inline">\sigma(X)</span>是<span class="math inline">\Omega</span>上使得<span class="math inline">X</span>成为随变量所需要的最小<span class="math inline">\sigma</span>-代数. 此外,类似的, <span class="math inline">\sigma(X_1,X_2,\cdots,X_n)</span>是<span class="math inline">\Omega</span>上使得<span class="math inline">X_1,X_2,\cdots,X_n</span>为随机变量所需要的最小<span class="math inline">\sigma</span>-代数. 相应地,随机变量<span class="math inline">X</span>生成的<span class="math inline">\sigma-</span>代数<span class="math inline">\sigma(X)</span>集中体现了<span class="math inline">X</span>的取值信息.</p>
 </section>
-<section id="两个随机变量之间的关系" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="两个随机变量之间的关系">两个随机变量之间的关系</h3>
+<section id="两个随机变量之间的关系" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="两个随机变量之间的关系">两个随机变量之间的关系</h2>
 <div id="def-ch2-007" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 7</strong></span> 考虑两个随机变量<span class="math inline">X, Y</span>,如果对任意的<span class="math inline">B\in\mathcal{B}(\mathbb{R})</span>均有 <span class="math display">Y^{-1}(B) \in \sigma(X),\ \text{等价的}\ \sigma(Y)\subset \sigma(X).</span>则称<span class="math inline">Y</span>适应(adaptive to) <span class="math inline">X</span>.</p>
 </div>
@@ -1061,15 +1089,15 @@ X_{n+1}(\omega)=
 <p><span class="proof-title"><em>注记 2</em>. </span>随机变量的生成<span class="math inline">\sigma</span>-代数研究随机变量间关系起着重要作用. 同时,直观地看,<span class="math inline">Y</span>适应<span class="math inline">X</span>, 意味着<span class="math inline">Y</span>包含的信息被<span class="math inline">X</span>包含的信息所涵盖. 换句话说,<span class="math inline">Y</span>和<span class="math inline">X</span>间存在导出关系.</p>
 </div>
 </section>
-</section>
 <section id="随机向量" class="level2">
 <h2 class="anchored" data-anchor-id="随机向量">随机向量</h2>
-<section id="随机向量-如何定义mathcalbmathbbrn" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机向量-如何定义mathcalbmathbbrn">随机向量: 如何定义<span class="math inline">\mathcal{B}(\mathbb{R}^n)</span></h3>
+</section>
+<section id="随机向量-如何定义mathcalbmathbbrn" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机向量-如何定义mathcalbmathbbrn">随机向量: 如何定义<span class="math inline">\mathcal{B}(\mathbb{R}^n)</span></h2>
 <p>直观上来讲, 随机向量就是取值于<span class="math inline">\mathbb{R}^n</span>的随机变量. 如何定义<span class="math inline">\mathcal{B}(\mathbb{R}^n)</span> 其中,注意到<span class="math display">\mathbb{R}^n:=\mathbb{R}\times \mathbb{R}\times\cdots\times \mathbb{R}=\Pi_{k=1}^n\mathbb{R}</span> 我们希望 <span class="math display">\mathcal{B}(\mathbb{R}^n)=\mathcal{B}(\mathbb{R})\times \mathcal{B}(\mathbb{R})\times\cdots\times\mathcal{B}(\mathbb{R})=\Pi_{k=1}^n\mathcal{B}(\mathbb{R})</span> 但<span class="math inline">\Pi_{k=1}^n\mathcal{B}(\mathbb{R})</span>不是<span class="math inline">\sigma</span>-代数.; 因此, 定义 <span class="math display">\mathcal{B}(\mathbb{R}^n):=\sigma(\mathcal{B}(\mathbb{R})\times \mathcal{B}(\mathbb{R})\times\cdots\times\mathcal{B}(\mathbb{R}))=\sigma(\Pi_{k=1}^n\mathcal{B}(\mathbb{R}))</span> 我们也可以类比<span class="math inline">\mathcal{B}(\mathbb{R})</span>的定义方法, 先定义<span class="math inline">\mathbb{R}^n</span>上的立方体 <span class="math display">I=I_1\times I_2\times\cdots\times I_n=\Pi_{k=1}^nI_k, \ I_k=(a_k, b_k].</span> 然后定义<span class="math inline">\mathcal{B}(\mathbb{R}^n)</span>为: <span class="math display">\mathcal{B}(\mathbb{R}^n):=\sigma(\{I:I\text{为}\mathbb{R}^n\text{上的立方体}\}).</span></p>
 </section>
-<section id="随机向量-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机向量-1">随机向量</h3>
+<section id="随机向量-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机向量-1">随机向量</h2>
 <div id="def-ch2-008" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 8</strong></span> 考虑可测空间<span class="math inline">(\Omega,\mathcal{F})</span>, 若映射<span class="math inline">X: \Omega \rightarrow \mathbb{R}^{n}</span>使得对任意的<span class="math inline">B \in \mathcal{B}(\mathbb{R}^{n})</span>均有 <span class="math display">X^{-1}(B) \in \mathcal{F}</span> 则称<span class="math inline">X</span>为<span class="math inline">n</span>维随机向量.</p>
 </div>
@@ -1081,7 +1109,6 @@ X_{n+1}(\omega)=
 </div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -1106,7 +1133,7 @@ X_{n+1}(\omega)=
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1139,9 +1166,9 @@ X_{n+1}(\omega)=
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1149,7 +1176,7 @@ X_{n+1}(\omega)=
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1173,7 +1200,7 @@ X_{n+1}(\omega)=
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1186,13 +1213,13 @@ X_{n+1}(\omega)=
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1202,11 +1229,12 @@ X_{n+1}(\omega)=
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1227,6 +1255,20 @@ X_{n+1}(\omega)=
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1244,9 +1286,15 @@ X_{n+1}(\omega)=
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1304,9 +1352,16 @@ X_{n+1}(\omega)=
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

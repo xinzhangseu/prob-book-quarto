@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,10 +706,34 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#伯努利试验及其离散型分布" id="toc-伯努利试验及其离散型分布" class="nav-link active" data-scroll-target="#伯努利试验及其离散型分布">伯努利试验及其离散型分布</a></li>
+  <li><a href="#伯努利实验" id="toc-伯努利实验" class="nav-link" data-scroll-target="#伯努利实验">伯努利实验</a></li>
+  <li><a href="#n重伯努利试验的概率空间及随机变量" id="toc-n重伯努利试验的概率空间及随机变量" class="nav-link" data-scroll-target="#n重伯努利试验的概率空间及随机变量"><span class="math inline">n</span>重伯努利试验的概率空间及随机变量</a></li>
+  <li><a href="#无穷维伯努利试验的概率空间及随机变量" id="toc-无穷维伯努利试验的概率空间及随机变量" class="nav-link" data-scroll-target="#无穷维伯努利试验的概率空间及随机变量">无穷维伯努利试验的概率空间及随机变量</a></li>
+  <li><a href="#二项分布n-重伯努利试验中成功的次数-x" id="toc-二项分布n-重伯努利试验中成功的次数-x" class="nav-link" data-scroll-target="#二项分布n-重伯努利试验中成功的次数-x">二项分布:<span class="math inline">n</span> 重伯努利试验中成功的次数 <span class="math inline">X</span></a></li>
+  <li><a href="#两点分布" id="toc-两点分布" class="nav-link" data-scroll-target="#两点分布">两点分布</a></li>
+  <li><a href="#二项分布的性质" id="toc-二项分布的性质" class="nav-link" data-scroll-target="#二项分布的性质">二项分布的性质</a></li>
+  <li><a href="#二项分布的性质-1" id="toc-二项分布的性质-1" class="nav-link" data-scroll-target="#二项分布的性质-1">二项分布的性质</a></li>
+  <li><a href="#二项分布的性质-2" id="toc-二项分布的性质-2" class="nav-link" data-scroll-target="#二项分布的性质-2">二项分布的性质</a></li>
+  <li><a href="#小概率事件终将发生" id="toc-小概率事件终将发生" class="nav-link" data-scroll-target="#小概率事件终将发生">小概率事件终将发生</a></li>
+  <li><a href="#几何分布可列重伯努利试验中首次成功的等待时间-x" id="toc-几何分布可列重伯努利试验中首次成功的等待时间-x" class="nav-link" data-scroll-target="#几何分布可列重伯努利试验中首次成功的等待时间-x">几何分布:可列重伯努利试验中首次成功的等待时间 <span class="math inline">X</span></a></li>
+  <li><a href="#几何分布的性质" id="toc-几何分布的性质" class="nav-link" data-scroll-target="#几何分布的性质">几何分布的性质</a></li>
+  <li><a href="#无记忆性" id="toc-无记忆性" class="nav-link" data-scroll-target="#无记忆性">无记忆性</a></li>
+  <li><a href="#帕斯卡-pascal-分布第-r-次成功的等待时间" id="toc-帕斯卡-pascal-分布第-r-次成功的等待时间" class="nav-link" data-scroll-target="#帕斯卡-pascal-分布第-r-次成功的等待时间">帕斯卡 (Pascal) 分布:第 <span class="math inline">r</span> 次成功的等待时间</a></li>
+  <li><a href="#负二项分布" id="toc-负二项分布" class="nav-link" data-scroll-target="#负二项分布">负二项分布</a></li>
+  <li><a href="#帕斯卡分布的性质" id="toc-帕斯卡分布的性质" class="nav-link" data-scroll-target="#帕斯卡分布的性质">帕斯卡分布的性质</a></li>
+  <li><a href="#分赌注问题" id="toc-分赌注问题" class="nav-link" data-scroll-target="#分赌注问题">分赌注问题</a></li>
   <li><a href="#泊松分布" id="toc-泊松分布" class="nav-link" data-scroll-target="#泊松分布">泊松分布</a></li>
+  <li><a href="#泊松-poisson-分布" id="toc-泊松-poisson-分布" class="nav-link" data-scroll-target="#泊松-poisson-分布">泊松 (Poisson) 分布</a></li>
+  <li><a href="#泊松分布的性质" id="toc-泊松分布的性质" class="nav-link" data-scroll-target="#泊松分布的性质">泊松分布的性质</a></li>
   <li><a href="#超几何分布" id="toc-超几何分布" class="nav-link" data-scroll-target="#超几何分布">超几何分布</a></li>
+  <li><a href="#超几何分布-1" id="toc-超几何分布-1" class="nav-link" data-scroll-target="#超几何分布-1">超几何分布</a></li>
+  <li><a href="#超几何分布两个例子" id="toc-超几何分布两个例子" class="nav-link" data-scroll-target="#超几何分布两个例子">超几何分布:两个例子</a></li>
+  <li><a href="#超几何分布的适用基础" id="toc-超几何分布的适用基础" class="nav-link" data-scroll-target="#超几何分布的适用基础">超几何分布的适用基础</a></li>
+  <li><a href="#超几何分布之间的对称性" id="toc-超几何分布之间的对称性" class="nav-link" data-scroll-target="#超几何分布之间的对称性">超几何分布之间的对称性</a></li>
+  <li><a href="#二项分布与超几何分布" id="toc-二项分布与超几何分布" class="nav-link" data-scroll-target="#二项分布与超几何分布">二项分布与超几何分布</a></li>
+  <li><a href="#超几何分布的二项近似" id="toc-超几何分布的二项近似" class="nav-link" data-scroll-target="#超几何分布的二项近似">超几何分布的二项近似</a></li>
   </ul>
 </nav>
     </div>
@@ -759,22 +789,23 @@ window.Quarto = {
 </div>
 <section id="伯努利试验及其离散型分布" class="level2">
 <h2 class="anchored" data-anchor-id="伯努利试验及其离散型分布">伯努利试验及其离散型分布</h2>
-<section id="伯努利实验" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="伯努利实验">伯努利实验</h3>
+</section>
+<section id="伯努利实验" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="伯努利实验">伯努利实验</h2>
 <p>只有两种可能结果的试验称为伯努利试验;例如抽检产品,可能是合格品,也可能是次品;掷两颗骰子,可能得到同点,也可能得到不同点,等等都是伯努利试验. 同时,伯努利试验的样本空间 <span class="math inline">\Omega_1</span> 并不一定只含有两个样本点,有时只是把我们所关心的一部分样本点归结为一种结果 <span class="math inline">A</span>, 同时把其余的样本点的集合看作另一种结果 <span class="math inline">\bar{A}</span>; 此外,在上述掷骰子的试验中,样本空间 <span class="math inline">\Omega_1</span> 共含有 36 个样本点,如果我们只关心同点是否发生,就可以把其中的 6 个样本点组成的事件 <span class="math inline">A:=\{(i,i):i=1,\cdots, 6\}</span> 视为一种结果,而其余的 30 个样本点组成另一结果 <span class="math inline">\bar{A}:=\{\text{不同点}\}</span>; 相应地,此外我们不再关心由 <span class="math inline">\Omega_1</span> 的其他非空子集组成的事件,于是对于伯努利试验而言,事件 <span class="math inline">\sigma</span> 代数应取为 <span class="math inline">\mathcal{F}_1=\{\emptyset, A, \bar{A}, \Omega_1\}</span>; 相应地,通常把结果 <span class="math inline">A</span> 称作 成功, 而把 <span class="math inline">\bar{A}</span> 称作 失败; 相应地,再取定成功失败的概率 <span class="math inline">p=P_1(A), q=P_1(\bar{A})</span> (<span class="math inline">p&gt;0,q&gt;0</span> 且 <span class="math inline">p+q=1</span>), 则建立了一次伯努利试验的概率空间 <span class="math inline">(\Omega_1,\mathcal{F}_1,P_1)</span>.</p>
 </section>
-<section id="n重伯努利试验的概率空间及随机变量" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="n重伯努利试验的概率空间及随机变量"><span class="math inline">n</span>重伯努利试验的概率空间及随机变量</h3>
+<section id="n重伯努利试验的概率空间及随机变量" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="n重伯努利试验的概率空间及随机变量"><span class="math inline">n</span>重伯努利试验的概率空间及随机变量</h2>
 <p>令 <span class="math inline">\left(\Omega_{1}, \mathscr{F}_{1}, P_{1}\right)</span> 为关于成功事件 <span class="math inline">A \subseteq \Omega_{1}</span> 的伯努利概率空间. 同时,<span class="math inline">n</span>重伯努利试验对应的概率空间: <span class="math inline">(\Omega, \mathscr{F}, P):=\left(\Omega_{1}^n, \mathscr{F}_{1}^n, P_{1}^n\right)</span>, 即<span class="math inline">n</span>维伯努利乘积概率空间. 令 <span class="math inline">B_{k}=\Omega_{1}^{k-1} \times A \times \Omega_{1}^{n-k}, 1\leq k\leq n</span>, 表示第 <span class="math inline">k</span> 次试验成功. 易知 <span class="math inline">B_{1}, B_{2}, \cdots, B_n</span> 相互独立. 相应地,记 <span class="math inline">\xi_{k}(\omega)=1_{B_{k}}(\omega)=1_{A}\left(\omega_{k}\right),  \omega=\left(\omega_{1}, \omega_{2}, \cdots, \omega_n\right) \in \Omega_{1}^n</span>, 则 <span class="math inline">\xi_{k}</span> 是 <span class="math inline">(\Omega, \mathscr{F}, P)</span> 上的随机变量.</p>
 <p>进一步,显然, 若第 <span class="math inline">k</span> 次试验成功,则 <span class="math inline">\xi_{k}=1</span>, 否则 <span class="math inline">\xi_{k}=0</span>. 从而, <span class="math display">P\left(\xi_{k}=1\right)=P\left(B_{k}\right)=p, \quad P\left(\xi_{k}=0\right)=P\left(B_{k}^{c}\right)=1-p.</span> 同时,<span class="math inline">n</span> 次试验中成功的总次数可表示为 <span class="math display">X:=\xi_{1}+\xi_{2}+\cdots+\xi_{n}.</span> 从而 <span class="math inline">X</span> 是 <span class="math inline">(\Omega, \mathscr{F}, P)</span> 上的随机变量.</p>
 </section>
-<section id="无穷维伯努利试验的概率空间及随机变量" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="无穷维伯努利试验的概率空间及随机变量">无穷维伯努利试验的概率空间及随机变量</h3>
+<section id="无穷维伯努利试验的概率空间及随机变量" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="无穷维伯努利试验的概率空间及随机变量">无穷维伯努利试验的概率空间及随机变量</h2>
 <p>令 <span class="math inline">\left(\Omega_{1}, \mathscr{F}_{1}, P_{1}\right)</span> 为关于成功事件 <span class="math inline">A \subseteq \Omega_{1}</span> 的伯努利概率空间. 同时,无穷次伯努利试验对应的概率空间: <span class="math inline">(\Omega, \mathscr{F}, P):=\left(\Omega_{1}^{\infty}, \mathscr{F}_{1}^{\infty}, P_{1}^{\infty}\right)</span>, 即无穷维伯努利乘积概率空间. 令 <span class="math inline">B_{k}=\Omega_{1}^{k-1} \times A \times \Omega_{1}^{\infty}, k\geq 1</span>, 表示第 <span class="math inline">k</span> 次试验成功. 易知 <span class="math inline">B_{1}, B_{2}, \cdots</span> 相互独立. 相应地,记 <span class="math inline">\xi_{k}(\omega)=1_{B_{k}}(\omega)=1_{A}\left(\omega_{k}\right),  \omega=\left(\omega_{1}, \omega_{2}, \cdots\right) \in \Omega_{1}^{\infty}</span>, 则 <span class="math inline">\xi_{k}</span> 是 <span class="math inline">(\Omega, \mathscr{F}, P)</span> 上的随机变量.</p>
 <p>进一步,显然, 若第 <span class="math inline">k</span> 次试验成功,则 <span class="math inline">\xi_{k}=1</span>, 否则 <span class="math inline">\xi_{k}=0</span>. 从而, <span class="math display">P\left(\xi_{k}=1\right)=P\left(B_{k}\right)=p, \quad P\left(\xi_{k}=0\right)=P\left(B_{k}^{c}\right)=1-p.</span> 同时,前 <span class="math inline">n</span> 次试验中成功的总次数可表示为 <span class="math display">X:=\xi_{1}+\xi_{2}+\cdots+\xi_{n}.</span> 从而 <span class="math inline">X</span> 是 <span class="math inline">(\Omega, \mathscr{F}, P)</span> 上的随机变量. 相应地,下面讨论伯努利试验中出现的几个离散型随机变量的分布.</p>
 </section>
-<section id="二项分布n-重伯努利试验中成功的次数-x" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二项分布n-重伯努利试验中成功的次数-x">二项分布:<span class="math inline">n</span> 重伯努利试验中成功的次数 <span class="math inline">X</span></h3>
+<section id="二项分布n-重伯努利试验中成功的次数-x" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二项分布n-重伯努利试验中成功的次数-x">二项分布:<span class="math inline">n</span> 重伯努利试验中成功的次数 <span class="math inline">X</span></h2>
 <p><span class="math inline">X</span>:<span class="math inline">n</span> 重伯努利试验中成功 (事件 <span class="math inline">A</span> 发生) 的次数; 同时,<span class="math inline">X</span> 的所有可能取值为: <span class="math inline">0, 1, \cdots, n</span>; 此外,下面我们考虑 <span class="math inline">X</span> 的分布列 其中,<span class="math inline">n</span> 重伯努利试验的样本空间: <span class="math inline">\Omega:=\{\omega=(\omega_1,\cdots,\omega_n):\omega_i\text{或者为} A\text{或者为}\bar{A}\}</span>; 样本空间样本点的个数为 <span class="math inline">2^n</span> 个; <span class="math inline">\{X=k\}=\{\omega=(\omega_1,\cdots,\omega_n):\omega_1,\cdots,\omega_n\text{中有} k\text{个} A\}</span>, 共包含 <span class="math inline">C_n^k</span> 个样本点; 若任给样本点 <span class="math inline">\omega=(\omega_1,\cdots,\omega_n)\in \{X=k\}</span>, 则意味着 <span class="math inline">\omega_1,\cdots,\omega_n</span> 中有 <span class="math inline">k</span> 个 <span class="math inline">A</span>, <span class="math inline">n-k</span> 个 <span class="math inline">\bar{A}</span>, 故由独立性可知</p>
 <p><span class="math display">
 \begin{aligned}
@@ -789,8 +820,8 @@ P(X=k)=C_n^kp^k(1-p)^{n-k}:=b(k;n,p), k=0,1,\cdots, n
 </span></p>
 <p>这个分布常称为二项分布,记为 <span class="math inline">X\sim B (n,p)</span>.; 容易验证,<span class="math inline">\sum_{k=0}^nC_n^kp^k (1-p)^{n-k}=(p+1-p)^n=1</span>.</p>
 </section>
-<section id="两点分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="两点分布">两点分布</h3>
+<section id="两点分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="两点分布">两点分布</h2>
 <p><span class="math inline">n=1</span> 时的二项分布 <span class="math inline">B (1,p)</span> 称为二点分布,或 <span class="math inline">0-1</span> 分布,或称伯努利分布,其分布列为</p>
 <p><span class="math display">
 \begin{aligned}
@@ -814,8 +845,8 @@ X=\xi_1+\xi_2+\cdots \xi_n
 </span></p>
 <p>即二项分布随机变量可写为 <span class="math inline">n</span> 个独立同为两点分布随机变量的和.</p>
 </section>
-<section id="二项分布的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二项分布的性质">二项分布的性质</h3>
+<section id="二项分布的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二项分布的性质">二项分布的性质</h2>
 <p>对 <span class="math inline">k\ge 1</span>, 考虑比值</p>
 <p><span class="math display">
 \begin{aligned}
@@ -825,8 +856,8 @@ X=\xi_1+\xi_2+\cdots \xi_n
 </span></p>
 <p>同时,当 <span class="math inline">(n+1) p&gt;k</span> 时,<span class="math inline">b (k;n,p)&gt;b (k-1;n,p)</span>; 此外,当 <span class="math inline">(n+1) p&lt;k</span> 时,<span class="math inline">b (k;n,p)&lt;b (k-1;n,p)</span>; 从而,对于固定的 <span class="math inline">n,p</span>,<span class="math inline">\{X=k\}</span> 的概率 <span class="math inline">b (k;n,p)</span> 先随 <span class="math inline">k</span> 增大而增大,再随 <span class="math inline">k</span> 增大而减小,故必有最大值: 如果 <span class="math inline">m:=(n+1) p</span> 为整数,则 <span class="math inline">b (m;n,p)=b (m-1;n,p)</span> 同为 <span class="math inline">b (k;n,p)</span> 的最大值; 如果 <span class="math inline">(n+1) p</span> 不为整数,则 <span class="math inline">b (k;n,p)</span> 在 <span class="math inline">m=[(n+1) p]</span> 处取到最大值 (此处 <span class="math inline">[a]</span> 表示不超过 <span class="math inline">a</span> 的最大整数). 相应地,我们称使得 <span class="math inline">b (k;n,p)</span> 取得最大值的 <span class="math inline">m</span> 为二项分布随机变量的最可能值,或称为 <span class="math inline">n</span> 重伯努利试验中最可能的成功次数.</p>
 </section>
-<section id="二项分布的性质-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二项分布的性质-1">二项分布的性质</h3>
+<section id="二项分布的性质-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二项分布的性质-1">二项分布的性质</h2>
 <div id="thm-ch2-338" class="theorem">
 <p><span class="theorem-title"><strong>定理 1</strong></span> 设 <span class="math inline">X\sim B (n,p)</span>, 且 <span class="math inline">q=1-p</span>(通常用 <span class="math inline">q</span> 表示伯努利试验失败的概率), 则有 <span class="math inline">n-X\sim B (n,q)</span>.</p>
 </div>
@@ -844,8 +875,8 @@ X=\xi_1+\xi_2+\cdots \xi_n
                   \end{aligned}
 </span></p>
 </section>
-<section id="二项分布的性质-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二项分布的性质-2">二项分布的性质</h3>
+<section id="二项分布的性质-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二项分布的性质-2">二项分布的性质</h2>
 <div id="thm-ch2-012" class="theorem">
 <p><span class="theorem-title"><strong>定理 2</strong></span> 设 <span class="math inline">X\sim B (n,p)</span>, 其中 <span class="math inline">n</span> 为偶数,<span class="math inline">p=1/2</span>, 则 <span class="math inline">X</span> 的分布关于 <span class="math inline">n/2</span> 对称,即对任意的非负整数 <span class="math inline">j</span>, 均有 <span class="math display">P(X=\frac{n}{2}+j)=P(X=\frac{n}{2}-j).</span></p>
 </div>
@@ -877,8 +908,8 @@ P(X&gt;3)=1-\sum_{k=0}^3b(k;80,0.01)\approx 0.0087
 \end{aligned}
 </span></p>
 </section>
-<section id="小概率事件终将发生" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="小概率事件终将发生">小概率事件终将发生</h3>
+<section id="小概率事件终将发生" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="小概率事件终将发生">小概率事件终将发生</h2>
 <div id="exm-ch2-011" class="theorem example">
 <p><span class="theorem-title"><strong>例 2</strong></span> 在可列重伯努利试验中,求事件 <span class="math inline">E:=\{\text{试验终将成功}\}</span> 的概率.</p>
 </div>
@@ -908,8 +939,8 @@ P(E)=1-P(\overline{E})=1-0=1
 </span></p>
 <p>无论成功的概率有多小,但是试验最终成功的概率为 1, 也就是说小概率事件终将发生的概率为 1.</p>
 </section>
-<section id="几何分布可列重伯努利试验中首次成功的等待时间-x" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="几何分布可列重伯努利试验中首次成功的等待时间-x">几何分布:可列重伯努利试验中首次成功的等待时间 <span class="math inline">X</span></h3>
+<section id="几何分布可列重伯努利试验中首次成功的等待时间-x" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="几何分布可列重伯努利试验中首次成功的等待时间-x">几何分布:可列重伯努利试验中首次成功的等待时间 <span class="math inline">X</span></h2>
 <p>记 <span class="math inline">X</span> 为可列重伯努利试验中首次成功的等待时间即首次成功所需要试验的次数, 即</p>
 <p><span class="math display">
 \begin{aligned}
@@ -924,8 +955,8 @@ P(X=k)=(1-p)^{k-1}p:=g(k;p), k=1,\cdots,
 </span></p>
 <p>这个分布常称为几何分布,记为 <span class="math inline">X\sim G (p)</span>.</p>
 </section>
-<section id="几何分布的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="几何分布的性质">几何分布的性质</h3>
+<section id="几何分布的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="几何分布的性质">几何分布的性质</h2>
 <div id="thm-ch2-013" class="theorem">
 <p><span class="theorem-title"><strong>定理 3</strong></span> 取值自然数的随机变量 <span class="math inline">X</span> 为几何分布当且仅当 <span class="math inline">X</span> 有无记忆性:</p>
 <p><span id="eq-ch2-memory"><span class="math display">
@@ -980,8 +1011,8 @@ P(X=k)&amp;=&amp; P(X&gt;k-1)-P(X&gt;k)= Q_{k-1}-Q_k\\
 \end{aligned}
 </span></p>
 </section>
-<section id="无记忆性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="无记忆性">无记忆性</h3>
+<section id="无记忆性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="无记忆性">无记忆性</h2>
 <p><span class="math display">
 \begin{aligned}
 P(X&gt;m+n|X&gt;m)=P(X&gt;n)
@@ -1010,8 +1041,8 @@ P(E)=P(\cup_{i=1}^3A_i)=\sum_{i=1}^3P(A_i)=0.3
 \end{aligned}
 </span></p>
 </section>
-<section id="帕斯卡-pascal-分布第-r-次成功的等待时间" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="帕斯卡-pascal-分布第-r-次成功的等待时间">帕斯卡 (Pascal) 分布:第 <span class="math inline">r</span> 次成功的等待时间</h3>
+<section id="帕斯卡-pascal-分布第-r-次成功的等待时间" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="帕斯卡-pascal-分布第-r-次成功的等待时间">帕斯卡 (Pascal) 分布:第 <span class="math inline">r</span> 次成功的等待时间</h2>
 <p>记 <span class="math inline">X_r</span> 为可列重伯努利试验中第 <span class="math inline">r</span> 次成功的等待时间即第 <span class="math inline">r</span> 次成功所需要试验的次数; 同时,易见 <span class="math inline">X_r</span> 的所有可能取值为 <span class="math inline">k=r, r+1,\cdots,</span> 并且有</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1030,8 +1061,8 @@ P(E)=P(\cup_{i=1}^3A_i)=\sum_{i=1}^3P(A_i)=0.3
 </span></p>
 <p>.</p>
 </section>
-<section id="负二项分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="负二项分布">负二项分布</h3>
+<section id="负二项分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="负二项分布">负二项分布</h2>
 <p>在可数重伯努利试验中, 令 <span class="math inline">\zeta_{r}=X_{r}-r</span> 为第 <span class="math inline">r</span> 次成功前的失败次数. 同时,不难看出,对 <span class="math inline">k=0,1,2, \cdots</span> 有</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1042,8 +1073,8 @@ P\left(\zeta_{r}=k\right)  &amp;=C_{k+r-1}^{r-1} p^{r}(1-p)^{k}=C_{k+r-1}^{k} p^
 </span></p>
 <p>此外,对组合记号作简单推广后,可将上式表示为 <span class="math display">P\left(\zeta_{r}=k\right)=C_{-r}^{k} p^{r}(p-1)^{k},  k=0,1,2, \cdots</span> 相应地,上式右端给出的离散型概率分布称为以 <span class="math inline">(r, p)</span> 为参数的负二项分布,记作 <span class="math inline">NB(r, p)</span>.</p>
 </section>
-<section id="帕斯卡分布的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="帕斯卡分布的性质">帕斯卡分布的性质</h3>
+<section id="帕斯卡分布的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="帕斯卡分布的性质">帕斯卡分布的性质</h2>
 <p>若帕斯卡分布中的 <span class="math inline">r=1</span>, 则此时的帕斯卡分布即为几何分布; 同时,如果记 <span class="math display">\tau_1=X_1, \quad \tau_n=X_n-X_{n-1}, \quad n&gt;1,</span> 则随机变量 <span class="math inline">\tau_n</span> 是第 <span class="math inline">n-1</span> 次成功到第 <span class="math inline">n</span> 次成功的间隔时间.显然有</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1074,8 +1105,8 @@ E=\{\text{第} n+1\text{次成功发生在第} 2n-r+1\text{次试验}\}
 \end{aligned}
 </span></p>
 </section>
-<section id="分赌注问题" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="分赌注问题">分赌注问题</h3>
+<section id="分赌注问题" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="分赌注问题">分赌注问题</h2>
 <div id="exm-ch2-014" class="theorem example">
 <p><span class="theorem-title"><strong>例 5</strong></span> 1654 年,当时的职业赌徙 DeMere 爵士向法国的大数学家 Pascal 提出如下问题:甲乙两人各下赌注 <span class="math inline">m</span> 元,商定先胜三局者取得全部赌金.假定在每一局中二人获胜的机会相等,且各局胜负相互独立.如果当甲胜一局而乙胜零局时赌博被迫中止,问赌注如何分?</p>
 </div>
@@ -1103,7 +1134,6 @@ P (\text{甲胜})=P (E)\xlongequal{n=2,m=3,p=1/2}\dfrac{11}{16}
 </span></p>
 <p>故赌注应以 <span class="math inline">11:5</span> 的比例分配给甲乙两人.</p>
 </section>
-</section>
 <section id="泊松分布" class="level2">
 <h2 class="anchored" data-anchor-id="泊松分布">泊松分布</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -1115,8 +1145,9 @@ P (\text{甲胜})=P (E)\xlongequal{n=2,m=3,p=1/2}\dfrac{11}{16}
 <p><em>泊松</em></p>
 <p>西莫恩-德尼-泊松:法国数学家,几何学家和物理学家;</p>
 <p>同时,泊松的科学生涯开始于研究微分方程及其在摆的运动和声学理论中的应用; 此外,对积分理论,行星运动理论,热物理,电磁理论,位势理论和概率论都有重要贡献; 相应地,19 世纪概率统计领域里的卓越人物,改进了概率论的运用方法,特别是用于统计方面的方法,建立了描述随机现象的一种概率分布-泊松分布; 相应地,推广了 大数定律,并导出了在概率论与数理方程中有重要应用的泊松积分.</p>
-<section id="泊松-poisson-分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="泊松-poisson-分布">泊松 (Poisson) 分布</h3>
+</section>
+<section id="泊松-poisson-分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="泊松-poisson-分布">泊松 (Poisson) 分布</h2>
 <p>Poisson 分布是概率论中一种重要的离散型分布,它在理论与实践中都有广泛的应用,常与单位时间 (面积) 内上的计数过程相联系; 其中,一天内到达某商场的顾客数; 单位时间内,电路受外界电磁波的冲击次数; 一定时期内,某放射性物质放射出来的粒子数等. 同时,在二项分布中,当参数 <span class="math inline">n</span> 较大时,计算二项概率 <span class="math inline">b (k;n,p)</span> 会非常麻烦.</p>
 <div id="thm-ch2-014" class="theorem">
 <p><span class="theorem-title"><strong>定理 4</strong></span> 设有一列二项分布 <span class="math inline">\{b (k;n,p_n)\}</span>, 若其参数列 <span class="math inline">p_n</span> 满足</p>
@@ -1178,8 +1209,8 @@ p(k;\lambda)=\dfrac{\lambda^k}{k!}e^{-\lambda}, \quad k=0, 1,\cdots.
 <p>即 <span class="math inline">\{p (k;\lambda)\}</span> 可以看成离散型分布的密度,我们就把它称为以 <span class="math inline">\lambda</span> 为参数的泊松分布,记作 <span class="math inline">P (\lambda)</span>.</p>
 </div>
 </section>
-<section id="泊松分布的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="泊松分布的性质">泊松分布的性质</h3>
+<section id="泊松分布的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="泊松分布的性质">泊松分布的性质</h2>
 <p>首先,泊松分布列 <span class="math inline">p (k;\lambda)</span> 随 <span class="math inline">k</span> 变化情况与二项分布相似,事实上,考虑比值</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1196,11 +1227,11 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
 \end{aligned}
 </span></p>
 </section>
-</section>
 <section id="超几何分布" class="level2">
 <h2 class="anchored" data-anchor-id="超几何分布">超几何分布</h2>
-<section id="超几何分布-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="超几何分布-1">超几何分布</h3>
+</section>
+<section id="超几何分布-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="超几何分布-1">超几何分布</h2>
 <p>假设某个罐子中有 <span class="math inline">w</span> 个白球和 <span class="math inline">b</span> 个黑球,考虑如下两种取球方式</p>
 <p>有放回的抓取 <span class="math inline">n</span> 个球 其中,<span class="math inline">X:=n</span> 个球中白球的数量; ; <span class="math inline">X\sim B(n, \dfrac{w}{w+b})</span>. 同时,不放回的抓取 <span class="math inline">n</span> 个球 其中,<span class="math inline">X:=n</span> 个球中白球的数量; <span class="math inline">X</span> 服从超几何分布,记为 <span class="math inline">X\sim H (w,b,n)</span>; 易知 <span class="math display">P(X=k)=\frac{C_w^kC_b^{n-k}}{C_{w+b}^n}:=h(k,w,b,n), k=0,1,\cdots,r,</span> 其中 <span class="math inline">r:=\min\{w,n\}</span>.; 若要验证以上给出的确实为一个概率分布列,只需注意到下面的组合等式成立</p>
 <p><span class="math display">
@@ -1209,16 +1240,16 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
 \end{aligned}
 </span></p>
 </section>
-<section id="超几何分布两个例子" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="超几何分布两个例子">超几何分布:两个例子</h3>
+<section id="超几何分布两个例子" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="超几何分布两个例子">超几何分布:两个例子</h2>
 <p>不合格品抽检问题 包括:设有 <span class="math inline">N</span> 件产品,其中有 <span class="math inline">M</span> 件不合格品,从中不放回的抽取 <span class="math inline">n</span> 件; 令 <span class="math inline">X:=n</span> 件抽取的产品中不合格品的件数; <span class="math inline">X\sim H(M,N-M,n)</span>. 同时,麋鹿的捕获 - 再捕获问题 包括:森林中共有 <span class="math inline">N</span> 头麋鹿.某天,捕获了 <span class="math inline">M</span> 头麋鹿,标记后将这 <span class="math inline">M</span> 头麋鹿再放回野外.; 几天后,又重新随机地捕获 <span class="math inline">n</span> 头麋鹿.假设重新捕获的麋鹿也同样可能是之前捕获的麋鹿.; 令 <span class="math inline">X:=</span> 再次被捕获的麋鹿的数量; <span class="math inline">X\sim H(M,N-M,n)</span>; 第一次捕获的 <span class="math inline">M</span> 头麋鹿相当于前面例子中白球的总数,第一次未捕获的 <span class="math inline">N-M</span> 头麋鹿相当于前面例子中黑球的总数,再次被捕获的 <span class="math inline">n</span> 头麋鹿相当于前面例子中抽样的数量.</p>
 </section>
-<section id="超几何分布的适用基础" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="超几何分布的适用基础">超几何分布的适用基础</h3>
+<section id="超几何分布的适用基础" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="超几何分布的适用基础">超几何分布的适用基础</h2>
 <p>除上面例子外,超几何分布还可出现在许多情况下; 同时,超几何分布的适用基础是总体根据两套标签进行分类: 在罐子的示例中,每个球不是白色就是黑色 (第一套标签); 每个球要么是样本要么不是样本 (第二套标签); 此外,两套标签中至少有一个是被完全随机分配的 (在罐子的例子中,球是随机抽样的); 相应地,<span class="math inline">X</span> 代表被两套标签都标记的数量:在罐子的例子中,关注的是既被抽样又是白色的球. 相应地,<span class="math inline">X</span> 服从超几何分布.</p>
 </section>
-<section id="超几何分布之间的对称性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="超几何分布之间的对称性">超几何分布之间的对称性</h3>
+<section id="超几何分布之间的对称性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="超几何分布之间的对称性">超几何分布之间的对称性</h2>
 <div id="thm-ch2-015" class="theorem">
 <p><span class="theorem-title"><strong>定理 5</strong></span> <span class="math inline">X\sim H (w,b,n), Y\sim H (n,w+b-n,w)</span>, 则 <span class="math inline">X</span> 和 <span class="math inline">Y</span> 是同分布的.</p>
 </div>
@@ -1226,8 +1257,8 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
 <p>首先,考虑一个由 <span class="math inline">w</span> 个白球和 <span class="math inline">b</span> 个黑球充满的罐子,现在随机不放回地从罐子里抓取 <span class="math inline">n</span> 个球; 接着,白球或者黑球看作第一套标签,有没有被抽取看作第二套标签; 另一方面,<span class="math inline">X</span> 表示抽取的样本球中白球的数量 <span class="math inline">\sim H (w,b,n)</span>; 若将是否被抽取看作第一套标签,白球或者黑球看作第二套标签;</p>
 <p>在此基础上,<span class="math inline">Y</span> 表示所有白球中被抽中的数量 <span class="math inline">\sim H (n,w+b-n,w)</span>; 接着,显然 <span class="math inline">X</span> 和 <span class="math inline">Y</span> 都是表示被抽取的白球数量,所以它们有相同的分布; 最后,也可以用代数的方法来检查 <span class="math inline">X</span> 和 <span class="math inline">Y</span> 是否具有相同的概率质量函数,即验证 <span class="math inline">P (X=k)=P (Y=k)</span>.</p>
 </section>
-<section id="二项分布与超几何分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二项分布与超几何分布">二项分布与超几何分布</h3>
+<section id="二项分布与超几何分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二项分布与超几何分布">二项分布与超几何分布</h2>
 <div id="thm-ch2-016" class="theorem">
 <p><span class="theorem-title"><strong>定理 6</strong></span> 如果 <span class="math inline">X \sim B (n,p), Y \sim B (m,p)</span>, 且 <span class="math inline">X</span> 和 <span class="math inline">Y</span> 相互独立,则当给定条件 <span class="math inline">X+Y=r</span> 时,<span class="math inline">X</span> 的条件分布为超几何分布 <span class="math inline">H (n,m,r)</span>.</p>
 </div>
@@ -1235,8 +1266,8 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
 <p><span class="theorem-title"><strong>定理 7</strong></span> 如果 <span class="math inline">X \sim H (M,b,n)</span>, 且当 <span class="math inline">N=M+b \rightarrow \infty</span> 时 <span class="math inline">p=\dfrac{M}{N}</span> 保持不变,则 <span class="math inline">X</span> 的分布列 (概率质量函数) 收敛到 <span class="math inline">B (n,p)</span> 的分布列.</p>
 </div>
 </section>
-<section id="超几何分布的二项近似" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="超几何分布的二项近似">超几何分布的二项近似</h3>
+<section id="超几何分布的二项近似" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="超几何分布的二项近似">超几何分布的二项近似</h2>
 <p>注意到</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1250,7 +1281,6 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
 </span></p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -1275,7 +1305,7 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1308,9 +1338,9 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1318,7 +1348,7 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1342,7 +1372,7 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1355,13 +1385,13 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1371,11 +1401,12 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1396,6 +1427,20 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1413,9 +1458,15 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1473,9 +1524,16 @@ P(Y=k)&amp;=&amp; \sum_{n=0}^\infty P(X=n, Y=k)= \sum_{n=0}^\infty P(X=n) P(Y=k|
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

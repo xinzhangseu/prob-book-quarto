@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,12 +706,15 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#把一列概率编码成一个函数" id="toc-把一列概率编码成一个函数" class="nav-link active" data-scroll-target="#把一列概率编码成一个函数">把一列概率编码成一个函数</a></li>
   <li><a href="#概率母函数的定义与唯一性" id="toc-概率母函数的定义与唯一性" class="nav-link" data-scroll-target="#概率母函数的定义与唯一性">概率母函数的定义与唯一性</a></li>
   <li><a href="#在边界求导得到的是阶乘矩" id="toc-在边界求导得到的是阶乘矩" class="nav-link" data-scroll-target="#在边界求导得到的是阶乘矩">在边界求导：得到的是阶乘矩</a></li>
   <li><a href="#独立和与随机和" id="toc-独立和与随机和" class="nav-link" data-scroll-target="#独立和与随机和">独立和与随机和</a></li>
+  <li><a href="#泊松筛选识别整个联合分布" id="toc-泊松筛选识别整个联合分布" class="nav-link" data-scroll-target="#泊松筛选识别整个联合分布">泊松筛选：识别整个联合分布</a></li>
   <li><a href="#矩母函数及其存在范围" id="toc-矩母函数及其存在范围" class="nav-link" data-scroll-target="#矩母函数及其存在范围">矩母函数及其存在范围</a></li>
+  <li><a href="#三个常见例子" id="toc-三个常见例子" class="nav-link" data-scroll-target="#三个常见例子">三个常见例子</a></li>
+  <li><a href="#所有矩存在矩母函数却未必在邻域有限" id="toc-所有矩存在矩母函数却未必在邻域有限" class="nav-link" data-scroll-target="#所有矩存在矩母函数却未必在邻域有限">所有矩存在，矩母函数却未必在邻域有限</a></li>
   <li><a href="#从矩母函数得到指数尾界" id="toc-从矩母函数得到指数尾界" class="nav-link" data-scroll-target="#从矩母函数得到指数尾界">从矩母函数得到指数尾界</a></li>
   <li><a href="#本节习题" id="toc-本节习题" class="nav-link" data-scroll-target="#本节习题">本节习题</a></li>
   </ul>
@@ -819,16 +828,16 @@ E(s^{S_N})=E\{E(s^{S_N}\mid N)\}
 <div id="exm-ch3-compound-poisson" class="theorem example">
 <p><span class="theorem-title"><strong>例 1 (复合泊松分布)</strong></span> 若 <span class="math inline">N\sim\operatorname{Poisson}(\lambda)</span>，则 <span class="math display">
 G_{S_N}(s)=\exp\{\lambda[G_{X_1}(s)-1]\}.
-</span> 它描述泊松次事件产生的总量。如果 <span class="math inline">X_1\equiv1</span>，退化为普通泊松分布；若每次事件还会带来随机批量，总量则一般不再是泊松分布。矩存在时，对母函数求导可恢复第 3.7 节的随机和均值、方差公式。</p>
+</span> 它描述泊松次事件产生的总量。如果 <span class="math inline">X_1\equiv1</span>，退化为普通泊松分布；若每次事件还会带来随机批量，总量则一般不再是泊松分布。矩存在时，对母函数求导可恢复第 3.8 节的随机和均值、方差公式。</p>
 </div>
-<section id="泊松筛选识别整个联合分布" class="level3">
-<h3 class="anchored" data-anchor-id="泊松筛选识别整个联合分布">泊松筛选：识别整个联合分布</h3>
+</section>
+<section id="泊松筛选识别整个联合分布" class="level2">
+<h2 class="anchored" data-anchor-id="泊松筛选识别整个联合分布">泊松筛选：识别整个联合分布</h2>
 <p>设原事件数 <span class="math inline">N\sim\operatorname{Poisson}(\lambda)</span>，各事件独立地以概率 <span class="math inline">p</span> 被保留。令 <span class="math inline">A</span> 为保留数，<span class="math inline">B=N-A</span> 为未保留数。给定 <span class="math inline">N=n</span>，对 <span class="math inline">0\le s,t\le1</span>， <span class="math display">
 E(s^At^B\mid N=n)=(ps+(1-p)t)^n.
 </span> 故联合母函数为 <span class="math display">
 E(s^At^B)=\exp\{\lambda p(s-1)\}\exp\{\lambda(1-p)(t-1)\}.
 </span> 展开为关于 <span class="math inline">s,t</span> 的幂级数，其 <span class="math inline">s^at^b</span> 的系数是两个泊松概率的乘积。因此 <span class="math inline">A\sim\operatorname{Poisson}(\lambda p)</span>、<span class="math inline">B\sim\operatorname{Poisson}(\lambda(1-p))</span>，且二者独立。这比仅计算均值和方差提供了更完整的信息。</p>
-</section>
 </section>
 <section id="矩母函数及其存在范围" class="level2">
 <h2 class="anchored" data-anchor-id="矩母函数及其存在范围">矩母函数及其存在范围</h2>
@@ -848,8 +857,9 @@ M_X(t)=\sum_{k=0}^\infty\frac{EX^k}{k!}t^k,
 </span> 这正是“矩母函数”名称的由来。证明交换时可用 <span class="math display">
 E\sum_{k=0}^\infty\frac{|tX|^k}{k!}=Ee^{|t||X|}&lt;\infty,
 </span> 而不是只把指数函数形式展开后逐项取期望。</p>
-<section id="三个常见例子" class="level3">
-<h3 class="anchored" data-anchor-id="三个常见例子">三个常见例子</h3>
+</section>
+<section id="三个常见例子" class="level2">
+<h2 class="anchored" data-anchor-id="三个常见例子">三个常见例子</h2>
 <ul>
 <li>若 <span class="math inline">X\sim\operatorname{Poisson}(\lambda)</span>，则 <span class="math inline">M_X(t)=\exp\{\lambda(e^t-1)\}</span>，对所有实数 <span class="math inline">t</span> 有限。</li>
 <li>若 <span class="math inline">X\sim\operatorname{Gamma}(\alpha,\lambda)</span>，率参数为 <span class="math inline">\lambda</span>，则 <span class="math inline">M_X(t)=[\lambda/(\lambda-t)]^\alpha</span>，只在 <span class="math inline">t&lt;\lambda</span> 有限。</li>
@@ -857,16 +867,15 @@ E\sum_{k=0}^\infty\frac{|tX|^k}{k!}=Ee^{|t||X|}&lt;\infty,
 </ul>
 <p>若 <span class="math inline">X,Y</span> 独立，则在两边有限的共同定义域内，<span class="math inline">M_{X+Y}(t)=M_X(t)M_Y(t)</span>。判断分布时必须同时核对函数表达式和存在范围。</p>
 </section>
-<section id="所有矩存在矩母函数却未必在邻域有限" class="level3">
-<h3 class="anchored" data-anchor-id="所有矩存在矩母函数却未必在邻域有限">所有矩存在，矩母函数却未必在邻域有限</h3>
+<section id="所有矩存在矩母函数却未必在邻域有限" class="level2">
+<h2 class="anchored" data-anchor-id="所有矩存在矩母函数却未必在邻域有限">所有矩存在，矩母函数却未必在邻域有限</h2>
 <p>令 <span class="math inline">Z\sim N(0,1)</span>、<span class="math inline">X=e^Z</span>。则对每个正整数 <span class="math inline">k</span>，<span class="math inline">EX^k=e^{k^2/2}&lt;\infty</span>。但对任意 <span class="math inline">t&gt;0</span>， <span class="math display">
 Ee^{tX}=\frac1{\sqrt{2\pi}}\int_{\mathbb R}\exp\{te^z-z^2/2\}\,dz=\infty,
 </span> 因为对足够大的 <span class="math inline">z</span>，指数中的 <span class="math inline">te^z</span> 压倒 <span class="math inline">z^2/2</span>。对 <span class="math inline">t\le0</span>，则 <span class="math inline">M_X(t)\le1</span>。因此其定义域在原点右侧没有任何正长度；由各阶矩组成的 Taylor 级数也没有正收敛半径。</p>
 <div id="thm-ch3-mgf-unique" class="theorem">
 <p><span class="theorem-title"><strong>定理 4 (矩母函数的唯一性)</strong></span> 若 <span class="math inline">M_X,M_Y</span> 在同一原点邻域内有限且相等，则 <span class="math inline">X,Y</span> 同分布。</p>
 </div>
-<p><strong>进阶证明。</strong> 取 <span class="math inline">\delta&gt;0</span>，使两者在 <span class="math inline">[-\delta,\delta]</span> 有限。函数 <span class="math inline">M_X(z)=Ee^{zX}</span> 在复条带 <span class="math inline">|\operatorname{Re}z|&lt;\delta</span> 上解析；可用紧子条带上的指数控制把求导移入积分。<span class="math inline">M_Y</span> 同样如此。二者在实轴的一段区间上相等，由解析函数的恒等定理，在整个连通条带上相等。特别地，对所有实数 <span class="math inline">t</span>，<span class="math inline">Ee^{itX}=Ee^{itY}</span>。第 3.9 节将证明特征函数的唯一性，由此得到结论。未学过复分析时，可以先掌握定理的精确条件，把这段证明作为进一步阅读。</p>
-</section>
+<p><strong>进阶证明。</strong> 取 <span class="math inline">\delta&gt;0</span>，使两者在 <span class="math inline">[-\delta,\delta]</span> 有限。函数 <span class="math inline">M_X(z)=Ee^{zX}</span> 在复条带 <span class="math inline">|\operatorname{Re}z|&lt;\delta</span> 上解析；可用紧子条带上的指数控制把求导移入积分。<span class="math inline">M_Y</span> 同样如此。二者在实轴的一段区间上相等，由解析函数的恒等定理，在整个连通条带上相等。特别地，对所有实数 <span class="math inline">t</span>，<span class="math inline">Ee^{itX}=Ee^{itY}</span>。第 3.10 节将证明特征函数的唯一性，由此得到结论。未学过复分析时，可以先掌握定理的精确条件，把这段证明作为进一步阅读。</p>
 </section>
 <section id="从矩母函数得到指数尾界" class="level2">
 <h2 class="anchored" data-anchor-id="从矩母函数得到指数尾界">从矩母函数得到指数尾界</h2>
@@ -912,7 +921,7 @@ P(X\ge a)\le\exp\{-a\log(a/\lambda)+a-\lambda\}.
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -945,9 +954,9 @@ P(X\ge a)\le\exp\{-a\log(a/\lambda)+a-\lambda\}.
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -955,7 +964,7 @@ P(X\ge a)\le\exp\{-a\log(a/\lambda)+a-\lambda\}.
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -979,7 +988,7 @@ P(X\ge a)\le\exp\{-a\log(a/\lambda)+a-\lambda\}.
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -992,13 +1001,13 @@ P(X\ge a)\le\exp\{-a\log(a/\lambda)+a-\lambda\}.
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1008,11 +1017,12 @@ P(X\ge a)\le\exp\{-a\log(a/\lambda)+a-\lambda\}.
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1033,6 +1043,20 @@ P(X\ge a)\le\exp\{-a\log(a/\lambda)+a-\lambda\}.
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1050,9 +1074,15 @@ P(X\ge a)\le\exp\{-a\log(a/\lambda)+a-\lambda\}.
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1110,9 +1140,16 @@ P(X\ge a)\le\exp\{-a\log(a/\lambda)+a-\lambda\}.
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

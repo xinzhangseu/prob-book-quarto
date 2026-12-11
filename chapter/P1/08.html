@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,9 +706,30 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#事件的独立性" id="toc-事件的独立性" class="nav-link active" data-scroll-target="#事件的独立性">事件的独立性</a></li>
+  <li><a href="#两个事件的独立性" id="toc-两个事件的独立性" class="nav-link" data-scroll-target="#两个事件的独立性">两个事件的独立性</a></li>
+  <li><a href="#两个事件独立性的定义" id="toc-两个事件独立性的定义" class="nav-link" data-scroll-target="#两个事件独立性的定义">两个事件独立性的定义</a></li>
+  <li><a href="#对立事件的独立性" id="toc-对立事件的独立性" class="nav-link" data-scroll-target="#对立事件的独立性">对立事件的独立性</a></li>
+  <li><a href="#概率测度与独立性的关系" id="toc-概率测度与独立性的关系" class="nav-link" data-scroll-target="#概率测度与独立性的关系">概率测度与独立性的关系</a></li>
+  <li><a href="#三个事件的独立性" id="toc-三个事件的独立性" class="nav-link" data-scroll-target="#三个事件的独立性">三个事件的独立性</a></li>
+  <li><a href="#两两独立与相互独立的关系" id="toc-两两独立与相互独立的关系" class="nav-link" data-scroll-target="#两两独立与相互独立的关系">两两独立与相互独立的关系</a></li>
+  <li><a href="#两两独立与相互独立的关系-1" id="toc-两两独立与相互独立的关系-1" class="nav-link" data-scroll-target="#两两独立与相互独立的关系-1">两两独立与相互独立的关系</a></li>
+  <li><a href="#三个以上事件的独立性" id="toc-三个以上事件的独立性" class="nav-link" data-scroll-target="#三个以上事件的独立性">三个以上事件的独立性</a></li>
+  <li><a href="#任意多个事件相互独立" id="toc-任意多个事件相互独立" class="nav-link" data-scroll-target="#任意多个事件相互独立">任意多个事件相互独立</a></li>
+  <li><a href="#条件独立" id="toc-条件独立" class="nav-link" data-scroll-target="#条件独立">条件独立</a></li>
+  <li><a href="#条件独立不意味着独立" id="toc-条件独立不意味着独立" class="nav-link" data-scroll-target="#条件独立不意味着独立">条件独立不意味着独立</a></li>
+  <li><a href="#独立不意味着条件独立" id="toc-独立不意味着条件独立" class="nav-link" data-scroll-target="#独立不意味着条件独立">独立不意味着条件独立</a></li>
+  <li><a href="#给定-e-条件独立-vs-给定-overlinee-条件独立" id="toc-给定-e-条件独立-vs-给定-overlinee-条件独立" class="nav-link" data-scroll-target="#给定-e-条件独立-vs-给定-overlinee-条件独立">给定 <span class="math inline">E</span> 条件独立 <span class="math inline">vs</span> 给定 <span class="math inline">\overline{E}</span> 条件独立</a></li>
+  <li><a href="#集类族的独立性" id="toc-集类族的独立性" class="nav-link" data-scroll-target="#集类族的独立性">集类(族)的独立性</a></li>
+  <li><a href="#独立的集类族生成的sigma-代数未必独立" id="toc-独立的集类族生成的sigma-代数未必独立" class="nav-link" data-scroll-target="#独立的集类族生成的sigma-代数未必独立">独立的集类(族)生成的<span class="math inline">\sigma</span>-代数未必独立</a></li>
+  <li><a href="#独立的pi-类族生成sigma-代数独立" id="toc-独立的pi-类族生成sigma-代数独立" class="nav-link" data-scroll-target="#独立的pi-类族生成sigma-代数独立">独立的<span class="math inline">\pi</span>-类(族)生成<span class="math inline">\sigma</span>-代数独立</a></li>
+  <li><a href="#borel-cantelli引理" id="toc-borel-cantelli引理" class="nav-link" data-scroll-target="#borel-cantelli引理">Borel-Cantelli引理</a></li>
   <li><a href="#随机试验的独立性" id="toc-随机试验的独立性" class="nav-link" data-scroll-target="#随机试验的独立性">随机试验的独立性</a></li>
+  <li><a href="#随机试验的独立性-1" id="toc-随机试验的独立性-1" class="nav-link" data-scroll-target="#随机试验的独立性-1">随机试验的独立性</a></li>
+  <li><a href="#乘积空间的构造" id="toc-乘积空间的构造" class="nav-link" data-scroll-target="#乘积空间的构造">乘积空间的构造</a></li>
+  <li><a href="#n-个试验相互独立的定义" id="toc-n-个试验相互独立的定义" class="nav-link" data-scroll-target="#n-个试验相互独立的定义"><span class="math inline">n</span> 个试验相互独立的定义</a></li>
+  <li><a href="#彩票问题" id="toc-彩票问题" class="nav-link" data-scroll-target="#彩票问题">彩票问题</a></li>
   </ul>
 </nav>
     </div>
@@ -758,8 +785,9 @@ window.Quarto = {
 </div>
 <section id="事件的独立性" class="level2">
 <h2 class="anchored" data-anchor-id="事件的独立性">事件的独立性</h2>
-<section id="两个事件的独立性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="两个事件的独立性">两个事件的独立性</h3>
+</section>
+<section id="两个事件的独立性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="两个事件的独立性">两个事件的独立性</h2>
 <p>直观上来说,两个事件的独立性是指:一个事件的发生不影响另一个事件的发生.比如在掷两颗骰子的实验中,第一颗骰子的点数和第二颗骰子的点数是互不影响的. 同时,从概率的角度看,<span class="math inline">P (A|B)</span> 与 <span class="math inline">P (A)</span> 的差别在于:事件 <span class="math inline">B</span> 的发生改变了事件 <span class="math inline">A</span> 发生的概率,也即事件 <span class="math inline">B</span> 对事件 <span class="math inline">A</span> 有某种影响.故如果 <span class="math inline">A</span> 与 <span class="math inline">B</span> 的发生是相互不影响的,则有</p>
 <p><span class="math display">
 \begin{aligned}
@@ -774,8 +802,8 @@ P(AB)=P(A)P(B)
 \tag{1}</span></span></p>
 <p>注意到 <a href="#eq-ch1-inden" class="quarto-xref"><span>1</span></a> 式对 <span class="math inline">P (B)=0</span> 或 <span class="math inline">P (A)=0</span> 仍然成立,为此,我们用 <a href="#eq-ch1-inden" class="quarto-xref"><span>1</span></a> 作为两个事件相互独立的定义.</p>
 </section>
-<section id="两个事件独立性的定义" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="两个事件独立性的定义">两个事件独立性的定义</h3>
+<section id="两个事件独立性的定义" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="两个事件独立性的定义">两个事件独立性的定义</h2>
 <div id="def-ch1-026" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 1</strong></span> 如果对事件 <span class="math inline">A</span> 与 <span class="math inline">B</span> 有</p>
 <p><span class="math display">
@@ -791,8 +819,8 @@ P(AB)=P(A)P(B)
 <p><span style="color: red">如何确定事件的独立性:</span></p>
 <p>实际问题中,两个事件的独立大多根据经验及相互有无影响的直观性来判断. 同时,但对于较复杂事件,有无相互影响并不是很直观,则需要验证 <a href="#eq-ch1-inden" class="quarto-xref"><span>1</span></a> 式是否成立来说明独立性.</p>
 </section>
-<section id="对立事件的独立性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="对立事件的独立性">对立事件的独立性</h3>
+<section id="对立事件的独立性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="对立事件的独立性">对立事件的独立性</h2>
 <div id="thm-ch1-017" class="theorem">
 <p><span class="theorem-title"><strong>定理 1</strong></span> 若 <span class="math inline">A</span> 与 <span class="math inline">B</span> 独立,则 <span class="math inline">A</span> 与 <span class="math inline">\overline{B}</span> 独立,<span class="math inline">\overline{A}</span> 与 <span class="math inline">B</span> 独立,<span class="math inline">\overline{A}</span> 与 <span class="math inline">\overline{B}</span> 独立.</p>
 </div>
@@ -805,16 +833,16 @@ P(A\overline{B})&amp;=&amp; P(A-B)= P(A)-P(AB) =P(A)-P(A)P(B)\\
 </span></p>
 <p>对于上面的定理直观上来理解也是很容易的:因 <span class="math inline">A,B</span> 独立,故 <span class="math inline">A</span> 的发生不影响 <span class="math inline">B</span> 的发生,从而也不会影响 <span class="math inline">B</span> 的不发生,<span class="math inline">\cdots</span></p>
 </section>
-<section id="概率测度与独立性的关系" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="概率测度与独立性的关系">概率测度与独立性的关系</h3>
+<section id="概率测度与独立性的关系" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="概率测度与独立性的关系">概率测度与独立性的关系</h2>
 <div id="exm-ch1-059" class="theorem example">
 <p><span class="theorem-title"><strong>例 1</strong></span> 考虑掷硬币问题, 记正面向上对应的样本点为 <span class="math inline">H</span>, 反面向上为 <span class="math inline">T</span>, 那么连续掷三次的结果构成样本空间 <span class="math display">\Omega=\{H H H, H H T, H T H, H T T, T H H, T H T, T T H, T T T\},</span> 令事件<span class="math inline">A</span>为 最后一次是反面, <span class="math inline">B</span>为 三次结果相同, 则有 <span class="math display">A=\{H H T, H T T, T H T, T T T\},  B=\{H H H, T T T\}</span>试讨论 <span class="math inline">A, B</span>的独立性.</p>
 </div>
 <p><strong>解.</strong>&nbsp;: 设每次抛掷反面向上的概率是<span class="math inline">p</span>, 那么 <span class="math display">P(A)=p^{3}+2 p^{2}(1-p)+p(1-p)^{2},   P(B)=p^{3}+(1-p)^{3},  P(A B)=p^{3},</span></p>
 <p>不难验证, <span class="math inline">p=0</span>,<span class="math inline">p=1</span>和<span class="math inline">p=\frac{1}{2}</span>时,<span class="math inline">A</span>和<span class="math inline">B</span>是独立的, 否则两者不独立.</p>
 </section>
-<section id="三个事件的独立性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="三个事件的独立性">三个事件的独立性</h3>
+<section id="三个事件的独立性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="三个事件的独立性">三个事件的独立性</h2>
 <div id="def-ch1-027" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 2</strong></span> 设 <span class="math inline">A,B,C</span> 三个事件,如果有</p>
 <p><span id="eq-ch1-inden1"><span class="math display">
@@ -830,8 +858,8 @@ P(A\overline{B})&amp;=&amp; P(A-B)= P(A)-P(AB) =P(A)-P(A)P(B)\\
 <p>则称 <span class="math inline">A,B,C</span> 相互独立.如果仅有 <a href="#eq-ch1-inden1" class="quarto-xref"><span>2</span></a> 式成立,则称 <span class="math inline">A,B,C</span> 两两独立.</p>
 </div>
 </section>
-<section id="两两独立与相互独立的关系" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="两两独立与相互独立的关系">两两独立与相互独立的关系</h3>
+<section id="两两独立与相互独立的关系" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="两两独立与相互独立的关系">两两独立与相互独立的关系</h2>
 <p>由定义可知,三个事件相互独立必能推出两两独立. 最后,但两两独立未必能推出相互独立,即 <a href="#eq-ch1-inden1" class="quarto-xref"><span>2</span></a> 式成立,不一定能推出 <a href="#eq-ch1-inden1" class="quarto-xref"><span>2</span></a> 成立 其中,考虑独立投掷两枚均匀硬币的随机试验,设事件 <span class="math inline">A</span> 代表第一枚硬币正面朝上,事件 <span class="math inline">B</span> 代表第二枚硬币正面朝上,事件 <span class="math inline">C</span> 表示两枚硬币结果相同.易知: <span class="math inline">A</span> <span class="math inline">B</span> 和 <span class="math inline">C</span> 是两两独立,但</p>
 <p><span class="math display">
 \begin{aligned}
@@ -848,8 +876,8 @@ P(A)=P(B)=P(C)= 1/2\\
 </span></p>
 <p>.</p>
 </section>
-<section id="两两独立与相互独立的关系-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="两两独立与相互独立的关系-1">两两独立与相互独立的关系</h3>
+<section id="两两独立与相互独立的关系-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="两两独立与相互独立的关系-1">两两独立与相互独立的关系</h2>
 <p>首先,反之,如果 <a href="#eq-ch1-inden1" class="quarto-xref"><span>2</span></a> 成立,是否能推出 <a href="#eq-ch1-inden1" class="quarto-xref"><span>2</span></a> 成立? 其中,考虑一个均匀的正八面体,第 1, 2, 3, 4 面染上红色,第 1, 2, 3, 5 面染上白色,第 1, 6, 7, 8 面染上黑色.现在以 <span class="math inline">A,B,C</span> 分别记投一次八面体出现红,白,黑色朝下的事件,则</p>
 <p><span class="math display">
 \begin{aligned}
@@ -859,8 +887,8 @@ P(A)=P(B)=P(C)= 4/8=1/2\\
 \end{aligned}
 </span></p>
 </section>
-<section id="三个以上事件的独立性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="三个以上事件的独立性">三个以上事件的独立性</h3>
+<section id="三个以上事件的独立性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="三个以上事件的独立性">三个以上事件的独立性</h2>
 <div id="def-ch1-028" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 3</strong></span> 设 <span class="math inline">(\Omega,\mathcal{F}, P)</span> 为一概率空间,<span class="math inline">A_1,A_2,\cdots,A_n\in\mathcal{F}</span>, 对任意的 <span class="math inline">1\le k\le n</span> 及任意的 <span class="math inline">1&lt; j_1&lt;j_2&lt;\cdots&lt;j_k\leq n</span> 均有:</p>
 <p><span id="eq-ch1-mulinden0"><span class="math display">
@@ -883,8 +911,8 @@ P(A_{j_1}A_{j_2}\cdots A_{j_k})=P(A_{j_1})P(A_{j_2})\cdots P(A_{j_k})
 \tag{4}</span></span></p>
 <p>同时,从定义可以看出,<span class="math inline">n</span> 个相互独立事件中的任取 <span class="math inline">m</span>(<span class="math inline">2\le m\le n</span>) 个事件仍是相互独立的,而且任意一部分与另一部分也是独立的. 此外,类似于前面的证明,将相互独立事件中的任一部分换为对立事件,所得诸事件仍是相互独立的.</p>
 </section>
-<section id="任意多个事件相互独立" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="任意多个事件相互独立">任意多个事件相互独立</h3>
+<section id="任意多个事件相互独立" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="任意多个事件相互独立">任意多个事件相互独立</h2>
 <div id="def-ch1-029" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 4</strong></span> 设 <span class="math inline">(\Omega,\mathcal{F}, P)</span> 为一概率空间,每个 <span class="math inline">t\in T</span> 有 <span class="math inline">A_t\in \mathcal{F}</span>. 称 <span class="math inline">\{A_t, t\in T\}</span> 为独立事件族,如果对 <span class="math inline">T</span> 的任意有限子集 <span class="math inline">\{t_1,t_2,\cdots, t_s\}</span>, 事件 <span class="math inline">A_{t_1}, A_{t_2},</span> <span class="math inline">\cdots, A_{t_s}</span> 相互独立.</p>
 </div>
@@ -897,15 +925,15 @@ P(A_{k_1}A_{k_2}\cdots A_{k_s})=P(A_{k_1})P(A_{k_2})\cdots P(A_{k_s})
 </span></p>
 </div>
 </section>
-<section id="条件独立" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件独立">条件独立</h3>
+<section id="条件独立" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件独立">条件独立</h2>
 <div id="def-ch1-030" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 5</strong></span> 称事件 <span class="math inline">A</span> 和 <span class="math inline">B</span> 是关于 <span class="math inline">E</span> 条件独立的,如果 <span class="math display">P (A\cap B|E)=P (A|E) P (B|E)</span></p>
 </div>
 <p>两个事件可以在给定事件 <span class="math inline">E</span> 的条件下是条件独立的,但它们不是独立的. 同时,两个事件可以是独立但却不是关于 <span class="math inline">E</span> 条件独立的. 此外,两个事件可以关于 <span class="math inline">E</span> 条件独立但关于 <span class="math inline">\overline{E}</span> 不存在条件独立.</p>
 </section>
-<section id="条件独立不意味着独立" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件独立不意味着独立">条件独立不意味着独立</h3>
+<section id="条件独立不意味着独立" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件独立不意味着独立">条件独立不意味着独立</h2>
 <div id="exm-ch1-061" class="theorem example">
 <p><span class="theorem-title"><strong>例 3</strong></span> 假设有两枚硬币,一枚是均匀的,一枚是不均匀的.从两枚硬币中随机的选一枚硬币并进行抛掷 2 次,若令</p>
 <p><span class="math display">
@@ -918,8 +946,8 @@ F &amp;:=\{\text{选取的硬币是均匀的}\}\\
 <p>则给定 <span class="math inline">F</span> 为条件,<span class="math inline">A_1</span> 和 <span class="math inline">A_2</span>, 是相互独立的,<span class="math inline">A_1</span> 和 <span class="math inline">A_2</span> 并不是无条件独立的,因为 <span class="math inline">A_1</span> 会提供关于 <span class="math inline">A_2</span> 的信息.</p>
 </div>
 </section>
-<section id="独立不意味着条件独立" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="独立不意味着条件独立">独立不意味着条件独立</h3>
+<section id="独立不意味着条件独立" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="独立不意味着条件独立">独立不意味着条件独立</h2>
 <div id="exm-ch1-062" class="theorem example">
 <p><span class="theorem-title"><strong>例 4</strong></span> 假设只有我的朋友 Alice 和 Bob 给我打过电话.每天他俩都会相互独立地决定是否给我打电话.若令</p>
 <p><span class="math display">
@@ -932,8 +960,8 @@ A&amp;:= \{\text{Alice 给我打电话}\}\\
 <p>显然,<span class="math inline">A</span> 和 <span class="math inline">B</span> 是无条件独立的. 同时,但现在我听到一声电话铃响,那 <span class="math inline">A</span> 和 <span class="math inline">B</span> 就不再独立了:如果这个电话不是 Alice 打的,那就肯定是 Bob 打的.从而 <span class="math display">P(B|R)&lt;1=P(B|\overline{A}R)= \frac{P(B\overline{A}R)}{P(\overline{A}R)}= \frac{P(B\overline{A}|R)}{P(\overline{A}|R)}.</span> 显然: <span class="math inline">P (B\overline{A}|R)&gt;P (B|R) P (\overline{A}|R)</span>. 此外,<span class="math inline">B</span> 与 <span class="math inline">\overline{A}</span> 关于 <span class="math inline">R</span> 不条件独立,<span class="math inline">A,B</span> 亦是如此.</p>
 </div>
 </section>
-<section id="给定-e-条件独立-vs-给定-overlinee-条件独立" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="给定-e-条件独立-vs-给定-overlinee-条件独立">给定 <span class="math inline">E</span> 条件独立 <span class="math inline">vs</span> 给定 <span class="math inline">\overline{E}</span> 条件独立</h3>
+<section id="给定-e-条件独立-vs-给定-overlinee-条件独立" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="给定-e-条件独立-vs-给定-overlinee-条件独立">给定 <span class="math inline">E</span> 条件独立 <span class="math inline">vs</span> 给定 <span class="math inline">\overline{E}</span> 条件独立</h2>
 <div id="exm-ch1-27" class="theorem example">
 <p><span class="theorem-title"><strong>例 5</strong></span> 假设有两种课程:好的课程和坏的课程.在好的课上,如果你努力,就很有可能得到 <span class="math inline">A</span>. 在坏的课上,教授随机分配给学生分数,而不管他们是否努力.若令</p>
 <p><span class="math display">
@@ -946,8 +974,8 @@ G&amp;:= \{\text{这个课程是好的}\}\\
 <p>这时,给定 <span class="math inline">\overline{G}</span>, <span class="math inline">A</span> 和 <span class="math inline">W</span> 是条件独立的,但给定 <span class="math inline">G</span>, <span class="math inline">A</span> 和 <span class="math inline">W</span> 却不是独立的!</p>
 </div>
 </section>
-<section id="集类族的独立性" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="集类族的独立性">集类(族)的独立性</h3>
+<section id="集类族的独立性" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="集类族的独立性">集类(族)的独立性</h2>
 <div id="def-ch1-031" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 6</strong></span> 考虑样本空间<span class="math inline">\Omega, \mathcal{A}_{k} \subset \Omega</span>, <span class="math inline">k=1,\cdots, n</span>. 称集类(族)<span class="math inline">\left\{\mathcal{A}_{k}\right\}_{k=1}^{n}</span>是相互独立的, 如果<span class="math inline">\left\{\mathcal{A}_{k}\right\}_{k=1}^{n}</span>满足 <span class="math display">P\left(\bigcap_{k \in I} A_{k}\right)=\prod_{k \in I} P\left(A_{k}\right),  \forall A_{k} \in \mathcal{A}_{k},  \forall I \subset\{1,2, \cdots, n\}.</span></p>
 </div>
@@ -959,20 +987,20 @@ G&amp;:= \{\text{这个课程是好的}\}\\
 <p><span class="theorem-title"><strong>例 6</strong></span> 抛掷不均匀硬币的实验,正面(用 1 表示)向上的概率是 <span class="math inline">p</span>, 反面 (用 0 表示) 向上的概率是 <span class="math inline">q</span>. 假设连抛 <span class="math inline">n</span> 次, 则样本空间 <span class="math inline">\Omega</span> 为<span class="math inline">\Omega=\left\{a_{1} a_{2} \cdots a_{n}: a_{k}=0,1\right\}</span>. 考虑事件<span class="math inline">A_{k}=\left\{a_{k}=1\right\}</span>, <span class="math inline">k=1,\cdots, n</span>, 构造 <span class="math inline">\sigma</span>-代数 <span class="math inline">\mathcal{F}_{k}</span>: <span class="math inline">\mathcal{F}_{k}=\left\{\Omega, \varnothing, A_{k}, A_{k}^{C}\right\}</span>. 可以验证, 这些 <span class="math inline">\sigma</span>-代数是独立的.</p>
 </div>
 </section>
-<section id="独立的集类族生成的sigma-代数未必独立" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="独立的集类族生成的sigma-代数未必独立">独立的集类(族)生成的<span class="math inline">\sigma</span>-代数未必独立</h3>
+<section id="独立的集类族生成的sigma-代数未必独立" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="独立的集类族生成的sigma-代数未必独立">独立的集类(族)生成的<span class="math inline">\sigma</span>-代数未必独立</h2>
 <p>考虑<span class="math inline">\Omega=\{1,2,3,4\}</span>, 集类(族)<span class="math inline">\mathcal{A}=\{\{1,2\},\{2,3\}\}</span>,<span class="math inline">\mathcal{B}=\{\{2,4\}\}</span>. 令<span class="math inline">P(\{1\})=P(\{2\})=P(\{3\})=P(\{4\})=\dfrac{1}{4}</span>, 则 <span class="math display">P(\{1,2\} \cap\{2,4\})=P(\{2\})=\frac{1}{4}=\frac{1}{2} \times \frac{1}{2}=P(\{1,2\}) P(\{2,4\}),</span> <span class="math display">P(\{2,3\} \cap\{2,4\})=P(\{2\})=\frac{1}{4}=\frac{1}{2} \times \frac{1}{2}=P(\{2,3\}) P(\{2,4\})</span> 此外,集类(族)<span class="math inline">\mathcal{A}</span>和<span class="math inline">\mathcal{B}</span>独立. 相应地,但由于 <span class="math display">\sigma(\mathcal{A})=2^{\Omega},  \sigma(\mathcal{B})=\{\{2,4\},\{1,3\}, \varnothing, \Omega\}</span> 且明显有 <span class="math display">P(\{2,4\} \cap\{3\})=0 \neq \frac{1}{8}=\frac{1}{2} \times \frac{1}{4}=P(\{2,4\}) P(\{3\})</span> 故, <span class="math inline">\sigma(\mathcal{A})</span>和<span class="math inline">\sigma(\mathcal{B})</span>不独立.</p>
 </section>
-<section id="独立的pi-类族生成sigma-代数独立" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="独立的pi-类族生成sigma-代数独立">独立的<span class="math inline">\pi</span>-类(族)生成<span class="math inline">\sigma</span>-代数独立</h3>
+<section id="独立的pi-类族生成sigma-代数独立" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="独立的pi-类族生成sigma-代数独立">独立的<span class="math inline">\pi</span>-类(族)生成<span class="math inline">\sigma</span>-代数独立</h2>
 <div id="thm-ch1-019" class="theorem">
 <p><span class="theorem-title"><strong>定理 3</strong></span> 如果<span class="math inline">\mathcal{A}</span>和<span class="math inline">\mathcal{B}</span>是独立的集类(族), <span class="math inline">\mathcal{B}</span>是<span class="math inline">\pi</span>-类, 那么<span class="math inline">\mathcal{A}</span>和<span class="math inline">\sigma(\mathcal{B})</span>也独立.</p>
 </div>
 <p><strong>证明.</strong>&nbsp;应用单调类定理.</p>
 <p>首先,任意固定<span class="math inline">A \in \mathcal{A}</span>, 令 <span class="math display">\mathscr{A}=\{B \in \sigma(\mathcal{B}): P(A B)=P(A) P(B)\}</span> 则<span class="math inline">\mathscr{A}</span>是<span class="math inline">\lambda</span>-类(系统). 由<span class="math inline">\mathcal{B} \subset \mathscr{A}</span>及单调类定理可得: <span class="math inline">\sigma(\mathcal{B}) \subset \mathscr{A}</span>. 最后,<span class="math inline">\mathcal{A}</span>和<span class="math inline">\sigma(\mathcal{B})</span>独立.</p>
 </section>
-<section id="borel-cantelli引理" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="borel-cantelli引理">Borel-Cantelli引理</h3>
+<section id="borel-cantelli引理" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="borel-cantelli引理">Borel-Cantelli引理</h2>
 <div id="thm-ch1-020" class="theorem">
 <p><span class="theorem-title"><strong>定理 4</strong></span> 对于事件列<span class="math inline">\{A_j\}</span>,有</p>
 <p>首先,如果<span class="math inline">\sum_{j=1}^\infty P(A_j)&lt;\infty</span>,则<span class="math inline">P(A_n\ i.o.)=0</span>. 最后,如果<span class="math inline">\{A_j\}</span>相互独立,<span class="math inline">\sum_{j=1}^\infty P(A_j)=\infty</span>,则<span class="math inline">P(A_n\ i.o.)=1</span>.</p>
@@ -992,11 +1020,11 @@ P(\cup_{j=n}^\infty A_j)&amp;=&amp; \lim_{m\rightarrow\infty}P(\cup_{j=n}^m A_j)
 \end{aligned}
 </span></p>
 </section>
-</section>
 <section id="随机试验的独立性" class="level2">
 <h2 class="anchored" data-anchor-id="随机试验的独立性">随机试验的独立性</h2>
-<section id="随机试验的独立性-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机试验的独立性-1">随机试验的独立性</h3>
+</section>
+<section id="随机试验的独立性-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机试验的独立性-1">随机试验的独立性</h2>
 <p>首先,先考虑两个随机试验,假定 <span class="math inline">(\Omega_i,\mathcal{F}_i,P_i), i=1,2</span> 为第 <span class="math inline">i</span> 个随机试验对应的概率空间.按照之前独立性的理解,两个试验的独立性应当叙述为: [</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1006,8 +1034,8 @@ P(\cup_{j=n}^\infty A_j)&amp;=&amp; \lim_{m\rightarrow\infty}P(\cup_{j=n}^m A_j)
 </span></p>
 <p>]{style=“color: red”} 接着,两个不妥: <span class="math inline">A_1</span> 与 <span class="math inline">A_2</span> 同时发生 应当是这两个事件的交,但它们分别是两个样本空间 <span class="math inline">\Omega_1,\Omega_2</span> 的子集,无法进行运算; 两个概率空间有各自的概率 <span class="math inline">P_1, P_2</span>, 但涉及两个度验,命题中 同时发生的概率 既不能用 <span class="math inline">P_1</span> 也不能用 <span class="math inline">P_2</span> 来度量. 最后,解决方法:构造可以同时描述两个试验的新概率空间 <span class="math inline">(\Omega,\mathcal{F},P)</span>.</p>
 </section>
-<section id="乘积空间的构造" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="乘积空间的构造">乘积空间的构造</h3>
+<section id="乘积空间的构造" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="乘积空间的构造">乘积空间的构造</h2>
 <p>首先,样本乘积空间: <span class="math inline">\Omega:=\Omega_1\times \Omega_2=\{(\omega_1,\omega_2):\omega_1\in\Omega_1\text{且}\omega_2\in \Omega_2\}</span>; 接着,乘积 <span class="math inline">\sigma</span>- 代数 <span class="math inline">\mathcal{F}_1\times\mathcal{F}_2</span>: 可测矩形集类: <span class="math inline">\mathcal{G}:=\{A_1\times A_2: A_1\in\mathcal{F}_1, A_2\in \mathcal{F}_2\}</span>; <span class="math inline">\mathcal{F}_1\times \mathcal{F}_2:=\sigma(\mathcal{G})</span>. 另一方面,乘积概率测度: 对于每个可测矩形 <span class="math inline">A_1\times A_2\in \mathcal{G}</span> 定义如下集函数:</p>
 <p><span id="eq-ch1-timeprob"><span class="math display">
 \begin{aligned}
@@ -1024,8 +1052,8 @@ P(A_1\times A_2)=P_1(A_1)P_2(A_2), \quad A_i\in\mathcal{F}_i, i=1,2.
 </span></p>
 <p>最后,<span class="math inline">(\Omega_i,\mathcal{F}_i,P_i)</span> 的独立性取决于乘积样本空间 <span class="math inline">\Omega_1\times\Omega_2</span> 上的概率是否取作由 <a href="#eq-ch1-timeprob" class="quarto-xref"><span>5</span></a> 所确定的乘积测度.</p>
 </section>
-<section id="n-个试验相互独立的定义" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="n-个试验相互独立的定义"><span class="math inline">n</span> 个试验相互独立的定义</h3>
+<section id="n-个试验相互独立的定义" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="n-个试验相互独立的定义"><span class="math inline">n</span> 个试验相互独立的定义</h2>
 <div id="def-ch1-032" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 7</strong></span> 设有 <span class="math inline">n</span> 个随机试验,第 <span class="math inline">i</span> 个试验的概率空间为 <span class="math inline">(\Omega_i,\mathcal{F}_i,P_i),</span> <span class="math inline">i=1,\cdots,n</span>. 代表这 <span class="math inline">n</span> 个试验的乘积样本空间 <span class="math inline">\Omega=\Omega_1\times \cdots \times \Omega_n</span>, <span class="math inline">\mathcal{F}=\mathcal{F}_1\times \cdots\times \mathcal{F}_n=\sigma (\mathcal{G})</span>, 其中 <span class="math inline">\mathcal{G}</span> 为形如 <span class="math inline">B_1\times\cdots\times B_n (B_i\in\mathcal{F}_i)</span> 的可测矩形的全体.如果 <span class="math inline">(\Omega,\mathcal{F})</span> 上的概率测度 <span class="math inline">P</span> 是 <span class="math inline">P_1,\cdots, P_n</span> 的乘积测度,即对任何 <span class="math inline">B_1\times\cdots\times B_n\in \mathcal{G}</span> 满足</p>
 <p><span class="math display">
@@ -1036,8 +1064,8 @@ P(B_1\times\cdots\times B_n)=P_1(B_1)\cdots P(B_n),
 <p>则称这 <span class="math inline">n</span> 个度验独立. 如果现设 <span class="math display">\Omega_i\equiv \Omega_0, \mathcal{F}_i\equiv \mathcal{F}_0, P_i\equiv P_0, i=1,\cdots,n,</span> 即 <span class="math inline">n</span> 个试验有相同的概率空间,则称它们为 <span class="math inline">n</span> 个 (重) 独立重复试验. 如果在 <span class="math inline">n</span> 个独立重复实验中,每次试验的可能结果为两个:<span class="math inline">A</span> 或 <span class="math inline">\overline{A}</span>, 则称这种试验为 <span style="color: red"><span class="math inline">n</span> 重伯努利试验</span>.</p>
 </div>
 </section>
-<section id="彩票问题" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="彩票问题">彩票问题</h3>
+<section id="彩票问题" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="彩票问题">彩票问题</h2>
 <div id="exm-ch1-065" class="theorem example">
 <p><span class="theorem-title"><strong>例 7</strong></span> 某彩票每周开奖一次,每次提供十万分之一的中奖机会,且各周开奖是独立的.若你每周买一张彩票,坚持十年(每年按 52 周计算),试求未中奖的概率.</p>
 </div>
@@ -1049,7 +1077,6 @@ P(A_1A_2\cdots A_{520})=(1-10^{-5})^{520}=0.9948
 </span></p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -1074,7 +1101,7 @@ P(A_1A_2\cdots A_{520})=(1-10^{-5})^{520}=0.9948
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1107,9 +1134,9 @@ P(A_1A_2\cdots A_{520})=(1-10^{-5})^{520}=0.9948
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1117,7 +1144,7 @@ P(A_1A_2\cdots A_{520})=(1-10^{-5})^{520}=0.9948
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1141,7 +1168,7 @@ P(A_1A_2\cdots A_{520})=(1-10^{-5})^{520}=0.9948
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1154,13 +1181,13 @@ P(A_1A_2\cdots A_{520})=(1-10^{-5})^{520}=0.9948
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1170,11 +1197,12 @@ P(A_1A_2\cdots A_{520})=(1-10^{-5})^{520}=0.9948
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1195,6 +1223,20 @@ P(A_1A_2\cdots A_{520})=(1-10^{-5})^{520}=0.9948
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1212,9 +1254,15 @@ P(A_1A_2\cdots A_{520})=(1-10^{-5})^{520}=0.9948
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1272,9 +1320,16 @@ P(A_1A_2\cdots A_{520})=(1-10^{-5})^{520}=0.9948
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

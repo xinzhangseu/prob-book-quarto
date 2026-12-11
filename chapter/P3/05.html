@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,7 +706,7 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#两个随机变量怎样共同变化" id="toc-两个随机变量怎样共同变化" class="nav-link active" data-scroll-target="#两个随机变量怎样共同变化">两个随机变量怎样共同变化</a></li>
   <li><a href="#和的方差与协方差矩阵" id="toc-和的方差与协方差矩阵" class="nav-link" data-scroll-target="#和的方差与协方差矩阵">和的方差与协方差矩阵</a></li>
   <li><a href="#相关系数及其等号条件" id="toc-相关系数及其等号条件" class="nav-link" data-scroll-target="#相关系数及其等号条件">相关系数及其等号条件</a></li>
@@ -795,7 +801,7 @@ Y=aX+b\quad\text{几乎处处}.
 </section>
 <section id="不相关与独立" class="level2">
 <h2 class="anchored" data-anchor-id="不相关与独立">不相关与独立</h2>
-<p>独立的 <span class="math inline">L^2</span> 变量一定不相关：由 <a href="02.html#thm-ch3-008" class="quarto-xref">定理&nbsp;<span>5</span></a> 有 <span class="math inline">E(XY)=EXEY</span>。反过来一般不成立。</p>
+<p>独立的 <span class="math inline">L^2</span> 变量一定不相关：由 <a href="02-properties.html#thm-ch3-008" class="quarto-xref">定理&nbsp;<span>4</span></a> 有 <span class="math inline">E(XY)=EXEY</span>。反过来一般不成立。</p>
 <div id="exm-ch3-004" class="theorem example">
 <p><span class="theorem-title"><strong>例 2 (完全可预测，却不相关)</strong></span> 设 <span class="math inline">U\sim\operatorname{Uniform}(-1,1)</span>，令 <span class="math inline">Y=U^2</span>。由奇偶性与直接积分， <span class="math display">
 EU=0,\quad EY=\frac13,\quad E(UY)=EU^3=0,
@@ -864,7 +870,7 @@ b_* =\mu_Y-a_*\mu_X,
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -897,9 +903,9 @@ b_* =\mu_Y-a_*\mu_X,
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -907,7 +913,7 @@ b_* =\mu_Y-a_*\mu_X,
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -931,7 +937,7 @@ b_* =\mu_Y-a_*\mu_X,
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -944,13 +950,13 @@ b_* =\mu_Y-a_*\mu_X,
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -960,11 +966,12 @@ b_* =\mu_Y-a_*\mu_X,
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -985,6 +992,20 @@ b_* =\mu_Y-a_*\mu_X,
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1002,9 +1023,15 @@ b_* =\mu_Y-a_*\mu_X,
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1062,9 +1089,16 @@ b_* =\mu_Y-a_*\mu_X,
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

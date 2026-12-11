@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -696,8 +702,15 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#随机微分方程" id="toc-随机微分方程" class="nav-link active" data-scroll-target="#随机微分方程">随机微分方程</a></li>
+  <li><a href="#hjb-方程" id="toc-hjb-方程" class="nav-link" data-scroll-target="#hjb-方程">HJB 方程</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -723,8 +736,8 @@ window.Quarto = {
 
 
 <p>随机控制是现代金融数学的重要工具。</p>
-<section id="随机微分方程" class="level3">
-<h3 class="anchored" data-anchor-id="随机微分方程">随机微分方程</h3>
+<section id="随机微分方程" class="level2">
+<h2 class="anchored" data-anchor-id="随机微分方程">随机微分方程</h2>
 <p>考虑如下随机微分方程：</p>
 <p><span class="math display">
 dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t
@@ -734,8 +747,8 @@ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t
 <p><span class="theorem-title"><strong>定义 1 (适应过程)</strong></span> 随机过程 <span class="math inline">\{X_t\}_{t \geq 0}</span> 称为适应的，如果对于每个 <span class="math inline">t \geq 0</span>，<span class="math inline">X_t</span> 是 <span class="math inline">\mathcal{F}_t</span>-可测的。</p>
 </div>
 </section>
-<section id="hjb-方程" class="level3">
-<h3 class="anchored" data-anchor-id="hjb-方程">HJB 方程</h3>
+<section id="hjb-方程" class="level2">
+<h2 class="anchored" data-anchor-id="hjb-方程">HJB 方程</h2>
 <div id="thm-hjb" class="theorem">
 <p><span class="theorem-title"><strong>定理 1 (HJB方程)</strong></span> 值函数 <span class="math inline">V(x,t)</span> 满足如下 HJB 方程：</p>
 <p><span class="math display">
@@ -769,7 +782,7 @@ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -802,9 +815,9 @@ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -812,7 +825,7 @@ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -836,7 +849,7 @@ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -849,13 +862,13 @@ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -865,11 +878,12 @@ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -890,6 +904,20 @@ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -907,9 +935,15 @@ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -967,9 +1001,16 @@ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

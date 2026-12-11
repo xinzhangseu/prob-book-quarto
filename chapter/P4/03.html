@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -696,8 +702,35 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#中心极限定理问题的由来" id="toc-中心极限定理问题的由来" class="nav-link active" data-scroll-target="#中心极限定理问题的由来">中心极限定理:问题的由来</a></li>
+  <li><a href="#一个例子" id="toc-一个例子" class="nav-link" data-scroll-target="#一个例子">一个例子</a></li>
+  <li><a href="#问题寻求-y_n-的极限分布" id="toc-问题寻求-y_n-的极限分布" class="nav-link" data-scroll-target="#问题寻求-y_n-的极限分布">问题:寻求 <span class="math inline">Y_n</span> 的极限分布</a></li>
+  <li><a href="#独立同分布情形下的中心极限定理" id="toc-独立同分布情形下的中心极限定理" class="nav-link" data-scroll-target="#独立同分布情形下的中心极限定理">独立同分布情形下的中心极限定理</a></li>
+  <li><a href="#lindeberg-lévy-中心极限定理的证明" id="toc-lindeberg-lévy-中心极限定理的证明" class="nav-link" data-scroll-target="#lindeberg-lévy-中心极限定理的证明">Lindeberg-Lévy 中心极限定理的证明</a></li>
+  <li><a href="#标准正态随机数的产生" id="toc-标准正态随机数的产生" class="nav-link" data-scroll-target="#标准正态随机数的产生">标准正态随机数的产生</a></li>
+  <li><a href="#二项分布的正态近似" id="toc-二项分布的正态近似" class="nav-link" data-scroll-target="#二项分布的正态近似">二项分布的正态近似</a></li>
+  <li><a href="#独立不同分布下的中心极限定理" id="toc-独立不同分布下的中心极限定理" class="nav-link" data-scroll-target="#独立不同分布下的中心极限定理">独立不同分布下的中心极限定理</a></li>
+  <li><a href="#lim_nrightarrowinftypmax_1le-ile-nx_i-mu_itausigmay_n0" id="toc-lim_nrightarrowinftypmax_1le-ile-nx_i-mu_itausigmay_n0" class="nav-link" data-scroll-target="#lim_nrightarrowinftypmax_1le-ile-nx_i-mu_itausigmay_n0"><span class="math inline">\lim_{n\rightarrow\infty}P(\max_{1\le i\le n}|X_i-\mu_i|&gt;\tau\sigma(Y_n))=0</span></a></li>
+  <li><a href="#林德伯格中心极限定理" id="toc-林德伯格中心极限定理" class="nav-link" data-scroll-target="#林德伯格中心极限定理">林德伯格中心极限定理</a></li>
+  <li><a href="#一个引理-2" id="toc-一个引理-2" class="nav-link" data-scroll-target="#一个引理-2">一个引理</a></li>
+  <li><a href="#引理证明-2" id="toc-引理证明-2" class="nav-link" data-scroll-target="#引理证明-2">引理证明</a></li>
+  <li><a href="#引理证明法二" id="toc-引理证明法二" class="nav-link" data-scroll-target="#引理证明法二">引理证明(法二)</a></li>
+  <li><a href="#引理的几个常用结论" id="toc-引理的几个常用结论" class="nav-link" data-scroll-target="#引理的几个常用结论">引理的几个常用结论</a></li>
+  <li><a href="#林德伯格中心极限定理证明" id="toc-林德伯格中心极限定理证明" class="nav-link" data-scroll-target="#林德伯格中心极限定理证明">林德伯格中心极限定理证明</a></li>
+  <li><a href="#林德伯格中心极限定理证明-1" id="toc-林德伯格中心极限定理证明-1" class="nav-link" data-scroll-target="#林德伯格中心极限定理证明-1">林德伯格中心极限定理证明</a></li>
+  <li><a href="#证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0" id="toc-证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0" class="nav-link" data-scroll-target="#证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0">证明:<span class="math inline">\big|\prod_{k=1}^{n} \phi_{n k}(t)-\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \rightarrow 0</span></a></li>
+  <li><a href="#证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0-1" id="toc-证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0-1" class="nav-link" data-scroll-target="#证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0-1">证明:<span class="math inline">\big|\prod_{k=1}^{n} \phi_{n k}(t)-\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \rightarrow 0</span></a></li>
+  <li><a href="#证明bigprod_k1nbig1-fract2-sigma_k22-sigmay_n2big-prod_k1n-exp-fract2sigma_k22sigmay_n2big-rightarrow-0" id="toc-证明bigprod_k1nbig1-fract2-sigma_k22-sigmay_n2big-prod_k1n-exp-fract2sigma_k22sigmay_n2big-rightarrow-0" class="nav-link" data-scroll-target="#证明bigprod_k1nbig1-fract2-sigma_k22-sigmay_n2big-prod_k1n-exp-fract2sigma_k22sigmay_n2big-rightarrow-0">证明:<span class="math inline">\big|\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)-\prod_{k=1}^{n} \exp\{-\frac{t^2\sigma_k^2}{2\sigma(Y_n)^2}\}\big| \rightarrow 0</span></a></li>
+  <li><a href="#证明-max-_1-leq-k-leq-n-fracsigma_k2sigmay_n2rightarrow-0" id="toc-证明-max-_1-leq-k-leq-n-fracsigma_k2sigmay_n2rightarrow-0" class="nav-link" data-scroll-target="#证明-max-_1-leq-k-leq-n-fracsigma_k2sigmay_n2rightarrow-0">证明: <span class="math inline">\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\rightarrow 0</span></a></li>
+  <li><a href="#推出-lindeberg-条件的充分条件" id="toc-推出-lindeberg-条件的充分条件" class="nav-link" data-scroll-target="#推出-lindeberg-条件的充分条件">推出 Lindeberg 条件的充分条件</a></li>
+  <li><a href="#李雅普诺夫中心极限定理" id="toc-李雅普诺夫中心极限定理" class="nav-link" data-scroll-target="#李雅普诺夫中心极限定理">李雅普诺夫中心极限定理</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -749,8 +782,8 @@ window.Quarto = {
 <p>在非同分布情形下,Lindeberg 或 Lyapunov 条件用于排除单个变量主导总波动,并保证许多小影响共同形成正态极限.将极限定理用于近似计算时,还应检查独立性,方差规模和尾部条件,并在离散分布的正态近似中考虑连续性修正与有限样本误差.</p>
 </div>
 </div>
-<section id="中心极限定理问题的由来" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="中心极限定理问题的由来">中心极限定理:问题的由来</h3>
+<section id="中心极限定理问题的由来" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="中心极限定理问题的由来">中心极限定理:问题的由来</h2>
 <p>实际生活中,我们会经常会进行误差分析,而误差的产生是由大量微小的相互独立的随机因素叠加而成.举个例子来说:机床加工机械轴使其直径符合规定要求,加工后的机械轴的直径会受以下各种随机因素的影响: 机床振动与转速的影响; 刀具装配与磨损的影响; 钢材成份与产地的影响; 量具的误差,测量技术的影响; 车间的温度,湿度,照明,工作电压的影响等等. 若记每个因素使每个加工轴的直径产生的误差为 <span class="math inline">X_i, i=1,\cdots,n</span>, 则最终对加工轴直径产生的误差为</p>
 <p><span class="math display">
 \begin{aligned}
@@ -759,8 +792,8 @@ Y_n=\sum_{i=1}X_i
 </span></p>
 <p>此外,显然在实际中,我们必然要关心当 <span class="math inline">n\rightarrow\infty</span> 时 <span class="math inline">Y_n</span> 的分布是什么? 相应地,为什么我们不根据 <span class="math inline">X_i</span> 的分布用卷积公式来计算 <span class="math inline">Y_n</span> 的分布?</p>
 </section>
-<section id="一个例子" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="一个例子">一个例子</h3>
+<section id="一个例子" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="一个例子">一个例子</h2>
 <div id="exm-ch4-005" class="theorem example">
 <p><span class="theorem-title"><strong>例 1</strong></span> 设 <span class="math inline">\{X_n\}</span> 为独立同分布的随机变量序列,其共同的分布为区间 <span class="math inline">(0,1)</span> 上的均匀分布.记 <span class="math inline">Y_n=\sum_{i=1}^nX_i</span>, 试计算 <span class="math inline">Y_n</span> 的分布.</p>
 </div>
@@ -771,8 +804,8 @@ Y_n=\sum_{i=1}X_i
 </figure>
 </div>
 </section>
-<section id="问题寻求-y_n-的极限分布" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="问题寻求-y_n-的极限分布">问题:寻求 <span class="math inline">Y_n</span> 的极限分布</h3>
+<section id="问题寻求-y_n-的极限分布" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="问题寻求-y_n-的极限分布">问题:寻求 <span class="math inline">Y_n</span> 的极限分布</h2>
 <p>从上面均匀分布的例子可知:</p>
 <p><span class="math display">
 \begin{aligned}
@@ -793,8 +826,8 @@ Y_n^*:=\dfrac{Y_n-E(Y_n)}{\sqrt{D(Y_n)}}
 \end{aligned}
 </span></p>
 </section>
-<section id="独立同分布情形下的中心极限定理" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="独立同分布情形下的中心极限定理">独立同分布情形下的中心极限定理</h3>
+<section id="独立同分布情形下的中心极限定理" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="独立同分布情形下的中心极限定理">独立同分布情形下的中心极限定理</h2>
 <div id="thm-ch4-020" class="theorem">
 <p><span class="theorem-title"><strong>定理 1</strong></span> 设 <span class="math inline">\{X_n\}</span> 是独立同分布的随机变量序列,且 <span class="math inline">E (X_i)=\mu, D (X_i)=\sigma^2&gt;0</span> 存在,若记</p>
 <p><span class="math display">
@@ -810,8 +843,8 @@ Y_n^*=\dfrac{\sum_{i=1}^nX_i-n\mu}{\sigma\sqrt{n}},
 </span></p>
 </div>
 </section>
-<section id="lindeberg-lévy-中心极限定理的证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="lindeberg-lévy-中心极限定理的证明">Lindeberg-Lévy 中心极限定理的证明</h3>
+<section id="lindeberg-lévy-中心极限定理的证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="lindeberg-lévy-中心极限定理的证明">Lindeberg-Lévy 中心极限定理的证明</h2>
 <p><strong>证明.</strong>&nbsp;要证 <span class="math inline">Y_n^*</span> 依分布收敛于标准正态分布,只需要说明其特征函数收敛于标准正态分布的特征函数即可. 注意到 <span class="math inline">Y_n^*=\sum_{i=1}^n\dfrac{X_i-\mu}{\sigma\sqrt{n}}</span>. 故若记 <span class="math inline">Z_i:=X_i-\mu</span> 的特征函数为 <span class="math inline">\varphi (t)</span>, 则</p>
 <p><span class="math display">
 \begin{aligned}
@@ -822,8 +855,8 @@ Y_n^*=\dfrac{\sum_{i=1}^nX_i-n\mu}{\sigma\sqrt{n}},
 \end{aligned}
 </span></p>
 </section>
-<section id="标准正态随机数的产生" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="标准正态随机数的产生">标准正态随机数的产生</h3>
+<section id="标准正态随机数的产生" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="标准正态随机数的产生">标准正态随机数的产生</h2>
 <p>首先,在随机模拟中经常会需要产生正态随机数,下面我们介绍一种利用中心极限定理通过 <span class="math inline">(0,1)</span> 上的均匀分布的随机数来产生正态分布 <span class="math inline">N (\mu,\sigma^2)</span> 随机数的方法; 接着,中心极限定理理论分析:设 <span class="math inline">X_1,\cdots,X_n,\cdots</span> 为一列独立同 <span class="math inline">(0,1)</span> 上的均匀分布的随机变量序列,则 <span class="math inline">E (X_i)=1/2, D (X_i)=1/12</span>, 故</p>
 <p><span class="math display">
 \begin{aligned}
@@ -832,8 +865,8 @@ Y_n^*=\dfrac{\sum_{i=1}^nX_i-n\mu}{\sigma\sqrt{n}},
 </span></p>
 <p>特别的,若 <span class="math inline">n=12</span>, 则 <span class="math inline">X_1+X_2+\cdots+X_{12}-6</span> 近似服从标准正态分布. 最后,产生正态随机数的方法: 从计算机中产生 12 个 <span class="math inline">(0,1)</span> 上均匀分布随机数,记为 <span class="math inline">x_1,\cdots, x_{12}</span>; 计算 <span class="math inline">y=x_1+\cdots+x_{12}-6</span>, 由上面分析知可将 <span class="math inline">y</span> 看成 <span class="math inline">N (0,1)</span> 的一个随机数; 计算 <span class="math inline">z=\mu+\sigma y</span>, 可将 <span class="math inline">z</span> 看成 <span class="math inline">N (\mu,\sigma^2)</span> 分布的随机数; 重复上面步骤 <span class="math inline">n</span> 次,即可得到 <span class="math inline">n</span> 个 <span class="math inline">N (\mu,\sigma^2)</span> 分布随机数.</p>
 </section>
-<section id="二项分布的正态近似" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二项分布的正态近似">二项分布的正态近似</h3>
+<section id="二项分布的正态近似" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="二项分布的正态近似">二项分布的正态近似</h2>
 <div id="thm-ch4-021" class="theorem">
 <p><span class="theorem-title"><strong>定理 2</strong></span> 设 <span class="math inline">n</span> 重伯努利试验中,事件 <span class="math inline">A</span> 在每次试验中出现的概率为 <span class="math inline">p\in (0,1)</span>, 记 <span class="math inline">S_n</span> 为 <span class="math inline">n</span> 重伯努利试验中事件 <span class="math inline">A</span> 出现的次数,则对任意的 <span class="math inline">y\in R</span> 均有</p>
 <p><span class="math display">
@@ -849,8 +882,8 @@ P(Y_n^*\le y)\approx \Phi(y)=\beta
 \end{aligned}
 </span></p>
 </section>
-<section id="独立不同分布下的中心极限定理" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="独立不同分布下的中心极限定理">独立不同分布下的中心极限定理</h3>
+<section id="独立不同分布下的中心极限定理" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="独立不同分布下的中心极限定理">独立不同分布下的中心极限定理</h2>
 <p>设 <span class="math inline">\{X_n\}</span> 是一个相互独立的随机变量序列,其期望与方差有限分别为</p>
 <p><span class="math display">
 \begin{aligned}
@@ -871,8 +904,8 @@ A_{ni}=\left\{\big|\dfrac{X_i-\mu_i}{\sigma(Y_n)}\big|&gt;\tau\right\}=\left\{|X
 </span></p>
 <p>发生的可能性小或直接要求其概率趋于 0. 相应地,为达目的,我们要求 <span class="math inline">\lim_{n\rightarrow\infty} P (\max_{1\le i\le n}|X_i-\mu_i|&gt;\tau\sigma (Y_n))=0</span>.</p>
 </section>
-<section id="lim_nrightarrowinftypmax_1le-ile-nx_i-mu_itausigmay_n0" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="lim_nrightarrowinftypmax_1le-ile-nx_i-mu_itausigmay_n0"><span class="math inline">\lim_{n\rightarrow\infty}P(\max_{1\le i\le n}|X_i-\mu_i|&gt;\tau\sigma(Y_n))=0</span></h3>
+<section id="lim_nrightarrowinftypmax_1le-ile-nx_i-mu_itausigmay_n0" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="lim_nrightarrowinftypmax_1le-ile-nx_i-mu_itausigmay_n0"><span class="math inline">\lim_{n\rightarrow\infty}P(\max_{1\le i\le n}|X_i-\mu_i|&gt;\tau\sigma(Y_n))=0</span></h2>
 <p>注意到</p>
 <p><span class="math display">
 \begin{aligned}
@@ -889,8 +922,8 @@ A_{ni}=\left\{\big|\dfrac{X_i-\mu_i}{\sigma(Y_n)}\big|&gt;\tau\right\}=\left\{|X
 </span></p>
 <p>就可保证 <span class="math inline">Y_n^*</span> 中各加项充分的小</p>
 </section>
-<section id="林德伯格中心极限定理" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="林德伯格中心极限定理">林德伯格中心极限定理</h3>
+<section id="林德伯格中心极限定理" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="林德伯格中心极限定理">林德伯格中心极限定理</h2>
 <div id="thm-ch4-022" class="theorem">
 <p><span class="theorem-title"><strong>定理 3</strong></span> 设独立随机变量序列 <span class="math inline">\{X_n\}</span> 满足林德伯格条件</p>
 <p><span id="eq-ch4-lindeberg"><span class="math display">
@@ -909,18 +942,18 @@ A_{ni}=\left\{\big|\dfrac{X_i-\mu_i}{\sigma(Y_n)}\big|&gt;\tau\right\}=\left\{|X
 <p><span class="proof-title"><em>注记 1</em>. </span>假设 <span class="math inline">\{X_n\}</span> 独立同分布且方差有限,则容易验证上述的林德伯格条件满足,从而我们先前在独立同分布情形下的中心极限定理是林德伯格中收极限定理的特例.</p>
 </div>
 </section>
-<section id="一个引理-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="一个引理-2">一个引理</h3>
+<section id="一个引理-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="一个引理-2">一个引理</h2>
 <div id="lem-ch4-eixtaylor" class="theorem lemma">
 <p><span class="theorem-title"><strong>引理 1</strong></span> 对一切 <span class="math inline">x \in R</span> 及非负整数 <span class="math inline">n</span> 有 <span class="math display">\left|e^{i x}-\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}\right| \leq\left[\frac{|x|^{n+1}}{(n+1)!}\right] \wedge\left[\frac{2|x|^{n}}{n!}\right]</span></p>
 </div>
 </section>
-<section id="引理证明-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="引理证明-2">引理证明</h3>
+<section id="引理证明-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="引理证明-2">引理证明</h2>
 <p>根据带 Lagrange 余项的 Taylor 展开,得到 <span class="math display">\exp (\mathrm{i} x)=\sum_{k=0}^{n} \frac{(\mathrm{i} x)^{k}}{k!}+\frac{(\mathrm{i} x)^{n+1}}{(n+1)!} \exp (\mathrm{i} u),  u \in[0, x],</span> 接着,对于任意的 <span class="math inline">x \in \mathbb{R}</span> 和 <span class="math inline">n \ge 0</span>, <span class="math display">\left|\exp (\mathrm{i} x)-\sum_{k=0}^{n} \frac{(\mathrm{i} x)^{k}}{k!}\right| \leqslant \frac{|x|^{n+1}}{(n+1)!} .</span> 另一方面,当 <span class="math inline">n \ge 1</span> 时, 我们有 <span class="math display">\left|\exp (\mathrm{i} x)-\sum_{k=0}^{n} \frac{(\mathrm{i} x)^{k}}{k!}\right| \leqslant\left|\exp (\mathrm{i} x)-\sum_{k=0}^{n-1} \frac{(\mathrm{i} x)^{k}}{k!}\right|+\frac{|x|^{n}}{n!} \leqslant \frac{2|x|^{n}}{n!} .</span> 于是,当<span class="math inline">n=0</span>时, 显然有 <span class="math display">\left|\exp (\mathrm{i} x)-1\right| \le 2 .</span> 综上所述, 引理得证.</p>
 </section>
-<section id="引理证明法二" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="引理证明法二">引理证明(法二)</h3>
+<section id="引理证明法二" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="引理证明法二">引理证明(法二)</h2>
 <p>首先,用分部积分可得</p>
 <p><span id="eq-ch4-sepinte"><span class="math display">
 \begin{aligned}
@@ -935,8 +968,8 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
 \tag{3}</span></span></p>
 <p>由此推出估计式<span class="math inline">\big|e^{i x}-\sum_{k=0}^{n} \dfrac{(i x)^{k}}{k!}\big| \leq \dfrac{|x|^{n+1}}{(n+1)!}</span>. 于是,将@eq-ch4-sepinte 式中 <span class="math inline">n</span> 换为 <span class="math inline">n-1</span> ,解出右方积分并代入@eq-ch4-digui 便推出 <span class="math display">e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n}}{(n-1)!} \int_{0}^{x}(x-s)^{n-1}\left(e^{i s}-1\right) d s</span> 故可得另一估计式<span class="math inline">\left|e^{i x}-\sum_{k=0}^{n} \dfrac{(i x)^{k}}{k!}\right| \leq \dfrac{2|x|^{n}}{n!}</span>. 最后,联合上述两个估计式可得引理结论.</p>
 </section>
-<section id="引理的几个常用结论" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="引理的几个常用结论">引理的几个常用结论</h3>
+<section id="引理的几个常用结论" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="引理的几个常用结论">引理的几个常用结论</h2>
 <div id="rem-ch4-005" class="proof remark">
 <p><span class="proof-title"><em>注记 2</em>. </span>若引理中的<span class="math inline">n=0,1,2</span>, 则有</p>
 <p><span class="math display">
@@ -948,8 +981,8 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
 </span></p>
 </div>
 </section>
-<section id="林德伯格中心极限定理证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="林德伯格中心极限定理证明">林德伯格中心极限定理证明</h3>
+<section id="林德伯格中心极限定理证明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="林德伯格中心极限定理证明">林德伯格中心极限定理证明</h2>
 <p>首先,只需证 <span class="math inline">Y_n^*:=\frac{\sum_{k=1}^n(X_k-E[X_k])}{\sqrt{D(\sum_{k=1}^nX_k)}}</span> 的特征函数列收敛到标准正态分布的特征函数,即</p>
 <p><span id="eq-ch4-celimit"><span class="math display">
 \begin{aligned}
@@ -964,8 +997,8 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
 \tag{5}</span></span></p>
 <p>最后,而待证的@eq-ch4-celimit 式变为 <span class="math inline">n \rightarrow \infty</span> 时有 <span class="math display">\phi_{n}(t)=\prod_{k=1}^{n} \phi_{n k}(t) \longrightarrow \exp\{-\frac{t^2}{2}\},  \forall t \in R</span></p>
 </section>
-<section id="林德伯格中心极限定理证明-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="林德伯格中心极限定理证明-1">林德伯格中心极限定理证明</h3>
+<section id="林德伯格中心极限定理证明-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="林德伯格中心极限定理证明-1">林德伯格中心极限定理证明</h2>
 <p>注意到</p>
 <p><span class="math display">
 \begin{aligned}
@@ -982,8 +1015,8 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
 \end{aligned}
 </span></p>
 </section>
-<section id="证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0">证明:<span class="math inline">\big|\prod_{k=1}^{n} \phi_{n k}(t)-\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \rightarrow 0</span></h3>
+<section id="证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0">证明:<span class="math inline">\big|\prod_{k=1}^{n} \phi_{n k}(t)-\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \rightarrow 0</span></h2>
 <p>由 <a href="#lem-ch4-eixtaylor" class="quarto-xref">引理&nbsp;<span>1</span></a> 可知,对一切 <span class="math inline">t \in R</span> 有 <span class="math display">\big|e^{i t x}-\big(1+i t x-\frac{1}{2} t^{2} x^{2}\big)\big| \leq|t x|^{2} \wedge|t x|^{3}</span> 注意到 <span class="math inline">X_{nk}</span> 二阶矩有限,两边对 <span class="math inline">F_{n k}</span> 取积分得 <span class="math display">\big|\phi_{n k}(t)-\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^{2}}\big)\big| \leq \int_{-\infty}^\infty |tx|^2\wedge |tx|^3dF_{nk}(x)</span> 另一方面,而对任何 <span class="math inline">\tau&gt;0</span> ,上式右方不超过</p>
 <p><span class="math display">
 \begin{aligned}
@@ -993,8 +1026,8 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
 </span></p>
 <p>由于 <span class="math inline">\sum_{k=1}^{n} \sigma_{k}^{2} / \sigma(Y_n)^{2}=D\big(Y_n^*\big)=1</span>, 求和便推出 <span class="math display">\sum_{k=1}^{n}\big|\phi_{n k}(t)-\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^{2}}\big)\big| \leq \tau|t|^{3}+t^{2} \sum_{k=1}^{n} \int_{(|x| \geq \tau)} x^{2} d F_{n k}(x)</span></p>
 </section>
-<section id="证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0-1">证明:<span class="math inline">\big|\prod_{k=1}^{n} \phi_{n k}(t)-\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \rightarrow 0</span></h3>
+<section id="证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="证明bigprod_k1n-phi_n-kt-prod_k1nbig1-fract2-sigma_k22-sigmay_n2bigbig-rightarrow-0-1">证明:<span class="math inline">\big|\prod_{k=1}^{n} \phi_{n k}(t)-\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \rightarrow 0</span></h2>
 <p>首先,上式先令 <span class="math inline">n \rightarrow \infty</span> 再令 <span class="math inline">\tau \downarrow 0</span>, 由@eq-ch4-lindebergcondi-2 式得 <span class="math display">\sum_{k=1}^{n}\big|\phi_{n k}(t)-\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)\big| \rightarrow 0,  t \in R</span> 故</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1003,8 +1036,8 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
 </span></p>
 <p>得证.</p>
 </section>
-<section id="证明bigprod_k1nbig1-fract2-sigma_k22-sigmay_n2big-prod_k1n-exp-fract2sigma_k22sigmay_n2big-rightarrow-0" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="证明bigprod_k1nbig1-fract2-sigma_k22-sigmay_n2big-prod_k1n-exp-fract2sigma_k22sigmay_n2big-rightarrow-0">证明:<span class="math inline">\big|\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)-\prod_{k=1}^{n} \exp\{-\frac{t^2\sigma_k^2}{2\sigma(Y_n)^2}\}\big| \rightarrow 0</span></h3>
+<section id="证明bigprod_k1nbig1-fract2-sigma_k22-sigmay_n2big-prod_k1n-exp-fract2sigma_k22sigmay_n2big-rightarrow-0" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="证明bigprod_k1nbig1-fract2-sigma_k22-sigmay_n2big-prod_k1n-exp-fract2sigma_k22sigmay_n2big-rightarrow-0">证明:<span class="math inline">\big|\prod_{k=1}^{n}\big(1-\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}\big)-\prod_{k=1}^{n} \exp\{-\frac{t^2\sigma_k^2}{2\sigma(Y_n)^2}\}\big| \rightarrow 0</span></h2>
 <p>注意到当 <span class="math inline">|z| \leq 1 / 2</span> 时有 <span class="math display">\left|e^{z}-1-z\right| \leq \frac{1}{2} \sum_{k=2}^{\infty}|z|^{k}=\frac{1}{2}|z|^{2} /(1-|z|) \leq z^{2}</span> 接着,取 <span class="math inline">z=\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}</span>, 可得</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1016,8 +1049,8 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
 </span></p>
 <p>若<span class="math inline">\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\rightarrow 0</span>, 则定理得证.</p>
 </section>
-<section id="证明-max-_1-leq-k-leq-n-fracsigma_k2sigmay_n2rightarrow-0" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="证明-max-_1-leq-k-leq-n-fracsigma_k2sigmay_n2rightarrow-0">证明: <span class="math inline">\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\rightarrow 0</span></h3>
+<section id="证明-max-_1-leq-k-leq-n-fracsigma_k2sigmay_n2rightarrow-0" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="证明-max-_1-leq-k-leq-n-fracsigma_k2sigmay_n2rightarrow-0">证明: <span class="math inline">\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\rightarrow 0</span></h2>
 <p>首先,对任何 <span class="math inline">\tau&gt;0</span> 有</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1027,8 +1060,8 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
 </span></p>
 <p>从而 <span class="math display">\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2} \leq \tau^{2}+\sum_{k=1}^{n} \int_{(|x| \geq \tau)} x^{2} d F_{n k}(x)</span> 再次令 <span class="math inline">n \rightarrow \infty</span> 及 <span class="math inline">\tau \downarrow 0</span>, 由@eq-ch4-lindebergcondi-2 式得 <span class="math display">\lim _{n}\left\{\max _{1 \leq k \leq n} \frac{\sigma_{k}^{2}}{\sigma(Y_n)^2}\right\}=0</span> 进而, 若<span class="math inline">z=\frac{t^{2} \sigma_{k}^{2}}{2 \sigma(Y_n)^2}</span>, 当<span class="math inline">n</span>充分大时<span class="math inline">|z| \leq 1 / 2</span>.</p>
 </section>
-<section id="推出-lindeberg-条件的充分条件" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="推出-lindeberg-条件的充分条件">推出 Lindeberg 条件的充分条件</h3>
+<section id="推出-lindeberg-条件的充分条件" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="推出-lindeberg-条件的充分条件">推出 Lindeberg 条件的充分条件</h2>
 <div id="thm-ch4-023" class="theorem">
 <p><span class="theorem-title"><strong>定理 4</strong></span> 设 <span class="math inline">\{X_n\}</span> 为独立随机变量序列,如果存在常数列 <span class="math inline">\{L_n\}</span> 使得</p>
 <p><span class="math display">
@@ -1048,8 +1081,8 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
 </span></p>
 <p>最后,这表明林德伯格条件@eq-ch4-lindeberg 式成立,故 <span class="math inline">\left\{X_{n}\right\}</span> 满足中心极限定理.</p>
 </section>
-<section id="李雅普诺夫中心极限定理" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="李雅普诺夫中心极限定理">李雅普诺夫中心极限定理</h3>
+<section id="李雅普诺夫中心极限定理" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="李雅普诺夫中心极限定理">李雅普诺夫中心极限定理</h2>
 <div id="thm-ch4-024" class="theorem">
 <p><span class="theorem-title"><strong>定理 5</strong></span> 设 <span class="math inline">\{X_n\}</span> 为独立随机变量序列,若存在 <span class="math inline">\delta&gt;0</span> 满足</p>
 <p><span class="math display">
@@ -1094,7 +1127,7 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1127,9 +1160,9 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1137,7 +1170,7 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1161,7 +1194,7 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1174,13 +1207,13 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1190,11 +1223,12 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1215,6 +1249,20 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1232,9 +1280,15 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1292,9 +1346,16 @@ e^{i x}=\sum_{k=0}^{n} \frac{(i x)^{k}}{k!}+\frac{i^{n+1}}{n!} \int_{0}^{x}(x-s)
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {

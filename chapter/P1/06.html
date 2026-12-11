@@ -490,13 +490,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望：从平均到积分</span></a>
+ <span class="menu-text">数学期望的由来与定义</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/02-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">期望的性质与计算</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">积分、求和与极限的交换</span></a>
+ <span class="menu-text">概率积分的极限定理</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -700,12 +706,42 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">目录</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#条件思考的重要性" id="toc-条件思考的重要性" class="nav-link active" data-scroll-target="#条件思考的重要性">条件思考的重要性</a></li>
+  <li><a href="#条件思考的重要性-1" id="toc-条件思考的重要性-1" class="nav-link" data-scroll-target="#条件思考的重要性-1">条件思考的重要性</a></li>
   <li><a href="#条件概率的定义和直观解释" id="toc-条件概率的定义和直观解释" class="nav-link" data-scroll-target="#条件概率的定义和直观解释">条件概率的定义和直观解释</a></li>
+  <li><a href="#条件概率的引入" id="toc-条件概率的引入" class="nav-link" data-scroll-target="#条件概率的引入">条件概率的引入</a></li>
+  <li><a href="#条件概率的引入-1" id="toc-条件概率的引入-1" class="nav-link" data-scroll-target="#条件概率的引入-1">条件概率的引入</a></li>
+  <li><a href="#条件概率的引入-2" id="toc-条件概率的引入-2" class="nav-link" data-scroll-target="#条件概率的引入-2">条件概率的引入</a></li>
+  <li><a href="#条件概率的定义" id="toc-条件概率的定义" class="nav-link" data-scroll-target="#条件概率的定义">条件概率的定义</a></li>
+  <li><a href="#条件概率的例子" id="toc-条件概率的例子" class="nav-link" data-scroll-target="#条件概率的例子">条件概率的例子</a></li>
+  <li><a href="#条件概率的注" id="toc-条件概率的注" class="nav-link" data-scroll-target="#条件概率的注">条件概率的注</a></li>
+  <li><a href="#条件概率的性质" id="toc-条件概率的性质" class="nav-link" data-scroll-target="#条件概率的性质">条件概率的性质</a></li>
+  <li><a href="#乘法公式" id="toc-乘法公式" class="nav-link" data-scroll-target="#乘法公式">乘法公式</a></li>
   <li><a href="#全概率公式与贝叶斯公式" id="toc-全概率公式与贝叶斯公式" class="nav-link" data-scroll-target="#全概率公式与贝叶斯公式">全概率公式与贝叶斯公式</a></li>
+  <li><a href="#全概率公式的引入" id="toc-全概率公式的引入" class="nav-link" data-scroll-target="#全概率公式的引入">全概率公式的引入</a></li>
+  <li><a href="#全概率公式的引入-1" id="toc-全概率公式的引入-1" class="nav-link" data-scroll-target="#全概率公式的引入-1">全概率公式的引入</a></li>
+  <li><a href="#全概率公式" id="toc-全概率公式" class="nav-link" data-scroll-target="#全概率公式">全概率公式</a></li>
+  <li><a href="#全概率公式图示" id="toc-全概率公式图示" class="nav-link" data-scroll-target="#全概率公式图示">全概率公式图示</a></li>
+  <li><a href="#全概率公式-续" id="toc-全概率公式-续" class="nav-link" data-scroll-target="#全概率公式-续">全概率公式( 续)</a></li>
   <li><a href="#贝叶斯公式" id="toc-贝叶斯公式" class="nav-link" data-scroll-target="#贝叶斯公式">贝叶斯公式</a></li>
+  <li><a href="#贝叶斯公式-1" id="toc-贝叶斯公式-1" class="nav-link" data-scroll-target="#贝叶斯公式-1">贝叶斯公式</a></li>
+  <li><a href="#贝叶斯几率" id="toc-贝叶斯几率" class="nav-link" data-scroll-target="#贝叶斯几率">贝叶斯几率</a></li>
+  <li><a href="#全概率与贝叶斯内涵由因到果由果推因" id="toc-全概率与贝叶斯内涵由因到果由果推因" class="nav-link" data-scroll-target="#全概率与贝叶斯内涵由因到果由果推因">全概率与贝叶斯内涵:由因到果,由果推因</a></li>
+  <li><a href="#条件全概率公式和条件贝叶斯公式" id="toc-条件全概率公式和条件贝叶斯公式" class="nav-link" data-scroll-target="#条件全概率公式和条件贝叶斯公式">条件全概率公式和条件贝叶斯公式</a></li>
   <li><a href="#条件概率全概率与贝叶斯公式的应用" id="toc-条件概率全概率与贝叶斯公式的应用" class="nav-link" data-scroll-target="#条件概率全概率与贝叶斯公式的应用">条件概率,全概率与贝叶斯公式的应用</a></li>
+  <li><a href="#条件性思维谬误控方证人的错误" id="toc-条件性思维谬误控方证人的错误" class="nav-link" data-scroll-target="#条件性思维谬误控方证人的错误">条件性思维谬误:控方证人的错误</a></li>
+  <li><a href="#条件性思维谬误控方证人的错误-1" id="toc-条件性思维谬误控方证人的错误-1" class="nav-link" data-scroll-target="#条件性思维谬误控方证人的错误-1">条件性思维谬误:控方证人的错误</a></li>
+  <li><a href="#monty-hall三门问题" id="toc-monty-hall三门问题" class="nav-link" data-scroll-target="#monty-hall三门问题">Monty Hall三门问题</a></li>
+  <li><a href="#monty-hall-问题续" id="toc-monty-hall-问题续" class="nav-link" data-scroll-target="#monty-hall-问题续">Monty Hall 问题(续)</a></li>
+  <li><a href="#monty-hall-三门问题图示" id="toc-monty-hall-三门问题图示" class="nav-link" data-scroll-target="#monty-hall-三门问题图示">Monty Hall 三门问题图示</a></li>
+  <li><a href="#随机徘徊的吸收概率" id="toc-随机徘徊的吸收概率" class="nav-link" data-scroll-target="#随机徘徊的吸收概率">随机徘徊的吸收概率</a></li>
+  <li><a href="#simpson-悖论" id="toc-simpson-悖论" class="nav-link" data-scroll-target="#simpson-悖论">Simpson 悖论</a></li>
+  <li><a href="#敏感性问题调查" id="toc-敏感性问题调查" class="nav-link" data-scroll-target="#敏感性问题调查">敏感性问题调查</a></li>
+  <li><a href="#敏感性问题调查-1" id="toc-敏感性问题调查-1" class="nav-link" data-scroll-target="#敏感性问题调查-1">敏感性问题调查</a></li>
+  <li><a href="#bayesian滤波" id="toc-bayesian滤波" class="nav-link" data-scroll-target="#bayesian滤波">Bayesian滤波</a></li>
+  <li><a href="#bayesian滤波-1" id="toc-bayesian滤波-1" class="nav-link" data-scroll-target="#bayesian滤波-1">Bayesian滤波</a></li>
+  <li><a href="#bayesian滤波-2" id="toc-bayesian滤波-2" class="nav-link" data-scroll-target="#bayesian滤波-2">Bayesian滤波</a></li>
   </ul>
 </nav>
     </div>
@@ -761,29 +797,30 @@ window.Quarto = {
 </div>
 <section id="条件思考的重要性" class="level2">
 <h2 class="anchored" data-anchor-id="条件思考的重要性">条件思考的重要性</h2>
-<section id="条件思考的重要性-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件思考的重要性-1">条件思考的重要性</h3>
-<p>条件概率说明了如何以合乎逻辑且相一致的方式将证据纳入人们对世界的理解当中. 同时,添加条件是一种非常有用的解决问题的策略. 此外,条件既可以作为更新判断依据的方法,也是解决问题的策略. 相应地,条件是统计学的灵魂.</p>
 </section>
+<section id="条件思考的重要性-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件思考的重要性-1">条件思考的重要性</h2>
+<p>条件概率说明了如何以合乎逻辑且相一致的方式将证据纳入人们对世界的理解当中. 同时,添加条件是一种非常有用的解决问题的策略. 此外,条件既可以作为更新判断依据的方法,也是解决问题的策略. 相应地,条件是统计学的灵魂.</p>
 </section>
 <section id="条件概率的定义和直观解释" class="level2">
 <h2 class="anchored" data-anchor-id="条件概率的定义和直观解释">条件概率的定义和直观解释</h2>
-<section id="条件概率的引入" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件概率的引入">条件概率的引入</h3>
+</section>
+<section id="条件概率的引入" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件概率的引入">条件概率的引入</h2>
 <div id="exm-ch1-029" class="theorem example">
 <p><span class="theorem-title"><strong>例 1</strong></span> 抛掷一枚均匀的骰子一次,已知掷出的点数为奇数,试求点数大于<span class="math inline">1</span>的概率.</p>
 </div>
 <p><span class="math inline">\Omega=\{1,2,\cdots,6\}, A=\{1,3,5\}, B=\{2,3,4,5,6\}</span>; 令<span class="math inline">P(B|A)</span>表示已知<span class="math inline">A</span>发生的情况下<span class="math inline">B</span>发生的概率; 此外,<span class="math inline">A=\{1,3,5\}</span>, <span class="math inline">B</span>发生就是<span class="math inline">AB=\{3,5\}</span>发生,于是 <span class="math display">P(B|A)=\frac{|AB|}{|A|}=\frac{2}{3}.</span> 相应地,在原样本空间考虑: <span class="math display">P(AB)=\frac{|AB|}{|\Omega|}=\frac{2}{6},\quad P(A)=\frac{|A|}{|\Omega|}=\frac{3}{6}.</span> 相应地,易验证:<span class="math display">P(B|A)=\frac{P(AB)}{P(A)}=\frac{2}{3}.</span></p>
 </section>
-<section id="条件概率的引入-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件概率的引入-1">条件概率的引入</h3>
+<section id="条件概率的引入-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件概率的引入-1">条件概率的引入</h2>
 <div id="exm-ch1-030" class="theorem example">
 <p><span class="theorem-title"><strong>例 2</strong></span> 从分别写有号码<span class="math inline">1,2,\cdots,10</span>的<span class="math inline">10</span>张卡片中随机抽取一张,已知抽出的卡片的号码不小于<span class="math inline">3</span>,试求其号码为偶数的概率.</p>
 </div>
 <p><span class="math inline">\Omega=\{1,2,\cdots,10\}, A=\{3,4,\cdots,10\}, B=\{2,4,6,8,10\}</span>; 同时,类似上一例: <span class="math display">P(B|A)=\frac{|AB|}{|A|}=\frac{4}{8}=\frac{1}{2}.</span> 此外,在原样本空间考虑: <span class="math display">P(AB)=\frac{|AB|}{|\Omega|}=\frac{4}{10}=\frac{2}{5},\quad P(A)=\frac{|A|}{|\Omega|}=\frac{8}{10}=\frac{4}{5}.</span> 相应地,易验证:<span class="math display">P(B|A)=\frac{P(AB)}{P(A)}=\frac{1}{2}.</span></p>
 </section>
-<section id="条件概率的引入-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件概率的引入-2">条件概率的引入</h3>
+<section id="条件概率的引入-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件概率的引入-2">条件概率的引入</h2>
 <div id="exm-ch1-031" class="theorem example">
 <p><span class="theorem-title"><strong>例 3</strong></span> 考察有两个小孩的家庭,其样本空间为<span class="math inline">\Omega:=\{bb,bg,gb,gg\}</span>,其中<span class="math inline">b, g</span>分别表男孩与女孩,<span class="math inline">bg</span>表示大的是男孩,小的是女孩,其他样本点类似说明. 在<span class="math inline">\Omega</span>中的四个样本点可能情况下,我们讨论如下事件的概率:</p>
 <p>事件<span class="math inline">A:=\{\text{家中至少有一个女孩}\}</span>发生的概率为<span class="math inline">P(A)=\dfrac{3}{4}</span>. 若已知<span class="math inline">B:=\{\text{家中至少有一个男孩}\}</span>发生,再求<span class="math inline">A</span>发生的概率为</p>
@@ -800,8 +837,8 @@ P(A|B)=\frac{2/4}{3/4}=\frac{P(AB)}{P(B)}
 </span></p>
 </div>
 </section>
-<section id="条件概率的定义" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件概率的定义">条件概率的定义</h3>
+<section id="条件概率的定义" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件概率的定义">条件概率的定义</h2>
 <div id="def-ch1-024" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 1</strong></span> 设 <span class="math inline">(\Omega,\mathcal{F},P)</span> 为概率空间. <span class="math inline">A\in\mathcal{F}</span>, <span class="math inline">B\in\mathcal{F}</span>, 若 <span class="math inline">P (B)&gt;0</span>, 则称 <span class="math display">P (A|B)=\frac{P (AB)}{P (B)}</span> 为 在已知 <span class="math inline">B</span> 发生的情况下,<span class="math inline">A</span> 发生的 <span style="color: red">条件概率</span>, 简称条件概率.</p>
 </div>
@@ -810,8 +847,8 @@ P(A|B)=\frac{2/4}{3/4}=\frac{P(AB)}{P(B)}
 <p>原则性方法: <span class="math inline">P (A|B)=\dfrac{P (AB)}{P (B)}</span>. 同时,把 <span class="math inline">B</span> 作为样本空间看待 (经常显得非常方便): <span class="math inline">P (A|B)=\dfrac{|AB|}{|B|}</span>.</p>
 </div>
 </section>
-<section id="条件概率的例子" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件概率的例子">条件概率的例子</h3>
+<section id="条件概率的例子" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件概率的例子">条件概率的例子</h2>
 <div id="exm-ch1-032" class="theorem example">
 <p><span class="theorem-title"><strong>例 4</strong></span> (两张牌) 洗好一副标准扑克后.从中随机抽取两张牌,无放回地一次抽一张.设 <span class="math inline">A</span> 事件表示第一张牌为红桃,事件 <span class="math inline">B</span> 表示第二张牌为红色.求 <span class="math inline">P ( A | B )</span> 和 <span class="math inline">P ( B | A )</span>.</p>
 </div>
@@ -833,12 +870,12 @@ P(A|B) &amp;=\frac{P(A\cap B)}{P(B)}=\frac{25/204}{1/2}=\frac{25}{102}\\
 </span></p>
 </div>
 </section>
-<section id="条件概率的注" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件概率的注">条件概率的注</h3>
+<section id="条件概率的注" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件概率的注">条件概率的注</h2>
 <p>条件概率大小与原事件无条件概率并没有明确的大小关系,见教材例6.5. 同时,注意哪些事件放在竖线的哪一边是非常重要的,具体来说就是 <span class="math inline">P (A|B)\neq P (B|A)</span>. 此外,无论 <span class="math inline">P (A|B)</span> 还是 <span class="math inline">P (B|A)</span> 都是有意义的 (直观上或数学上): 牌抽取的时间顺序并不能决定出现何种条件概率.; 在计算条件概率时,我们考虑的是一个事件给另一个事件带来的信息,而不是一个事件是否导致了另一个事件. 相应地,此外,也可以通过条件概率的直接解释得出 <span class="math inline">P (B|A)=25/51</span>: 如果第一张抽的牌为红桃,那么剩下的牌就由 25 张红色牌和 26 张黑色牌组成 (所有牌被下一次抽中的可能性是相同的); 所以抽取一张红牌的条件概率是 <span class="math inline">25/(25+26)=25/51</span>.</p>
 </section>
-<section id="条件概率的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件概率的性质">条件概率的性质</h3>
+<section id="条件概率的性质" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件概率的性质">条件概率的性质</h2>
 <div id="thm-ch1-010" class="theorem">
 <p><span class="theorem-title"><strong>定理 1</strong></span> 条件概率是概率,即若设 <span class="math inline">P(B)&gt;0</span>, 则</p>
 <p>非负性: <span class="math inline">P (A|B)\geq 0, \forall A\in\mathcal{F}</span>; 同时,规范性: <span class="math inline">P (\Omega|B)=1</span>; 此外,可列可加性:若 <span class="math inline">A_n\in \mathcal{F}, n=1,2,\cdots,</span> 互不相容,则</p>
@@ -856,8 +893,8 @@ P(\cup_{n=1}^\infty A_n|B)&amp;=&amp;\frac{P((\cup_{n=1}^\infty A_n)B)}{P(B)}=\f
 \end{aligned}
 </span></p>
 </section>
-<section id="乘法公式" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="乘法公式">乘法公式</h3>
+<section id="乘法公式" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="乘法公式">乘法公式</h2>
 <div id="thm-ch1-011" class="theorem">
 <p><span class="theorem-title"><strong>定理 2</strong></span> 若 <span class="math inline">P (A)&gt;0</span>, 则</p>
 <p><span id="eq-ch1-multiformtwo"><span class="math display">
@@ -887,11 +924,11 @@ P(A_1)\ge P(A_2)\ge\cdots\ge P(A_1A_2\cdots A_{n-1})&gt;0
 \end{aligned}
 </span></p>
 </section>
-</section>
 <section id="全概率公式与贝叶斯公式" class="level2">
 <h2 class="anchored" data-anchor-id="全概率公式与贝叶斯公式">全概率公式与贝叶斯公式</h2>
-<section id="全概率公式的引入" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="全概率公式的引入">全概率公式的引入</h3>
+</section>
+<section id="全概率公式的引入" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="全概率公式的引入">全概率公式的引入</h2>
 <div id="exm-ch1-033" class="theorem example">
 <p><span class="theorem-title"><strong>例 5</strong></span> 有两个罐子</p>
 <p>首先,在第一个罐中放有<span class="math inline">7</span>个红球,<span class="math inline">2</span>个白球和<span class="math inline">3</span>个黑球. 接着,在第二个罐中放有<span class="math inline">5</span>个红球,<span class="math inline">4</span>个白球和<span class="math inline">3</span>个黑球. 另一方面,从第一个罐中随机取出<span class="math inline">1</span>个球放入第二个罐中. 于是,再从第二个罐中随机取出<span class="math inline">1</span>个球来. 最后,试求<span class="math inline">B</span>={从第二个罐中随机取出的球为红球}的概率.</p>
@@ -899,14 +936,14 @@ P(A_1)\ge P(A_2)\ge\cdots\ge P(A_1A_2\cdots A_{n-1})&gt;0
 <p><span style="color: cyan">问题简要分析:</span></p>
 <p>首先,从第二个罐中随机取出的球这一随机试验结果依赖于第一次从第一个罐中所取球的结果; 因此,无论是计算<span class="math inline">|B|</span>还是直接计算<span class="math inline">P(B)</span>都不很容易. 若已知第一次从第一个罐中所取球的结果后,则从第二个罐中随机取出的球为红球的概率很容易计算.</p>
 </section>
-<section id="全概率公式的引入-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="全概率公式的引入-1">全概率公式的引入</h3>
+<section id="全概率公式的引入-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="全概率公式的引入-1">全概率公式的引入</h2>
 <div id="sol-ch1-002" class="proof solution">
 <p><span class="proof-title"><em>解 2</em>. </span>首先,以<span class="math inline">A_1,A_2,A_3</span>分别表示由第一个罐子取出的是红球,白球和黑球; 接着,显然<span class="math inline">A_k, k=1,2,3</span>两两互不相容且<span class="math inline">\bigcup_{k=1}^3A_k=\Omega</span>; 另一方面,<span class="math inline">B=\bigcup_{k=1}^{3}A_kB\,</span>; 于是,<span class="math inline">P(B)=\sum_{k=1}^{3} P(A_kB)=\sum_{k=1}^{3} P(A_k) P(B|A_k)</span>; 其中,<span class="math inline">P(A_1)=\dfrac{7}{12},\, P(A_2)=\dfrac{1}{6},\, P(A_3)=\dfrac{1}{4}</span>; <span class="math inline">P(B|A_1)=\dfrac{6}{13},\, P(B|A_2)=\dfrac{5}{13},\, P(B|A_3)=\dfrac{5}{13}</span>; 故<span class="math inline">P(B)=\dfrac{7}{12}\cdot \dfrac{6}{13}+\dfrac{1}{6}\cdot \dfrac{5}{13}+\dfrac{1}{4}\cdot \dfrac{5}{13}=\dfrac{67}{156};</span>.</p>
 </div>
 </section>
-<section id="全概率公式" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="全概率公式">全概率公式</h3>
+<section id="全概率公式" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="全概率公式">全概率公式</h2>
 <div id="thm-ch1-012" class="theorem">
 <p><span class="theorem-title"><strong>定理 3</strong></span> 设<span class="math inline">A_1,A_2,\cdots,A_n</span>为样本空间<span class="math inline">\Omega</span>的一个分割, 即<span class="math inline">A_1,\cdots,A_n</span>互不相容, 且<span class="math inline">\cup_{k=1}^nA_k=\Omega</span>, 若<span class="math inline">P(A_k)&gt;0, k=1,2,\cdots,n</span>, 则对任一事件<span class="math inline">B</span>有</p>
 <p><span class="math display">
@@ -929,8 +966,8 @@ P(B)&amp;=&amp;P(\cup_{k=1}^n(BA_k))=\sum_{k=1}^nP(BA_k)\\
 </span></p>
 </div>
 </section>
-<section id="全概率公式图示" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="全概率公式图示">全概率公式图示</h3>
+<section id="全概率公式图示" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="全概率公式图示">全概率公式图示</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/ch1-img-035.png" class="img-fluid figure-img" style="width:7.5cm"></p>
@@ -938,8 +975,8 @@ P(B)&amp;=&amp;P(\cup_{k=1}^n(BA_k))=\sum_{k=1}^nP(BA_k)\\
 </figure>
 </div>
 </section>
-<section id="全概率公式-续" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="全概率公式-续">全概率公式( 续)</h3>
+<section id="全概率公式-续" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="全概率公式-续">全概率公式( 续)</h2>
 <p>对于全概率公式, 我们要注意以下几点</p>
 <p>首先,全概率公式的最简单形式: 如果<span class="math inline">0&lt;P(A)&lt;1</span>, 则</p>
 <p><span class="math display">
@@ -949,11 +986,11 @@ P(B)=P(A)P(B|A)+P(\overline{A})P(B|\overline{A})
 </span></p>
 <p>接着,条件<span class="math inline">A_1,A_2,\cdots,A_n</span>为样本空间<span class="math inline">\Omega</span>的一个分割, 可改为<span class="math inline">A_1,A_2,\cdots,A_n</span>互不相容, 且<span class="math inline">B\subset \cup_{k=1}^nA_k</span>. 最后,在必要时,可把分割的概念推广到可列个事件(<span class="math inline">n=\infty</span>)的情形, 相应地有 <span class="math display">P(B)=\sum_{k=1}^{\infty} P(A_kB)=\sum_{k=1}^{\infty} P(A_k) P(B|A_k).</span></p>
 </section>
-</section>
 <section id="贝叶斯公式" class="level2">
 <h2 class="anchored" data-anchor-id="贝叶斯公式">贝叶斯公式</h2>
-<section id="贝叶斯公式-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="贝叶斯公式-1">贝叶斯公式</h3>
+</section>
+<section id="贝叶斯公式-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="贝叶斯公式-1">贝叶斯公式</h2>
 <div id="thm-ch1-013" class="theorem">
 <p><span class="theorem-title"><strong>定理 4</strong></span> 设<span class="math inline">A_1,A_2,\cdots,A_n</span>为样本空间<span class="math inline">\Omega</span>的一个分割, 即 <span class="math inline">A_1,A_2,\cdots,A_n</span>互不相容, 且<span class="math inline">\cup_{k=1}^nA_k=\Omega</span>, 若 <span class="math display">P(B)&gt;0, P(A_k)&gt;0, k=1,2,\cdots,n</span> 则</p>
 <p><span class="math display">
@@ -969,8 +1006,8 @@ P(A|B)=\frac{P(B|A)P(A)}{P(B)}
 </span></p>
 </div>
 </section>
-<section id="贝叶斯几率" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="贝叶斯几率">贝叶斯几率</h3>
+<section id="贝叶斯几率" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="贝叶斯几率">贝叶斯几率</h2>
 <div id="def-ch1-025" class="theorem definition">
 <p><span class="theorem-title"><strong>定义 2</strong></span> 一个事件的几率(odds)为</p>
 <p><span class="math display">
@@ -990,14 +1027,14 @@ P(A|B)=\frac{P(B|A)P(A)}{P(B)}
 </div>
 <p>后验几率 <span class="math inline">\dfrac{P(A|B)}{P(\overline{A}|B)}</span> 等于先验几率 <span class="math inline">\dfrac{P(A)}{P(\overline{A})}</span> 乘以似然比因子 <span class="math inline">\dfrac{P(B|A)}{P(B|\overline{A})}</span>. 同时,有时候用上述形式的贝叶斯准则可以更方便地求出后验几率, 如果需要的话还可以将几率形式转换成概率形式形式.</p>
 </section>
-<section id="全概率与贝叶斯内涵由因到果由果推因" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="全概率与贝叶斯内涵由因到果由果推因">全概率与贝叶斯内涵:由因到果,由果推因</h3>
+<section id="全概率与贝叶斯内涵由因到果由果推因" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="全概率与贝叶斯内涵由因到果由果推因">全概率与贝叶斯内涵:由因到果,由果推因</h2>
 <p>在现实中把事件<span class="math inline">B</span>看作结果, 把事件<span class="math inline">A_1,A_2,\cdots, A_n</span>看作导致结果<span class="math inline">B</span>的各种原因. 同时,全概率公式是由各种原因推理出结果事件发生的概率,是由因到果. 此外,在日常生活中常常是观察到某种现象,反推造成这种现象的各种原因的概率,即由果推因. 相应地,条件概率<span class="math inline">P(A_k|B)</span>, 就是在观察到结果事件<span class="math inline">B</span>已经发生的情况下,推断结果事件<span class="math inline">B</span>是由原因<span class="math inline">A_k</span>造成的概率的大小.</p>
 <p>进一步,<span class="math inline">P(A_k)</span>: 先验概率, 在没有别的前提信息情况下的概率值,一般借助经验来估计,或赋予所有原因以相同的先验概率. 同时,<span class="math inline">P(A_k|B)</span>:后验概率, 在获得结果事件<span class="math inline">B</span>发生这个信息之后原因<span class="math inline">A_k</span>出现的概率. 此外,后验概率可看作先验概率在获取了新信息之后的一种修正, 贝叶斯公式恰恰提供了一种计算后验概率的工具</p>
 <p>相应地,贝叶斯理论对于人工智能,深度学习等理论具有重要的指导意义, 贝叶斯统计受到了从未有过的青睐, 迎来了前所未有的发展机遇.</p>
 </section>
-<section id="条件全概率公式和条件贝叶斯公式" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件全概率公式和条件贝叶斯公式">条件全概率公式和条件贝叶斯公式</h3>
+<section id="条件全概率公式和条件贝叶斯公式" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件全概率公式和条件贝叶斯公式">条件全概率公式和条件贝叶斯公式</h2>
 <div id="thm-ch1-015" class="theorem">
 <p><span class="theorem-title"><strong>定理 6</strong></span> 令<span class="math inline">A_1,\cdots,A_n</span>为样本空间<span class="math inline">\Omega</span>的一个划分. 设对于所有的<span class="math inline">i</span>满足<span class="math inline">P(A_iE)&gt;0</span>, 则</p>
 <p><span class="math display">
@@ -1015,11 +1052,11 @@ P(A| B,E)=\frac{P(B| A,E)P(A| E)}{P(B| E)}
 </span></p>
 </div>
 </section>
-</section>
 <section id="条件概率全概率与贝叶斯公式的应用" class="level2">
 <h2 class="anchored" data-anchor-id="条件概率全概率与贝叶斯公式的应用">条件概率,全概率与贝叶斯公式的应用</h2>
-<section id="条件性思维谬误控方证人的错误" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件性思维谬误控方证人的错误">条件性思维谬误:控方证人的错误</h3>
+</section>
+<section id="条件性思维谬误控方证人的错误" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件性思维谬误控方证人的错误">条件性思维谬误:控方证人的错误</h2>
 <div id="exm-ch1-034" class="theorem example">
 <p><span class="theorem-title"><strong>例 6</strong></span> 1988 年,Sally Clark 由于她的两个孩子在出生不久便死亡,因而被指控谋杀幼童.在审讯期间,控方的一个专家证人证实</p>
 <p>新生儿因婴儿猝死综合症 (SIDS) 而死亡的概率为 <span class="math inline">1/8500</span>. 同时,所以两个新生儿由于婴儿猝死综合症死亡的概率为 <span class="math inline">(1/8500)^2</span>, 大约为 7300 万分之一. 因此,他认为 Clark 清白的概率仅为 7300 万分之一.</p>
@@ -1029,12 +1066,12 @@ P(A| B,E)=\frac{P(B| A,E)P(A| E)}{P(B| E)}
 <p>一个家庭内部成员之间死于 SIDS 是否相互独立? 其中,家庭内部成员之间死于 SIDS 相互独立时,第一个孩子死于 SIDS 且 第二个孩子也死于 SIDS 的概率是相应的两个事件概率相乘; 如果遗传因素或其他家庭特有的风险因素导致某些家庭内的所有新生儿面临 SIDS 的风险增加,这种独立性就不再成立了.</p>
 </div>
 </section>
-<section id="条件性思维谬误控方证人的错误-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="条件性思维谬误控方证人的错误-1">条件性思维谬误:控方证人的错误</h3>
+<section id="条件性思维谬误控方证人的错误-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="条件性思维谬误控方证人的错误-1">条件性思维谬误:控方证人的错误</h2>
 <p>这个所谓的专家将两个不同的条件概率混淆了: <span class="math inline">P (\text{清白 | 证据})</span> 和 <span class="math inline">P (\text{证据 | 清白})</span> 是不一样的. 其中,专家 1 声称:如果在被告人是清白的情况下,两个孩子死亡的概率很低;那就是说 <span class="math inline">P (\text{证据 | 清白})</span> 非常小.; 但人们感兴趣的是,给定现在所有的证据 (孩子均死) 条件下,报告人仍清白的概率,即 <span class="math inline">P (\text{清白 | 证据})</span>.; 由贝叶斯准则可知,<span class="math display">P (\text{清白 | 证据})=\frac{P (\text{证据 | 清白}) P (\text{清白})}{P (\text{证据})},</span> 所以为了计算 <span class="math inline">P (\text{清白 | 证据})</span>, 这里需要考虑 <span class="math inline">P (\text{清白})</span>, 也就是被告清白的先验概率.这个概率是很高的; 虽然 SIDS 造成两个婴儿死亡是很罕见的,但是蓄意杀害两个婴儿的情况也很少见! 基于现有证据的后验概率是对很低的 <span class="math inline">P (\text{证据 | 清白})</span> 和很高的 <span class="math inline">P (\text{清白})</span> 的一个平衡.专家的结果 <span class="math inline">(1/8500)^2</span> 是有问题的,它只是整个计算式中的一部分.</p>
 </section>
-<section id="monty-hall三门问题" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="monty-hall三门问题">Monty Hall三门问题</h3>
+<section id="monty-hall三门问题" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="monty-hall三门问题">Monty Hall三门问题</h2>
 <div id="exm-ch1-035" class="theorem example">
 <p><span class="theorem-title"><strong>例 7</strong></span> 在 Monty Hall 主持的Let's Make a Deal节目中, 有三扇门, 其中有两扇门后面是一只山羊, 一扇门后面是一辆车. 选手将获得其所选中的那扇门后面的物品.</p>
 <p>一位选手从三扇最近的门中选一扇. 同时,Monty 知道车在哪扇门后面, 并以不暴露车的位置打开剩下两扇门中的一扇, 即他打开的门后面永远是山羊. 若剩下的两扇门后都是山羊的话, Monty 会等可能地随机选一扇门. 相应地,然后 Monty 会让对手选择, 是换另一扇没打开的门还是不换. 相应地,如果对手的目标是得到车, 她应该换吗?</p>
@@ -1046,8 +1083,8 @@ P(A| B,E)=\frac{P(B| A,E)P(A| E)}{P(B| E)}
 </figure>
 </div>
 </section>
-<section id="monty-hall-问题续" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="monty-hall-问题续">Monty Hall 问题(续)</h3>
+<section id="monty-hall-问题续" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="monty-hall-问题续">Monty Hall 问题(续)</h2>
 <div id="sol-ch1-004" class="proof solution">
 <p><span class="proof-title"><em>解 4</em>. </span>先将三扇门从<span class="math inline">1</span>到<span class="math inline">3</span>编号.<br>
 . 同时,不失一般性, 可以假设选手选择的是<span class="math inline">1</span>号门. 令</p>
@@ -1067,8 +1104,8 @@ P(A)&amp;=P(A|C_1)\cdot\frac{1}{3}+P(A|C_2)\cdot\frac{1}{3}+P(A|C_3)\cdot\frac{1
 </span></p>
 </div>
 </section>
-<section id="monty-hall-三门问题图示" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="monty-hall-三门问题图示">Monty Hall 三门问题图示</h3>
+<section id="monty-hall-三门问题图示" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="monty-hall-三门问题图示">Monty Hall 三门问题图示</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/ch1-img-037.png" class="img-fluid figure-img" style="width:11cm"></p>
@@ -1076,8 +1113,8 @@ P(A)&amp;=P(A|C_1)\cdot\frac{1}{3}+P(A|C_2)\cdot\frac{1}{3}+P(A|C_3)\cdot\frac{1
 </figure>
 </div>
 </section>
-<section id="随机徘徊的吸收概率" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机徘徊的吸收概率">随机徘徊的吸收概率</h3>
+<section id="随机徘徊的吸收概率" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="随机徘徊的吸收概率">随机徘徊的吸收概率</h2>
 <div id="exm-ch1-036" class="theorem example">
 <p><span class="theorem-title"><strong>例 8</strong></span> 质点在数轴上整数点运动, 若质点处在整数点<span class="math inline">i</span>上, 则下一时刻</p>
 <p>以概率<span class="math inline">p</span>向右移动到<span class="math inline">i+1</span>. 同时,以概率<span class="math inline">q</span>向左移动到<span class="math inline">i-1</span>, 其中<span class="math inline">p,q&gt;0, p+q=1</span>. 此外,我们把质点的上述运动称之为随机徘徊或随机游动</p>
@@ -1157,8 +1194,8 @@ P_i=\left\{
 \end{aligned}
 </span></p>
 </section>
-<section id="simpson-悖论" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="simpson-悖论">Simpson 悖论</h3>
+<section id="simpson-悖论" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="simpson-悖论">Simpson 悖论</h2>
 <div id="exm-ch1-037" class="theorem example">
 <p><span class="theorem-title"><strong>例 9</strong></span> 有两种治疗肾结石的方案,其治疗效果如下:</p>
 <p><span style="color: cyan">方案<span class="math inline">1</span>:</span> 小结石患者占<span class="math inline">25\%</span>, 大结石患者占<span class="math inline">75\%</span>, 小结石患者的治愈率是<span class="math inline">93\%</span>, 大结石患者的治愈率是<span class="math inline">73\%</span>. 同时,<span style="color: cyan">方案<span class="math inline">2</span>:</span> 小结石患者占<span class="math inline">77\%</span>, 大结石患者占<span class="math inline">23\%</span>, 小结石患者的治愈率是<span class="math inline">87\%</span>, 大结石患者的治愈率是<span class="math inline">69\%</span>. 此外,不管是对小结石患者, 还是大结石患者, 方案<span class="math inline">1</span>的治愈率都要高于方案<span class="math inline">2</span>. 相应地,<span style="color: red">方案<span class="math inline">1</span>优于方案<span class="math inline">2</span>吗?</span>.</p>
@@ -1175,22 +1212,21 @@ P_i=\left\{
 <p>此外,方案<span class="math inline">2</span>的治愈率高于方案<span class="math inline">1</span>, 可见方案<span class="math inline">1</span>并不优于方案<span class="math inline">2</span>.</p>
 </div>
 </section>
-<section id="敏感性问题调查" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="敏感性问题调查">敏感性问题调查</h3>
+<section id="敏感性问题调查" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="敏感性问题调查">敏感性问题调查</h2>
 <p>敏感性问题调查方案的关键在于要使被调查者愿意作出真实的回答又能保守个人秘密, 如果调查方案有误, 被调查者就会拒绝配合, 所得调查数据将失去真实性.</p>
 <p><strong>调查方案:</strong> 被调查者只需要加答以下两个问题中的一个问题,且只需要回答是或否.</p>
 <p>问题 A: 你的生日是否在 7 月 1 日之前?</p>
 <p>问题 B: 所调查的敏感性问题.</p>
-<p><strong>调查方案的操作:</strong></p>
+<p>调查按以下步骤进行。</p>
 <p>( 1)被调查者在没有旁人的情况下独自一人在房间内操作回答问题</p>
 <p>( 2)被调查者从一个罐子中随机抽一球, 看过颜色后放回, 若抽到白球, 回答问题 A, 抽到红球, 回答问题 B.</p>
 <p>( 3)被调查者无论回答问题 A 还是问题 B, 只需在仅有是与否选项的答卷上作答然后将答卷放入密封的投票箱内.</p>
 </section>
-<section id="敏感性问题调查-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="敏感性问题调查-1">敏感性问题调查</h3>
+<section id="敏感性问题调查-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="敏感性问题调查-1">敏感性问题调查</h2>
 <p><strong><span style="color: red">问题:</span></strong> 假若我们有<span class="math inline">n</span>张问卷, 其中<span class="math inline">k</span>张回答是, 我们如何确定选定红球回答问题 B 为是的概率?</p>
-<p><strong><span style="color: red">已知:</span></strong></p>
-<p>红白球的比例, 即<span class="math inline">P(\text{红球}):=\pi, P(\text{白球})=1-\pi</span>; 同时,<span class="math inline">P(\text{是}|\text{白球})=0.5</span>; 此外,<span class="math inline">P(\text{是})\approx \dfrac{k}{n}</span>.</p>
+<p>由已知红白球的比例可得 <span class="math inline">P(\text{红球}):=\pi, P(\text{白球})=1-\pi</span>; 同时,<span class="math inline">P(\text{是}|\text{白球})=0.5</span>; 此外,<span class="math inline">P(\text{是})\approx \dfrac{k}{n}</span>.</p>
 <p><strong><span style="color: red">待求:</span></strong> <span class="math inline">p:=P(\text{是}|\text{红球})</span>.</p>
 <p>****解.<strong>&nbsp;</strong> 由全概率公式可得</p>
 <p><span class="math display">
@@ -1205,8 +1241,8 @@ P(\text{是})=P(\text{白球})P(\text{是}|\text{白球})+P(\text{红球})P(\tex
 \end{aligned}
 </span></p>
 </section>
-<section id="bayesian滤波" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="bayesian滤波">Bayesian滤波</h3>
+<section id="bayesian滤波" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="bayesian滤波">Bayesian滤波</h2>
 <ul>
 <li>许多工程科学类问题都可以归结为如下图所示形式</li>
 </ul>
@@ -1222,8 +1258,8 @@ P(\text{是})=P(\text{白球})P(\text{是}|\text{白球})+P(\text{红球})P(\tex
 <li><p>通常情况下, <span class="math inline">X</span> 和 <span class="math inline">Z</span> 随时间变化,分别记作 <span class="math inline">X_{n}</span> 和 <span class="math inline">Z_{n}</span> ,其中 <span class="math inline">n</span> 表示时间. 那么在实际应用中, 到 <span class="math inline">n</span> 时刻为止, 我们掌握的实际观测数据为 <span class="math inline">\left\{Z_{1}, \cdots, Z_{n}\right\}</span>,</p></li>
 </ul>
 </section>
-<section id="bayesian滤波-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="bayesian滤波-1">Bayesian滤波</h3>
+<section id="bayesian滤波-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="bayesian滤波-1">Bayesian滤波</h2>
 <p>如何实现 <span class="math inline">P\left(X_{n} | Z_{1}, \cdots, Z_{n}\right) \longrightarrow P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)</span>的递推计算? 注意到, 若已知<span class="math inline">X_{n+1}</span>时,<span class="math inline">Z_{n+1}</span>与<span class="math inline">\left\{Z_{1}, \cdots, Z_{n}\right\}</span>独立, 则</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1233,8 +1269,8 @@ P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)&amp;=&amp;  \frac{P\left(X_{n+1},
 \end{aligned}
 </span></p>
 </section>
-<section id="bayesian滤波-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="bayesian滤波-2">Bayesian滤波</h3>
+<section id="bayesian滤波-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="bayesian滤波-2">Bayesian滤波</h2>
 <p>再由</p>
 <p><span class="math display">
 \begin{aligned}
@@ -1247,7 +1283,6 @@ P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)&amp;=&amp;  \frac{P\left(X_{n+1},
 <p>同时,将上式代入前面一页表达式中可得 <span class="math display">P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)=\frac{P\left(Z_{n+1} | X_{n+1}\right)}{P\left(Z_{n+1} | Z_{n}, \cdots, Z_{1}\right)} \sum_{X_{n}} P\left(X_{n+1} | X_{n}\right) P\left(X_{n} | Z_{1}, \cdots, Z_{n}\right)</span> 此外,上式便是对系统状态进行递推估计的 Bayesian 滤波公式,在雷达,声呐,通信,导航,机器学习等许多领域有广泛应用.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -1272,7 +1307,7 @@ P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)&amp;=&amp;  \frac{P\left(X_{n+1},
     const groups = [];
     const pageLabels = new Map();
     let currentGroup = null;
-    let currentSectionLabel = null;
+    let currentSection = null;
 
     items.forEach(function (item) {
       const link = item.querySelector(":scope > .sidebar-item-container a.sidebar-link");
@@ -1305,9 +1340,9 @@ P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)&amp;=&amp;  \frac{P\left(X_{n+1},
       if (currentGroup && isSectionPage) {
         const menuText = link.querySelector(".menu-text") || link;
         const title = stripSectionNumber(menuText.textContent);
-        const isReview = pathParts[pathParts.length - 1] === "review.html";
-        if (!isReview) currentGroup.sectionNumber += 1;
-        const label = isReview ? title : currentGroup.number + "." + currentGroup.sectionNumber + " " + title;
+        currentGroup.sectionNumber += 1;
+        const number = currentGroup.number + "." + currentGroup.sectionNumber;
+        const label = number + " " + title;
 
         menuText.textContent = label;
         pageLabels.set(path, label);
@@ -1315,7 +1350,7 @@ P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)&amp;=&amp;  \frac{P\left(X_{n+1},
         item.classList.add("book-section-item");
 
         if (link.matches(".active, [aria-current='page']")) {
-          currentSectionLabel = label;
+          currentSection = { label: label, number: number };
         }
       } else {
         currentGroup = null;
@@ -1339,7 +1374,7 @@ P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)&amp;=&amp;  \frac{P\left(X_{n+1},
       });
     });
 
-    if (currentSectionLabel) {
+    if (currentSection) {
       const titleBlock = document.querySelector("header#title-block-header");
       if (titleBlock) {
         titleBlock.classList.add("section-title-block");
@@ -1352,13 +1387,13 @@ P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)&amp;=&amp;  \frac{P\left(X_{n+1},
         (titleBlock && titleBlock.querySelector("h1.title")) ||
         document.querySelector("main.content h1");
       if (heading) {
-        heading.textContent = currentSectionLabel;
+        heading.textContent = currentSection.label;
         heading.style.setProperty("width", "100%", "important");
         heading.style.setProperty("text-align", "left", "important");
       }
 
       const titleParts = document.title.split("–");
-      titleParts[0] = currentSectionLabel + " ";
+      titleParts[0] = currentSection.label + " ";
       document.title = titleParts.join("–");
     }
 
@@ -1368,11 +1403,12 @@ P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)&amp;=&amp;  \frac{P\left(X_{n+1},
       const text = link.querySelector(".nav-page-text");
       if (label && text) text.textContent = label;
     });
+    return currentSection;
   }
 
   // Match Prob-SEU: show the current page's section headings below its link.
   // This also supports the standalone section pages in the HTML profile.
-  function initializeCurrentChapterSections() {
+  function initializeCurrentChapterSections(currentSection) {
     const sidebar = document.querySelector("#quarto-sidebar");
     const activeLink = sidebar && sidebar.querySelector(
       "a.sidebar-link.active, a.sidebar-link[aria-current='page']"
@@ -1393,6 +1429,20 @@ P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)&amp;=&amp;  \frac{P\left(X_{n+1},
     });
     if (!headings.length) return;
 
+    // The HTML filter exposes each standalone section's body headings at h2.
+    // Use the same book number in the heading and in both navigation menus.
+    if (currentSection) {
+      const tocLinks = new Map(Array.from(document.querySelectorAll("#TOC a[data-scroll-target]"))
+        .map(function (link) { return [link.getAttribute("data-scroll-target"), link]; }));
+
+      headings.forEach(function (heading, index) {
+        const number = currentSection.number + "." + (index + 1);
+        prependHeadingNumber(heading, number);
+        const tocLink = tocLinks.get("#" + sectionId(heading));
+        if (tocLink) prependHeadingNumber(tocLink, number);
+      });
+    }
+
     const list = document.createElement("ul");
     list.className = "current-chapter-sections";
     list.setAttribute("aria-label", "当前页小节");
@@ -1410,9 +1460,15 @@ P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)&amp;=&amp;  \frac{P\left(X_{n+1},
       label.querySelectorAll(".anchorjs-link").forEach(function (anchor) {
         anchor.remove();
       });
+      label.querySelectorAll("[id]").forEach(function (element) {
+        element.removeAttribute("id");
+      });
+      label.querySelectorAll("a").forEach(function (anchor) {
+        anchor.replaceWith(...anchor.childNodes);
+      });
 
       link.href = "#" + encodeURIComponent(id);
-      link.textContent = label.textContent.trim();
+      link.append(...label.childNodes);
       link.dataset.sectionId = id;
       item.appendChild(link);
       list.appendChild(item);
@@ -1470,9 +1526,16 @@ P\left(X_{n+1} | Z_{1}, \cdots, Z_{n+1}\right)&amp;=&amp;  \frac{P\left(X_{n+1},
     scheduleUpdate();
   }
 
+  function prependHeadingNumber(element, number) {
+    const label = document.createElement("span");
+    label.className = "header-section-number";
+    label.textContent = number;
+    element.prepend(label, " ");
+  }
+
   function initializeSidebar() {
-    initializeCurrentChapterSidebar();
-    initializeCurrentChapterSections();
+    const currentSection = initializeCurrentChapterSidebar();
+    initializeCurrentChapterSections(currentSection);
   }
 
   if (document.readyState === "loading") {
