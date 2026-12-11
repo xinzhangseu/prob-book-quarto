@@ -20,6 +20,7 @@
 
 ### HTML 输出（辅助）
 
+- 页面样式与 [quarto-elegantbook-pdf-r1](https://github.com/xinzhangseu/quarto-elegantbook-pdf-r1/tree/6062b03a427185b8f6c719fac28f734ecae9a7ae) 对齐：300px 侧栏、870px 正文容器、16px 正文、1.7 倍行高及相同的标题层级和明暗主题；保留当前页子节导航和 Giscus 评论区
 - 基于 cosmo 主题的自定义 SCSS（亮色/暗色双主题）
 - Font Awesome 图标（页脚 ORCID / GitHub / Creative Commons 等）
 - 可变章节标题（`[3]{.chapter-number}`）、自定义 callout 样式
