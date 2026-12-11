@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>本章小结与复习 – ElegantBook PDF Template</title>
+<title>本章小结、综合习题与阅读建议 – ElegantBook PDF Template</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -36,7 +55,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../chapter/P4.html" rel="next">
-<link href="../../chapter/P3/05.html" rel="prev">
+<link href="../../chapter/P3/09.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -308,7 +327,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P3/review.html">本章小结与复习</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P3/review.html">本章小结、综合习题与阅读建议</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
@@ -490,37 +509,61 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望</span></a>
+ <span class="menu-text">数学期望：从平均到积分</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">方差,矩与常用不等式</span></a>
+ <span class="menu-text">积分、求和与极限的交换</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">协方差与相关系数</span></a>
+ <span class="menu-text">方差、矩与分布的数字摘要</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">条件数学期望与母函数</span></a>
+ <span class="menu-text">概率不等式与矩估计</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">特征函数</span></a>
+ <span class="menu-text">协方差、相关与线性预测</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件期望：从条件分布到信息</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件期望的应用：预测、方差分解与随机和</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">概率母函数与矩母函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">特征函数与分布的刻画</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/review.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">本章小结与复习</span></a>
+ <span class="menu-text">本章小结、综合习题与阅读建议</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -677,8 +720,11 @@ window.Quarto = {
     <h2 id="toc-title">目录</h2>
    
   <ul class="collapse">
-  <li><a href="#本章小结" id="toc-本章小结" class="nav-link active" data-scroll-target="#本章小结">本章小结</a></li>
-  <li><a href="#本章复习与思考" id="toc-本章复习与思考" class="nav-link" data-scroll-target="#本章复习与思考">本章复习与思考</a></li>
+  <li><a href="#sec-ch3-summary" id="toc-sec-ch3-summary" class="nav-link active" data-scroll-target="#sec-ch3-summary">本章小结</a></li>
+  <li><a href="#容易混淆的八件事" id="toc-容易混淆的八件事" class="nav-link" data-scroll-target="#容易混淆的八件事">容易混淆的八件事</a></li>
+  <li><a href="#sec-ch3-exercises" id="toc-sec-ch3-exercises" class="nav-link" data-scroll-target="#sec-ch3-exercises">综合习题</a></li>
+  <li><a href="#sec-ch3-hints" id="toc-sec-ch3-hints" class="nav-link" data-scroll-target="#sec-ch3-hints">部分答案与证明提示</a></li>
+  <li><a href="#sec-ch3-reading" id="toc-sec-ch3-reading" class="nav-link" data-scroll-target="#sec-ch3-reading">进一步阅读</a></li>
   </ul>
 </nav>
     </div>
@@ -688,7 +734,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-ch3-review" class="quarto-section-identifier">本章小结与复习</span></h1>
+<h1 class="title"><span id="sec-ch3-review" class="quarto-section-identifier">本章小结、综合习题与阅读建议</span></h1>
 </div>
 
 
@@ -705,25 +751,179 @@ window.Quarto = {
 </header>
 
 
-<section id="本章小结" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="本章小结">本章小结</h2>
-<p>数字特征以较低维度概括分布.期望是关于概率测度的积分,线性性质不要求独立;方差度量围绕均值的平方偏差,并满足方差分解.协方差与相关系数只刻画线性依赖,独立通常推出不相关,但反向一般不成立.使用这些量时必须先检查相关矩是否存在.</p>
-<p>条件数学期望是信息条件下的平均与预测,塔式性质体现了逐层消去信息的原则.母函数适合非负整数值变量,特征函数则对所有概率分布存在且唯一确定分布.对于独立和,生成函数的乘法结构是计算分布,证明极限定理以及理解卷积的共同纽带.</p>
+<section id="sec-ch3-summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sec-ch3-summary">本章小结</h2>
+<p>本章的统一对象是积分。先对简单变量按概率加权，再用非负逼近构造一般期望，最后用正负部分处理实变量。在此基础上，所有数字特征都有明确的存在条件和运算规则。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>层次</th>
+<th>核心对象</th>
+<th>必须记住的条件或结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>平均</td>
+<td><span class="math inline">EX</span>、<span class="math inline">E[g(X)]</span></td>
+<td><span class="math inline">EX^+</span> 与 <span class="math inline">EX^-</span> 不得同时无穷；有限期望等价于 <span class="math inline">E|X|&lt;\infty</span></td>
+</tr>
+<tr class="even">
+<td>极限</td>
+<td>单调收敛、Fatou、控制收敛</td>
+<td>分别检查非负单调、非负或可积下界、共同可积控制</td>
+</tr>
+<tr class="odd">
+<td>交换积分</td>
+<td>Tonelli、Fubini</td>
+<td>非负性可容许无穷；有正负时需绝对可积</td>
+</tr>
+<tr class="even">
+<td>波动</td>
+<td>方差、矩、协方差矩阵</td>
+<td>有限方差等价于平方可积；矩阵总是半正定</td>
+</tr>
+<tr class="odd">
+<td>估计</td>
+<td>概率界与 <span class="math inline">L^p</span> 界</td>
+<td>先确定掌握哪一阶矩，再选择不等式</td>
+</tr>
+<tr class="even">
+<td>信息</td>
+<td><span class="math inline">E(X\mid\mathcal G)</span></td>
+<td>可测性、可积性和所有 <span class="math inline">G\in\mathcal G</span> 上的积分等式缺一不可</td>
+</tr>
+<tr class="odd">
+<td>预测</td>
+<td>条件均值、条件方差</td>
+<td>在 <span class="math inline">L^2</span> 中，条件均值是最优平方误差预测</td>
+</tr>
+<tr class="even">
+<td>分布编码</td>
+<td>概率母函数、矩母函数、特征函数</td>
+<td>前者要求非负整数取值，中者需核对有限域，后者总存在且唯一决定分布</td>
+</tr>
+</tbody>
+</table>
+<p>几条值得反复推导的恒等式是 <span class="math display">
+\begin{gathered}
+E[g(X)]=\int g\,dP_X,\qquad
+\operatorname{Var}(X)=EX^2-(EX)^2,\\
+\operatorname{Var}\!\left(\sum_jX_j\right)
+=\sum_j\operatorname{Var}(X_j)+2\sum_{i&lt;j}\operatorname{Cov}(X_i,X_j),\\
+E[E(X\mid\mathcal G)]=EX,\\
+\operatorname{Var}(X)=E\operatorname{Var}(X\mid\mathcal G)
++\operatorname{Var}(E(X\mid\mathcal G)),\\
+G_{S_N}(s)=G_N(G_{X_1}(s)),\qquad
+\varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t)\quad(X,Y\text{ 独立}).
+\end{gathered}
+</span> 这些式子并不共享同一套前提：方差公式需要相应平方可积，随机和的复合母函数需要非负整数取值和独立条件，而特征函数的独立和公式不要求存在任何矩。</p>
 </section>
-<section id="本章复习与思考" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="本章复习与思考">本章复习与思考</h2>
+<section id="容易混淆的八件事" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="容易混淆的八件事">容易混淆的八件事</h2>
 <ol type="1">
-<li><p>证明若 <span class="math inline">E|X|&lt;\infty</span>,则 <span class="math inline">E(aX+b)=aE(X)+b</span>;指出该结论为何不需要独立性.</p></li>
-<li><p>从定义证明 <span class="math inline">\operatorname{Var}(X)=E(X^2)-[E(X)]^2</span>,并据此求二项分布和泊松分布的方差.</p></li>
-<li><p>使用 Markov 不等式推导 Chebyshev 不等式,并讨论等号可能成立的情形.</p></li>
-<li><p>给出两个不独立但协方差为零的随机变量,计算验证并解释不相关的局限.</p></li>
-<li><p>证明协方差矩阵是半正定矩阵;反之,讨论任意半正定矩阵能否作为某个随机向量的协方差矩阵.</p></li>
-<li><p>设 <span class="math inline">N\sim\operatorname{Poisson}(\lambda)</span>,在给定 <span class="math inline">N</span> 后,<span class="math inline">X\mid N\sim\operatorname{Bin}(N,p)</span>.利用条件数学期望与条件方差求 <span class="math inline">E(X)</span> 和 <span class="math inline">\operatorname{Var}(X)</span>.</p></li>
-<li><p>求泊松分布的概率母函数,并利用它证明独立泊松随机变量之和仍服从泊松分布.</p></li>
-<li><p>求正态分布的特征函数,并利用特征函数说明独立正态随机变量的线性组合仍为正态分布.</p></li>
+<li><strong>广义期望为无穷，不等于期望不存在。</strong> 非负变量总有扩展值期望；正负两侧都发散才出现不确定的 <span class="math inline">\infty-\infty</span>。</li>
+<li><strong>线性不要求独立，乘积期望通常要求。</strong> 把这两条规则混用，会同时影响计数、协方差和随机和计算。</li>
+<li><strong>逐点收敛不保证期望收敛。</strong> 还需寻找单调性、可积控制或其他充分条件。</li>
+<li><strong>零相关不排除非线性依赖。</strong> 联合正态是特殊情况；两个边缘都正态还不够。</li>
+<li><strong>条件期望一般是随机变量。</strong> 给定事件的平均是一个数，给定信息的平均会随信息结果改变。</li>
+<li><strong>提出已知因子仍要检查乘积可积。</strong> “因子已知”不是删除积分条件的理由。</li>
+<li><strong>相同的有限个矩不能识别分布；所有矩也未必能。</strong> 矩母函数在原点邻域有限是更强的识别条件。</li>
+<li><strong>特征函数逐点收敛与分布收敛之间还隔着定理。</strong> 下一章将给出完成这一过渡的连续性定理。</li>
 </ol>
+</section>
+<section id="sec-ch3-exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sec-ch3-exercises">综合习题</h2>
+<p>以下题目按基础、综合和进阶分组。证明题应在运算之前写出可积性或非负性条件；计算题应在结束时检查结果的取值范围和量纲。</p>
+<section id="基础题" class="level3">
+<h3 class="anchored" data-anchor-id="基础题">基础题</h3>
+<ol type="1">
+<li><strong>混合分布的矩。</strong> 设 <span class="math inline">X</span> 以概率 <span class="math inline">1/3</span> 取值 <span class="math inline">0</span>，以概率 <span class="math inline">2/3</span> 服从率参数为 <span class="math inline">2</span> 的指数分布。求 <span class="math inline">EX</span>、<span class="math inline">EX^2</span>、<span class="math inline">\operatorname{Var}(X)</span> 和 <span class="math inline">P(X&gt;1)</span>。</li>
+<li><strong>稀有事件的总次数。</strong> 设事件 <span class="math inline">A_n</span> 满足 <span class="math inline">P(A_n)\le1/n^2</span>，不要求独立。令 <span class="math inline">N=\sum_{n\ge1}\mathbf1_{A_n}</span>。证明 <span class="math inline">EN&lt;\infty</span>，并说明为什么 <span class="math inline">N&lt;\infty</span> 几乎处处。</li>
+<li><strong>有限均值与无穷方差。</strong> 设 <span class="math inline">P(X&gt;x)=x^{-3/2}</span>，<span class="math inline">x\ge1</span>，且 <span class="math inline">P(X\ge1)=1</span>。求 <span class="math inline">EX</span>，判断 <span class="math inline">\operatorname{Var}(X)</span> 是否有限，并说明哪些常用不等式仍可直接使用。</li>
+<li><strong>两两独立不等于相互独立。</strong> 令 <span class="math inline">U,V</span> 独立且等概率取 <span class="math inline">-1,1</span>，<span class="math inline">W=UV</span>。证明三者两两独立，计算其协方差矩阵，并说明它们不相互独立。</li>
+</ol>
+</section>
+<section id="综合题" class="level3">
+<h3 class="anchored" data-anchor-id="综合题">综合题</h3>
+<ol start="5" type="1">
+<li><strong>正态边缘的反例。</strong> 设 <span class="math inline">Z\sim N(0,1)</span>，<span class="math inline">S</span> 独立于 <span class="math inline">Z</span> 且等概率取 <span class="math inline">-1,1</span>。令 <span class="math inline">X=Z</span>、<span class="math inline">Y=SZ</span>。证明两个边缘都标准正态、协方差为零，但二者不独立。指出哪项联合正态条件失败。</li>
+<li><strong>条件预测的误差。</strong> 若 <span class="math inline">f_{X,Y}(x,y)=2\mathbf1_{\{0&lt;x&lt;y&lt;1\}}</span>，求预测 <span class="math inline">X</span> 的最优常数、根据 <span class="math inline">Y</span> 的最优平方可积预测及两种最小均方误差。求信息带来的误差减少量。</li>
+<li><strong>随机成功概率。</strong> 设 <span class="math inline">\Theta\sim\operatorname{Uniform}(0,1)</span>，给定 <span class="math inline">\Theta=\theta</span> 后，<span class="math inline">X\sim\operatorname{Binomial}(n,\theta)</span>。用条件期望和全方差求 <span class="math inline">EX</span> 与 <span class="math inline">\operatorname{Var}(X)</span>。进一步直接积分，证明 <span class="math inline">X</span> 在 <span class="math inline">\{0,1,\ldots,n\}</span> 上均匀分布。</li>
+<li><strong>非线性信息。</strong> 若 <span class="math inline">Z\sim N(0,1)</span>，证明 <span class="math inline">E(Z\mid Z^2)=0</span>、<span class="math inline">\operatorname{Var}(Z\mid Z^2)=Z^2</span>。解释为什么知道绝对值没有改变最佳均值预测，却改变了不确定性的大小。</li>
+<li><strong>批量到达。</strong> 设 <span class="math inline">N\sim\operatorname{Poisson}(\lambda)</span>，独立的批量 <span class="math inline">X_j</span> 以概率 <span class="math inline">p</span> 取 <span class="math inline">1</span>、以概率 <span class="math inline">1-p</span> 取 <span class="math inline">2</span>，整列批量与 <span class="math inline">N</span> 独立。求总量 <span class="math inline">S_N</span> 的概率母函数、均值、方差和 <span class="math inline">P(S_N=2)</span>。当 <span class="math inline">0&lt;p&lt;1</span> 时，总量能否是普通泊松分布？</li>
+<li><strong>不同率参数的指数和。</strong> 设 <span class="math inline">X,Y</span> 独立，分别服从率参数 <span class="math inline">\lambda\ne\mu</span> 的指数分布。用矩母函数或特征函数识别 <span class="math inline">X+Y</span> 的密度，并核对积分为一以及均值、方差。</li>
+</ol>
+</section>
+<section id="进阶题" class="level3">
+<h3 class="anchored" data-anchor-id="进阶题">进阶题</h3>
+<ol start="11" type="1">
+<li><strong>特征函数模长等于一。</strong> 对固定 <span class="math inline">t\ne0</span>，证明 <span class="math inline">|\varphi_X(t)|=1</span> 当且仅当存在 <span class="math inline">c\in\mathbb R</span>，使 <span class="math inline">P(X\in c+(2\pi/t)\mathbb Z)=1</span>。进一步说明：若有两个比值为无理数的非零参数 <span class="math inline">s,t</span>，使两个模长都为一，则 <span class="math inline">X</span> 几乎处处为常数。</li>
+<li><strong>所有矩都相同，分布仍不同。</strong> 令 <span class="math display">
+f_0(x)=\frac1{x\sqrt{2\pi}}\exp[-(\log x)^2/2]\mathbf1_{\{x&gt;0\}},
+</span> 并对 <span class="math inline">-1\le a\le1</span> 定义 <span class="math display">
+f_a(x)=f_0(x)[1+a\sin(2\pi\log x)].
+</span> 证明每个 <span class="math inline">f_a</span> 都是概率密度，所有非负整数阶矩都与 <span class="math inline">f_0</span> 相同，而不同 <span class="math inline">a</span> 对应不同分布。说明这为什么不与矩母函数唯一性定理矛盾。</li>
+</ol>
+</section>
+</section>
+<section id="sec-ch3-hints" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sec-ch3-hints">部分答案与证明提示</h2>
+<ol type="1">
+<li>由混合成分求期望，<span class="math inline">EX=1/3</span>、<span class="math inline">EX^2=1/3</span>、<span class="math inline">\operatorname{Var}(X)=2/9</span>，且 <span class="math inline">P(X&gt;1)=(2/3)e^{-2}</span>。若把原点处的质量漏掉，密度的积分将不是一。</li>
+<li>由非负级数交换，<span class="math inline">EN\le\sum_n1/n^2&lt;\infty</span>。非负变量若以正概率为无穷，其期望不可能有限；因此结论不需要独立性。</li>
+<li>尾积分给出 <span class="math inline">EX=1+\int_1^\infty x^{-3/2}dx=3</span>；二阶矩无穷，方差为无穷。可对 <span class="math inline">X</span> 使用 Markov，不能使用有限方差的 Chebyshev 估计。</li>
+<li>每一对的四种取值组合等可能，协方差矩阵为 <span class="math inline">3</span> 阶单位矩阵。但 <span class="math inline">UVW=1</span> 恒成立，与三者相互独立时的乘积规律不同。</li>
+<li><span class="math inline">SZ</span> 与 <span class="math inline">Z</span> 同分布，且 <span class="math inline">E(XY)=ES\,EZ^2=0</span>。事件 <span class="math inline">|X|\le1</span> 与 <span class="math inline">|Y|\le1</span> 几乎处处相同，其概率严格介于 <span class="math inline">0</span> 和 <span class="math inline">1</span>，所以不独立。联合分布集中在两条直线上，不是协方差矩阵为单位阵的二维正态分布。</li>
+<li>最优常数为 <span class="math inline">1/3</span>，误差为 <span class="math inline">1/18</span>；最优信息预测为 <span class="math inline">Y/2</span>，误差为 <span class="math inline">1/24</span>；减少量为 <span class="math inline">1/72</span>。这些值分别对应全方差分解中的不同项。</li>
+<li><span class="math inline">EX=n/2</span>，<span class="math inline">\operatorname{Var}(X)=n/6+n^2/12=n(n+2)/12</span>。对 <span class="math inline">0\le k\le n</span>， <span class="math display">
+P(X=k)=\binom nk\int_0^1\theta^k(1-\theta)^{n-k}d\theta=\frac1{n+1}.
+</span> 积分可通过反复分部积分得到 <span class="math inline">k!(n-k)!/(n+1)!</span>。</li>
+<li>对任意有界 Borel 函数 <span class="math inline">h</span>，对称性给出 <span class="math inline">E[Zh(Z^2)]=0</span>，条件期望的刻画便给出第一式。又 <span class="math inline">Z^2</span> 已经是 <span class="math inline">\sigma(Z^2)</span>-可测，第二式由条件方差的计算公式得到。</li>
+<li><span class="math inline">G_{S_N}(s)=\exp\{\lambda[ps+(1-p)s^2-1]\}</span>；均值为 <span class="math inline">\lambda(2-p)</span>，方差为 <span class="math inline">\lambda(4-3p)</span>，且 <span class="math display">
+P(S_N=2)=e^{-\lambda}\left[\lambda(1-p)+\frac{\lambda^2p^2}{2}\right].
+</span> 当 <span class="math inline">p&lt;1</span> 时，方差大于均值，因此不是普通泊松分布。</li>
+<li>在 <span class="math inline">x&gt;0</span> 时密度为 <span class="math display">
+f(x)=\frac{\lambda\mu}{\mu-\lambda}(e^{-\lambda x}-e^{-\mu x}).
+</span> 其矩母函数为 <span class="math inline">\lambda\mu/[(\lambda-t)(\mu-t)]</span>；均值、方差分别为 <span class="math inline">1/\lambda+1/\mu</span> 和 <span class="math inline">1/\lambda^2+1/\mu^2</span>。</li>
+<li>令 <span class="math inline">V=e^{itX}</span>。利用 <span class="math inline">E|V-EV|^2=1-|EV|^2</span>，把模长等于一转化为 <span class="math inline">e^{itX}</span> 几乎处处为同一个单位复数。两个不相称周期对应的两个格点集至多有一个共同点。</li>
+<li>非负性由 <span class="math inline">|a|\le1</span> 得到。令 <span class="math inline">Z\sim N(0,1)</span>，对每个非负整数 <span class="math inline">k</span>， <span class="math display">
+E[e^{kZ}\sin(2\pi Z)]
+=\operatorname{Im}\exp\{(k+2\pi i)^2/2\}
+=e^{k^2/2-2\pi^2}\sin(2\pi k)=0.
+</span> 这里的复指数积分可对高斯积分配方，或使用高斯指数倾斜后再计算特征函数。取 <span class="math inline">k=0</span> 验证密度积分为一；一般 <span class="math inline">k</span> 给出各阶矩相同。它们的矩母函数都不在原点的双侧邻域有限，故没有违反唯一性定理的假设。</li>
+</ol>
+</section>
+<section id="sec-ch3-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sec-ch3-reading">进一步阅读</h2>
+<ul>
+<li><strong>积分与基本估计。</strong> Durrett 的第 5 版 <span class="citation" data-cites="durrett2019probability">Durrett (<a href="../ref.html#ref-durrett2019probability" role="doc-biblioref">2019年</a>)</span> 第 1.4—1.7 节把积分、期望、概率不等式和乘积测度放在统一框架中。其作者公开稿与正式出版物页码可能不同，按节名查找更稳妥。</li>
+<li><strong>条件期望。</strong> Williams 的 <span class="citation" data-cites="williams1991martingales">Williams (<a href="../ref.html#ref-williams1991martingales" role="doc-biblioref">1991年</a>)</span> 第 6、9 章分别讨论期望和条件期望；可以特别关注条件期望的积分定义及最小二乘解释。读完本章基本例题后再回看一般定义，会更容易理解。</li>
+<li><strong>一般测度框架与分布变换。</strong> Billingsley 的 <span class="citation" data-cites="billingsley1995measure">Billingsley (<a href="../ref.html#ref-billingsley1995measure" role="doc-biblioref">1995年</a>)</span> 适合进一步学习 Lebesgue 积分、条件期望及特征函数。一般存在性定理应与所依赖的测度论定理一起阅读。</li>
+<li><strong>生成函数的应用。</strong> Feller 的 <span class="citation" data-cites="feller1968introduction">Feller (<a href="../ref.html#ref-feller1968introduction" role="doc-biblioref">1968年</a>)</span> 第 I 卷关于生成函数、复合分布和分枝过程的章节，展示了从具体随机机制建立函数方程的方法。阅读时应先统一几何分布、负二项分布等对象的支持集约定。</li>
+</ul>
+<p>下一章将把本章的静态积分工具用于随机变量序列。学习重心也将由“怎样计算一个分布的特征”转为“在什么条件下，一列分布或随机变量趋于稳定规律”。</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-billingsley1995measure" class="csl-entry" role="listitem">
+Billingsley, Patrick. 1995年. <em>Probability and Measure</em>. 3 版. John Wiley &amp; Sons. <a href="https://search.worldcat.org/title/probability-and-measure/oclc/30735805">https://search.worldcat.org/title/probability-and-measure/oclc/30735805</a>.
+</div>
+<div id="ref-durrett2019probability" class="csl-entry" role="listitem">
+Durrett, Rick. 2019年. <em>Probability: Theory and Examples</em>. 5 版. Cambridge University Press. <a href="https://doi.org/10.1017/9781108591034">https://doi.org/10.1017/9781108591034</a>.
+</div>
+<div id="ref-feller1968introduction" class="csl-entry" role="listitem">
+Feller, William. 1968年. <em>An Introduction to Probability Theory and Its Applications</em>. 3 版. 卷 1. John Wiley &amp; Sons. <a href="https://www.wiley.com/en-gb/shop/general-introductory-statistics/an-introduction-to-probability-theory-and-its-applications-volume-1-3rd-edition-p-9780471257080">https://www.wiley.com/en-gb/shop/general-introductory-statistics/an-introduction-to-probability-theory-and-its-applications-volume-1-3rd-edition-p-9780471257080</a>.
+</div>
+<div id="ref-williams1991martingales" class="csl-entry" role="listitem">
+Williams, David. 1991年. <em>Probability with Martingales</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511813658">https://doi.org/10.1017/CBO9780511813658</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1566,8 +1766,8 @@ window.Quarto = {
   </script>
 <nav class="page-navigation" aria-label="页面">
   <div class="nav-page nav-page-previous">
-      <a href="../../chapter/P3/05.html" class="pagination-link" aria-label="特征函数">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">特征函数</span>
+      <a href="../../chapter/P3/09.html" class="pagination-link" aria-label="特征函数与分布的刻画">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">特征函数与分布的刻画</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

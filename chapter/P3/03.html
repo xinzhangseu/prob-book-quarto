@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>协方差与相关系数 – ElegantBook PDF Template</title>
+<title>方差、矩与分布的数字摘要 – ElegantBook PDF Template</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -308,7 +308,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P3/03.html">协方差与相关系数</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapter/P3/03.html">方差、矩与分布的数字摘要</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
@@ -490,37 +490,61 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望</span></a>
+ <span class="menu-text">数学期望：从平均到积分</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">方差,矩与常用不等式</span></a>
+ <span class="menu-text">积分、求和与极限的交换</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/03.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">协方差与相关系数</span></a>
+ <span class="menu-text">方差、矩与分布的数字摘要</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">条件数学期望与母函数</span></a>
+ <span class="menu-text">概率不等式与矩估计</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">特征函数</span></a>
+ <span class="menu-text">协方差、相关与线性预测</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件期望：从条件分布到信息</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件期望的应用：预测、方差分解与随机和</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">概率母函数与矩母函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapter/P3/09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">特征函数与分布的刻画</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapter/P3/review.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">本章小结与复习</span></a>
+ <span class="menu-text">本章小结、综合习题与阅读建议</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -677,8 +701,11 @@ window.Quarto = {
     <h2 id="toc-title">目录</h2>
    
   <ul class="collapse">
-  <li><a href="#协方差" id="toc-协方差" class="nav-link active" data-scroll-target="#协方差">协方差</a></li>
-  <li><a href="#相关系数" id="toc-相关系数" class="nav-link" data-scroll-target="#相关系数">相关系数</a></li>
+  <li><a href="#方差怎样描述波动" id="toc-方差怎样描述波动" class="nav-link active" data-scroll-target="#方差怎样描述波动">方差怎样描述波动</a></li>
+  <li><a href="#原点矩中心矩与标准化" id="toc-原点矩中心矩与标准化" class="nav-link" data-scroll-target="#原点矩中心矩与标准化">原点矩、中心矩与标准化</a></li>
+  <li><a href="#常见分布的计算方法" id="toc-常见分布的计算方法" class="nav-link" data-scroll-target="#常见分布的计算方法">常见分布的计算方法</a></li>
+  <li><a href="#数字摘要的局限" id="toc-数字摘要的局限" class="nav-link" data-scroll-target="#数字摘要的局限">数字摘要的局限</a></li>
+  <li><a href="#本节习题" id="toc-本节习题" class="nav-link" data-scroll-target="#本节习题">本节习题</a></li>
   </ul>
 </nav>
     </div>
@@ -688,7 +715,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-ch3-lecture-18" class="quarto-section-identifier">协方差与相关系数</span></h1>
+<h1 class="title"><span id="sec-ch3-lecture-17" class="quarto-section-identifier">方差、矩与分布的数字摘要</span></h1>
 </div>
 
 
@@ -705,359 +732,162 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">注记</span>本节导读
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>协方差刻画两个随机变量共同偏离各自均值的方向,相关系数通过标准化消除量纲.零相关通常弱于独立,相关也不等于因果.本节同时讨论协方差矩阵及其半正定性,为多维统计分析建立语言.</p>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">提示</span>理论主线
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>协方差 <span class="math inline">\operatorname{Cov}(X,Y)</span> 衡量中心化变量乘积的平均符号与大小,只有在相应二阶矩存在时才定义良好.相关系数进一步除以两个标准差,因而只在二者方差均为正时有定义.其绝对值不超过 <span class="math inline">1</span>,等号刻画几乎处处的线性关系.</p>
-<p>独立性蕴含可积函数的乘积期望分解,因而在二阶矩存在时推出零协方差;反向一般不成立.协方差和相关系数只描述线性依赖,也不表达因果方向.多维情形下,协方差矩阵必为对称半正定矩阵,这一性质可由任意线性组合的方差非负直接得到.</p>
-</div>
-</div>
-<section id="协方差" class="level2">
-<h2 class="anchored" data-anchor-id="协方差">协方差</h2>
-<section id="协方差-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="协方差-1">协方差</h3>
-<div id="def-ch3-009" class="theorem definition">
-<p><span class="theorem-title"><strong>定义 1</strong></span> 对于随机向量 <span class="math inline">X=(X_1,\cdots,X_n)</span>, 类似于随机向量期望的定义,我们定义随机向量 <span class="math inline">X</span> 的方差为 <span class="math inline">D (X):=(D (X_1),D (X_2),\cdots, D (X_n))</span>.</p>
-</div>
-<div id="def-ch3-010" class="theorem definition">
-<p><span class="theorem-title"><strong>定义 2</strong></span> 设随机向量 <span class="math inline">(X_1,\cdots,X_n)</span> 的每个分量 <span class="math inline">X_i</span> 的方差均存在,称</p>
-<p><span class="math display">
-\begin{aligned}
-cov(X_i,X_j):=E[(X_i-EX_i)(X_j-EX_j)], i,j=1,2,\cdots,n
-\end{aligned}
+<section id="方差怎样描述波动" class="level2">
+<h2 class="anchored" data-anchor-id="方差怎样描述波动">方差怎样描述波动</h2>
+<p>均值回答位置问题，却不反映稳定性。若 <span class="math inline">X</span> 等概率取 <span class="math inline">-1,1</span>，<span class="math inline">Y</span> 等概率取 <span class="math inline">-2,2</span>，则 <span class="math inline">EX=EY=0</span>，但 <span class="math inline">Y</span> 的每次取值都离均值更远。偏差的期望 <span class="math inline">E(X-EX)</span> 恒为零，不能作为波动指标；平方偏差则消除了正负抵消。</p>
+<div id="def-ch3-008" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 1 (方差和标准差)</strong></span> 设 <span class="math inline">X\in L^1</span>，<span class="math inline">\mu=EX</span>。定义 <span class="math display">
+\operatorname{Var}(X)=E[(X-\mu)^2]\in[0,\infty].
+</span> 若方差有限，称 <span class="math inline">X</span> 有有限方差，标准差为 <span class="math inline">\sigma_X=\sqrt{\operatorname{Var}(X)}</span>。记 <span class="math display">
+L^2=\{X:E(X^2)&lt;\infty\}.
 </span></p>
-<p>为 <span class="math inline">X_i</span> 与 <span class="math inline">X_j</span> 的协方差. 而将协方差构成的 <span class="math inline">n\times n</span> 方阵 <span class="math display">B=(b_{ij}),\quad b_{ij}=cov (X_i,X_j)</span> 称为随机向量的协方差阵.一般来说,</p>
-<p>若 <span class="math inline">cov (X_i,X_j)&gt;0</span> 时,称 <span class="math inline">X_i</span> 与 <span class="math inline">X_j</span> 正相关; 若 <span class="math inline">cov (X_i,X_j)&lt;0</span> 时,称 <span class="math inline">X_i</span> 与 <span class="math inline">X_j</span> 负相关; 若 <span class="math inline">cov (X_i,X_j)=0</span> 时,称 <span class="math inline">X_i</span> 与 <span class="math inline">X_j</span> 不相关或零相关.</p>
 </div>
+<p><span class="math inline">X\in L^2</span> 蕴含 <span class="math inline">X\in L^1</span>，因为 <span class="math inline">|x|\le(1+x^2)/2</span>。而在 <span class="math inline">X\in L^1</span> 的前提下，有限方差等价于 <span class="math inline">X\in L^2</span>：分别使用 <span class="math display">
+(X-\mu)^2\le2X^2+2\mu^2,\qquad
+X^2\le2(X-\mu)^2+2\mu^2.
+</span> 如果 <span class="math inline">EX</span> 本身不存在，我们不使用“以 <span class="math inline">EX</span> 为中心”的方差定义。若 <span class="math inline">EX</span> 有限但 <span class="math inline">E(X^2)=\infty</span>，则方差为 <span class="math inline">+\infty</span>。</p>
+<div id="thm-ch3-015" class="theorem">
+<p><span class="theorem-title"><strong>定理 1 (方差的计算公式与平移缩放)</strong></span> 若 <span class="math inline">X\in L^2</span>，则 <span class="math display">
+\operatorname{Var}(X)=E(X^2)-(EX)^2,
+\qquad \operatorname{Var}(aX+b)=a^2\operatorname{Var}(X).
+</span> 此外，<span class="math inline">\operatorname{Var}(X)=0</span> 当且仅当 <span class="math inline">X=EX</span> 几乎处处。</p>
+</div>
+<p><strong>证明。</strong> 展开平方后逐项取期望： <span class="math display">
+E(X-\mu)^2=EX^2-2\mu EX+\mu^2=EX^2-\mu^2.
+</span> 又 <span class="math inline">aX+b-E(aX+b)=a(X-EX)</span>，得到缩放公式。最后对非负变量 <span class="math inline">(X-EX)^2</span> 使用 <a href="01.html#thm-ch3-001" class="quarto-xref">定理&nbsp;<span>1</span></a>。证毕。</p>
+<p>上面的两个对称分布分别有方差 <span class="math inline">1</span> 和 <span class="math inline">4</span>。若变量的单位是米，则方差的单位是平方米，标准差的单位仍是米；跨单位比较时应注意这个区别。</p>
+<div id="thm-ch3-best-constant" class="theorem">
+<p><span class="theorem-title"><strong>定理 2 (均值是最优常数预测)</strong></span> 若 <span class="math inline">X\in L^2</span>，对任意 <span class="math inline">c\in\mathbb R</span>， <span class="math display">
+E(X-c)^2=\operatorname{Var}(X)+(c-EX)^2.
+</span> 因此均值是使平均平方误差最小的唯一常数，最小值为方差。</p>
+</div>
+<p><strong>证明。</strong> 把 <span class="math inline">X-c</span> 写成 <span class="math inline">(X-EX)+(EX-c)</span>。交叉项的期望为零，因为 <span class="math inline">E(X-EX)=0</span>。证毕。</p>
+<p>这个恒等式同时解释了方差与估计误差的关系。选错中心产生额外的平方偏差；第 3.7 节将把“选一个常数”推广为“根据已知信息选一个随机变量”。</p>
 </section>
-<section id="协方差的性质cov-x_ix_jex_i-ex_ix_j-ex_j" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="协方差的性质cov-x_ix_jex_i-ex_ix_j-ex_j">协方差的性质:<span class="math inline">cov (X_i,X_j)=E[(X_i-EX_i)(X_j-EX_j)]</span></h3>
-<p><span class="math inline">cov (X_i,X_j)=E (X_iX_j)-E (X_i) E (X_j)</span>: 事实上</p>
-<p><span class="math display">
-\begin{aligned}
-cov(X_i,X_j)&amp;=&amp;E[(X_i-EX_i)(X_j-EX_j)]\\
-            &amp;=&amp; E\bigg[X_iX_j-X_iE(X_j)-X_jE(X_i)+E(X_i)E(X_j)\bigg]\\
-            &amp;=&amp; E(X_iX_j)-E(X_i)E(X_j)
-\end{aligned}
-</span></p>
-<p>若 <span class="math inline">a</span> 为常数,则 <span class="math inline">cov (X_i,a)=0</span>; 此外,对任意常数 <span class="math inline">a,b</span>, 有 <span class="math inline">cov (aX_i,bX_j)=ab\cdot  cov (X_i,X_j)</span>; 相应地,<span class="math inline">cov(X_i+X_j, X_k)=cov(X_i,X_k)+cov(X_j,X_k)</span>.</p>
-</section>
-<section id="协方差与方差-cov-x_ix_jex_i-ex_ix_j-ex_j" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="协方差与方差-cov-x_ix_jex_i-ex_ix_j-ex_j">协方差与方差: <span class="math inline">cov (X_i,X_j)=E[(X_i-EX_i)(X_j-EX_j)]</span></h3>
-<p><span class="math inline">cov(X_i,X_i)=E(X_i-EX_i)^2=D(X_i)</span>; 同时,<span class="math inline">D (X_1+X_2+\cdots+X_n)=\sum_{i=1}^nD (X_i)+2\sum_{1\le i&lt;j\le n} cov (X_i,X_j)</span>: 事实上</p>
-<p><span class="math display">
-\begin{aligned}
-D(\sum_{i=1}^nX_i)&amp;=&amp; E(\sum_{i=1}^nX_i-E\sum_{i=1}^nX_i)^2= E(\sum_{i=1}^n(X_i-EX_i))^2\\
-            &amp;=&amp; E\bigg[\sum_{i=1}^n(X_i-EX_i)^2+2\sum_{1\le i&lt;j\le n}(X_i-EX_i)(X_j-EX_j)\bigg]\\
-            &amp;=&amp; \sum_{i=1}^nD(X_i)+2\sum_{1\le i&lt;j\le n}cov(X_i,X_j)
-\end{aligned}
-</span></p>
-<p>此外,特别的,</p>
-<p><span class="math display">
-\begin{aligned}
-D(X_i+X_j)=D(X_i)+D(X_j)+2cov(X_i,X_j)
-\end{aligned}
-</span></p>
-</section>
-<section id="协方差矩阵的性质cov-x_ix_jex_i-ex_ix_j-ex_j" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="协方差矩阵的性质cov-x_ix_jex_i-ex_ix_j-ex_j">协方差矩阵的性质:<span class="math inline">cov (X_i,X_j)=E[(X_i-EX_i)(X_j-EX_j)]</span></h3>
-<p>对称性: <span class="math inline">cov (X_i,X_j)=cov (X_j,X_i)</span>, 由定义可直接推得,从而协方差阵 <span class="math inline">B</span> 是对称矩阵; 同时,协方差矩阵 <span class="math inline">B</span> 是非负定矩阵,事实上,对任意向量 <span class="math inline">y=(y_1,y_2,\cdots,y_n)</span>,</p>
-<p><span class="math display">
-\begin{aligned}
-yBy'&amp;=&amp;\sum_{i,j}y_iy_jb_{ij}=\sum_{i,j}y_iy_jE[(X_i-EX_i)(X_j-EX_j)]\\
-            &amp;=&amp;E\sum_{i,j}y_i(X_i-EX_i)\cdot y_j(X_j-EX_j)\\
-            &amp;=&amp;E[\sum_{i}y_i(X_i-EX_i)]^2\ge 0
-\end{aligned}
-</span></p>
-<div id="exm-ch3-002" class="theorem example">
-<p><span class="theorem-title"><strong>例 1</strong></span> 设二维随机变量 <span class="math inline">(X,Y)</span> 的联合密度为</p>
-<p><span class="math display">
-\begin{aligned}
-p(x,y)=\left\{
-            \begin{array}{ll}
-                3x, &amp; 0&lt;y&lt;x&lt;1,\\
-                0, &amp;\text{其他}
-            \end{array}
-            \right.
-\end{aligned}
-</span></p>
-<p>试求 <span class="math inline">cov (X,Y)</span>.</p>
+<section id="原点矩中心矩与标准化" class="level2">
+<h2 class="anchored" data-anchor-id="原点矩中心矩与标准化">原点矩、中心矩与标准化</h2>
+<div id="def-ch3-016" class="theorem definition">
+<p><span class="theorem-title"><strong>定义 2 (矩)</strong></span> 对正整数 <span class="math inline">k</span>，若 <span class="math inline">E|X|^k&lt;\infty</span>，称 <span class="math inline">m_k=EX^k</span> 为 <span class="math inline">k</span> 阶原点矩；在相应矩有限时，<span class="math inline">\mu_k=E[(X-EX)^k]</span> 为 <span class="math inline">k</span> 阶中心矩。对任意 <span class="math inline">p&gt;0</span>，<span class="math inline">E|X|^p</span> 称为 <span class="math inline">p</span> 阶绝对矩。</p>
 </div>
-<p><strong>解.</strong>&nbsp;由 <span class="math inline">cov (X,Y)=E (XY)-EXEY</span> 知,我们只需计算 <span class="math inline">E (XY), EX, EY</span> 的值.</p>
-<p><span class="math display">
-\begin{aligned}
-EX&amp;=&amp; \int_{-\infty}^{+\infty}xp_X(x)dx= \int_{-\infty}^{+\infty}x\int_{-\infty}^{+\infty}p(x,y)dydx\\
-        &amp;=&amp; \int_0^1x\int_0^x3xdydx= \int_0^13x^3dx= 3/4\\
-        EY&amp;=&amp; \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}yp(x,y)dydx= \int_0^1\int_0^x3xydydx= 3/8\\
-        E(XY)&amp;=&amp; \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}xyp(x,y)dydx= \int_0^1\int_0^xxy\cdot 3xdydx= 3/10\\
-        cov(X,Y)&amp;=&amp; \dfrac{3}{10}-\dfrac{3}{4}\cdot \dfrac{3}{8}=\dfrac{3}{160}&gt;0
-\end{aligned}
-</span></p>
-<div id="exm-ch3-003" class="theorem example">
-<p><span class="theorem-title"><strong>例 2</strong></span> 设二维随机变量 <span class="math inline">(X,Y)</span> 的联合密度为</p>
-<p><span class="math display">
-\begin{aligned}
-p(x,y)=\left\{
-            \begin{array}{ll}
-                \dfrac{x+y}{3}, &amp; 0&lt;x&lt;1, 0&lt;y&lt;2,\\
-                0, &amp;\text{其他}
-            \end{array}
-            \right.
-\end{aligned}
-</span></p>
-<p>试求 <span class="math inline">D (2X-3Y+8)</span>.</p>
-</div>
-<p><strong>解.</strong>&nbsp;注意到</p>
-<p><span class="math display">
-\begin{aligned}
-D(2X-3Y+8)&amp;=&amp; D(2X-3Y)=  D(2X)+D(-3Y)+2cov(2X,-3Y)\\
-        &amp;=&amp; 2^2D(X)+(-3)^2D(Y)+2\cdot2\cdot (-3)cov(X,Y)\\
-        &amp;=&amp; 4D(X)+9D(Y)-12cov(X,Y)
-\end{aligned}
-</span></p>
-<p>所以我们需要计算:<span class="math inline">E (X),E (X^2), E (Y), E (Y^2), E (XY)</span>.</p>
-<p><span class="math display">
-\begin{aligned}
-E(X)&amp;=&amp; \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}xp(x,y)dydx= \int_0^1\int_0^2x\dfrac{x+y}{3}dydx= 5/9\\
-        E(X^2)&amp;=&amp; \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}x^2p(x,y)dydx= \int_0^1\int_0^2x^2\dfrac{x+y}{3}dydx= 7/18\\
-\end{aligned}
-</span></p>
-<p>类似的可计算</p>
-<p><span class="math display">
-\begin{aligned}
-E(Y)&amp;=&amp; \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}yp(x,y)dydx= \int_0^1\int_0^2y\dfrac{x+y}{3}dydx= 11/9\\
-        E(Y^2)&amp;=&amp; \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}y^2p(x,y)dydx= \int_0^1\int_0^2y^2\dfrac{x+y}{3}dydx= 16/9\\
-        E(XY)&amp;=&amp; \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}xyp(x,y)dydx= \int_0^1\int_0^2xy\dfrac{x+y}{3}dydx= 2/3
-\end{aligned}
-</span></p>
-<p>从而</p>
-<p><span class="math display">
-\begin{aligned}
-D(X)&amp;=&amp; 7/18-(5/9)^2=13/162, \\
-        D(Y)&amp;=&amp; 16/9-(11/9)^2=23/81, \\
-        cov(X,Y)&amp;=&amp; 2/3-5/9\cdot 11/9=-1/81\\
-        D(2X-3Y+8)&amp;=&amp; 4\cdot 13/162+9\cdot 23/81-12\cdot (-1/81)=245/81
-\end{aligned}
-</span></p>
+<p>有限高阶绝对矩蕴含有限低阶绝对矩。最直接的判断是 <span class="math inline">|x|^p\le1+|x|^q</span>（<span class="math inline">0&lt;p&lt;q</span>）；第 3.4 节将给出更精确的估计。</p>
+<p>当 <span class="math inline">0&lt;\sigma_X^2&lt;\infty</span> 时，标准化变量 <span class="math display">
+Z=\frac{X-EX}{\sigma_X}
+</span> 满足 <span class="math inline">EZ=0</span>、<span class="math inline">EZ^2=1</span>。若三阶、四阶绝对矩分别有限，则可定义偏度与峰度 <span class="math display">
+\gamma_1=EZ^3,\qquad \gamma_2=EZ^4.
+</span> 有些书把 <span class="math inline">\gamma_2-3</span> 称为超额峰度；使用数据或软件结果时应先核对约定。对称分布在三阶矩存在时偏度为零，但偏度为零不充分保证分布对称。高阶矩对尾部的极端取值更敏感，不能只把它们理解为图形外观的标签。</p>
 </section>
-<section id="二维正态分布的协方差矩阵" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维正态分布的协方差矩阵">二维正态分布的协方差矩阵</h3>
-<p>若 <span class="math inline">(X,Y)\sim N (\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)</span> 即其联合分布密度为</p>
-<p><span class="math display">
-\begin{aligned}
-p(x,y)&amp;=&amp;\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1-\rho^2}}\times\\
-        &amp;&amp;\exp\bigg\{-\dfrac{1}{2(1-\rho^2)}\bigg[\dfrac{(x-\mu_1)^2}{\sigma_1^2}-\dfrac{2\rho(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\dfrac{(y-\mu_2)^2}{\sigma_2^2}\bigg]\bigg\}
-\end{aligned}
-</span></p>
-<p>则由上一章的知识知: <span class="math inline">X\sim N (\mu_1,\sigma_1^2), Y\sim N (\mu_2,\sigma_2^2)</span>, 故</p>
-<p><span class="math display">
-\begin{aligned}
-&amp;&amp; E(X)=\mu_1, \quad E(Y)=\mu_2\\
-        &amp;&amp;b_{11}=cov(X,X)=D(X)=\sigma_1^2,\\
-        &amp;&amp; b_{22}=cov(Y,Y)=D(Y)=\sigma_2^2
-\end{aligned}
-</span></p>
-<p><span class="math display">
-\begin{aligned}
-&amp;&amp; b_{12}=cov(X,Y)=E[(X-EX)(Y-EY)]=\iint (x-\mu_1)(y-\mu_2)p(x,y)dxdy\\
-            &amp;&amp; \xlongequal[v=(y-\mu_2)/\sigma_2]{u=(x-\mu_1)/\sigma_1} \iint \dfrac{\sigma_1\sigma_2uv}{2\pi\sqrt{1-\rho^2}}\exp\{-\dfrac{1}{2(1-\rho^2)}(u^2-2\rho uv+v^2)\}dudv\\
-            &amp;&amp;= \iint \dfrac{\sigma_1\sigma_2uv}{2\pi\sqrt{1-\rho^2}}\exp\{-\dfrac{1}{2(1-\rho^2)}\big[(u-\rho v)^2+(1-\rho^2)v^2\big]\}dudv\\
-            &amp;&amp; \xlongequal[t=v]{s=(u-\rho v)/\sqrt{1-\rho^2}} \dfrac{\sigma_1\sigma_2}{2\pi}\iint(\sqrt{1-\rho^2}st+\rho t^2) \exp\{-\dfrac{s^2+t^2}{2}\}dsdt\\
-            &amp;&amp; =\dfrac{\sigma_1\sigma_2}{2\pi}\bigg(\sqrt{1-\rho^2}\int_{-\infty}^{+\infty}se^{-\frac{s^2}{2}}ds\int_{-\infty}^{+\infty}te^{-\frac{t^2}{2}}dt+\rho\int_{-\infty}^{+\infty}e^{-\frac{s^2}{2}}ds\int_{-\infty}^{+\infty}t^2e^{-\frac{t^2}{2}}dt\bigg)\\
-            &amp;&amp; =\dfrac{\sigma_1\sigma_2}{2\pi}(\sqrt{1-\rho^2}\cdot 0+ \rho  \sqrt{2\pi}\cdot  \sqrt{2\pi})= \rho \sigma_1\sigma_2
-\end{aligned}
-</span></p>
-<p>故二维正态分布的协方差矩阵为</p>
-<p><span class="math display">
-\begin{aligned}
-B=\left(
-        \begin{array}{cc}
-            \sigma_1^2, &amp;\rho\sigma_1\sigma_2\\
-            \rho\sigma_1\sigma_2,&amp;\sigma_2^2
-        \end{array}
-        \right)
-\end{aligned}
-</span></p>
+<section id="常见分布的计算方法" class="level2">
+<h2 class="anchored" data-anchor-id="常见分布的计算方法">常见分布的计算方法</h2>
+<section id="二项分布示性函数与有序对" class="level3">
+<h3 class="anchored" data-anchor-id="二项分布示性函数与有序对">二项分布：示性函数与有序对</h3>
+<p>令 <span class="math inline">X=\sum_{j=1}^nI_j</span>，其中 <span class="math inline">I_j</span> 独立、<span class="math inline">P(I_j=1)=p</span>。由线性，<span class="math inline">EX=np</span>。又 <span class="math display">
+X(X-1)=\sum_{i\ne j}I_iI_j,
+</span> 所以由独立性，<span class="math inline">E[X(X-1)]=n(n-1)p^2</span>。利用 <span class="math inline">X^2=X(X-1)+X</span>， <span class="math display">
+\operatorname{Var}(X)=n(n-1)p^2+np-n^2p^2=np(1-p).
+</span> 线性用于第一步，独立性用于不同指标乘积的期望，两者的作用不同。</p>
+</section>
+<section id="泊松分布移动求和指标" class="level3">
+<h3 class="anchored" data-anchor-id="泊松分布移动求和指标">泊松分布：移动求和指标</h3>
+<p>若 <span class="math inline">P(X=k)=e^{-\lambda}\lambda^k/k!</span>，<span class="math inline">k\ge0</span>，则非负级数计算给出 <span class="math display">
+EX=e^{-\lambda}\sum_{k=1}^\infty\frac{k\lambda^k}{k!}=\lambda,
+</span> 以及 <span class="math display">
+E[X(X-1)]=\lambda^2.
+</span> 于是 <span class="math inline">EX^2=\lambda^2+\lambda</span>，<span class="math inline">\operatorname{Var}(X)=\lambda</span>。均值等于方差是泊松分布的性质，但仅凭这两个数相等，并不能判定分布一定是泊松。</p>
+</section>
+<section id="几何分布尾概率计算" class="level3">
+<h3 class="anchored" data-anchor-id="几何分布尾概率计算">几何分布：尾概率计算</h3>
+<p>取 <span class="math inline">P(X=k)=p(1-p)^{k-1}</span>，<span class="math inline">k\ge1</span>。写 <span class="math inline">q=1-p</span>，利用 <span class="math inline">k^2=\sum_{j=1}^k(2j-1)</span> 及非负级数交换， <span class="math display">
+EX^2=\sum_{j=1}^\infty(2j-1)P(X\ge j)
+=\sum_{j=1}^\infty(2j-1)q^{j-1}=\frac{2-p}{p^2}.
+</span> 因此 <span class="math inline">EX=1/p</span>，<span class="math inline">\operatorname{Var}(X)=q/p^2</span>。若把变量改为“首次成功前的失败次数” <span class="math inline">X-1</span>，均值变为 <span class="math inline">q/p</span>，方差不变。</p>
+</section>
+<section id="gamma-分布明确形状与率参数" class="level3">
+<h3 class="anchored" data-anchor-id="gamma-分布明确形状与率参数">Gamma 分布：明确形状与率参数</h3>
+<p>本书用 <span class="math inline">\Gamma(\alpha,\lambda)</span> 表示密度 <span class="math display">
+f(x)=\frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}\mathbf1_{\{x&gt;0\}},
+\qquad \alpha,\lambda&gt;0,
+</span> 其中 <span class="math inline">\lambda</span> 是<strong>率参数</strong>。由换元 <span class="math inline">u=\lambda x</span>， <span class="math display">
+EX^r=\frac{\Gamma(\alpha+r)}{\lambda^r\Gamma(\alpha)},\qquad r&gt;-\alpha.
+</span> 取 <span class="math inline">r=1,2</span>，得到 <span class="math inline">EX=\alpha/\lambda</span>、<span class="math inline">\operatorname{Var}(X)=\alpha/\lambda^2</span>。若采用尺度参数 <span class="math inline">\theta=1/\lambda</span>，公式应改写为 <span class="math inline">\alpha\theta</span> 和 <span class="math inline">\alpha\theta^2</span>，不能混用两套参数。</p>
+</section>
+<section id="常用结果一览" class="level3">
+<h3 class="anchored" data-anchor-id="常用结果一览">常用结果一览</h3>
+<p>下表中 <span class="math inline">n\ge1</span>、<span class="math inline">\lambda,\alpha&gt;0</span>、<span class="math inline">a&lt;b</span>、<span class="math inline">\sigma&gt;0</span>；Bernoulli 和二项分布允许 <span class="math inline">0\le p\le1</span>，几何分布要求 <span class="math inline">0&lt;p\le1</span>。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>分布及约定</th>
+<th>均值</th>
+<th>方差</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bernoulli<span class="math inline">(p)</span>，取 <span class="math inline">0,1</span></td>
+<td><span class="math inline">p</span></td>
+<td><span class="math inline">p(1-p)</span></td>
+</tr>
+<tr class="even">
+<td>Binomial<span class="math inline">(n,p)</span></td>
+<td><span class="math inline">np</span></td>
+<td><span class="math inline">np(1-p)</span></td>
+</tr>
+<tr class="odd">
+<td>Poisson<span class="math inline">(\lambda)</span></td>
+<td><span class="math inline">\lambda</span></td>
+<td><span class="math inline">\lambda</span></td>
+</tr>
+<tr class="even">
+<td>Geometric<span class="math inline">(p)</span>，取 <span class="math inline">1,2,\ldots</span></td>
+<td><span class="math inline">1/p</span></td>
+<td><span class="math inline">(1-p)/p^2</span></td>
+</tr>
+<tr class="odd">
+<td>Uniform<span class="math inline">(a,b)</span></td>
+<td><span class="math inline">(a+b)/2</span></td>
+<td><span class="math inline">(b-a)^2/12</span></td>
+</tr>
+<tr class="even">
+<td>Exponential<span class="math inline">(\lambda)</span>，率参数</td>
+<td><span class="math inline">1/\lambda</span></td>
+<td><span class="math inline">1/\lambda^2</span></td>
+</tr>
+<tr class="odd">
+<td>Gamma<span class="math inline">(\alpha,\lambda)</span>，形状–率参数</td>
+<td><span class="math inline">\alpha/\lambda</span></td>
+<td><span class="math inline">\alpha/\lambda^2</span></td>
+</tr>
+<tr class="even">
+<td>Normal<span class="math inline">(\mu,\sigma^2)</span></td>
+<td><span class="math inline">\mu</span></td>
+<td><span class="math inline">\sigma^2</span></td>
+</tr>
+</tbody>
+</table>
+<p>均匀分布由直接积分得到；指数分布是 Gamma 分布 <span class="math inline">\alpha=1</span> 的特例；对标准正态分布，奇偶性给出均值零，分部积分给出二阶矩一，再用平移缩放得到一般正态结果。表格用于核对计算，不能替代推导或参数说明。</p>
 </section>
 </section>
-<section id="相关系数" class="level2">
-<h2 class="anchored" data-anchor-id="相关系数">相关系数</h2>
-<section id="相关系数-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="相关系数-1">相关系数</h3>
-<div id="def-ch3-011" class="theorem definition">
-<p><span class="theorem-title"><strong>定义 3</strong></span> 设 <span class="math inline">X, Y</span> 为方差存在的两个随机变量,则称</p>
-<p><span class="math display">
-\begin{aligned}
-r:=\dfrac{cov(X,Y)}{\sqrt{D(X)}\sqrt{D(Y)}}
-\end{aligned}
-</span></p>
-<p>为 <span class="math inline">X</span> 与 <span class="math inline">Y</span> 的相关系数.</p>
-</div>
+<section id="数字摘要的局限" class="level2">
+<h2 class="anchored" data-anchor-id="数字摘要的局限">数字摘要的局限</h2>
+<p>均值和方差不能唯一确定分布。例如，等概率取 <span class="math inline">-1,1</span> 的变量与标准正态变量都具有均值零、方差一，一个是两点分布，另一个有连续密度。</p>
+<p>更深一层的问题是：如果所有原点矩都存在，它们是否一定唯一确定分布？答案仍是否定的。第 3.8 节会看到，矩母函数在原点附近有限是一项更强的条件；章末的进阶习题给出所有矩相同而分布不同的例子。因此，数字特征是有目的的压缩，不是分布本身的无条件替代品。</p>
 </section>
-<section id="相关系数的性质-rdfraccov-xysqrtd-xsqrtd-y" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="相关系数的性质-rdfraccov-xysqrtd-xsqrtd-y">相关系数的性质: <span class="math inline">r:=\dfrac{cov (X,Y)}{\sqrt{D (X)}\sqrt{D (Y)}}</span></h3>
-<p><span class="math inline">r=0\Leftrightarrow cov (X,Y)=0</span> 即 <span class="math inline">X,Y</span> 不相关; 若记 <span class="math inline">X^*:=\dfrac{X-EX}{\sqrt{D (X)}}, \quad Y^*:=\dfrac{Y-EY}{\sqrt{D (Y)}}</span>, 则 <span class="math inline">EX^*=EY^*=0</span>, 从而</p>
-<p><span class="math display">
-\begin{aligned}
-\textcolor{red}{r}&amp;:=&amp; \dfrac{cov(X,Y)}{\sqrt{D(X)}\sqrt{D(Y)}}= \dfrac{E[(X-EX)(Y-EY)]}{\sqrt{D(X)}\sqrt{D(Y)}}\\
-            &amp;=&amp; E(X^*Y^*)= E[(X^*-EX^*)(Y^*-EY^*)]\\
-            &amp;=&amp; \textcolor{red}{cov(X^*,Y^*)}
-\end{aligned}
-</span></p>
-<p>此外,<span class="math inline">|r|\le 1</span>, 且 其中,<span class="math inline">r=1</span> 当且仅当 <span class="math inline">P (X^*=Y^*)=1</span>; <span class="math inline">r=-1</span> 当且仅当 <span class="math inline">P (X^*=-Y^*)=1</span>.</p>
-</section>
-<section id="相关系数绝对值小于等于-1-的证明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="相关系数绝对值小于等于-1-的证明">相关系数绝对值小于等于 1 的证明</h3>
-<p>首先由 <span class="math inline">X^*=\dfrac{X-EX}{\sqrt{D (X)}}, Y^*=\dfrac{Y-EY}{\sqrt{D (Y)}}</span> 知:</p>
-<p><span class="math display">
-\begin{aligned}
-EX^*&amp;=&amp;EY^*=0\\
-            D(X^*)&amp;=&amp; D\bigg(\dfrac{X-EX}{\sqrt{D(X)}}\bigg)= \dfrac{1}{D(X)}D(X-EX)= \dfrac{1}{D(X)}D(X)=1\\
-            D(Y^*)&amp;=&amp; D\bigg(\dfrac{Y-EY}{\sqrt{D(Y)}}\bigg)= \dfrac{1}{D(Y)}D(Y-EY)= \dfrac{1}{D(Y)}D(Y)=1\\
-\end{aligned}
-</span></p>
-<p>其次,由 <span class="math inline">r=cov (X^*,Y^*)</span> 知</p>
-<p><span class="math display">
-\begin{aligned}
-|r|&amp;=&amp;|cov(X^*,Y^*)|= |E(X^*Y^*)-E(X^*)E(Y^*)|\le  \sqrt{E[(X^*)^2]E[(Y^*)^2]}\\
-            &amp;=&amp; \sqrt{D(X^*)D(Y^*)}=1;
-\end{aligned}
-</span></p>
-<p>最后,<span class="math inline">|r|=1</span> 当且仅当存在 <span class="math inline">t_0</span> 使得 <span class="math inline">P (Y^*=t_0X^*)=1</span>, 而此时有</p>
-<p><span class="math display">
-\begin{aligned}
-r=E(X^*Y^*)=t_0E[(X^*)^2]=t_0
-\end{aligned}
-</span></p>
-</section>
-<section id="随机变量不相关时期望与方差的性质" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="随机变量不相关时期望与方差的性质">随机变量不相关时期望与方差的性质</h3>
-<div id="thm-ch3-018" class="theorem">
-<p><span class="theorem-title"><strong>定理 1</strong></span> 对于随机变量 <span class="math inline">X,Y</span>, 下面四个事实是等价的:</p>
+<section id="本节习题" class="level2">
+<h2 class="anchored" data-anchor-id="本节习题">本节习题</h2>
 <ol type="1">
-<li><p><span class="math inline">X,Y</span> 不相关;</p></li>
-<li><p><span class="math inline">r=0</span> 即相关系数为 <span class="math inline">0</span>;</p></li>
-<li><p><span class="math inline">E(XY)=E(X)E(Y)</span>;</p></li>
-<li><p><span class="math inline">D(X+Y)=D(X)+D(Y)</span>.</p></li>
+<li>若 <span class="math inline">X\sim\operatorname{Uniform}(a,b)</span>，从积分定义证明表中的均值和方差。</li>
+<li>若 <span class="math inline">X\sim N(0,1)</span>，用分部积分证明 <span class="math inline">EX^4=3</span>，并计算其偏度、峰度和超额峰度。</li>
+<li>设 <span class="math inline">X</span> 以相同概率取 <span class="math inline">0,1,2</span>。求 <span class="math inline">EX</span>、<span class="math inline">\operatorname{Var}(X)</span> 以及使 <span class="math inline">E(X-c)^2</span> 最小的 <span class="math inline">c</span>。再求使 <span class="math inline">E|X-c|</span> 最小的 <span class="math inline">c</span>，比较两种损失。</li>
+<li>设 <span class="math inline">X</span> 的密度为 <span class="math inline">\alpha x^{-\alpha-1}\mathbf1_{\{x\ge1\}}</span>。逐项说明在什么参数范围内均值、方差和三阶绝对矩有限；在存在时计算它们。</li>
 </ol>
-</div>
-<p><strong>证明.</strong>&nbsp;(1) 与 (2) 等价是显然的,根据定义即可得. 由于</p>
-<p><span class="math display">
-\begin{aligned}
-cov(X,Y)=E(XY)-E(X)E(Y)
-\end{aligned}
-</span></p>
-<p>故 <span class="math inline">cov (X,Y)=0</span> 当且仅当 <span class="math inline">E (XY)=E (X) E (Y)</span>, 即 (1) 和 (3) 等价. 另外,又由于</p>
-<p><span class="math display">
-\begin{aligned}
-D(X+Y)=D(X)+D(Y)+2cov(X,Y)
-\end{aligned}
-</span></p>
-<p>故 <span class="math inline">cov (X,Y)=0</span> 当且仅当 <span class="math inline">D (X+Y)=D (X)+D (Y)</span>, 即 (1) 与 (4) 等价.</p>
-</section>
-<section id="独立与不相关的联系独立必定不相关" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="独立与不相关的联系独立必定不相关">独立与不相关的联系:独立必定不相关</h3>
-<div id="thm-ch3-019" class="theorem">
-<p><span class="theorem-title"><strong>定理 2</strong></span> 若 <span class="math inline">X,Y</span> 独立,则 <span class="math inline">X</span> 与 <span class="math inline">Y</span> 不相关.</p>
-</div>
-<p><strong>证明.</strong>&nbsp;我们仅对连续型随机变量给出证明.因为 <span class="math inline">X,Y</span> 独立,故其联合分布密度 <span class="math inline">p (x,y)=p_X (x) p_Y (y)</span>, 从而</p>
-<p><span class="math display">
-\begin{aligned}
-E(XY)&amp;=&amp; \iint xyp(x,y)dxdy= \iint xyp_X(x)p_Y(y)dxdy\\
-        &amp;=&amp; \int xp_X(x)dx\int yp_Y(y)dy = E(X)E(Y)
-\end{aligned}
-</span></p>
-<p>从而 <span class="math inline">X,Y</span> 不相关.</p>
-<div id="thm-ch3-020" class="theorem">
-<p><span class="theorem-title"><strong>定理 3</strong></span> 若 <span class="math inline">X,Y</span> 独立,则</p>
-<p><span class="math display">
-\begin{aligned}
-E(XY)=E(X)E(Y),\quad
-            D(X+Y)=D(X)+D(Y)
-\end{aligned}
-</span></p>
-<p>更一般的,我们有若 <span class="math inline">X_1,\cdots,X_n</span> 为相互独立的随机变量,则.</p>
-<p><span class="math display">
-\begin{aligned}
-E(X_1\cdots X_n)&amp;=&amp;E(X_1)E(X_2)\cdots E(X_n);\\
-            D(\sum_{i=1}^nX_i)&amp;=&amp;\sum_{i=1}^nD(X_i)
-\end{aligned}
-</span></p>
-</div>
-</section>
-<section id="独立与不相关的联系不相关未必独立" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="独立与不相关的联系不相关未必独立">独立与不相关的联系:不相关未必独立</h3>
-<div id="exm-ch3-004" class="theorem example">
-<p><span class="theorem-title"><strong>例 3</strong></span> 设随机变量 <span class="math inline">X\sim N (0,\sigma^2)</span>, 并令 <span class="math inline">Y=X^2</span>, 显然 <span class="math inline">X,Y</span> 不独立,但是此时 <span class="math inline">X,Y</span> 不相关.事实上,此时</p>
-<p><span class="math display">
-\begin{aligned}
-cov(X,Y)=E(X\cdot X^2)-E(X)E(X^2)=0.
-\end{aligned}
-</span></p>
-</div>
-<div id="exm-ch3-005" class="theorem example">
-<p><span class="theorem-title"><strong>例 4</strong></span> 设 <span class="math inline">\theta</span> 为 <span class="math inline">[0,2\pi]</span> 上的均匀分布,<span class="math inline">a</span> 为一固定常数,令</p>
-<p><span class="math display">
-\begin{aligned}
-X=\cos \theta, \quad Y=\cos (\theta+a).
-\end{aligned}
-</span></p>
-<p>则我们有</p>
-<p><span class="math display">
-\begin{aligned}
-E(X)&amp;=&amp;\int_0^{2\pi}\cos t \cdot \dfrac{1}{2\pi}dt=0, \quad  E(Y)=\int_0^{2\pi}\cos (t+a) \cdot \dfrac{1}{2\pi}dt=0\\
-            E(X^2)&amp;=&amp; \int_0^{2\pi}\cos^2 t \cdot \dfrac{1}{2\pi}dt=\dfrac{1}{2}, \quad E(Y^2)=\int_0^{2\pi}\cos^2 (t+a) \cdot \dfrac{1}{2\pi}dt=\dfrac{1}{2}\\
-            E(XY)&amp;=&amp; \int_0^{2\pi}\cos t \cos(t+a) \cdot \dfrac{1}{2\pi}dt=\dfrac{1}{2}\cos a
-\end{aligned}
-</span></p>
-<p>因此 <span class="math inline">r=\cos a</span>. 故</p>
-<p>首先,<span class="math inline">a=0</span> 时,<span class="math inline">r=1, X=Y</span>; 接着,<span class="math inline">a=\pi</span> 时,<span class="math inline">r=-1, X=-Y</span>; 最后,<span class="math inline">a=\dfrac{\pi}{2}\text{或}\dfrac{3\pi}{2}</span> 时,<span class="math inline">r=0</span>, <span class="math inline">X,Y</span> 不相关,但此时 <span class="math inline">X^2+Y^2=1</span>, 因此不独立.</p>
-</div>
-</section>
-<section id="二维正态分布不相关与独立等价" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="二维正态分布不相关与独立等价">二维正态分布:不相关与独立等价</h3>
-<div id="thm-ch3-021" class="theorem">
-<p><span class="theorem-title"><strong>定理 4</strong></span> 对于二维正态分布 <span class="math inline">(X,Y)</span>,<span class="math inline">X</span> 与 <span class="math inline">Y</span> 不相关与 <span class="math inline">X,Y</span> 独立等价.</p>
-</div>
-<p><strong>证明.</strong>&nbsp;因为独立必然不相关,故我们仅需证在不相关条件下,<span class="math inline">X,Y</span> 独立即可. 对于二维正态分布,我们有</p>
-<p><span class="math display">
-\begin{aligned}
-cov(X,Y)=\rho\sigma_1\sigma_2
-\end{aligned}
-</span></p>
-<p>从而 <span class="math inline">X,Y</span> 不相关,当且仅当 <span class="math inline">\rho=0</span>, 此时</p>
-<p><span class="math display">
-\begin{aligned}
-p(x,y)&amp;=&amp;\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1-\rho^2}}\times\\
-        &amp;&amp;\exp\bigg\{-\dfrac{1}{2(1-\rho^2)}\bigg[\dfrac{(x-\mu_1)^2}{\sigma_1^2}-\dfrac{2\rho(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\dfrac{(y-\mu_2)^2}{\sigma_2^2}\bigg]\bigg\}\\
-        &amp;=&amp;\dfrac{1}{\sqrt{2\pi}\sigma_1}\exp\{-\dfrac{(x-\mu_1)^2}{2\sigma_1^2}\}\cdot \dfrac{1}{\sqrt{2\pi}\sigma_2}\exp\{-\dfrac{(y-\mu_2)^2}{2\sigma_2^2}\}\\
-        &amp;=&amp;p_X(x)P_Y(y)
-\end{aligned}
-</span></p>
-<p>故 <span class="math inline">X,Y</span> 独立,定理得证.</p>
+<p><strong>提示。</strong> 第 2 题用 <span class="math inline">\phi'(x)=-x\phi(x)</span>。第 3 题可把实轴分成 <span class="math inline">c&lt;0</span>、<span class="math inline">0\le c\le1</span>、<span class="math inline">1\le c\le2</span>、<span class="math inline">c&gt;2</span> 几段比较。</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -1900,13 +1730,13 @@ p(x,y)&amp;=&amp;\dfrac{1}{2\pi \sigma_1\sigma_2\sqrt{1-\rho^2}}\times\\
   </script>
 <nav class="page-navigation" aria-label="页面">
   <div class="nav-page nav-page-previous">
-      <a href="../../chapter/P3/02.html" class="pagination-link" aria-label="方差,矩与常用不等式">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">方差,矩与常用不等式</span>
+      <a href="../../chapter/P3/02.html" class="pagination-link" aria-label="积分、求和与极限的交换">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">积分、求和与极限的交换</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../chapter/P3/04.html" class="pagination-link" aria-label="条件数学期望与母函数">
-        <span class="nav-page-text">条件数学期望与母函数</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../chapter/P3/04.html" class="pagination-link" aria-label="概率不等式与矩估计">
+        <span class="nav-page-text">概率不等式与矩估计</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

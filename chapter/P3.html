@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -82,6 +101,49 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -447,37 +509,61 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapter/P3/01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">数学期望</span></a>
+ <span class="menu-text">数学期望：从平均到积分</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapter/P3/02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">方差,矩与常用不等式</span></a>
+ <span class="menu-text">积分、求和与极限的交换</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapter/P3/03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">协方差与相关系数</span></a>
+ <span class="menu-text">方差、矩与分布的数字摘要</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapter/P3/04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">条件数学期望与母函数</span></a>
+ <span class="menu-text">概率不等式与矩估计</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapter/P3/05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">特征函数</span></a>
+ <span class="menu-text">协方差、相关与线性预测</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapter/P3/06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件期望：从条件分布到信息</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapter/P3/07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">条件期望的应用：预测、方差分解与随机和</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapter/P3/08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">概率母函数与矩母函数</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapter/P3/09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">特征函数与分布的刻画</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapter/P3/review.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">本章小结与复习</span></a>
+ <span class="menu-text">本章小结、综合习题与阅读建议</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -634,7 +720,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">目录</h2>
    
   <ul class="collapse">
-  <li><a href="#本章学习目标" id="toc-本章学习目标" class="nav-link active" data-scroll-target="#本章学习目标">本章学习目标</a></li>
+  <li><a href="#sec-ch3-goals" id="toc-sec-ch3-goals" class="nav-link active" data-scroll-target="#sec-ch3-goals">本章学习目标</a></li>
+  <li><a href="#怎样阅读本章" id="toc-怎样阅读本章" class="nav-link" data-scroll-target="#怎样阅读本章">怎样阅读本章</a></li>
   <li><a href="#本章各节" id="toc-本章各节" class="nav-link" data-scroll-target="#本章各节">本章各节</a></li>
   </ul>
 </nav>
@@ -662,31 +749,57 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>完整分布能够回答所有概率问题,但在比较模型,估计参数或进行近似时,我们往往需要更简洁的数量摘要.数学期望描述位置中心,方差描述波动尺度,协方差和相关系数描述线性共同变化,高阶矩提供分布形状信息.这些数字特征都可以理解为随机变量函数的期望.</p>
-<p>本章还引入两类更具结构性的工具.条件数学期望把在给定信息下求平均提升为随机变量,是预测,鞅论与统计推断的基础;母函数和特征函数则把分布编码为函数,使独立随机变量之和的卷积运算转化为乘法.学习本章时,应同时掌握计算公式,存在条件和统计解释.</p>
-<section id="本章学习目标" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="本章学习目标">本章学习目标</h2>
-<ul>
-<li><p>从积分观点统一理解离散型和连续型随机变量的数学期望;</p></li>
-<li><p>掌握方差,矩,协方差,相关系数及协方差矩阵的性质;</p></li>
-<li><p>理解不相关与独立的区别,并避免把相关关系解释为因果关系;</p></li>
-<li><p>会利用条件数学期望的塔式性质分解复杂计算;</p></li>
-<li><p>会用母函数和特征函数识别分布,求矩并处理独立随机变量之和.</p></li>
-</ul>
+<p>第二章用分布描述随机变量：给出分布，就能计算它落入任意可测集合的概率。然而，比较两项投资、评估一次测量或预测未来需求时，我们往往先问三个更集中的问题：平均水平是多少？偏离平均水平的程度有多大？已知一些信息之后，这些判断怎样改变？数学期望、方差和条件期望分别回答这些问题。</p>
+<p>这些量并不是彼此孤立的公式。期望是对概率测度的积分；方差、协方差和各种矩都是随机变量函数的期望；条件期望是在给定信息下保持平均关系的随机变量。最后，概率母函数、矩母函数和特征函数把分布转化为函数，使独立随机变量相加时复杂的卷积变成简单的乘法。本章沿着“积分—数字特征—条件化—分布变换”展开，建立下一章讨论极限定理所需的工具。</p>
+<p>全章固定概率空间 <span class="math inline">(\Omega,\mathcal F,P)</span>。除特别说明外，随机变量取有限实值；等式或不等式涉及随机变量时，注明“几乎处处”是指例外集合的概率为零。记 <span class="math inline">\mathbf1_A</span> 为事件 <span class="math inline">A</span> 的示性函数，<span class="math inline">P_X</span> 为 <span class="math inline">X</span> 的分布，<span class="math inline">X\overset d=Y</span> 表示二者同分布。我们统一使用 <span class="math inline">\operatorname{Var}</span>、<span class="math inline">\operatorname{Cov}</span> 表示方差和协方差，并在每个公式之前检查所需的可积性。</p>
+<section id="sec-ch3-goals" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sec-ch3-goals">本章学习目标</h2>
+<p>学完本章，应能够：</p>
+<ol type="1">
+<li>区分有限期望、取无穷值的广义期望与期望不存在，并从分布计算 <span class="math inline">E[g(X)]</span>；</li>
+<li>根据非负性、单调性或可积控制条件，正确交换积分、求和与极限；</li>
+<li>计算常见分布的矩、方差和协方差，并解释数字特征能反映和不能反映的信息；</li>
+<li>选择 Markov、Chebyshev、Jensen、Cauchy–Schwarz 等不等式解决具体问题；</li>
+<li>区分给定事件、给定随机变量和给定信息的条件期望，使用塔式性质、全方差公式与最小二乘性质；</li>
+<li>识别三类生成函数的适用范围，用它们研究独立和、随机和及分布的唯一性。</li>
+</ol>
+</section>
+<section id="怎样阅读本章" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="怎样阅读本章">怎样阅读本章</h2>
+<p>第 3.1—3.5 节是基础部分。初读时应亲自验证简单分布的计算，重做核心定理的证明，再用反例检查条件为什么不能删去。第 3.6 节先从有限划分理解条件期望；一般存在性所用的 Radon–Nikodym 定理标为进阶，不影响对后续计算方法的学习。第 3.7 节通过预测和随机和把条件期望的性质串联起来。第 3.8—3.9 节研究分布变换；特征函数的反演证明可以在掌握基本性质和应用后再读。</p>
+<p>本章参考 Durrett 的积分与期望框架、Williams 对条件期望的处理、Billingsley 对测度与分布变换的系统论述，以及 Feller 对母函数和复合分布的经典处理 <span class="citation" data-cites="durrett2019probability williams1991martingales billingsley1995measure feller1968introduction">(<a href="ref.html#ref-durrett2019probability" role="doc-biblioref">Durrett 2019年</a>; <a href="ref.html#ref-williams1991martingales" role="doc-biblioref">Williams 1991年</a>; <a href="ref.html#ref-billingsley1995measure" role="doc-biblioref">Billingsley 1995年</a>; <a href="ref.html#ref-feller1968introduction" role="doc-biblioref">Feller 1968年</a>)</span>。以下定义、证明和例题按本书前两章的知识顺序重新组织；章末给出进一步阅读的具体方向。</p>
 <!-- section-pages -->
 </section>
 <section id="本章各节" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="本章各节">本章各节</h2>
 <ul>
-<li><a href="../chapter/P3/01.html">3.1 数学期望</a></li>
-<li><a href="../chapter/P3/02.html">3.2 方差,矩与常用不等式</a></li>
-<li><a href="../chapter/P3/03.html">3.3 协方差与相关系数</a></li>
-<li><a href="../chapter/P3/04.html">3.4 条件数学期望与母函数</a></li>
-<li><a href="../chapter/P3/05.html">3.5 特征函数</a></li>
-<li><a href="../chapter/P3/review.html">本章小结与复习</a></li>
+<li><a href="../chapter/P3/01.html">3.1 数学期望：从平均到积分</a></li>
+<li><a href="../chapter/P3/02.html">3.2 积分、求和与极限的交换</a></li>
+<li><a href="../chapter/P3/03.html">3.3 方差、矩与分布的数字摘要</a></li>
+<li><a href="../chapter/P3/04.html">3.4 概率不等式与矩估计</a></li>
+<li><a href="../chapter/P3/05.html">3.5 协方差、相关与线性预测</a></li>
+<li><a href="../chapter/P3/06.html">3.6 条件期望：从条件分布到信息</a></li>
+<li><a href="../chapter/P3/07.html">3.7 条件期望的应用：预测、方差分解与随机和</a></li>
+<li><a href="../chapter/P3/08.html">3.8 概率母函数与矩母函数</a></li>
+<li><a href="../chapter/P3/09.html">3.9 特征函数与分布的刻画</a></li>
+<li><a href="../chapter/P3/review.html">本章小结、综合习题与阅读建议</a></li>
 </ul>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-billingsley1995measure" class="csl-entry" role="listitem">
+Billingsley, Patrick. 1995年. <em>Probability and Measure</em>. 3 版. John Wiley &amp; Sons. <a href="https://search.worldcat.org/title/probability-and-measure/oclc/30735805">https://search.worldcat.org/title/probability-and-measure/oclc/30735805</a>.
+</div>
+<div id="ref-durrett2019probability" class="csl-entry" role="listitem">
+Durrett, Rick. 2019年. <em>Probability: Theory and Examples</em>. 5 版. Cambridge University Press. <a href="https://doi.org/10.1017/9781108591034">https://doi.org/10.1017/9781108591034</a>.
+</div>
+<div id="ref-feller1968introduction" class="csl-entry" role="listitem">
+Feller, William. 1968年. <em>An Introduction to Probability Theory and Its Applications</em>. 3 版. 卷 1. John Wiley &amp; Sons. <a href="https://www.wiley.com/en-gb/shop/general-introductory-statistics/an-introduction-to-probability-theory-and-its-applications-volume-1-3rd-edition-p-9780471257080">https://www.wiley.com/en-gb/shop/general-introductory-statistics/an-introduction-to-probability-theory-and-its-applications-volume-1-3rd-edition-p-9780471257080</a>.
+</div>
+<div id="ref-williams1991martingales" class="csl-entry" role="listitem">
+Williams, David. 1991年. <em>Probability with Martingales</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511813658">https://doi.org/10.1017/CBO9780511813658</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1534,8 +1647,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapter/P3/01.html" class="pagination-link" aria-label="数学期望">
-        <span class="nav-page-text">数学期望</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapter/P3/01.html" class="pagination-link" aria-label="数学期望：从平均到积分">
+        <span class="nav-page-text">数学期望：从平均到积分</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
