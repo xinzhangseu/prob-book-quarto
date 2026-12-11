@@ -2,258 +2,200 @@
 number-sections: false
 ---
 
-# 数学期望 {#sec-ch3-lecture-16 .unnumbered .book-section}
+# 数学期望：从平均到积分 {#sec-ch3-lecture-16 .unnumbered .book-section}
 
-::: {.callout-note appearance="simple" icon="false"}
-## 本节导读
+## 为什么需要期望
 
-分布给出完整概率规律,数学期望则用一个数概括随机变量的平均水平.期望本质上是随机变量关于概率测度的积分;这一观点统一了离散求和与连续积分,也解释了期望的线性,单调性以及变量函数公式.
+设一次测量的误差 $X$ 以概率 $1/4,1/2,1/4$ 分别取 $-1,0,1$。如果用一个数概括误差的位置，按概率加权的平均值是
+$$
+(-1)\frac14+0\frac12+1\frac14=0.
+$$
+这说明误差的中心在零附近，却不表示每次测量都没有误差。若另一个仪器的误差恒为零，它的平均误差也为零，稳定性却显然不同。我们先定义“平均”，再在后面的节中补上波动和依赖的信息。
+
+对于有限个可能结果，加权求和即可。一般随机变量可能具有连续分布、混合分布或奇异分布，求和的统一推广是积分。构造积分时应先处理非负变量，再讨论正负相消；这个顺序可以避免把没有意义的 $\infty-\infty$ 写成一个数。
+
+## 简单随机变量和非负随机变量
+
+::: {#def-ch3-simple}
+## 简单随机变量的期望
+
+若
+$$
+S=\sum_{j=1}^m a_j\mathbf1_{A_j},
+$$
+其中 $A_1,\ldots,A_m$ 是 $\Omega$ 的可测划分，$a_j$ 为有限实数，定义
+$$
+ES=\sum_{j=1}^m a_jP(A_j).
+$$
 :::
 
+同一个简单随机变量可以有不同表示。对两组划分取公共细分 $A_j\cap B_k$，再用概率的有限可加性，就能证明定义不依赖表示。特别地，$E\mathbf1_A=P(A)$、$Ec=c$；简单变量的线性和单调性也由同一细分直接得到。
 
-::: {.callout-tip appearance="simple" icon="false"}
-## 理论主线
+::: {#def-ch3-nonnegative}
+## 非负随机变量的期望
 
-数学期望是 Lebesgue 积分 $\int_\Omega X\,dP$.对于一般实值随机变量,应先分别考虑正部 $X^+$ 和负部 $X^-$;只有当至少一个积分有限时,期望才有确定意义,而通常所说的期望有限是指 $E|X|<\infty$.这一存在性条件不能被形式计算所代替.
-
-离散求和与连续积分都是同一测度积分的具体形式.计算 $E[g(X)]$ 时不必先求 $g(X)$ 的分布,可以直接对 $X$ 的分布积分;这就是无意识统计学家法则.期望的线性不要求随机变量独立,但交换无穷求和,极限与期望时必须说明所用的单调收敛,控制收敛或其他充分条件.
+对非负随机变量 $X$，定义
+$$
+EX=\sup\{ES:S\text{ 是简单随机变量，且 }0\le S\le X\}\in[0,\infty].
+$$
+这个数也记为 $\int_\Omega X\,dP$，允许取 $+\infty$。
 :::
 
-
-### 平均值与加权平均值 {#平均值与加权平均值 .unnumbered}
-
-有甲乙两名射手,其射击技术可用下表表出
-
-甲射手 乙射手\
-
-   击中环数   $8$   $9$   $10$
-  ---------- ----- ----- ------
-    概 率     0.3   0.1   0.6
-
-   击中环数   $8$   $9$   $10$
-  ---------- ----- ----- ------
-    概 率     0.2   0.5   0.3
-
-试问哪一个射手技术较好?
-
-仅凭分布表难以直接判断两名射手技术的优劣. 同时,这说明分布列虽然完整描述了随机变量的概率规律,却不便于集中反映其位置和波动特征. 因此,有必要引入若干数字特征,对分布作更集中,更概括的描述. 相应地,最基本的数字特征是以概率为权的平均值,即数学期望.
-
-### 平均值与加权平均值 {#平均值与加权平均值-1 .unnumbered}
-
-当各个数据具有同等重要性时,通常使用算术平均$\bar{x}=\dfrac{x_1+x_2+\cdots+x_n}{n}$; 同时,算术平均没有区分各个数据的相对重要性.例如,一小学生考试成绩为:语文 95 分,数学 85 分,常识 60 分,若按上述计算其平均成绩为 $\bar{x}=80$; 若三个科目的课时和重要程度不同,简单平均就未必具有合理解释.假设在这个年级中,每周有语文 10 节课,数学 8 节课,常识 2 节课,则利用下述的平均计算其平均成绩似乎更合理一些:
-
+第二章的简单函数逼近使这个定义具有可计算的形式。例如，令
 $$
-\begin{aligned}
-\bar{x}_w=95*\dfrac{10}{20}+85*\dfrac{8}{20}+60*\dfrac{2}{20}=87.5
-\end{aligned}
+S_n=2^{-n}\left\lfloor 2^n(X\wedge n)\right\rfloor.
 $$
+则 $S_n$ 只取有限多个值，且 $0\le S_n\uparrow X$。第 3.2 节的单调收敛定理将证明 $ES_n\uparrow EX$。因此，简单函数积分是一般积分的起点，而不是只适用于离散分布的另一套定义。
 
- 相应地,一般地,加权平均定义如下:给定权 $w_i$ 满足 $\sum_{i=1}^nw_i=1$, 则
+直接由上确界定义可知：若 $0\le X\le Y$，则 $EX\le EY$；若 $c\ge0$，则 $E(cX)=cEX$，其中积分意义下约定 $0\cdot\infty=0$。
 
-$$
-\begin{aligned}
-\bar{x}_w=\sum_{i=1}^nw_ix_i
-\end{aligned}
-$$
+::: {#thm-ch3-001}
+## 非负变量期望为零的判别
 
- 称为加权平均值.
-
-有甲乙两名射手,其射击技术可用下表表出
-
-甲射手 乙射手\
-
-   击中环数   $8$   $9$   $10$
-  ---------- ----- ----- ------
-    概 率     0.3   0.1   0.6
-
-   击中环数   $8$   $9$   $10$
-  ---------- ----- ----- ------
-    概 率     0.2   0.5   0.3
-
-考虑以概率为权重的加权平均:
-
-$$
-\begin{aligned}
-\bar{x}_{\text{甲}}=8*0.3+9*0.1+10*0.6=9.3\\
-         \bar{x}_{\text{乙}}=8*0.2+9*0.5+10*0.3=9.1
-\end{aligned}
-$$
-
- 则平均起来,甲每枪射中 9.3 环,乙每枪射中 9.1 环,故甲的技术更好一些.
-
-### 数学期望的定义 {#数学期望的定义 .unnumbered}
-
-::: {#def-ch3-001}
-设离散型随机变量的分布列为
-
-$$
-\begin{aligned}
-\left(\begin{array}{ccccc}
-                x_1,&x_2, &\cdots, &x_k, &\cdots\\
-                p_1,&p_2, &\cdots, &p_k, &\cdots
-            \end{array}\right)
-\end{aligned}
-$$
-
- 如果
-
-$$
-\begin{aligned}
-\sum_{i=1}^\infty|x_i|p_i<\infty
-\end{aligned}
-$$
-
- 则称
-
-$$
-\begin{aligned}
-E(X)=\sum_{i=1}^\infty x_iP(X=x_i)=\sum_{i=1}^\infty x_ip_i
-\end{aligned}
-$$
-
- 为随机变量 $X$ 的数学期望,或称该分布的数学期望,简称期望或均值.若级数 $\sum_{i=1}^\infty|x_i|p_i$ 不收敛,则称 $X$ 的期望不存在.
+若 $X\ge0$，则 $EX=0$ 当且仅当 $X=0$ 几乎处处。
 :::
 
-### 从离散到连续 {#从离散到连续 .unnumbered}
-
-假设连续型随机变量 $X$ 的分布密度为 $p (x)$; 同时,考虑随机变量 $X$ 的如下近似:记 $A_i:=\{\omega:X (\omega)\in (x_i, x_{i+1}]\}$
-
+**证明。** 若 $EX=0$，对任意正整数 $n$，由
 $$
-\begin{aligned}
-\tilde{X}:=\sum_{i}x_iI_{A_i}(\omega)
-\end{aligned}
+X\ge \frac1n\mathbf1_{\{X\ge1/n\}}
 $$
+得到 $P(X\ge1/n)=0$。由于 $\{X>0\}=\bigcup_{n\ge1}\{X\ge1/n\}$，可数次可加性给出 $P(X>0)=0$。反过来，若 $X=0$ 几乎处处，则所有满足 $0\le S\le X$ 的简单变量也几乎处处为零，故 $EX=0$。证毕。
 
- 其中 $I_{A_i}(\omega)=\left\{
-        \begin{array}{ll}
-            1,& \omega\in A_i\\
-            0,& \omega\notin A_i
-        \end{array}\right.$.
+这一结论说明：非负量没有正负抵消的可能。它将在证明方差为零、条件期望唯一性和不等式等号条件时反复使用。
 
-显然 $\tilde{X}$ 为离散型随机变量,且 $$P(\tilde{X}=x_i)=\int_{x_i}^{x_{i+1}}p(x)dx\approx p(x_i)(x_{i+1}-x_i);$$ 故 $\tilde{X}$ 的期望为
-
-$$
-\begin{aligned}
-E(\tilde{X})\approx \sum_i x_ip(x_i)(x_{i+1}-x_i)\rightarrow \int xp(x)dx
-\end{aligned}
-$$
-
-
-### 连续型随机变量数学期望的定义 {#连续型随机变量数学期望的定义 .unnumbered}
-
-::: {#def-ch3-002}
-设连续随机变量 $X$ 的密度函数为 $p (x)$. 如果
-
-$$
-\begin{aligned}
-\int_{-\infty}^{\infty}|x|p(x)dx<\infty,
-\end{aligned}
-$$
-
- 则称
-
-$$
-\begin{aligned}
-E(X):=\int_{-\infty}^\infty xp(x)dx
-\end{aligned}
-$$
-
- 为随机变量 $X$ 的数学期望,简称期望或均值.若 $\int_{-\infty}^\infty|x|p (x) dx$ 不收敛,则称 $X$ 的期望不存在.
-:::
-
-### 数学期望的一般情形 {#数学期望的一般情形 .unnumbered}
-
-若随机变量 $X$ 的分布函数为 $F (x)$; 同时,类似于连续情形,考虑随机变量 $X$ 的如下近似:
-
-$$
-\begin{aligned}
-\tilde{X}:=\sum_{i}x_iI_{A_i}(\omega)
-\end{aligned}
-$$
-
- 其中 $A_i:=\{\omega:X (\omega)\in (x_i, x_{i+1}]\}, I_{A_i}(\omega)=\left\{
-        \begin{array}{ll}
-            1,& \omega\in A_i\\
-            0,& \omega\notin A_i
-        \end{array}\right.$.
-
-显然 $\tilde{X}$ 为离散型随机变量,且 $$P(\tilde{X}=x_i)=P(X\in (x_i,x_{i+1}])=F(x_{i+1})-F(x_i);$$ 故 $\tilde{X}$ 的期望为
-
-$$
-\begin{aligned}
-E (\tilde{X})=\sum_i x_i\left[F (x_{i+1})-F (x_i)\right]\rightarrow \int xdF (x) \quad \textcolor{red}{\text{斯蒂尔切斯积分}}
-\end{aligned}
-$$
-
-
-### 数学期望的一般定义 {#数学期望的一般定义 .unnumbered}
+## 正负部分、广义期望与可积性
 
 ::: {#def-ch3-003}
-假设随机变量 $X$ 的分布函数为 $F (x)$, 则定义
+## 一般实随机变量的期望
 
+记
 $$
-\begin{aligned}
-E(X)=\int_{-\infty}^{+\infty}xdF(x)
-\end{aligned}
+X^+=\max(X,0),\qquad X^-=\max(-X,0).
 $$
+于是 $X=X^+-X^-$，$|X|=X^++X^-$。如果 $EX^+$ 与 $EX^-$ 不同时为无穷，定义
+$$
+EX=EX^+-EX^-.
+$$
+它可以是有限实数、$+\infty$ 或 $-\infty$。如果二者都是无穷，则称 $X$ 的期望不存在。
 
- 为随机变量 $X$ 的数学期望.这里我们要求上述积分绝对收敛,否则称数学期望不存在.
+若 $E|X|<\infty$，称 $X$ **可积**，记 $X\in L^1$。这等价于 $EX^+<\infty$ 且 $EX^-<\infty$，也等价于期望按上述定义存在且为有限实数。
 :::
 
-### 斯蒂尔切斯 (Stieltjes) 积分的性质 {#斯蒂尔切斯-stieltjes-积分的性质 .unnumbered}
+必须区分下面三种情况：
 
+| 情况 | 正负部分 | 结论 |
+|---|---|---|
+| $X\in L^1$ | 两个期望都有限 | $EX\in\mathbb R$ |
+| 只有一侧发散 | 一侧为无穷，另一侧有限 | 广义期望为 $+\infty$ 或 $-\infty$ |
+| 两侧都发散 | $EX^+=EX^-=\infty$ | 期望不存在 |
 
+本书中不加说明地写“$X$ 有有限期望”或“$X$ 可积”，均指第一种情况。对可积变量的所有通常代数运算都可以放心进行；对广义期望则必须排除无穷减无穷。
+
+::: {#exm-ch3-existence}
+## 无穷期望与不存在的期望
+
+若 $P(X=n)=1/[n(n+1)]$，$n\ge1$，则概率之和为 $1$，但
 $$
-\begin{aligned}
-I=\int_{-\infty}^{+\infty}g(x)dF(x)
-\end{aligned}
+EX=\sum_{n=1}^\infty\frac1{n+1}=\infty.
 $$
+这是一个非负变量的无穷期望。
 
-
-当 $F (x)$ 为右连续的阶梯函数,在 $x_i (i=1,2,\cdots,)$ 具有跃度 $p_i$ 时,上面的积分化为
-
+若 $X$ 服从标准 Cauchy 分布，密度为 $f(x)=1/[\pi(1+x^2)]$，则
 $$
-\begin{aligned}
-I=\sum_{i}g(x_i)\bigg(F(x_i)-F(x_{i-1})\bigg)=\sum_i g(x_i)p_i
-\end{aligned}
+EX^+=EX^-=\frac1\pi\int_0^\infty\frac{x}{1+x^2}\,dx=\infty.
 $$
+所以 $EX$ 不存在。虽然对任意 $R>0$ 都有 $\int_{-R}^Rxf(x)\,dx=0$，这只是对称截断积分，不能把它当作数学期望。
+:::
 
- 同时,当 $F (x)$ 存在导数 $F'(x)=p (x)$ 时,上述积分化为普通积分
+## 期望的基本性质
 
+::: {#thm-ch3-linearity}
+## 线性、单调性与绝对值估计
+
+设 $X,Y\in L^1$，$a,b\in\mathbb R$。则 $aX+bY\in L^1$，并且
 $$
-\begin{aligned}
-I=\int_{-\infty}^{+\infty}g(x)p(x)dx
-\end{aligned}
+E(aX+bY)=aEX+bEY.
 $$
-
- 此外,线性性质
-
+若 $X\le Y$ 几乎处处，则 $EX\le EY$；此外，
 $$
-\begin{aligned}
-\int_{-\infty}^{+\infty}(ag_1(x)+bg_2(x)dF(x)=a\int_{-\infty}^{+\infty}g_1(x)dF(x)+b\int_{-\infty}^{+\infty}g_2(x)dF(x)
-\end{aligned}
+|EX|\le E|X|.
 $$
+这些结论都不要求 $X,Y$ 独立。若 $X=Y$ 几乎处处，则它们的期望相等。
+:::
 
- 若 $g (x)\ge 0$, $F (x)$ 单调不减,$b>a$, 则 $\int_a^bg (x) dF (x)\ge 0$.
+**证明。** 简单变量的结论已由公共细分证明。对非负变量作递增简单逼近，利用第 3.2 节证明的单调收敛定理，得到非负变量的可加性。对可积变量分别使用正负部分，再由 $|aX+bY|\le |a||X|+|b||Y|$，即得可积性与线性。若 $Y-X\ge0$，则 $EY-EX=E(Y-X)\ge0$。最后由 $-|X|\le X\le |X|$ 得到绝对值估计。几乎处处相等的变量只在零概率集合上不同，简单逼近及其积分不受该集合影响。证毕。
 
-### 几点注记 {#几点注记 .unnumbered}
+这里提前使用了单调收敛定理。该定理下一节的证明只依赖非负积分的定义、简单变量的性质与概率的下连续性，因此没有循环论证。
 
-根据斯蒂尔切斯 (Stieltjes) 积分的定义可证:
-
+一个很有用的应用是**示性函数法**。若 $N=\sum_{j=1}^m\mathbf1_{A_j}$ 表示发生事件的个数，则
 $$
-\begin{aligned}
-\int_{(a, b]}dF(y)&=&F(b)-F(a)\\
-            \int_{(-\infty, x]}dF(y)&=&\lim_{a\rightarrow-\infty}\int_{(a,x]}dF(y)=\lim_{a\rightarrow-\infty}[F(x)-F(a)]\\
-            &=&F(x)=P(X\le x)\\
-            \int_BdF(y)&=&P(X\in B)
-\end{aligned}
+EN=\sum_{j=1}^mP(A_j).
 $$
+事件之间可以依赖。遇到“满足某种性质的对象有多少个”的问题，先把个数写成示性函数之和，往往比先求整个分布容易。
 
- 同时,数学期望的另一计算公式:关于概率测度的积分
+::: {#exm-ch3-matching}
+## 随机排列中的固定点
 
+把 $n$ 封信随机放入 $n$ 个信封，每种排列等可能。令 $N$ 表示放入正确信封的信件数。对第 $j$ 封信，正确放置信件的事件 $A_j$ 满足 $P(A_j)=1/n$，所以
 $$
-\begin{aligned}
-\textcolor{blue}{E (X)}&=&  \textcolor{blue}{\int_{-\infty}^\infty xdF (x)}  \quad \textcolor{red}{\text{ 注意到} F (x)=P (X (\omega)\le x):=P (X^{-1}(x))}\\
-                &\xlongequal[]{x=X(\omega)}& \int_{\Omega}X(\omega)dP(X^{-1}(X(\omega)))= \textcolor{blue}{\int_{\Omega}X(\omega)dP(\omega)}
-\end{aligned}
+EN=\sum_{j=1}^n\frac1n=1.
 $$
+不同信件是否放对并不独立，线性性质仍然适用。这个计算给出均值，却没有给出 $N$ 的分布或方差。
+:::
+
+## 用分布计算期望
+
+::: {#thm-ch3-004}
+## 分布积分公式
+
+设 $X$ 为实随机变量，$g:\mathbb R\to\mathbb R$ 为 Borel 可测函数。若 $g\ge0$，或者 $E|g(X)|<\infty$，则
+$$
+E[g(X)]=\int_{\mathbb R}g(x)\,P_X(dx)
+       =\int_{\mathbb R}g(x)\,dF_X(x).
+$$
+在允许广义期望且排除 $\infty-\infty$ 的情形，同一公式仍成立。特别地，
+$$
+EX=\int_{\mathbb R}x\,P_X(dx)
+$$
+只取决于 $X$ 的分布。
+:::
+
+**证明。** 对 $g=\mathbf1_B$，等式就是像测度的定义：$P_X(B)=P(X\in B)$。利用简单函数的线性推广到非负简单 $g$，再对一般非负 $g$ 作递增简单逼近，使用单调收敛定理。最后把 $g$ 分为正负部分。证毕。
+
+这里的 $\int g\,dF_X$ 是关于 $F_X$ 所诱导的 Lebesgue–Stieltjes 测度的积分。它既适用于有密度的分布，也适用于没有密度的分布；不能仅凭“$F_X$ 几乎处处可导”就把它替换为 $\int g(x)F_X'(x)\,dx$。后者还要求分布对 Lebesgue 测度绝对连续。
+
+公式给出两种熟悉的计算方式：
+$$
+E[g(X)]=
+\begin{cases}
+\displaystyle\sum_jg(x_j)p_j,&P(X=x_j)=p_j,\\[4pt]
+\displaystyle\int_{\mathbb R}g(x)f_X(x)\,dx,&X\text{ 有密度 }f_X.
+\end{cases}
+$$
+有限期望的判别应把 $g$ 换成 $|g|$。离散情形要求绝对收敛；不能通过重新排列正负项赋予期望不同的值。
+
+::: {#exm-ch3-lotus}
+## 不必先求变换后的分布
+
+设 $X$ 在 $[-1,1]$ 上均匀分布。直接对原分布积分可得
+$$
+E(X^2)=\frac12\int_{-1}^1x^2\,dx=\frac13,
+\qquad E|X|=\frac12\int_{-1}^1|x|\,dx=\frac12.
+$$
+这两个结果不需要先求 $X^2$ 或 $|X|$ 的分布。
+:::
+
+同样，对随机向量 $\boldsymbol X=(X_1,\ldots,X_d)$，只要 $g\ge0$ 或 $E|g(\boldsymbol X)|<\infty$，就有
+$$
+E[g(\boldsymbol X)]=\int_{\mathbb R^d}g(\boldsymbol x)\,P_{\boldsymbol X}(d\boldsymbol x).
+$$
+各分量可积时，定义期望向量 $E\boldsymbol X=(EX_1,\ldots,EX_d)^{\mathsf T}$。向量等式应逐分量理解。
+
+## 本节习题
+
+1. 设 $P(X=2^n)=2^{-n}$，$n\ge1$。证明这是一个概率分布，求 $EX$ 与 $E(1/X)$。说明前者应归入上面的哪一种情况。
+2. 某班 $n$ 名学生各自独立、等可能地选择 $m$ 个报告主题之一。求无人选择的主题个数的期望。计算时是否需要先求空主题数的分布？
+3. 对任意 $X\in L^1$，证明 $|EX|=E|X|$ 当且仅当 $X\ge0$ 几乎处处或 $X\le0$ 几乎处处。
+4. 设 $X$ 的分布为：以概率 $1/2$ 取 $0$，以概率 $1/2$ 在 $(0,1)$ 上均匀分布。求 $EX$、$E(X^2)$ 和 $P(X\le1/2)$。说明为什么只使用连续密度会漏掉部分概率。
+
+**提示。** 第 2 题对每个主题引入“无人选择”的示性函数。第 3 题分别比较 $EX^+$ 与 $EX^-$。第 4 题按两个混合成分分别计算。

@@ -2,415 +2,171 @@
 number-sections: false
 ---
 
-# 特征函数 {#sec-ch3-lecture-20 .unnumbered .book-section}
+# 协方差、相关与线性预测 {#sec-ch3-lecture-18 .unnumbered .book-section}
 
-::: {.callout-note appearance="simple" icon="false"}
-## 本节导读
+## 两个随机变量怎样共同变化
 
-特征函数 $\varphi_X(t)=E(e^{itX})$ 是分布的 Fourier 变换,对任意随机变量都存在,并能唯一确定其分布.独立随机变量之和对应特征函数之积,这使它成为研究卷积,分布收敛和中心极限定理的核心工具.
+只知道每个变量各自的均值和方差，仍不能确定它们相加后的波动。两项成本可能一起升高，也可能一升一降；这种共同变化会改变总成本的风险。本节始终假定涉及协方差的变量属于 $L^2$，使所有乘积和平方都可积。
+
+::: {#def-ch3-009}
+## 协方差
+
+对 $X,Y\in L^2$，定义
+$$
+\operatorname{Cov}(X,Y)=E[(X-EX)(Y-EY)].
+$$
+它是有限实数，因为中心化变量仍在 $L^2$ 中，可使用 Cauchy–Schwarz 不等式。若协方差为零，称 $X,Y$ **不相关**。
 :::
 
+展开乘积得到计算公式
+$$
+\operatorname{Cov}(X,Y)=E(XY)-EX\,EY.
+$$
+协方差是对称的，并且对每个分量分别线性；加上常数不改变协方差。例如，
+$$
+\operatorname{Cov}(aX+b,cY+d)=ac\operatorname{Cov}(X,Y).
+$$
+特别地，$\operatorname{Cov}(X,X)=\operatorname{Var}(X)$。
 
-::: {.callout-tip appearance="simple" icon="false"}
-## 理论主线
+## 和的方差与协方差矩阵
 
-特征函数 $\varphi_X(t)=E(e^{itX})$ 对所有实值随机变量都存在,因为被积函数的模恒为 $1$.它连续,在原点取值为 $1$,并且唯一确定概率分布.若相应矩存在,可以在原点附近通过求导获得矩,但导数存在与矩存在的对应需要满足适当条件,不能无条件反用.
+::: {#thm-ch3-variance-sum}
+## 方差展开式
 
-独立随机变量之和的特征函数等于各自特征函数之积,这把卷积化为乘法.反演公式说明如何由特征函数恢复分布,连续性定理则把特征函数的逐点收敛与分布收敛联系起来.后者是中心极限定理证明的核心工具,因此本节也是数字特征与极限定理之间的桥梁.
+若 $X_1,\ldots,X_n\in L^2$，$a_1,\ldots,a_n\in\mathbb R$，则
+$$
+\operatorname{Var}\left(\sum_{j=1}^na_jX_j\right)
+=\sum_{j=1}^na_j^2\operatorname{Var}(X_j)
++2\sum_{i<j}a_ia_j\operatorname{Cov}(X_i,X_j).
+$$
+因此，两两不相关已经足以得到方差的可加性，不必要求相互独立。
 :::
 
+**证明。** 将和减去它的期望，再展开平方并逐项取期望。证毕。
 
-### 复随机变量及其期望 {#复随机变量及其期望 .unnumbered}
+::: {#exm-ch3-indicator-covariance}
+## 事件个数的方差
 
-::: {#def-ch3-018}
-若 $X (\omega),Y (\omega)$ 为定义在 $\Omega$ 上的实值随机变量,则称 $Z (\omega)=X (\omega)+iY (\omega)$ 为复随机变量;称 $\overline{Z}=X (\omega)-iY (\omega)$ 为 $Z (\omega)$ 的复共轭随机变量;称 $|Z|:=\sqrt{X^2+Y^2}$ 为复随机变量 $Z$ 的模.
+对事件 $A,B$，
+$$
+\operatorname{Cov}(\mathbf1_A,\mathbf1_B)=P(A\cap B)-P(A)P(B).
+$$
+所以 $N=\sum_{j=1}^n\mathbf1_{A_j}$ 的方差为
+$$
+\sum_jp_j(1-p_j)+2\sum_{i<j}\bigl[P(A_i\cap A_j)-p_ip_j\bigr],
+\qquad p_j=P(A_j).
+$$
+均值只用单个事件的概率，方差还需要成对的联合概率。在计数问题中，这正是比直接求整个分布更省力的另一种方法。
 :::
 
-::: {#def-ch3-019}
-若随机变量 $X,Y$ 的期望 $E (X),E (Y)$ 都存在,则复随机变量 $Z$ 的数学期望定义为 $E (Z):=E (X)+iE (Y)$.
+::: {#def-ch3-covariance-matrix}
+## 协方差矩阵
+
+对随机向量 $\boldsymbol X=(X_1,\ldots,X_d)^{\mathsf T}$，各分量属于 $L^2$，定义
+$$
+\Sigma=E[(\boldsymbol X-E\boldsymbol X)(\boldsymbol X-E\boldsymbol X)^{\mathsf T}],
+\qquad \Sigma_{ij}=\operatorname{Cov}(X_i,X_j).
+$$
 :::
 
-$Z_1=X_1+iY_1$ 与 $Z_2=X_2+iY_2$ 独立当且仅当 $(X_1,Y_1)$ 与 $(X_2,Y_2)$ 独立; 同时,$E(e^{iX})=E(\cos X)+i E(\sin X)$; 此外,$|e^{iX}|=\sqrt{\cos^2 X+\sin^2 X}=1$; 若 $X,Y$ 独立,则 $e^{iX}$ 与 $e^{iY}$ 也独立.
-
-### 特征函数的定义 {#特征函数的定义 .unnumbered}
-
-::: {#def-ch3-020}
-设 $X$ 是一个随机变量,称
-
+矩阵 $\Sigma$ 对称且半正定，因为对任意 $\boldsymbol a\in\mathbb R^d$，
 $$
-\begin{aligned}
-\varphi(t)&:=&E(e^{itX})= E[\cos(tX)]+iE[\sin(tX)]\\
-            &=& \int_{-\infty}^{+\infty}\cos(tx)dF(x)+i\int_{-\infty}^{+\infty}\sin(tx)dF(x)\\
-            &=& \int_{-\infty}^{+\infty}e^{itx}dF(x), \quad -\infty <t<+\infty
-\end{aligned}
+\boldsymbol a^{\mathsf T}\Sigma\boldsymbol a
+=\operatorname{Var}(\boldsymbol a^{\mathsf T}\boldsymbol X)\ge0.
 $$
-
- 为 $X$ 的特征函数.特别的,
-
-如果 $X$ 为离散型随机变量,其分布列为 $p_k=P (X=x_k)$, 则
-
+若 $A$ 是确定性矩阵、$\boldsymbol b$ 是确定性向量，则
 $$
-\begin{aligned}
-\varphi(t)=\sum_{k=1}^{+\infty}e^{itx_k}p_k, \quad -\infty <t<+\infty;
-\end{aligned}
+\operatorname{Cov}(A\boldsymbol X+\boldsymbol b)=A\Sigma A^{\mathsf T}.
 $$
+反过来，每个实对称半正定矩阵都能成为协方差矩阵。由线性代数的谱定理，可写成 $\Sigma=AA^{\mathsf T}$；取具有独立标准正态分量的向量 $\boldsymbol Z$，令 $\boldsymbol X=A\boldsymbol Z$，就得到所需构造。矩阵奇异意味着某些线性组合没有随机波动，并不意味着每个分量都没有波动。
 
- 同时,如果 $X$ 为连续型随机变量,其分布密度为 $p (x)$, 则
+## 相关系数及其等号条件
 
+::: {#def-ch3-010}
+## 相关系数
+
+若 $0<\operatorname{Var}(X),\operatorname{Var}(Y)<\infty$，定义
 $$
-\begin{aligned}
-\varphi(t)=\int_{-\infty}^{+\infty}e^{itx}p(x)dx, \quad -\infty <t<+\infty;
-\end{aligned}
+\rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}.
 $$
-
-
+若某个变量的方差为零，这个比值不定义；不应把它约定为零。
 :::
 
-### 特征函数的性质 I {#特征函数的性质-i .unnumbered}
+::: {#thm-ch3-correlation}
+## 相关系数的界
 
-1.  由 $\varphi (t)=E[\cos (tX)]+iE[\sin (tX)]$ 知,特征函数总是存在的;
-
-2.  $\varphi (0)=1, |\varphi (t)|\le 1$: $\varphi (0)=E (1)=1$, 而
-
+有 $-1\le\rho\le1$。而且，$|\rho|=1$ 当且仅当存在 $a\ne0,b\in\mathbb R$，使
 $$
-\begin{aligned}
-|\varphi(t)|&=&|E[\cos(tX)]+iE[\sin(tX)]|= \big[(E[\cos(tX)])^2+(E[\sin(tX)])^2\big]^{1/2}\\
-                &\le& \big[E[\cos^2(tX)]+E[\sin^2(tX)]\big]^{1/2}= 1;
-\end{aligned}
+Y=aX+b\quad\text{几乎处处}.
 $$
-
-
-3.  $\varphi(-t)=\overline{\varphi(t)}$: $\varphi(-t)=E[\cos(tX)]-iE[\sin(tX)]=\overline{\varphi(t)}$;
-
-4.  若 $Y=aX+b$, 其中 $a,b$ 为常数,则 $\varphi_Y (t)=e^{ibt}\varphi_X (at)$, 事实上,
-
-$$
-\begin{aligned}
-&&\varphi_Y(t)= E[e^{it(aX+b)}]=E[\cos(t(aX+b))]+iE[\sin(t(aX+b))]\\
-                    &&= E[\cos(taX)\cos(tb)-\sin(taX)\sin(tb)]+iE[\sin(taX)\cos(tb)+\cos(taX)\sin(tb)]\\
-                    &&= \cos(tb)\big(E[\cos(taX)]+iE[\sin(taX)]\big)+i\sin(tb)\big(E[\cos(taX)]+iE[\sin(taX)]\big)\\
-                    &&=  e^{itb}Ee^{itaX}=e^{itb}\varphi_X(at)
-\end{aligned}
-$$
-
-
-### 特征函数的性质 II {#特征函数的性质-ii .unnumbered}
-
-1.  若 $X,Y$ 独立,则 $\varphi_{X+Y}(t)=\varphi_X (t)\varphi_Y (t)$, 事实上,
-
-$$
-\begin{aligned}
-&&\varphi_{X+Y}(t)=E(e^{it(X+Y)})= E(e^{itX}e^{itY})\\
-                &&= E[(\cos(tX)+i\sin(tX))(\cos(tY)+i\sin(tY))]\\
-                &&= E[(\cos(tX)+i\sin(tX))\cos(tY)]+iE[(\cos(tX)+i\sin(tX))\sin(tY)]\\
-                &&= E[\cos(tY)]E[e^{itX}]+iE[\sin(tY)]E[e^{itX}]\\
-                &&= E(e^{itX})E(e^{itY})
-\end{aligned}
-$$
-
-
-2.  更一般的,若 $X_1,X_2,\cdots,X_n$ 相互独立,则对于 $Y=X_1+\cdots+X_n$ 的特征函数有
-
-$$
-\begin{aligned}
-\varphi_Y(t)=\Pi_{k=1}^n\varphi_{X_k}(t)
-\end{aligned}
-$$
-
-
-### 特征函数的性质 III {#特征函数的性质-iii .unnumbered}
-
-1.  如果 $E (X^k)$ 存在,则
-
-$$
-\begin{aligned}
-\varphi^{(k)}(t)=i^kE[X^ke^{itX}], \quad     \varphi^{(k)}(0)=i^kE[X^k]
-\end{aligned}
-$$
-
- 事实上,
-
-$$
-\begin{aligned}
-\dfrac{d^k}{dt^k}\varphi(t)=  \dfrac{d^k}{dt^k}E[e^{itX}]= E[\dfrac{d^k}{dt^k}e^{itX}]= E[(iX)^ke^{itX}]= i^kE[X^ke^{itX}]
-\end{aligned}
-$$
-
-
-### 特征函数的性质 IV {#特征函数的性质-iv .unnumbered}
-
-1.  $\varphi (t)$ 在 $(-\infty,+\infty)$ 上一致连续:
-
-$$
-\begin{aligned}
-&&|\varphi(t+h)-\varphi(t)|= |E(e^{i(t+h)X})-E(e^{itX})|= |E[e^{itX}(e^{ihX}-1)]|\\
-                &&\le E|e^{itX}(e^{ihX}-1)|= E|e^{ihX}-1|= \int_{-\infty}^{+\infty}|e^{ihx}-1|dF_X(x)\\
-                &&= \int_{|x|>A}|e^{ihx}-1|dF_X(x)+\int_{-A}^A|e^{ihx}-1|dF_X(x)\\
-                &&\le 2 \int_{|x|>A}dF_X(x)+\int_{-A}^A|hx|dF_X(x)\\
-                &&\le 2P(|X|>A)+hAP(|X|\le A)\le  2P(|X|>A)+hA
-\end{aligned}
-$$
-
- 选取 $A$ 使得 $P (|X|>A)\le \epsilon/4$, $h\le \delta=\dfrac{\epsilon}{2A}$, 则只要 $|h|\le \delta$ 必有
-
-$$
-\begin{aligned}
-|\varphi(t+h)-\varphi(t)|\le 2P(|X|>A)+hA\le \epsilon
-\end{aligned}
-$$
-
-
-### 特征函数的性质 V {#特征函数的性质-v .unnumbered}
-
-1.  $\varphi (t)$ 是非负定函数,即对任意的正整数 $n$ 及 $n$ 个实数 $t_1,\cdots, t_n$ 及 $n$ 个复数 $z_1,\cdots, z_n$, 均有
-
-$$
-\begin{aligned}
-\sum_{k=1}^n\sum_{j=1}^n\varphi(t_k-t_j)z_k\bar{z}_j\ge 0
-\end{aligned}
-$$
-
- **证明.** 由特征函数的定义可得
-
-$$
-\begin{aligned}
-\sum_{k=1}^n\sum_{j=1}^n\varphi(t_k-t_j)z_k\bar{z}_j&=& \sum_{k=1}^n\sum_{j=1}^nz_k\bar{z}_jE[e^{i(t_k-t_j)X}]=\sum_{k=1}^n\sum_{j=1}^nE[z_ke^{it_kX}\bar{z}_j\overline{e^{it_jX}}]\\
-                    &=& E[\sum_{k=1}^nz_ke^{it_kX}\sum_{j=1}^n\overline{z_je^{it_jX}}]= E\big[|\sum_{k=1}^nz_ke^{it_kX}|^2\big]\ge 0
-\end{aligned}
-$$
-
-
-### 常用分布的特征函数 I {#常用分布的特征函数-i .unnumbered}
-
-首先,单点分布 $P (X=a)=1$: $\varphi (t)=e^{ita}$; 接着,两点分布 $P (X=x)=p^x (1-p)^{1-x}, x=0,1$: $\varphi (t)=pe^{it}+(1-p)$; 另一方面,泊松分布:$\varphi (t)=\sum_{k=0}^{+\infty} e^{ikt}\dfrac{\lambda^k}{k!} e^{-\lambda}=e^{\lambda e^{it}} e^{-\lambda}=e^{\lambda (e^{it}-1)}$; 于是,均匀分布 $U (a,b)$:$\varphi (t)=\int_a^b\dfrac{e^{itx}}{b-a} dx=\dfrac{e^{ibt}-e^{iat}}{it (b-a)}$; 最后,标准正态分布:
-
-$$
-\begin{aligned}
-\varphi(t)&=& \int_{-\infty}^{+\infty}e^{itx}\dfrac{1}{\sqrt{2\pi}}e^{-\frac{x^2}{2}}dx\\
-            &=& \dfrac{1}{\sqrt{2\pi}}\bigg(\int_{-\infty}^{+\infty}\cos(tx) e^{-\frac{x^2}{2}}dx+i\int_{-\infty}^{+\infty}\sin(tx) e^{-\frac{x^2}{2}}dx\bigg)\\
-            &=& \dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\cos(tx) e^{-\frac{x^2}{2}}dx
-\end{aligned}
-$$
-
-
-### 常用分布的特征函数 II {#常用分布的特征函数-ii .unnumbered}
-
-故
-
-$$
-\begin{aligned}
-\varphi'(t)&=& -\dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}x\sin(tx) e^{-\frac{x^2}{2}}dx= \dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\sin(tx) de^{-\frac{x^2}{2}}\\
-        &=& -\dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}t\cos(tx) e^{-\frac{x^2}{2}}dx= -t\varphi(t)
-\end{aligned}
-$$
-
- 从而
-
-$$
-\begin{aligned}
-\dfrac{d}{dt}[\varphi(t)e^{t^2/2}]=[\varphi'(t)+t\varphi(t)]e^{t^2/2}=0
-\end{aligned}
-$$
-
- 故 $\varphi (t) e^{t^2/2}=C$, 再利用 $C=\varphi (0)=1$ 得
-
-$$
-\begin{aligned}
-\varphi(t)=e^{-t^2/2}.
-\end{aligned}
-$$
-
-
-### 常用分布的特征函数 III {#常用分布的特征函数-iii .unnumbered}
-
-指数分布:
-
-$$
-\begin{aligned}
-\varphi(t)=\int_0^\infty e^{itx}\lambda e^{-\lambda x}dx=\bigg(1-\dfrac{it}{\lambda}\bigg)^{-1}
-\end{aligned}
-$$
-
- 同时,二项分布: $Y\sim B (n,p)$. 注意到 $Y=X_1+\cdots+X_n$, 其中 $X_i$ 为独立同分布的随机变量,且 $X_i\sim B (1,p)$, 故 $$\varphi_Y(t)=\Pi_{k=1}^n(pe^{it}+q)=(pe^{it}+q)^n, \quad q=1-p$$ 此外,一般正态分布: $Y\sim N (\mu,\sigma^2)$, 则由 $X:=\dfrac{Y-\mu}{\sigma}\sim N (0,1)$ 及 $Y=\sigma X+\mu$ 可得
-
-$$
-\begin{aligned}
-\varphi_Y(t)=e^{i\mu t}\varphi_X(\sigma t)=e^{i\mu t-\frac{\sigma^2t^2}{2}}
-\end{aligned}
-$$
-
-
-### 常用分布的特征函数 IV {#常用分布的特征函数-iv .unnumbered}
-
-伽玛分布:$Y\sim \Gamma (n,\lambda)$. 注意到 $Y=X_1+\cdots+X_n$, 其中 $X_i$ 独立同指数分布即 $X_i\sim \exp (\lambda)$, 故
-
-$$
-\begin{aligned}
-\varphi_Y(t)=\Pi_{k=1}^n(1-\dfrac{it}{\lambda})^{-1}=(1-\dfrac{it}{\lambda})^{-n}
-\end{aligned}
-$$
-
- 更进一步,当 $Y\sim \Gamma (\alpha,\lambda)$, 我们有
-
-$$
-\begin{aligned}
-\varphi_Y(t)=(1-\dfrac{it}{\lambda})^{-\alpha}
-\end{aligned}
-$$
-
- 同时,$\chi^2 (n)$ 分布:因为 $\chi^2 (n)=\Gamma (n/2,1/2)$, 故其特征函数为
-
-$$
-\begin{aligned}
-\varphi(t)=(1-2it)^{-n/2}
-\end{aligned}
-$$
-
-
-::: {#exm-ch3-009}
-利用特征函数的方法求 $\Gamma (\alpha,\lambda)$ 分布的数学期望与方差.
+此时 $\rho$ 的符号与 $a$ 的符号相同。
 :::
 
-**解.** $\Gamma$ 分布的特征函数及其导数分别为
+**证明。** 对 $X-EX$、$Y-EY$ 使用 Cauchy–Schwarz 不等式及其等号条件。正方差排除了中心化变量恒为零的情形，所以线性关系中的比例系数非零。反过来，代入 $Y=aX+b$ 可直接计算。证毕。
 
+相关系数不受正比例单位换算影响；对负比例缩放会改变符号。它描述的是线性联系的方向与强弱，并不能概括所有依赖关系，更不能单凭相关系数解释因果机制。
+
+## 不相关与独立
+
+独立的 $L^2$ 变量一定不相关：由 @thm-ch3-008 有 $E(XY)=EXEY$。反过来一般不成立。
+
+::: {#exm-ch3-004}
+## 完全可预测，却不相关
+
+设 $U\sim\operatorname{Uniform}(-1,1)$，令 $Y=U^2$。由奇偶性与直接积分，
 $$
-\begin{aligned}
-\varphi(t)&=& \big(1-\dfrac{it}{\lambda}\big)^{-\alpha}\\
-        \varphi'(t)&=& \dfrac{i\alpha}{\lambda}\big(1-\dfrac{it}{\lambda}\big)^{-\alpha-1},\quad  \varphi'(0)=\dfrac{i\alpha}{\lambda}\\
-        \varphi''(t)&=& \dfrac{i^2\alpha(\alpha+1)}{\lambda^2}\big(1-\dfrac{it}{\lambda}\big)^{-\alpha-2}, \quad  \varphi''(0)=-\dfrac{\alpha(\alpha+1)}{\lambda^2}
-\end{aligned}
+EU=0,\quad EY=\frac13,\quad E(UY)=EU^3=0,
 $$
-
- 故由 $\varphi^{(k)}(0)=i^kE (X^k)$ 知,
-
+所以 $\operatorname{Cov}(U,Y)=0$。然而 $Y$ 由 $U$ 完全决定，二者不独立。例如，
 $$
-\begin{aligned}
-E(X)&=&\dfrac{\varphi'(0)}{i}=\dfrac{\alpha}{\lambda},\quad E(X^2)=\dfrac{\varphi''(0)}{i^2}=\dfrac{\alpha(\alpha+1)}{\lambda^2}\\
-        D(X)&=& E(X^2)-(EX)^2= \dfrac{\alpha(\alpha+1)}{\lambda^2}-\dfrac{\alpha^2}{\lambda^2}= \dfrac{\alpha}{\lambda^2}
-\end{aligned}
+P(|U|<1/2,Y<1/4)=\frac12,
 $$
-
-
-### 特征函数与分布函数之间的关系:相互唯一决定 {#特征函数与分布函数之间的关系相互唯一决定 .unnumbered}
-
-::: {#thm-ch3-035}
-设 $F (x)$ 与 $\varphi (t)$ 分别为随机变量 $X$ 的分布函数和特征函数,则对 $F (x)$ 的任意两个连续点 $x_1<x_2$ 有
-
-$$
-\begin{aligned}
-F(x_2)-F(x_1)=\lim_{T\rightarrow\infty}\dfrac{1}{2\pi}\int_{-T}^T\dfrac{e^{-itx_1}-e^{-itx_2}}{it}\varphi(t)dt
-\end{aligned}
-$$
-
-
+而边缘概率的乘积为 $1/4$。还可算出 $\operatorname{Var}(Y)=1/5-1/9=4/45$，故相关系数为零。
 :::
 
-::: {#thm-ch3-036}
-随机变量的分布函数由其特征函数唯一决定.
+这个例子表明：相关系数为零只排除了线性的共同变化，不排除强烈的非线性依赖。把 $Y$ 对 $U$ 作图，会得到一条确定的抛物线，而不是相互独立的散点云。
+
+对一对示性变量，情况更特殊：若协方差为零，则 $P(A\cap B)=P(A)P(B)$，两个事件确实独立。但从两个事件推广到一般随机变量时，需要检验所有 Borel 集合，而不是只检验一个乘积期望。
+
+::: {#thm-ch3-021}
+## 联合正态情形
+
+若 $(X,Y)$ 是联合正态向量，则不相关与独立等价。
 :::
 
-**证明.** 在逆转公式中令 $x_2=x, x_1=y\rightarrow -\infty$ 可得
+**证明。** 独立蕴含不相关已证。若两个方差都正且协方差为零，第二章的二维正态密度恰好分解为两个边缘正态密度的乘积，故独立。若某个方差为零，则该分量几乎处处为常数，也与另一分量独立。证毕。
 
+定理的前提是**联合正态**。仅仅两个边缘分布都是正态，不能据此推断零相关等价于独立。章末综合习题给出一个反例。
+
+## 最优线性预测
+
+设观察到 $X$ 后想预测 $Y$，但只允许使用形如 $aX+b$ 的预测。假定两者在 $L^2$ 中，且 $\operatorname{Var}(X)>0$。令 $\mu_X=EX$、$\mu_Y=EY$，完成平方得到
 $$
 \begin{aligned}
-F(x)=\lim_{y\rightarrow-\infty}\lim_{T\rightarrow\infty}\dfrac{1}{2\pi}\int_{-T}^T\dfrac{e^{-ity}-e^{-itx}}{it}\varphi(t)dt
+E(Y-aX-b)^2
+={}&\operatorname{Var}(Y)-\frac{\operatorname{Cov}(X,Y)^2}{\operatorname{Var}(X)}\\
+&+\operatorname{Var}(X)\left(a-\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}\right)^2
++(\mu_Y-a\mu_X-b)^2.
 \end{aligned}
 $$
-
- 而由分布函数本身是右连续可知,分布函数任一点的取值可由连续点上的值唯一决定.
-
-### 狄利克雷积分 I {#狄利克雷积分-i .unnumbered}
-
-::: {#lem-ch3-001}
-令 $$I(a,T)=\int_0^T \dfrac{\sin at}{t}dt,\quad{\rm sgn}\{a\}:=\left\{
-        \begin{array}{rl}
-            -1,& a<0,\\
-            0,& a=0,\\
-            1,& a>0,
-        \end{array}\right.$$ 则 $$\lim_{T\rightarrow+\infty}I(a,T)=\lim_{T\rightarrow+\infty}\int_0^T \dfrac{\sin at}{t}dt=\dfrac{\pi}{2}
-        {\rm sgn}\{a\}$$
-:::
-
-**证明.** 注意到如果作积分换元 $y=at$ 可得
-
+因此最优系数与最小误差为
 $$
-\begin{aligned}
-\lim_{T\rightarrow+\infty}I(a,T)={\rm sgn}\{a\}\lim_{T\rightarrow+\infty}I(1,T)
-\end{aligned}
+a_* =\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)},\qquad
+b_* =\mu_Y-a_*\mu_X,
 $$
-
-
-### 狄利克雷积分 II {#狄利克雷积分-ii .unnumbered}
-
-只需证明
-
 $$
-\begin{aligned}
-\lim_{T\rightarrow+\infty}I(1,T)=\lim_{T\rightarrow+\infty}\int_0^T\dfrac{\sin t}{t}dt=\dfrac{\pi}{2}.
-\end{aligned}
+\inf_{a,b}E(Y-aX-b)^2
+=\operatorname{Var}(Y)-\frac{\operatorname{Cov}(X,Y)^2}{\operatorname{Var}(X)}.
 $$
+若 $\operatorname{Var}(Y)>0$，最小误差等于 $\operatorname{Var}(Y)(1-\rho^2)$。若 $X$ 恒为常数，则所有线性预测都只是常数预测，最优值退化为 $EY$。
 
- 注意到 $\dfrac{1}{t}=\int_0^{+\infty} e^{-ut} du$, 故
+对于 $Y=U^2$ 的例子，最优线性预测只是常数 $1/3$；但使用非线性预测 $U^2$，误差为零。这自然引出下一节的问题：允许使用观察到的信息所能构造的全部预测时，最好的预测是什么？
 
-$$
-\begin{aligned}
-I(1,T)&=& \int_0^T\int_0^{+\infty}e^{-ut}\sin tdu dt= \int_0^{+\infty} \bigg[\int_0^Te^{-ut}\sin tdt\bigg] du\\
-        &=&  \int_0^{+\infty}\bigg[\dfrac{1}{1+u^2}-\dfrac{1}{1+u^2}e^{-uT}(u\sin T+\cos T)\bigg]du \\
-        &=& \dfrac{\pi}{2}- \int_0^{+\infty}\dfrac{u\sin T+\cos T}{1+u^2}e^{-uT}du\rightarrow  \dfrac{\pi}{2}
-\end{aligned}
-$$
+## 本节习题
 
+1. 在随机排列的固定点问题中，求两个不同位置同时为固定点的概率，并证明当 $n\ge2$ 时固定点个数的方差等于 $1$。
+2. 设 $X,Y$ 独立同分布且方差有限。证明 $X+Y$ 与 $X-Y$ 不相关。若 $X,Y$ 为 Bernoulli$(1/2)$，它们是否独立？
+3. 设 $\Sigma$ 为 $\boldsymbol X$ 的协方差矩阵。证明 $\boldsymbol a^{\mathsf T}\Sigma\boldsymbol a=0$ 当且仅当 $\boldsymbol a^{\mathsf T}\boldsymbol X$ 几乎处处为常数。
+4. 对 $U\sim\operatorname{Uniform}(-1,1)$，分别求预测 $U^2$ 的最优常数、最优线性函数和最优可测函数，并计算三种最小平方误差。
 
-### 逆转公式的证明 {#逆转公式的证明 .unnumbered}
-
-**证明.** 考虑积分
-
-$$
-\begin{aligned}
-J(T)&=& \dfrac{1}{2\pi}\int_{-T}^T\dfrac{e^{-itx_1}-e^{-itx_2}}{it}\varphi(t)dt\\
-        &=& \dfrac{1}{2\pi}\int_{-T}^T\bigg[\int_{-\infty}^{+\infty}\dfrac{e^{-itx_1}-e^{-itx_2}}{it}e^{itx}dF(x)\bigg]dt\\
-        &=& \dfrac{1}{2\pi}\int_{-\infty}^{+\infty}\bigg[\int_{-T}^T\dfrac{e^{it(x-x_1)}-e^{it(x-x_2)}}{it}dt\bigg]dF(x)\\
-        &=& \dfrac{1}{\pi}\int_{-\infty}^{+\infty}\bigg[\int_0^T\dfrac{\sin t(x-x_1)}{t}dt-\int_0^T\dfrac{\sin t(x-x_2)}{t}dt\bigg]dF(x)\\
-        &=& \dfrac{1}{\pi}\int_{-\infty}^{+\infty}\big[I(x-x_1,T)-I(x-x_2,T)\big]dF(x)\\
-        &\rightarrow& \dfrac{1}{\pi}\dfrac{\pi}{2}\int_{-\infty}^{+\infty}\big[{\rm sgn}\{x-x_1\}-{\rm sgn}\{x-x_2\}\big]dF(x) \qquad T\rightarrow+\infty\\
-        &=&     \int_{x_1}^{x_2}dF(x)=F(x_2)-F(x_1)
-\end{aligned}
-$$
-
-
-### 逆转公式的一般情形 {#逆转公式的一般情形 .unnumbered}
-
-::: {#thm-ch3-037}
-设 $F (x)$ 与 $\varphi (t)$ 分别为随机变量 $X$ 的分布函数和特征函数,则对任意的 $x_1,x_2\in R$ 有
-
-$$
-\begin{aligned}
-\dfrac{F(x_2-0)+F(x_2)}{2}-\dfrac{F(x_1-0)+F(x_1)}{2}=\lim_{T\rightarrow\infty}\dfrac{1}{2\pi}\int_{-T}^T\dfrac{e^{-itx_1}-e^{-itx_2}}{it}\varphi(t)dt
-\end{aligned}
-$$
-
-
-:::
-
-### 连续型分布情形下的逆转公式 {#连续型分布情形下的逆转公式 .unnumbered}
-
-::: {#thm-ch3-038}
-若 $X$ 为连续型随机变量,其密度函数为 $p (x)$, 其特征函数为 $$\varphi(t)=\int_{-\infty}^{+\infty}e^{itx}p(x)dx,$$ 如果 $\int_{-\infty}^{+\infty}|\varphi (t)|dt<+\infty$, 则
-
-$$
-\begin{aligned}
-p(x)=\dfrac{1}{2\pi}\int_{-\infty}^{+\infty}e^{-itx}\varphi(t)dt
-\end{aligned}
-$$
-
-
-:::
-
-**证明.** 由分布密度的定义可知
-
-$$
-\begin{aligned}
-p(x)&=& \lim_{h\rightarrow 0}\dfrac{F(x+h)-F(x)}{h}= \lim_{h\rightarrow 0}\dfrac{1}{2\pi}\int_{-\infty}^{+\infty}\dfrac{e^{-itx}-e^{-it(x+h)}}{it\cdot h}\varphi(t)dt\\
-        &=&\dfrac{1}{2\pi}\int_{-\infty}^{+\infty} \lim_{h\rightarrow 0}\dfrac{e^{-ith}-1}{-it\cdot h}e^{-itx}\varphi(t)dt= \dfrac{1}{2\pi}\int_{-\infty}^{+\infty}e^{-itx}\varphi(t)dt
-\end{aligned}
-$$
+**提示。** 第 1 题两个指定位置同时正确的概率为 $1/[n(n-1)]$。第 2 题比较事件 $X+Y=0$ 与 $X-Y=0$ 的联合概率。

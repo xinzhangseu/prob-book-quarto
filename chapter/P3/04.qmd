@@ -2,646 +2,173 @@
 number-sections: false
 ---
 
-# 条件数学期望与母函数 {#sec-ch3-lecture-19 .unnumbered .book-section}
+# 概率不等式与矩估计 {#sec-ch3-inequalities .unnumbered .book-section}
 
-::: {.callout-note appearance="simple" icon="false"}
-## 本节导读
+## 从有限信息得到可靠结论
 
-条件数学期望是在给定信息下对随机变量作最佳均方预测,它把条件化方法从事件推广到一般随机变量,并满足塔式性质.母函数把离散分布的概率质量序列编码为幂级数,可用于求矩,处理独立和与识别分布.
+完整分布未知时，均值、方差或某个高阶矩仍可能已知。概率不等式把这些有限信息转化为概率界或积分界。它们通常不追求给出精确概率，而是说明：在所有满足给定条件的分布中，某个事件最多可能多频繁。
+
+本节分两条线展开。Markov 和 Chebyshev 不等式从矩控制尾概率；Jensen、Cauchy–Schwarz、Hölder 和 Minkowski 不等式则控制非线性变换、乘积与和。应用时既要看结论，也要检查非负性、矩的存在性和等号条件。
+
+## Markov 与 Chebyshev 不等式
+
+::: {#thm-ch3-markov}
+## Markov 不等式
+
+若 $Y\ge0$，$a>0$，则
+$$
+P(Y\ge a)\le\frac{EY}{a}.
+$$
+若 $EY=\infty$，不等式仍成立，但不给出有用的有限上界。
 :::
 
+**证明。** 由 $Y\ge a\mathbf1_{\{Y\ge a\}}$ 取期望。证毕。
 
-::: {.callout-tip appearance="simple" icon="false"}
-## 理论主线
+对 $Y=|X|^p$，$p>0$，得到
+$$
+P(|X|\ge a)\le\frac{E|X|^p}{a^p}.
+$$
+使用哪一阶矩，取决于已知信息及希望控制的阈值。最后还可以把上界与 $1$ 取较小者，因为概率本身不超过 $1$。
 
-条件数学期望 $E(X\mid\mathcal G)$ 是相对于信息 $\sigma$-代数 $\mathcal G$ 可测的随机变量,并通过对每个 $G\in\mathcal G$ 满足积分一致性来刻画.它一般不是一个常数,而是在已知 $\mathcal G$ 的条件下对 $X$ 的最优均方预测;其版本只在几乎处处意义下唯一.
+::: {#thm-ch3-016}
+## Chebyshev 不等式
 
-塔式性质体现信息逐层减少时的相容性,条件方差公式则把总变异分解为组内变异与组间变异.概率母函数适用于非负整数值随机变量,在收敛域内可通过求导提取阶乘矩;独立随机变量之和对应母函数之积,但使用前仍需核对独立性和函数存在域.
+设 $X\in L^2$，$\mu=EX$，则对 $a>0$，
+$$
+P(|X-\mu|\ge a)\le\frac{\operatorname{Var}(X)}{a^2}.
+$$
 :::
 
+**证明。** 对非负变量 $(X-\mu)^2$ 使用 Markov 不等式，阈值取 $a^2$。证毕。
 
-## 条件数学期望
+若 $\sigma_X>0$，可写成 $P(|X-\mu|\ge k\sigma_X)\le1/k^2$。它不要求正态分布，因此适用广，但可能保守。例如，正态分布的尾部远小于这个二次多项式上界。
 
-### 条件数学期望 {#条件数学期望-1 .unnumbered}
+界在一般分布类上确实不能统一改进。给定 $0<\sigma^2\le a^2$，令 $X-\mu$ 分别以概率 $\sigma^2/(2a^2),\sigma^2/(2a^2),1-\sigma^2/a^2$ 取 $a,-a,0$。它的方差为 $\sigma^2$，且 $P(|X-\mu|\ge a)=\sigma^2/a^2$。因此等号可以达到。这里事件使用的是“$\ge$”；改用严格不等号时，不应照搬等号例子。
 
-首先,在第二章中对于任何有正概率的事件 $B$, 我们引入了条件概率 $P (\cdot|B)$ 及条件分布 $F (x|B):=P (X\le x|B)$; 最后,类似于概率与分布函数,对于上述的条件概率及条件分布,我们也可以定义相应的条件数学期望:
+::: {#exm-ch3-probability-bound}
+## 平均值估计的可靠程度
 
-::: {#def-ch3-012}
-如果下述积分绝对收敛,则称
-
+设独立同分布的 $X_1,\ldots,X_n$ 具有均值 $\mu$、方差 $\sigma^2<\infty$，令 $\overline X_n=n^{-1}\sum_jX_j$。由独立性与第 3.5 节的方差加法公式，
 $$
-\begin{aligned}
-E(X|B):=\int_{-\infty}^{+\infty}xdF(x|B)=\int_{\Omega}X(\omega)dP(\omega|B)
-\end{aligned}
+\operatorname{Var}(\overline X_n)=\frac{\sigma^2}{n},\qquad
+P(|\overline X_n-\mu|\ge\varepsilon)\le\frac{\sigma^2}{n\varepsilon^2}.
 $$
-
- 为已知事件 $B$ 发生后 $X$ 的条件数学期望.
+这是下一章弱大数定律的一条基本途径。它同时给出有限样本界：要使右端不超过 $\delta$，充分取 $n\ge\sigma^2/(\delta\varepsilon^2)$。这只是充分条件，不一定是最经济的样本量。
 :::
 
-### 条件数学期望的两类特殊情形:离散型与连续型 {#条件数学期望的两类特殊情形离散型与连续型 .unnumbered}
+## Jensen 不等式：先平均还是先变换
 
-::: {#thm-ch3-022}
-若 $X,Y$ 均为离散型随机变量,并且条件数学期望定义中的 $B$ 选为 $B:=\{Y=y_j\}$ 的形式,则
-
+函数 $\varphi:\mathbb R\to\mathbb R$ 称为凸函数，是指对 $x,y\in\mathbb R$、$0\le\theta\le1$，
 $$
-\begin{aligned}
-E(X|Y=y_j)=\int_{-\infty}^{+\infty}xdF(x|Y=y_j)=\sum_{i}x_iP(X=x_i|Y=y_j)
-\end{aligned}
+\varphi(\theta x+(1-\theta)y)
+\le\theta\varphi(x)+(1-\theta)\varphi(y).
 $$
+严格凸意味着当 $x\ne y$ 且 $0<\theta<1$ 时严格不等式成立。$x^2$、$e^x$、$|x|^p$（$p\ge1$）都是凸函数。
 
+::: {#thm-ch3-jensen}
+## Jensen 不等式
 
+设 $X\in L^1$，$\varphi$ 是实轴上有限值的凸函数。如果 $E|\varphi(X)|<\infty$，则
+$$
+\varphi(EX)\le E\varphi(X).
+$$
+也可以允许右边取 $+\infty$；凸函数有仿射下界，因此在 $X\in L^1$ 时其负部可积。若 $\varphi$ 严格凸且右边有限，等号成立当且仅当 $X$ 几乎处处为常数。
 :::
 
-::: {#thm-ch3-023}
-若 $X,Y$ 均为连续型随机变量,并且条件数学期望定义中的 $B$ 选为 $B:=\{Y=y\}$ 的形式,则
-
+**证明。** 令 $m=EX$。凸函数在 $m$ 处有一条支撑直线：存在 $c\in\mathbb R$，使
 $$
-\begin{aligned}
-E(X|Y=y)=\int_{-\infty}^{+\infty}xdF(x|Y=y)=\int_{-\infty}^{+\infty}xp(x|y)dx
-\end{aligned}
+\varphi(x)\ge\varphi(m)+c(x-m),\qquad x\in\mathbb R.
 $$
+这可由凸函数左、右割线斜率的单调性得到；$c$ 可取左右导数之间的任意数。代入 $X$ 并取期望，右边等于 $\varphi(m)$。严格凸时，支撑直线只在 $x=m$ 接触图像，因此等号要求非负变量 $\varphi(X)-\varphi(m)-c(X-m)$ 的期望为零，由 @thm-ch3-001 得 $X=m$ 几乎处处。证毕。
 
+例如，取 $\varphi(x)=x^2$，得到 $(EX)^2\le EX^2$；取 $e^x$，得到 $e^{EX}\le Ee^X$。对正随机变量且对数可积时，使用凹函数 $\log$ 的反向形式，得到 $E\log X\le\log EX$。这说明“平均收益取对数”与“对数收益取平均”一般不同。
 
+## Cauchy–Schwarz 不等式
+
+::: {#thm-ch3-013}
+## Cauchy–Schwarz 不等式
+
+若 $X,Y\in L^2$，则 $XY\in L^1$，且
+$$
+|E(XY)|\le E|XY|\le\sqrt{EX^2}\sqrt{EY^2}.
+$$
+在 $|E(XY)|\le\sqrt{EX^2EY^2}$ 中，等号成立当且仅当 $X,Y$ 在几乎处处意义下线性相关，即存在不全为零的常数 $a,b$，使 $aX+bY=0$ 几乎处处。
 :::
 
-### 随机变量函数的条件数学期望及条件方差 {#随机变量函数的条件数学期望及条件方差 .unnumbered}
-
-::: {#thm-ch3-024}
-设 $g (x)$ 为 Borel 函数,则 $g (X)$ 关于 $Y=y$ 的条件期望为
-
+**证明。** 由 $2|XY|\le X^2+Y^2$ 先得 $XY$ 可积。若 $EY^2>0$，对所有 $t\in\mathbb R$，
 $$
-\begin{aligned}
-E(g(X)|Y=y)=\int_{-\infty}^{+\infty}g(x)dF(x|y)
-\end{aligned}
+0\le E(X-tY)^2=EX^2-2tE(XY)+t^2EY^2.
 $$
+取 $t=E(XY)/EY^2$，得到所需平方不等式。等号成立恰好表示此时 $E(X-tY)^2=0$，也就是 $X=tY$ 几乎处处。若 $EY^2=0$，则 $Y=0$ 几乎处处，结论及线性相关表述仍成立。最后对 $|X|,|Y|$ 使用同一结论，便得关于 $E|XY|$ 的估计。证毕。
 
+这里两条不等式的等号条件不能混淆。$E|XY|$ 达到上界只要求 $|X|$ 与 $|Y|$ 成比例；$|E(XY)|$ 达到上界还需要乘积的符号不发生抵消。相关系数的等号条件使用的是后一条。
 
+## Hölder、Minkowski 与矩的比较
+
+对 $1\le p<\infty$，记 $\|X\|_p=(E|X|^p)^{1/p}$；$\|X\|_\infty$ 表示本质上界，即使 $|X|\le C$ 几乎处处成立的最小非负 $C$。严格说来，$L^p$ 把几乎处处相等的随机变量视为同一元素。
+
+::: {#thm-ch3-014}
+## Hölder 不等式
+
+若 $1<p,q<\infty$ 且 $1/p+1/q=1$，$X\in L^p$、$Y\in L^q$，则
+$$
+E|XY|\le\|X\|_p\|Y\|_q.
+$$
+端点形式是 $E|XY|\le\|X\|_1\|Y\|_\infty$。
 :::
 
-::: {#def-ch3-013}
-假设 $X$ 的方差存在,则称
-
+**证明。** 两个范数之一为零时结论显然。否则令 $A=|X|/\|X\|_p$、$B=|Y|/\|Y\|_q$。Young 不等式 $ab\le a^p/p+b^q/q$ 给出
 $$
-\begin{aligned}
-D(X|Y=y)&:=&E[(X-E(X|Y=y))^2|Y=y]\\
-            &=&\int_{-\infty}^{+\infty}(x-E(X|Y=y))^2dF(x|y)
-\end{aligned}
+E(AB)\le\frac{EA^p}{p}+\frac{EB^q}{q}=1.
 $$
+Young 不等式本身可通过固定 $a\ge0$、对 $ab-b^q/q$ 关于 $b$ 求最大值得到。端点形式来自 $|Y|\le\|Y\|_\infty$。证毕。
 
- 为给定 $Y=y$ 后 $X$ 的条件方差.
+::: {#thm-ch3-minkowski}
+## Minkowski 不等式
+
+若 $1\le p\le\infty$，$X,Y\in L^p$，则
+$$
+\|X+Y\|_p\le\|X\|_p+\|Y\|_p.
+$$
 :::
 
-### 条件数学期望与数学期望之间的联系 {#条件数学期望与数学期望之间的联系 .unnumbered}
-
-::: {#thm-ch3-025}
-设 $X$ 为随机变量,$B$ 为任意事件,且 $P(B)>0$, 则
-
+**证明。** $p=1$ 与 $p=\infty$ 由逐点三角不等式直接得到。对 $1<p<\infty$，先由凸性得到 $|X+Y|^p\le2^{p-1}(|X|^p+|Y|^p)$，因此 $X+Y\in L^p$。再用 Hölder 不等式，
 $$
 \begin{aligned}
-E(X|B)&=&\dfrac{1}{P(B)}E(X1_B)\\
-            &=&\dfrac{1}{P(B)}\int_{\Omega}X(\omega)1_{B}(\omega)dP(\omega)
-            =\dfrac{1}{P(B)}\int_{B}X(\omega)dP(\omega)
+E|X+Y|^p
+&\le E\bigl[|X|\,|X+Y|^{p-1}\bigr]+E\bigl[|Y|\,|X+Y|^{p-1}\bigr]\\
+&\le(\|X\|_p+\|Y\|_p)\|X+Y\|_p^{p-1}.
 \end{aligned}
 $$
+若最后一个范数非零，除以它的 $p-1$ 次幂即可；为零时结论显然。证毕。
 
-
-:::
-
-### 条件数学期望与数学期望之间的联系 {#条件数学期望与数学期望之间的联系-1 .unnumbered}
-
-若 $X=1_A$, 则 $E(X|B)=P(A|B)=\dfrac{P(A\cap B)}{P(B)}=\dfrac{E(1_A1_B)}{P(B)}=\dfrac{E(X1_B)}{P(B)}$; 若 $X=\sum_{i=1}^na_i1_{A_i}$, 则
-
-$$
-\begin{aligned}
-E(X|B)&=&\sum_{i=1}^na_iP(A_i|B)=\sum_{i=1}^na_i\dfrac{P(A_i\cap B)}{P(B)}\\
-&=&\dfrac{1}{P(B)}\sum_{i=1}^na_iE(1_{A_i}1_B)=\dfrac{1}{P(B)}E(X1_B);
-\end{aligned}
-$$
-
- 此外,对任意非负随机变量 $X$, 存在简单随机变量$X_n\uparrow X$, 从而
-
-$$
-\begin{aligned}
-E(X|B)&=&\lim_{n\to\infty}E(X_n|B)=\lim_{n\to\infty}\dfrac{1}{P(B)}E(X_n1_B)\\
-&=&\dfrac{1}{P(B)}\lim_{n\to\infty}E(X_n1_B)=\dfrac{1}{P(B)}E(X1_B);
-\end{aligned}
-$$
-
- 相应地,对任意随机变量 $X=X^+-X^-$, 则
-
-$$
-\begin{aligned}
-E(X|B)=\frac{1}{P(B)}E(X^+1_B)-\frac{1}{P(B)}E(X^-1_B)=\frac{1}{P(B)}E(X1_B).
-\end{aligned}
-$$
-
-
-### 如何理解条件数学期望 {#如何理解条件数学期望 .unnumbered}
-
-如何理解条件概率 $P(A|B)=\frac{P(AB)}{P(B)}$: 对随机变量 $1_A$ 的最优常数估计为: $E(1_A)=P(A)$; 已知 $B$ 发生的条件下对 $1_A$ 的最优常数估计为: $E(1_A|B)=P(A|B)$; 条件概率 $P(A|B)$ 也可看作在已知事件 $B$ 发生的条件下对事件 $A$ 发生概率 $P(A)$ 的一个估计.
-
-同时,如何理解条件数学期望 $E(X|B)$: 对随机变量 $X$ 的最优常数估计为: $E(X)$; 已知事件 $B$ 发生的条件下对 $X$ 的最优常数估计为: $E(X|B)$; 条件数学期望 $E(X|B)$ 也可看作在已知事件 $B$ 发生的条件下对 $X$ 的数学期望 $E(X)$ 的一个估计. 若已知 $\mathcal{G}=\{\emptyset, B, \bar{B}, \Omega\}$, 如何定义 $E(X|\mathcal{G})$, 即寻找已知 $\sigma$-代数 $\mathcal{G}$ 下 $X$ 的最优预测或估计? 其中,若 $\omega\in B$, 则 $X$ 的最优预测或估计 $E(X|\mathcal{G})(\omega)=E(X|B)$; 若 $\omega\in \bar{B}$, 则 $X$ 的最优预测或估计 $E(X|\mathcal{G})(\omega)=E(X|\bar{B})$; 因此 $E(X|\mathcal{G})=E(X|B)1_B(\omega)+E(X|\bar{B})1_{\bar{B}}(\omega);$; 上述定义的 $E(X|\mathcal{G})$ 关于 $\mathcal{G}$ 可测,且满足
-
-$$
-\begin{aligned}
-\int_G E(X|\mathcal{G})dP=\int_G XdP, \quad \forall G\in \mathcal{G};
-\end{aligned}
-$$
-
-
-### 随机变量关于$\sigma$-代数 $\sigma(\{B_i, i\in I\})$ 的条件数学期望 {#随机变量关于sigma-代数-sigmab_i-iin-i-的条件数学期望 .unnumbered}
-
-::: {#def-ch3-014}
-设 $\{B_i, i\in I\}\subset\mathcal{F}$ 为 $\Omega$ 的一个划分且$P(B_i)>0$. 令 $\mathcal{G}=\sigma(\{B_i, i\in I\})$ 为由该划分生成的 $\sigma$-代数,则称随机变量
-
-$$
-\begin{aligned}
-Z=\sum_{i\in I}E(X|B_i)1_{B_i}(\omega)
-\end{aligned}
-$$
-
- 为随机变量 $X$ 关于 $\sigma$-代数 $\mathcal{G}$ 的条件数学期望, 并将其记为 $E(X|\mathcal{G})$.
-:::
-
-### $E(X|\sigma(\{B_i, i\in I\})$ 的性质 {#exsigmab_i-iin-i-的性质 .unnumbered}
-
-::: {#thm-ch3-026}
-上述定义的 $E(X|\mathcal{G})$ 关于 $\mathcal{G}$ 可测,且满足
-
-$$
-\begin{aligned}
-\int_G E(X|\mathcal{G})dP=\int_G XdP, \quad \forall G\in \mathcal{G}.
-\end{aligned}
-$$
-
-
-:::
-
-**证明.** 显然,$E(X|\mathcal{G})$ 关于 $\mathcal{G}$ 可测. 若 $G\in \mathcal{G}=\sigma(\{B_i, i\in I\})$, 则必有 $$G=\cup_{i\in J} B_i, \quad J\subset I.$$ 因此,
-
-$$
-\begin{aligned}
-\int_{G}XdP&=&\int_{\cup_{i\in J} B_i}XdP=\sum_{i\in J}\int_{B_i}XdP=\sum_{i\in J}\int_{\Omega}X1_{B_i}dP\\
-    &=& \sum_{i\in J}E(X|B_i)P(B_i) = \sum_{i\in J}\int_{B_i}E(X|B_i)dP\\
-    &=&\sum_{i\in J}\int_{B_i}E(X|\mathcal{G})dP= \int_{\cup_{i\in J} B_i} E(X|\mathcal{G})dP\\
-     &=&\int_G E(X|\mathcal{G})dP, \quad \forall G\in \mathcal{G};
-\end{aligned}
-$$
-
-
-### 随机变量关于任意$\sigma$-代数的条件数学期望 {#随机变量关于任意sigma-代数的条件数学期望 .unnumbered}
-
-::: {#def-ch3-015}
-设 $\mathcal{G}$ 为$\sigma$-代数且 $\mathcal{G}\subset\mathcal{F}$, 我们称随机变量 $Z$ 为可积随机变量 $X$ 关于 $\sigma$-代数 $\mathcal{G}$ 的条件数学期望, 如果
-
-首先,$Z$ 关于 $\mathcal{G}$ 可测; 最后,对任意 $G\in \mathcal{G}$ 有
-
-$$
-\begin{aligned}
-\int_G ZdP=\int_G XdP.
-\end{aligned}
-$$
-
-
-:::
-
-::: {#rem-ch3-002}
-首先,此处定义的 $Z$ 在几乎处处相等意义下是否唯一存在? 接着,我们常把上述定义的 $Z$ 记为 $E(X|\mathcal{G})$. 若取 $G=\Omega$, 则有 $EZ=\int_{\Omega}ZdP=\int_{\Omega}XdP=EX$, 也即 $$E[E(X|\mathcal{G})]=EX.$$
-:::
-
-### 随机变量关于任意$\sigma$-代数的条件数学期望的性质 {#随机变量关于任意sigma-代数的条件数学期望的性质 .unnumbered}
-
-若 $\mathcal{G}=\{\emptyset, \Omega\}$, 则 $E(X|\mathcal{G})=EX$;
-
-若 $X$ 关于 $\mathcal{G}$ 可测, 则 $E(X|\mathcal{G})=X$; 若 $X$ 与 $\mathcal{G}$ 独立, 则 $E(X|\mathcal{G})=EX$; 若 $\mathcal{G}_1\subset \mathcal{G}_2\subset \mathcal{F}$, 则 $$E[E(X|\mathcal{G}_2)|\mathcal{G}_1]=E(X|\mathcal{G}_1);$$
-
-若 $X,Y$ 均为可积随机变量, 且 $a,b$ 为常数, 则 $$E(aX+bY|\mathcal{G})=aE(X|\mathcal{G})+bE(Y|\mathcal{G});$$ 若 $X\le Y$ 几乎处处成立, 则 $$E(X|\mathcal{G})\le E(Y|\mathcal{G}) \text{ 几乎处处成立};$$ 若 $Y$ 关于 $\mathcal{G}$ 可测, 则 $$E(XY|\mathcal{G})=Y E(X|\mathcal{G}).$$
-
-### 条件数学期望的最优预测性 {#条件数学期望的最优预测性 .unnumbered}
-
-::: {#thm-ch3-027}
-设 $\mathcal{G}$ 为$\sigma$-代数且 $\mathcal{G}\subset\mathcal{F}$, 则对任意 $\mathcal{F}$可测的可积随机变量 $X$ 及 $\mathcal{G}$-可测随机变量 $Z$ 有
-
-$$
-\begin{aligned}
-E[(X-E(X|\mathcal{G}))^2]=\inf_{Z\in\mathcal{G}} E[(X-Z)^2].
-\end{aligned}
-$$
-
-
-:::
-
-**证明.** 对任意 $\mathcal{G}$-可测随机变量 $Z$, 有
-
-$$
-\begin{aligned}
-E[(X-Z)^2]&=&E[(X-E(X|\mathcal{G}))+ (E(X|\mathcal{G})-Z)]^2\\
-    &=&E[(X-E(X|\mathcal{G}))^2]+E[(E(X|\mathcal{G})-Z)^2]\\
-    &&+2E[(X-E(X|\mathcal{G}))(E(X|\mathcal{G})-Z)]
-\end{aligned}
-$$
-
- 注意到
-
-$$
-\begin{aligned}
-E[(X-E(X|\mathcal{G}))(E(X|\mathcal{G})-Z)]&=&E\bigg[E\big((X-E(X|\mathcal{G}))(E(X|\mathcal{G})-Z)\big|\mathcal{G}\big)\bigg]\\
-    &=&E\bigg[(E(X|\mathcal{G})-Z)E\big(X-E(X|\mathcal{G})|\mathcal{G}\big)\bigg]=0
-\end{aligned}
-$$
-
- 故 $E[(X-Z)^2]=E[(X-E(X|\mathcal{G}))^2]+E[(E(X|\mathcal{G})-Z)^2]\ge E[(X-E(X|\mathcal{G}))^2].$
-
-### 条件数学期望的最优预测性 {#条件数学期望的最优预测性-1 .unnumbered}
-
-::: {#thm-ch3-028}
-设 $\mathcal{G}$ 为$\sigma$-代数且 $\mathcal{G}\subset\mathcal{F}$, 则对任意有界 $\mathcal{G}$可测随机变量 $Z$ 均有
-
-$$
-\begin{aligned}
-E[(X-E(X|\mathcal{G}))Z]=0.
-\end{aligned}
-$$
-
-
-:::
-
-**证明.** 
-
-由条件数学期望的定义可知, 对任意的 $G\in\mathcal{G}$ 均有 $$E[(X-E(X|\mathcal{G}))1_G]=0$$ 从而, 对任意的简单函数 $Z=\sum_{i=1}^na_i1_{G_i}$, 其中 $G_i\in\mathcal{G}$, 均有 $$E[(X-E(X|\mathcal{G}))Z]=\sum_{i=1}^na_iE[(X-E(X|\mathcal{G}))1_{G_i}]=0.$$ 由于有界 $\mathcal{G}$ 可测随机变量 $Z$ 可由有界简单函数逼近, 故由控制收敛定理可知对任意有界 $\mathcal{G}$ 可测随机变量 $Z$ 均有 $$E[(X-E(X|\mathcal{G}))Z]=0.$$
-
-### 随机变量$X$ 关于随机变量 $Y$ 的条件数学期望 {#随机变量x-关于随机变量-y-的条件数学期望 .unnumbered}
-
-首先,随机变量 $X$ 关于随机变量 $Y$ 的条件数学期望: $$E(X|Y):=E(X|\sigma(Y)).$$ 根据PPT267页定理2.4可知, 存在博雷尔可测函数 $\varphi(\cdot)$ 使得 $$E(X|Y)=\varphi(Y).$$ 最后,我们也常把上述的函数 $\varphi(\cdot)$ 记作 $\varphi(y):=E(X|Y=y)$. 其中,若 $Y$ 为离散型随机变量, 则上述的博雷尔函数 $\varphi(y_j)=E(X|Y=y_j)$; 若 $(X,Y)$ 为二维连续型随机向量,且其联合分布密度为 $p(x,y)$, 则上述的博雷尔函数 $$\varphi(y)=E(X|Y=y)=\int_{-\infty}^{+\infty}xp(x|y)dx,$$ 其中 $p(x|y)=\dfrac{p(x,y)}{p_Y(y)}$ 为 $X$ 关于 $Y$ 的条件分布密度.
-
-::: {#exm-ch3-006}
-若 $(X,Y)\sim N (\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$, 则
-
-$$
-\begin{aligned}
-E(X|Y=y)=\mu_1+\rho \dfrac{\sigma_1}{\sigma_2}(y-\mu_2).
-\end{aligned}
-$$
-
-
-:::
-
-**证明.** 在第二章中,我们知道给定 $Y=y$ 下,$X$ 的条件分布服从 $$N(\mu_1+\rho \dfrac{\sigma_1}{\sigma_2}(y-\mu_2), \sigma_1^2(1-\rho^2))$$ 故
-
-$$
-\begin{aligned}
-\varphi(y)=E(X|Y=y)=\mu_1+\rho \dfrac{\sigma_1}{\sigma_2}(y-\mu_2)
-\end{aligned}
-$$
-
- 更进一步地,我们有
-
-$$
-\begin{aligned}
-E(X|Y)=\varphi(Y)=\mu_1+\rho \dfrac{\sigma_1}{\sigma_2}(Y-\mu_2)
-\end{aligned}
-$$
-
-
-### 条件数学期望的性质:重期望(全期望)公式 {#条件数学期望的性质重期望全期望公式 .unnumbered}
-
-::: {#thm-ch3-029}
-设 $\mathcal{G}$ 为$\sigma$-代数且 $\mathcal{G}\subset\mathcal{F}$, 则对随机变量 $X$ 及任意 Borel 函数 $g (x)$ 有
-
-$$
-\begin{aligned}
-E[E(g(X)|\mathcal{G})]=E(g(X)), \text{ 或, } \int_{\Omega}E(g(X)|\mathcal{G})dP=\int_{\Omega}g(X)dP.
-\end{aligned}
-$$
-
- 特别的,
-
-若 $\mathcal{G}=\sigma(Y)$, 则有
-
-$$
-\begin{aligned}
-E[E(g(X)|Y)]=E(g(X)), \text{ 或,  } \int_{\Omega}E(g(X)|Y)dP=\int_{\Omega}g(X)dP.
-\end{aligned}
-$$
-
- 若 $\mathcal{G}=\sigma(\{B_i, i\in I\})$, 则有
-
-$$
-\begin{aligned}
-E\bigg[\sum_{i\in I}E(g(X)|B_i)1_{B_i}(\omega)\bigg]=E(g(X)), \text{ 或, } E[g(X)]=\sum_{i\in I}E(g(X)|B_i)P(B_i).
-\end{aligned}
-$$
-
-
-:::
-
-### 条件数学期望的性质:重期望(全期望)公式 {#条件数学期望的性质重期望全期望公式-1 .unnumbered}
-
-**证明.** 由条件数学期望定义的第2条可知对任意 $G\in \mathcal{G}$ 有
-
-$$
-\begin{aligned}
-\int_G E(g(X)|\mathcal{G})dP=\int_G g(X)dP.
-\end{aligned}
-$$
-
- 取 $G=\Omega$, 则有
-
-$$
-\begin{aligned}
-E[E(g(X)|\mathcal{G})]=\int_{\Omega}E(g(X)|\mathcal{G})dP=\int_{\Omega}g(X)dP=E(g(X)).
-\end{aligned}
-$$
-
-
-### 重期望公式关于分布函数的Stieltjes积分表达形式 {#重期望公式关于分布函数的stieltjes积分表达形式 .unnumbered}
-
-注意到, $E(g(X)|Y)=\varphi(Y),$ 其中 $\varphi(y):=E(g(X)|Y=y)$; 故上述定理的重期望公式可写成如下形式
-
-$$
-\begin{aligned}
-E(g(X))&=&\int_{-\infty}^{+\infty}E[g(X)|Y=y]dF_Y(y)\\
-            &=&\left\{
-            \begin{array}{l}
-                \sum_jE(g(X)|Y=y_j)P(Y=y_j)\\
-                \\
-                \int_{-\infty}^{+\infty}E(g(X)|Y=y)p_Y(y)dy
-            \end{array}
-            \right.
-\end{aligned}
-$$
-
- 最后,特别的,若 $g (X)=X$, 则有
-
-$$
-\begin{aligned}
-E(X)&=&\int_{-\infty}^{+\infty}E[X|Y=y]dF_Y(y)\\
-            &=&\left\{
-            \begin{array}{l}
-                \sum_jE(X|Y=y_j)P(Y=y_j)\\
-                \\
-                \int_{-\infty}^{+\infty}E(X|Y=y)p_Y(y)dy
-            \end{array}
-            \right.
-\end{aligned}
-$$
-
-
-### 巴格达窃贼问题 {#巴格达窃贼问题 .unnumbered}
-
-::: {#exm-ch3-007}
-一个窃贼被关在有 3 个门的地牢中.其中 1 号门通向自由,出 1 号门后走 3 个小时便回到地面;2 号门通向一个地道,在此地道走 5 个小时后返回地牢;3 号门通向一个更长的地道,沿这个地道走 7 个小时后回到地牢.如果窃贼每次选择 3 个门的可能性总相等,求他为获自由而奔走的平均时间.
-:::
-
-**解.** 设窃贼需要走 $X$ 小时到达地面,则 $X$ 的所有可能取值为
-
-$$
-\begin{aligned}
-3, 5+3, 7+3, 5+5+3, 5+7+3, 7+7+3,\cdots,
-\end{aligned}
-$$
-
- 则显然要写出 $X$ 的分布列是困难的,所以无法直接求 $E (X)$. 但是如果我们引入 $Y$ 表示窃贼每次对 3 个门的选择,则
-
-$$
-\begin{aligned}
-&&P(Y=1)=P(Y=2)=P(Y=3)=1/3\\
-        && E(X|Y=1)=3,  E(X|Y=2)=5+E(X),  E(X|Y=3)=7+E(X)
-\end{aligned}
-$$
-
- 从而由重期望公式可得
-
-$$
-\begin{aligned}
-E(X)=\sum_{i=1}^3E(X|Y=i)P(Y=i)=5+\dfrac{2}{3}E(X) \Rightarrow E(X)=15
-\end{aligned}
-$$
-
-
-### 随机个随机变量和的期望 {#随机个随机变量和的期望 .unnumbered}
-
-::: {#thm-ch3-030}
-设 $X_1,X_2,\cdots,$ 为一列独立同分布的随机变量,随机变量 $N$ 只取正整数值,且 $N$ 与 $\{X_n\}$ 独立,则
-
-$$
-\begin{aligned}
-E\left(\sum_{i=1}^NX_i\right)=E(X_1)E(N)
-\end{aligned}
-$$
-
-
-:::
-
-**证明.** 由重期望公式可知
-
-$$
-\begin{aligned}
-E\left(\sum_{i=1}^NX_i\right)&=& E\bigg[ E\big(\sum_{i=1}^NX_i|N\big)\bigg]= \sum_{n=1}^{+\infty}E\big(\sum_{i=1}^NX_i|N=n\big)P(N=n)\\
-        &=& \sum_{n=1}^{+\infty}E\big(\sum_{i=1}^nX_i|N=n\big)P(N=n)= \sum_{n=1}^{+\infty}E\big(\sum_{i=1}^nX_i\big)P(N=n)\\
-        &=& \sum_{n=1}^{+\infty}nE(X_1)P(N=n)= E(X_1)E(N)\\
-\end{aligned}
-$$
-
-
-### 矩的概念 {#矩的概念 .unnumbered}
-
-::: {#def-ch3-016}
-如果 $E|X|^k<+\infty$, 则称 $m_k:=E (X^k)$ 为随机变量 $X$(及其分布) 的 $k$ 阶原点矩.而称 $c_k:=E (X-EX)^k$ 为随机变量 (及其分布) 的 $k$ 阶中心矩.
-:::
-
-::: {#thm-ch3-031}
-当 $E|X|^k<+\infty$ 时有,
-
-$$
-\begin{aligned}
-c_k=\sum_{i=0}^kC_k^i(-m_1)^{k-i}m_i, \quad m_k=\sum_{i=0}^kC_k^ic_{k-i}m_1^i.
-\end{aligned}
-$$
-
-
-:::
-
-**证明.** 注意到
-
-$$
-\begin{aligned}
-(X-EX)^k&=&\sum_{i=0}^kC_k^iX^i(-EX)^{k-i}, \\
-         X^k=(EX+X-EX)^k&=& \sum_{i=0}^kC_k^i(EX)^i(X-EX)^{k-i}
-\end{aligned}
-$$
-
- 对上面两式取期望即可得证.
-
-## 母函数
-
-### 母函数的定义 {#母函数的定义 .unnumbered}
-
-::: {#def-ch3-017}
-对任何实数列 $\{p_n\}$, 如果幂级数
-
-$$
-\begin{aligned}
-G(s)=\sum_{n=0}^\infty p_ns^n
-\end{aligned}
-$$ {#eq-ch3-gfunc}
-
- 的收敛半径 $s_0>0$, 则称 $G (s)$ 为数列 $\{p_n\}$ 的母函数.特别当 $\{p_n\}$ 为某非负整值随机变量 $X$ 的概率分布时,@eq-ch3-gfunc 至少在区间 $[-1,1]$ 上绝对收敛且一致收敛,此时有
-
-$$
-\begin{aligned}
-G(s)=E(s^X),
-\end{aligned}
-$$
-
- 称此 $G (s)$ 为随机变量 $X$ 或其概率分布 $\{p_n\}$ 的母函数.
-:::
-
-### 母函数与分布之间的反演公式 {#母函数与分布之间的反演公式 .unnumbered}
-
-首先,已知 $G (s)$, 如何确定 $\{p_n\}$? 注意到
-
-$$
-\begin{aligned}
-G(0)=p_0, \quad G^{(n)}(s)=n! p_n+\sum_{k=n+1}^\infty k(k-1)\cdots(k-n+1)p_ks^{k-n}
-\end{aligned}
-$$
-
- 故
-
-$$
-\begin{aligned}
-p_n=\dfrac{1}{n!}G^{(n)}(0)
-\end{aligned}
-$$
-
- 最后,非负整值概率分布 $\{p_n\}$ 与其母函数 $G (s)$ 是一一对应的,母函数可以作为描述这种分布的一种工具.
-
-### 母函数与随机变量矩的关系 {#母函数与随机变量矩的关系 .unnumbered}
-
-::: {#thm-ch3-032}
-设非负随机变量 $X$ 的母函数为 $G (s)$, 如果 $E (X)$ 与 $E (X^2)$ 有限,则
-
-$$
-\begin{aligned}
-G'(1)=E(X), \quad G''(1)=E(X^2)-E(X)
-\end{aligned}
-$$
-
-
-:::
-
-### 常见离散型分布的母函数 {#常见离散型分布的母函数 .unnumbered}
-
-首先,Poisson 分布的母函数
-
-$$
-\begin{aligned}
-G(s)=E(s^X)=\sum_{k=0}^\infty s^k\dfrac{\lambda^k}{k!}e^{-\lambda}=e^{\lambda(s-1)}
-\end{aligned}
-$$
-
- 最后,几何分布的母函数
-
-$$
-\begin{aligned}
-G(s)=E(s^X)=\sum_{k=1}^\infty s^kq^{k-1}p=\dfrac{ps}{1-qs}
-\end{aligned}
-$$
-
-
-### 独立和的母函数 {#独立和的母函数 .unnumbered}
-
-::: {#thm-ch3-033}
-如果 $X,Y$ 为相互独立的随机变量,它们分别有概率分布 $\{a_n\}, \{b_n\}$ 及对应的母函数 $A (s), B (s)$, 则它们的和 $X+Y$ 的母函数为 $$C(s)=A(s)B(s).$$ 更进一步,如果 $X_1,\cdots, X_n$ 相互独立,其对应的母函数分别为 $A_1 (s),$ $\cdots, A_n (s)$, 则 $X_1+\cdots+X_n$ 的母函数为
-
-$$
-\begin{aligned}
-C(s)=\Pi_{i=1}^nA_i(s)
-\end{aligned}
-$$
-
-
-:::
-
-**证明.** 注意到由 $X,Y$ 相互独立可知 $s^X, s^Y$ 也相互独立,从而
-
-$$
-\begin{aligned}
-C(s)= E(s^{X+Y})= E(s^X s^Y)= E(s^X)E(s^Y)= A(s)B(s)
-\end{aligned}
-$$
-
-
-::: {#exm-ch3-008}
-设 $X$ 服从二项分布 $B (n,p)$, 则 $X$ 的母函数为 $G (s)=(q+ps)^n$.
-:::
-
-### 随机个非负整值随机量之和的母函数 {#随机个非负整值随机量之和的母函数 .unnumbered}
-
-::: {#thm-ch3-034}
-设 $\{X_k\}$ 为相互独立同分布的非负整值随机变量序列,其共同的母函数为 $G (s)$. 如果 $N$ 为另一非负整值随机变量,其母函数为 $F (s)$. 则当 $N$ 与每一个 $X_k$ 均独立时,$X=\sum_{k=1}^NX_k$ 的母函数为
-
-$$
-\begin{aligned}
-H(s)=F(G(s)).
-\end{aligned}
-$$
-
-
-:::
-
-**证明.** 由重期望公式可得
-
-$$
-\begin{aligned}
-H(s)&=& E(s^X)= E(E(s^X|N))=\sum_{n=0}^\infty P(N=n) E(s^{\sum_{k=1}^NX_k}|N=n)\\
-        &=&\sum_{n=0}^\infty P(N=n) E(s^{\sum_{k=1}^nX_k}|N=n)=\sum_{n=0}^\infty P(N=n) E(s^{\sum_{k=1}^nX_k})\\
-        &=&\sum_{n=0}^\infty P(N=n)[G(s)]^n= E(G(s)^N)\\
-        &=& F(G(s))
-\end{aligned}
-$$
-
-
-### 随机个非负整值随机量之和的期望与方差 {#随机个非负整值随机量之和的期望与方差 .unnumbered}
-
-首先,对 $H (s)$ 求导可得
-
+在概率空间上还有矩的单调性：若 $0<p<q$ 且 $E|X|^q<\infty$，则
 $$
-\begin{aligned}
-H'(s)=F'(G(s))G'(s)
-\end{aligned}
+(E|X|^p)^{1/p}\le(E|X|^q)^{1/q}.
 $$
+对 $|X|^p$ 使用凸函数 $u^{q/p}$ 的 Jensen 不等式即得。这一结论依赖 $P(\Omega)=1$；对一般无限测度空间，不能原样照搬。
 
- 令 $s=1$ 并注意到 $G (1)=1$ 可得
+## 怎样选择不等式
 
-$$
-\begin{aligned}
-E(X)=E(N)E(X_1)
-\end{aligned}
-$$
+| 已知信息与目标 | 常用工具 |
+|---|---|
+| 非负变量的期望，要求上尾概率 | Markov |
+| 均值和方差，要求偏离均值的概率 | Chebyshev |
+| 平均值与非线性变换的比较 | Jensen |
+| 两个平方可积变量的乘积 | Cauchy–Schwarz |
+| 互为共轭阶数的矩 | Hölder |
+| 随机变量和的 $L^p$ 大小 | Minkowski |
 
- 另一方面,再对 $H'(s)$ 求导可得
-
-$$
-\begin{aligned}
-H''(s)=F''(G(s))[G'(s)]^2+F'(G(s))G''(s)
-\end{aligned}
-$$
+先把目标事件或目标积分改写成适当形式，再选择工具。不要仅因为式子里出现了“平方”就套用 Chebyshev，也不要对没有有限二阶矩的变量直接使用 Cauchy–Schwarz。
 
- 令 $s=1$ 可得
+## 本节习题
 
+1. 在 $EY=m>0$、$Y\ge0$ 的条件下，构造使 $P(Y\ge a)=m/a$ 的分布，其中 $a\ge m$。说明 Markov 界在这一分布类上是最优的。
+2. 若 $X\in L^2$，$EX=0$，$\operatorname{Var}(X)=\sigma^2$，证明单侧的 Cantelli 不等式
 $$
-\begin{aligned}
-E(X^2)-E(X)  &=& \text{[}E(N^2)-E(N)][E(X_1)]^2+E(N)[E(X_1^2)-E(X_1)]\\
-            &=&  E(N)D(X_1)+E(N^2)[E(X_1)]^2-E(N)E(X_1)
-\end{aligned}
+P(X\ge a)\le\frac{\sigma^2}{\sigma^2+a^2},\qquad a>0.
 $$
-
- 从而
+3. 若 $X>0$ 且 $EX,E(1/X)$ 都有限，证明 $EX\,E(1/X)\ge1$，并求等号条件。
+4. 设 $0<p<q$。构造 $X\in L^p$ 但 $X\notin L^q$ 的例子。再证明 $L^q$ 收敛蕴含 $L^p$ 收敛。
 
-$$
-\begin{aligned}
-D(X)= E(X^2)-[E(X)]^2=E(N)D(X_1)+D(N)[E(X_1)]^2
-\end{aligned}
-$$
+**提示。** 第 2 题对 $(X+b)^2$ 使用 Markov 界，再取 $b=\sigma^2/a$。第 3 题对 $\sqrt X$ 和 $1/\sqrt X$ 使用 Cauchy–Schwarz。第 4 题可以选择幂尾分布。

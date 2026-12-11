@@ -2,866 +2,214 @@
 number-sections: false
 ---
 
-# 方差,矩与常用不等式 {#sec-ch3-lecture-17 .unnumbered .book-section}
+# 积分、求和与极限的交换 {#sec-ch3-integration-limits .unnumbered .book-section}
 
-::: {.callout-note appearance="simple" icon="false"}
-## 本节导读
+## 交换次序为什么需要条件
 
-相同均值的随机变量可能具有完全不同的波动程度.方差和标准差刻画随机变量围绕均值的离散程度,高阶矩进一步描述分布的形状;Markov 与 Chebyshev 不等式则在分布信息有限时给出尾概率的普适上界.
-:::
+期望把随机变量变成数。若一列随机变量逐点趋于 $X$，是否一定有 $EX_n\to EX$？若 $X=\sum_nY_n$，能否写成 $EX=\sum_nEY_n$？这些问题没有无条件的肯定答案。
 
+例如，在 $(0,1)$ 上取均匀随机变量 $U$，令 $X_n=n\mathbf1_{\{U<1/n\}}$。对每个 $U>0$，最终都有 $X_n=0$，因此 $X_n\to0$ 几乎处处；但 $EX_n=1$。越来越少见的事件伴随着越来越大的数值，平均贡献并没有消失。这一现象是检验极限运算条件的基本反例。
 
-::: {.callout-tip appearance="simple" icon="false"}
-## 理论主线
+本节给出三种最常用的合法交换机制：非负变量的单调收敛、非负变量的 Fatou 不等式、可积控制下的控制收敛。它们的作用分别是“保留全部质量”“给出单侧估计”和“阻止质量逃向无穷大的数值”。
 
-方差 $\operatorname{Var}(X)=E[(X-EX)^2]$ 只有在二阶矩有限时才是有限数.恒等式 $\operatorname{Var}(X)=E(X^2)-(EX)^2$ 便于计算,但其使用前提同样是相应矩存在.标准差与原变量具有相同量纲,高阶中心矩,偏度和峰度则提供分布形状的进一步信息.
-
-Markov 不等式从非负随机变量的期望控制尾概率,Chebyshev 不等式是其对平方偏差的应用.这些不等式通常不给出精确概率,而是在缺乏完整分布时提供普适保证.使用时应检查非负性,矩的存在性以及阈值的尺度,并理解所得上界可能较为保守.
-:::
-
-
-## 期望的进一步性质
-
-### 随机变量关于概率测度的积分 {#随机变量关于概率测度的积分 .unnumbered}
-
-若 $X (\omega)=\sum_{i=1}^{n} a_{i} I_{A_{i}}(\omega), A_1,\cdots, A_n\in\mathcal{F}$, 即 $X$ 为简单随机变量时,定义
-
-$$
-\begin{aligned}
-\int_\Omega X(\omega)P(d\omega):=\sum_{i=1}^na_iP(A_i)
-\end{aligned}
-$$
-
- 若 $X (\omega)$ 为非负随机变量,则由之前随机变量的结构易知:
-
-$$
-\begin{aligned}
-\text{存在简单随机变量序列} X_n (\omega)\uparrow X (\omega)
-\end{aligned}
-$$
-
- 故可定义
-
-$$
-\begin{aligned}
-\int_\Omega X(\omega)P(d\omega):=\lim_{n\rightarrow\infty}\int_\Omega X_n(\omega)P(d\omega)
-\end{aligned}
-$$
-
- 若 $X (\omega)$ 为任一随机变量,则由于 $X (\omega)=X^+(\omega)-X^-(\omega)$, 故定义
-
-$$
-\begin{aligned}
-\int_\Omega X(\omega)P(d\omega):=\int_\Omega X^+(\omega)P(d\omega)-\int_\Omega X^-(\omega)P(d\omega)
-\end{aligned}
-$$
-
-
-### 随机变量可积与积分存在的定义 {#随机变量可积与积分存在的定义 .unnumbered}
-
-::: {#def-ch3-004}
-称随机变量 $X (\omega)$ 关于概率测度 $P$ 的积分存在,如果 $$\int_\Omega X^+(\omega) P (d\omega) \text{ 与 }\int_\Omega X^-(\omega) P (d\omega) \text{不同时为}\infty$$ 称随机变量 $X (\omega)$ 关于概率测度 $P$ 可积,如果 $\int_\Omega X (\omega) P (d\omega)<\infty$, 即 $$\int_\Omega X^+(\omega) P (d\omega)<\infty \text{ 且 }\int_\Omega X^-(\omega) P (d\omega)<\infty.$$
-:::
-
-::: {#def-ch3-005}
-若 $X (\omega)$ 是概率空间 $(\Omega,\mathcal{F},P)$ 上的可积随机变量,则称
-
-$$
-\begin{aligned}
-E(X):=\int_\Omega X(\omega)P(d\omega)
-\end{aligned}
-$$
-
- 为随机变量 $X (\omega)$ 的数学期望.
-:::
-
-### 随机变量期望的性质 {#随机变量期望的性质 .unnumbered}
-
-1.  若 $c$ 为常数,则 $E (c)=c$;
-
-2.  若 $X\ge 0$, 则 $E (X)\ge 0$, 且$E(X)=0$ 当且仅当 $X=0$ 几乎处处成立;
-
-3.  对任意的常数 $a$, 有 $E (aX)=aE (X)$;
-
-4.  对任意两个函数 $g_1 (x),g_2 (x)$ 有
-
-$$
-\begin{aligned}
-E(g_1(X)\pm g_2(X))=E(g_1(X))\pm E(g_2(X))
-\end{aligned}
-$$
-
-
-5.  对任意两个随机变量 $X,Y$, 有 $E (X+Y)=E (X)+E (Y)$;
-
-6.  一般的,对任意两个随机变量 $X,Y$ 及任给两个常数 $a,b$, 有
-
-$$
-\begin{aligned}
-E(aX+bY)=aE(X)+bE(Y);
-\end{aligned}
-$$
-
-
-7.  更一般的有
-
-$$
-\begin{aligned}
-E(\sum_{i=1}^na_iX_i+b)=\sum_{i=1}^na_iEX_i+b
-\end{aligned}
-$$
-
-
-### 期望的性质 {#期望的性质 .unnumbered}
-
-::: {#thm-ch3-001}
-设 $X$ 为非负随机变量.则 $E X \geqslant 0$,且 $E X=0$ 当且仅当 $P(X=0)=1$,即 $X=0, a.s.$
-:::
-
-**证明.** 
-
-首先,因 $X$ 是非负随机变量,当 $x<0$ 有 $F_{X}(x)=0$. 由斯蒂尔切斯积分的定义和性质易知 $$E X=\int_{0}^{\infty} x \mathrm{d} F_{X}(x) \geqslant 0.$$ 若 $X=0,  a.s.$,则 $F_{X}(x)=1_{\{x \geqslant 0\}}$. 故 $E(X)=\int_{-\infty}^{\infty}xdF_X(x)=0$. 于是,反之,若 $E X=0$ ,则对任意的 $a>0$ 有 $$0=\int_{0}^{\infty} x \mathrm{d} F_{X}(x) \geqslant \int_{a}^{\infty} x \mathrm{d} F_{X}(x) \geqslant a \int_{a}^{\infty} \mathrm{d} F_{X}(x)=a\left[1-F_{X}(a)\right]$$ 故 $F_{X}(a)=1$ ,再由右连续性得 $F_{X}(0)=1$ ,从而 $X=0, a.s.$.
-
-### 期望的性质 {#期望的性质-1 .unnumbered}
-
-::: {#thm-ch3-002}
-给定随机变量 $X$ ,令 $X^{+}=0 \vee X$ 和 $X^{-}=0 \vee(-X)$, 则
-
-$$
-\begin{aligned}
-E X^{+}&=\int_{0}^{\infty} x \mathrm{d} F_{X}(x)=\int_{0}^{\infty}\left[1-F_{X}(t)\right] \mathrm{d} t\\
-E X^{-}&=-\int_{-\infty}^{0} x \mathrm{d} F_{X}(x)=\int_{-\infty}^{0} F_{X}(t) \mathrm{d} t
-\end{aligned}
-$$
-
-
-:::
-
-### 期望的性质 {#期望的性质-2 .unnumbered}
-
-**证明.** 
-
-首先,因 $X^{+}, X^{-}$为非负随机变量, 故 其中,对 $x<0$ 有 $F_{X^{+}}(x)=F_{X^{-}}(x)=0$.; 对 $x \geqslant 0$, 有 $$F_{X^{+}}(x)=F_{X}(x), \quad F_{X^{-}}(x)=P(X\geq -x)=1-P(X<-x).$$ 从而
-
-$$
-\begin{aligned}
-E X^{+} & =\int_{0}^{\infty} x \mathrm{d} F_{X}(x)=\int_{0}^{\infty} \mathrm{d} F_{X}(x) \int_{0}^{x} \mathrm{d} t \\
- &=\int_{0}^{\infty} \mathrm{d} t \int_{t}^{\infty} \mathrm{d} F_{X}(x)=\int_{0}^{\infty}\left[1-F_{X}(t)\right] \mathrm{d} t\\
- E X^{-}  & =\int_{0}^{\infty} [1-F_{X^-}(x)]dx=\int_{-\infty}^{0} [1-F_{X^{-}}(-x)] dx\\
- &=\int_{-\infty}^{0} P(X<x)\mathrm{d} x=\int_{-\infty}^{0} F_X(x)dx
-\end{aligned}
-$$
-
- 最后一个等号是因为改变可数个点上的函数值不影响黎曼积分值.
-
-### 期望的性质 {#期望的性质-3 .unnumbered}
-
-::: {#thm-ch3-theorem-4-2-5}
-若随机变量 $X$ 的数学期望存在,则有
-
-$$
-\begin{aligned}
-E X&=\int_{0}^{\infty} P(X>t) \mathrm{d} t-\int_{-\infty}^{0} P(X \leqslant t) \mathrm{d} t\\
-E|X|&=\int_{0}^{\infty} P(X>t) \mathrm{d} t+\int_{-\infty}^{0} P(X \leqslant t) \mathrm{d} t
-\end{aligned}
-$$
-
-
-:::
-
-::: {#exm-ch3-001}
-设 $X$ 为取值于数集 $\{0,1,2, \cdots\}$ 的离散型随机变量.则
-
-$$
-\begin{aligned}
-E X  &=\int_{0}^{\infty} P(X>t) \mathrm{d} t=\sum_{n=1}^{\infty} \int_{n-1}^{n} P(X>t) \mathrm{d} t\\
-&=\sum_{n=1}^{\infty} \int_{n-1}^{n} P(X \geqslant n) \mathrm{d} t=\sum_{n=1}^{\infty} P(X \geqslant n)
-\end{aligned}
-$$
-
-
-:::
-
-### 随机变量函数的期望 {#随机变量函数的期望 .unnumbered}
-
-::: {#thm-ch3-004}
-设随机变量 $X$ 有分布函数 $F_{X}$ ,而 $f$ 为 $\mathbb{R}$ 上的可测函数, 则随机变量 $f(X)$ 的数学期望存在当且仅当 $f$ 的 $F_{X}$ 积分存在,且此时 $$E f(X)=\int_{-\infty}^{\infty} f(x) \mathrm{d} F_{X}(x)$$
-:::
-
-**证明.** 
-
-由 @thm-ch3-theorem-4-2-5 可知:
-
-$$
-\begin{aligned}
-E f(X)  &=\int_{0}^{\infty} P(f(X)>t) \mathrm{d} t-\int_{-\infty}^{0} P(f(X) \leqslant t) \mathrm{d} t \\
-&=\int_{0}^{\infty} \mathrm{d} t \int_{-\infty}^{\infty} 1_{\{f(x)>t\}} \mathrm{d} F_{X}(x)-\int_{-\infty}^{0} \mathrm{d} t \int_{-\infty}^{\infty} 1_{\{f(x) \leqslant t\}} \mathrm{d} F_{X}(x)\\
-&=\int_{-\infty}^{\infty} \mathrm{d} F_{X}(x) \int_{0}^{\infty} 1_{\{f(x)>t\}} \mathrm{d} t-\int_{-\infty}^{\infty} \mathrm{d} F_{X}(x) \int_{-\infty}^{0} 1_{\{f(x) \leqslant t\}} \mathrm{d} t \\
-&
-=\int_{-\infty}^{\infty} f^{+}(x) \mathrm{d} F_{X}(x)-\int_{-\infty}^{\infty} f^{-}(x) \mathrm{d} F_{X}(x)=\int_{-\infty}^{\infty} f(x) \mathrm{d} F_{X}(x)
-\end{aligned}
-$$
-
-
-### 随机变量函数的期望 {#随机变量函数的期望-1 .unnumbered}
-
-::: {#thm-ch3-005}
-若随机变量 $X$ 的分布函数为 $F (x)$, 则 $X$ 的某一函数 $g (X)$ 的期望为
-
-$$
-\begin{aligned}
-E[g(X)]&=&\int_{-\infty}^{+\infty}g(x)dF(x)\\
-                &=& \left\{
-                \begin{array}{l}
-                    \sum_{i}g(x_i)[F(x_i)-F(x_{i-1})]=\sum_{i}g(x_i)P(X=x_i),\\
-                    \\
-                    \int_{-\infty}^{+\infty}g(x)p(x)dx.
-                \end{array}
-                \right.
-\end{aligned}
-$$
-
-
-:::
-
-### 积分变换定理 {#积分变换定理 .unnumbered}
-
-::: {#thm-ch3-006}
-设 $X$ 为概率空间 $(\Omega,\mathcal{F}, P)$ 上的随机变量,$\mathbf{F}$ 为随机变量 $X$ 的分布,则对任意的 Borel 函数 $f (x)$ 有
-
-$$
-\begin{aligned}
-\int_\Omega f(X(\omega))P(d\omega)= \int_{\mathbb{R}}f(x)\mathbf{F}(dx)  \left(\textcolor{red}{= \int_{\mathbb{R}}f(x)dF(x)}\right).
-\end{aligned}
-$$
-
- 特别的,若 $f (x)=x$, 则有
-
-$$
-\begin{aligned}
-E(X)=\int_\Omega X(\omega)P(d\omega)=\int_{\mathbb{R}}x \mathbf{F}(dx)=\int_{\mathbb{R}} xdF(x)
-\end{aligned}
-$$
-
-
-:::
-
-### 随机变量函数的期望:多维情形 {#随机变量函数的期望多维情形 .unnumbered}
-
-::: {#thm-ch3-007}
-若随机向量 $(X_1,\cdots, X_n)$ 的分布函数为 $F (x_1,\cdots,x_n)$, $g (x_1,\cdots, x_n)$ 为 $n$ 元 Borel 函数,则
-
-$$
-\begin{aligned}
-E[g(X_1,\cdots, X_n)]&=&\int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}g(x_1,\cdots,x_n)dF(x_1,\cdots,x_n).
-\end{aligned}
-$$
-
- 特别的,
-
-$$
-\begin{aligned}
-E(X_i)=\int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}x_idF(x_1,\cdots,x_n)=\int_{-\infty}^{+\infty}x_idF_i(x_i)
-\end{aligned}
-$$
-
- 其中 $F_i (x_i)$ 为 $X_i$ 的分布函数. 更进一步,如果 $(X_1,\cdots,X_n)$ 为连续型随机向量即具有联合分布密度 $p (x_1,\cdots,x_n)$, 则
-
-$$
-\begin{aligned}
-&&E[g(X_1,\cdots, X_n)]=\int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}g(x_1,\cdots,x_n)p(x_1,\cdots,x_n)dx_1\cdots dx_n;\\
-                && E(X_i)=\int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}x_ip(x_1,\cdots,x_n)dx_1\cdots dx_n=\int_{-\infty}^{+\infty}x_ip_{X_i}(x_i)dx_i
-\end{aligned}
-$$
-
-
-:::
-
-### 随机向量的数学期望 {#随机向量的数学期望 .unnumbered}
-
-::: {#def-ch3-006}
-假设随机向量 $(X_1,\cdots, X_n)$ 的每个分量 $X_i$ 的数学期望都存在,则称
-
-$$
-\begin{aligned}
-E(X)=(EX_1,EX_2,\cdots,EX_n)
-\end{aligned}
-$$
-
- 为随机向量 $X$ 的数学期望向量,简称为 $X$ 的数学期望.这里
-
-$$
-\begin{aligned}
-E(X_i)=\int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}x_idF(x_1,\cdots,x_n)=\int_{-\infty}^{+\infty}x_idF_i(x_i)
-\end{aligned}
-$$
-
- 这里 $F_i (x_i)$ 为 $X_i$ 的分布函数.
-:::
-
-### 随机变量的期望与独立性 {#随机变量的期望与独立性 .unnumbered}
-
-::: {#thm-ch3-008}
-设 $X, Y$ 为概率空间 $(\Omega,\mathcal{F}, P)$ 上两个相互独立的随机变量,且 $X, Y$ 均可积,则乘积 $XY$ 也可积,且
-
-$$
-\begin{aligned}
-E(XY)=E(X)E(Y)
-\end{aligned}
-$$
-
-
-:::
-
-::: {#thm-ch3-009}
-概率空间 $(\Omega,\mathcal{F}, P)$ 上两个随机变量 $X, Y$ 相互独立的充要条件是,对于使得 $f (X)$ 与 $g (Y)$ 均可积的任何 Borel 函数 $f,g$ 均有
-
-$$
-\begin{aligned}
-E[f(X)g(Y)]=E[f(X)]E[g(Y)].
-\end{aligned}
-$$
-
-
-:::
-
-### 期望的极限性质:单调收敛定理 {#期望的极限性质单调收敛定理 .unnumbered}
+## 单调收敛定理
 
 ::: {#thm-ch3-010}
-(单调收敛定理) 若随机变量序列 $\{X_n\}$ 满足条件
+## 单调收敛定理
 
+若 $0\le X_n\uparrow X$ 几乎处处，则
 $$
-\begin{aligned}
-0\leq X_1(\omega)\leq X_2(\omega)\leq \cdots \leq X_n(\omega)\uparrow X(\omega), \omega\in \Omega,
-\end{aligned}
+EX_n\uparrow EX,
 $$
-
- 则
-
-$$
-\begin{aligned}
-\int_{\Omega}\lim_{n\rightarrow\infty}X_n(\omega)P(d\omega)&=& \lim_{n\rightarrow\infty}\int_\Omega X_n(\omega)P(d\omega), \\
-                {\rm i.e.} \quad    E(\lim_{n\rightarrow\infty}X_n)&=&\lim_{n\rightarrow\infty}E(X_n).
-\end{aligned}
-$$
-
-
+其中允许极限为 $+\infty$。
 :::
 
-### 单调收敛定理的证明 {#单调收敛定理的证明 .unnumbered}
+**证明。** 改动零概率集合不影响积分，可假定逐点单调。由单调性，$L=\lim_nEX_n\le EX$。为证反向不等式，固定简单变量 $0\le S\le X$ 和 $0<c<1$，令 $A_n=\{X_n\ge cS\}$。因为 $X_n\uparrow X\ge S$，在 $\{S>0\}$ 上，$A_n$ 最终发生；在 $\{S=0\}$ 上，$S$ 对积分没有贡献。写 $S=\sum_ja_j\mathbf1_{B_j}$，由概率的下连续性，
+$$
+E(S\mathbf1_{A_n})=\sum_ja_jP(B_j\cap A_n)\longrightarrow ES.
+$$
+又 $X_n\ge cS\mathbf1_{A_n}$，故 $L\ge cES$。令 $c\uparrow1$，再对所有这样的 $S$ 取上确界，得到 $L\ge EX$。证毕。
 
-设 $\left\{X_{n k}\right\}_{k \geqslant 1}$ 为定义 $E\left(X_{n}\right)$ 的简单随机变量列,且满足
+定理并不要求各 $X_n$ 可积，也不要求极限变量可积。它因此特别适合处理非负级数。
 
-$$0 \leqslant X_{11} \leqslant X_{12} \leqslant \cdots \leqslant X_{1 k} \uparrow X_{1}$$ $$0 \leqslant X_{21} \leqslant X_{22} \leqslant \cdots \leqslant X_{2 k} \uparrow X_{2}$$ $$\vdots$$ $$0 \leqslant X_{n 1} \leqslant X_{n 2} \leqslant \cdots \leqslant X_{n k} \uparrow X_{n}$$ $$\lim _{k \rightarrow \infty} E\left(X_{n k}\right)=E\left(X_{n}\right)$$ 令 $\widetilde{X}_{k}=\max _{1 \leqslant i \leqslant k} X_{i k}$ ,则 $\widetilde{X}_{k}$ 为非降简单随机变量序列, $$X_{n k} \leqslant \widetilde{X}_{k} \leqslant X_{k}, \quad  E\left(X_{n k}\right) \leq E\left(\widetilde{X}_{k}\right) \leq E\left(X_{k}\right)$$
+::: {#cor-ch3-nonnegative-series}
+## 非负项级数的期望
 
-. 另一方面,下证$\lim _{k \rightarrow \infty} \widetilde{X}_{k}=X$, $\lim _{k \rightarrow \infty}E(\widetilde{X}_{k})=\lim_{n\rightarrow\infty}E(X_n)$
+若 $Y_n\ge0$，则
+$$
+E\left(\sum_{n=1}^\infty Y_n\right)=\sum_{n=1}^\infty EY_n,
+$$
+允许两边同时为无穷。
+:::
 
-其中,固定 $n$ ,令 $k \rightarrow+\infty$可得 $$X_{n} \leq \lim _{k \rightarrow+\infty} \widetilde{X}_{k} \leq X, \qquad   E\left(X_{n}\right) \leq \lim _{k \rightarrow+\infty} E\left(\widetilde{X}_{k}\right) \leq \lim _{k \rightarrow+\infty}E{(X_k)}$$ 再令 $n \rightarrow+\infty$ 可得 $$\lim _{k \rightarrow \infty} \widetilde{X}_{k}=X, \qquad  \lim _{k \rightarrow \infty}E(\widetilde{X}_{k})=\lim_{n\rightarrow\infty}E(X_n)$$ 最后,结合 $E(\lim_{n\rightarrow\infty}X_n)=E(X):=\lim_{k\rightarrow\infty}E(\widetilde{X}_k)=\lim_{n\rightarrow\infty}E(X_n)$可知定理得证.
+**证明。** 对部分和应用单调收敛定理。证毕。
 
-### 期望的极限性质:Fatou 引理 {#期望的极限性质fatou-引理 .unnumbered}
+若右边有限，则 $\sum_nY_n<\infty$ 几乎处处。因为一个非负变量在正概率集合上等于无穷，会使它的期望为无穷。这个结论常用来把可求和的平均估计转化为逐样本点的结论。
+
+## Fatou 引理和控制收敛定理
 
 ::: {#thm-ch3-011}
-(Fatou 引理) 若 $\{X_n\}$ 是一随机变量序列,
+## Fatou 引理
 
-首先,如果存在可积随机变量 $\underline{Y}$ 使得 $X_n\geq \underline{Y}$, 则有
-
+若 $X_n\ge0$，则
 $$
-\begin{aligned}
-\int_{\Omega}\liminf_{n\rightarrow\infty}X_n(\omega)P(d\omega)&\leq& \liminf_{n\rightarrow\infty}\int_\Omega X_n(\omega)P(d\omega),  \\
-                    {\rm i.e. }\quad  E(\liminf_{n\rightarrow\infty}X_n)&\leq& \liminf_{n\rightarrow\infty}E(X_n).
-\end{aligned}
+E\left(\liminf_{n\to\infty}X_n\right)\le\liminf_{n\to\infty}EX_n.
 $$
-
- 最后,如果存在可积随机变量 $\overline{Y}$ 使得 $X_n\leq \overline{Y}$, 则有
-
-$$
-\begin{aligned}
-\int_{\Omega}\limsup_{n\rightarrow\infty} X_n (\omega)) P (d\omega)&\geq& \limsup_{n\rightarrow\infty}\int_\Omega X_n (\omega)) P (d\omega), \\
-                    {\rm i.e.} \quad    E(\limsup_{n\rightarrow\infty}X_n)&\geq& \limsup_{n\rightarrow\infty}E(X_n).
-\end{aligned}
-$$
-
-
+若存在共同的可积下界 $Y$，即 $X_n\ge Y$，同一不等式仍成立。
 :::
 
-### Fatou引理证明 {#fatou引理证明 .unnumbered}
+**证明。** 先考虑非负情形。令 $Z_n=\inf_{k\ge n}X_k$，则 $0\le Z_n\uparrow\liminf_kX_k$。由单调收敛定理及 $Z_n\le X_k$（$k\ge n$），
+$$
+E\liminf_kX_k=\lim_nEZ_n\le\lim_n\inf_{k\ge n}EX_k.
+$$
+有可积下界时对 $X_n-Y$ 使用上述结论，再消去有限数 $EY$。证毕。
 
-首先,如果 $\liminf_{n\rightarrow\infty}E\left(X_n\right)=+\infty$, 则不等式显然成立.以下设 $\liminf_{n\rightarrow\infty}E\left(X_n\right)$ 有限. 令$Y_{n}=\inf_{k\geq n}\left(X_{k}-\underline{Y}\right),  n \geq 1$, 则 $\left\{Y_{n}\right\}$ 为非负随机变量的上升序列,且以 $\liminf_{n\rightarrow\infty}\left(X_n-\underline{Y}\right)$ 为极限. 由单调收敛定理可得: $$E\left[\liminf_{\rightarrow\infty}\left(X_n-\underline{Y}\right)\right]=\lim_{n\rightarrow\infty} E\left[\inf_{k\geq n}\left(X_{k}-\underline{Y}\right)\right] \leq \liminf_{n\rightarrow\infty}E\left(X_n-\underline{Y}\right) .$$ 于是,消去有限的 $E(\underline{Y})$ 可证得结论. 最后,对 $\left\{-X_n\right\}$ 用下确界的结论可证得上确界的结论.
-
-### 期望的极限性质:控制收敛定理 {#期望的极限性质控制收敛定理 .unnumbered}
+Fatou 引理给出的通常是不等式。开头的尖峰例子中，左边为 $0$，右边为 $1$，恰好出现严格不等式。
 
 ::: {#thm-ch3-012}
-(控制收敛定理) 设 $\{X_n\}$ 是一随机变量序列.如果存在可积随机变量 $Y$ 使得 $|X_n|\leq Y$, 且 $\lim_{n\rightarrow\infty} X_n (\omega)=X (\omega)$, 则随机变量 $X (\omega)$ 可积,且有
+## 控制收敛定理
 
+设 $X_n\to X$ 几乎处处，并存在可积随机变量 $Y\ge0$，使 $|X_n|\le Y$ 对所有 $n$ 几乎处处成立。则 $X\in L^1$，且
 $$
-\begin{aligned}
-\int_{\Omega}\lim_{n\rightarrow\infty}X_n(\omega)P(d\omega)&=& \lim_{n\rightarrow\infty}\int_\Omega X_n(\omega)P(d\omega),\\
-                \quad{\rm i.e.} \quad    E(X)=E(\lim_{n\rightarrow\infty}X_n)&=&\lim_{n\rightarrow\infty}E(X_n).
-\end{aligned}
+E|X_n-X|\longrightarrow0,\qquad EX_n\longrightarrow EX.
 $$
-
-
 :::
 
-### 控制收敛定理的证明 {#控制收敛定理的证明 .unnumbered}
+**证明。** 由 $|X|\le Y$ 可知 $X$ 可积。令 $W_n=|X_n-X|$，则 $0\le W_n\le2Y$ 且 $W_n\to0$。对非负变量 $2Y-W_n$ 使用 Fatou 引理，得到
+$$
+2EY\le\liminf_n(2EY-EW_n)=2EY-\limsup_nEW_n.
+$$
+因此 $EW_n\to0$。最后用 $|EX_n-EX|\le E|X_n-X|$。证毕。
 
-首先,$\left|X_{n}\right| \leq Y$ 蕴含 $|X| \leq Y$, 故 $X$ 可积. 接着,取 $\underline{Y}=-Y$ 与 $\overline{Y}=Y$, 用Fatou引理便得到 $$E(X) \leq \liminf_{n\rightarrow\infty} E\left(X_{n}\right) \leq \limsup_{n\rightarrow\infty} E\left(X_{n}\right) \leq E(X)$$ 故 $\lim _{n} E\left(X_{n}\right)$ 存在且等于 $E(X)$, 定理至此得证.
+若存在统一常数 $C$，满足 $|X_n|\le C$，则可取 $Y=C$，这就是概率空间上的有界收敛定理。相反，只有 $\sup_nE|X_n|<\infty$ 并不足够：尖峰例子已经说明这一点。
 
-## 方差的定义与性质
+::: {#exm-ch3-truncation}
+## 截断逼近
 
-### 平方可积随机变量集$L^2$ {#平方可积随机变量集l2 .unnumbered}
-
-::: {#def-ch3-007}
-设 $(\Omega, \mathcal{F}, P)$ 是一个概率空间, 称随机变量 $X$ 平方可积, 如果 $$E\left(X^{2}\right)<\infty.$$
+对 $X\in L^1$，令 $X^{(m)}=\max(-m,\min(X,m))$。则 $X^{(m)}\to X$，且 $|X^{(m)}|\le|X|$，所以
+$$
+E|X-X^{(m)}|\to0.
+$$
+证明可积变量的性质时，可以先对有界变量处理，再用这个结论去掉截断。与之相对，若 $X\ge0$ 不一定可积，$X\wedge m\uparrow X$ 仍可用单调收敛定理处理。
 :::
 
-::: {#rem-ch3-001}
-首先,$(\Omega, \mathcal{F}, P)$ 上的所有平方可积随机变量构成的集合记为 $L^{2}(\Omega, \mathcal{F}, P)$ 或简记为 $L^{2}$. 接着,类似的, 对 $p \geq 1$, 也可以定义 $L^{p}$ 空间, 即所有满足 $E(|X|^p) < \infty$ 的随机变量组成的集合. 若 $X\in L^2$, 则由 $E|X|<E\left(1+X^{2}\right)<\infty$ 知 $X$ 可积.
+对于有正有负的级数，一个方便的充分条件是
+$$
+\sum_nE|Y_n|<\infty.
+$$
+此时由非负级数结论，$\sum_n|Y_n|<\infty$ 几乎处处，而且
+$$
+E\left|\sum_{n>m}Y_n\right|\le\sum_{n>m}E|Y_n|\to0.
+$$
+因而 $E\sum_nY_n=\sum_nEY_n$。注意这里使用的是绝对可积性，不只是 $\sum_nEY_n$ 在形式上收敛。
+
+## 乘积积分与独立性
+
+::: {#thm-ch3-tonelli-fubini}
+## Tonelli 与 Fubini 定理
+
+设 $(S,\mu)$、$(T,\nu)$ 是 $\sigma$-有限测度空间，$h$ 在乘积空间上可测。
+
+- 若 $h\ge0$，则 Tonelli 定理给出
+$$
+\int h\,d(\mu\otimes\nu)
+=\int_S\left[\int_T h(s,t)\,\nu(dt)\right]\mu(ds)
+=\int_T\left[\int_S h(s,t)\,\mu(ds)\right]\nu(dt),
+$$
+各积分可以取无穷。
+- 若 $\int|h|\,d(\mu\otimes\nu)<\infty$，则 Fubini 定理保证几乎所有截面可积，两个迭代积分都有限，且仍等于乘积积分。
 :::
 
-### 柯西 - 施瓦兹 (Cauchy-Schwarz) 不等式 {#柯西---施瓦兹-cauchy-schwarz-不等式 .unnumbered}
+**证明思路。** 对矩形的示性函数，等式是乘积测度的定义。用单调类定理把它推广到乘积可测集合的示性函数，再推广到简单函数；非负一般情形由单调收敛定理得到。对有正负的 $h$，分别处理 $h^+,h^-$，绝对可积性排除了无穷减无穷。一般乘积测度与单调类定理的细节属于测度论；这里明确把这一基础积分定理作为工具使用。离散求和与有密度的二重积分是它最常见的两个具体版本。
 
-::: {#thm-ch3-013}
-对任意的随机变量 $X$ 与 $Y$ 都有
+::: {#thm-ch3-008}
+## 独立变量乘积的期望
 
+若 $X,Y$ 独立且可积，则 $XY$ 可积，并且
 $$
-\begin{aligned}
-[E(XY)]^2\le E(X^2)E(Y^2)
-\end{aligned}
+E(XY)=EX\,EY.
 $$
-
- 等式成立当且仅当存在常数 $t_0$ 使得
-
-$$
-\begin{aligned}
-P(Y=t_0X)=1
-\end{aligned}
-$$
-
-
+更一般地，对独立的有限个可积变量，乘积的期望等于期望的乘积。
 :::
 
-### Cauchy-Schwarz 不等式的证明:$[E (XY)]^2\le E (X^2) E (Y^2)$
-
-**证明.** 对任意的实数 $t$, 定义
-
+**证明。** 独立性给出 $P_{(X,Y)}=P_X\otimes P_Y$。先对非负函数 $|xy|$ 使用 Tonelli 定理：
 $$
-\begin{aligned}
-u(t):=E(tX-Y)^2=t^2E(X^2)-2tE(XY)+E(Y^2).
-\end{aligned}
+E|XY|=\int|x|\,P_X(dx)\int|y|\,P_Y(dy)=E|X|E|Y|<\infty.
 $$
+再对 $xy$ 使用 Fubini 定理即可。多变量情形用归纳法。证毕。
 
- 显然,对一切的 $t\in R$, $u (t)\ge 0$, 故方程 $u (t)=0$ 或者没有实根或者有重根,从而
+这里必须把线性与乘法区别开。线性从来不要求独立；乘法公式通常需要独立。即使偶然有 $E(XY)=EXEY$，也不能反过来断言独立。
 
+::: {#thm-ch3-009}
+## 用期望刻画独立
+
+$X,Y$ 独立，当且仅当对任意有界 Borel 函数 $f,g$ 都有
 $$
-\begin{aligned}
-\Delta=[2E(XY)]^2-4E(X^2)E(Y^2)\le 0
-\end{aligned}
+E[f(X)g(Y)]=E[f(X)]E[g(Y)].
 $$
-
- 即
-
-$$
-\begin{aligned}
-[E(XY)]^2\le E(X^2)E(Y^2)
-\end{aligned}
-$$
-
- 上述不等式等号成立,当且仅当 $\Delta=0$ 即 $u (t)=0$ 存在一个重根 $t_0$, 这时
-
-$$
-\begin{aligned}
-u(t_0)=E(t_0X-Y)^2=0
-\end{aligned}
-$$
-
- 从而由可知
-
-$$
-\begin{aligned}
-P(t_0X-Y=0)=1 \Leftrightarrow P(Y=t_0X)=1.
-\end{aligned}
-$$
-
-
-### $L^2$是一个线性空间 {#l2是一个线性空间 .unnumbered}
-
-::: {#prp-ch3-001}
-平方可积随机变量集 $L^{2}$ 是一个线性空间.
 :::
 
-**证明.** 假设 $X, Y \in L^{2}$, 则对任何 $\alpha, \beta \in \mathbb{R}$, 由柯西-施瓦茨不等式有
+**证明。** 独立时由上一结论成立。反过来，取 $f=\mathbf1_A$、$g=\mathbf1_B$，便得到所有 Borel 集合 $A,B$ 上的独立性定义。证毕。
 
+::: {.callout-warning appearance="simple" icon="false"}
+## 只看到两个迭代积分存在还不够
+
+令 $U,V$ 独立且均匀分布于 $(0,1)$，取
 $$
-\begin{aligned}
-E\left[(\alpha X+\beta Y)^{2}\right]  &=\alpha^{2} E\left(X^{2}\right)+2 \alpha \beta E(X Y)+\beta^{2} E\left(Y^{2}\right) \\
-&\leqslant \alpha^{2} E\left(X^{2}\right)+2|\alpha \beta|\left[E\left(X^{2}\right) E\left(Y^{2}\right)\right]^{1 / 2}+\beta^{2} E\left(Y^{2}\right)\\
-&<\infty
-\end{aligned}
+h(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}.
 $$
-
- 所以 $L^{2}$ 是一个线性空间.
-
-### 赫尔德(H textquotedblolder)不等式 {#赫尔德h-textquotedblolder不等式 .unnumbered}
-
-::: {#thm-ch3-014}
-设 $p, q>1$ 满足 $1 / p+1 / q=1$. 若 $X \in L^{p}$ 和 $Y \in L^{q}$,则 $$X Y \in L^{1}, \text{ 且 } E(|X Y|) \leqslant\left[E\left(|X|^{p}\right)\right]^{1 / p}\left[E\left(|Y|^{q}\right)\right]^{1 / q}.$$
+对固定 $x>0$，先对 $y$ 积分得到 $1/(1+x^2)$；先对 $x$ 积分则得到 $-1/(1+y^2)$。两个迭代积分分别为 $\pi/4$ 和 $-\pi/4$。原因是 $E|h(U,V)|=\infty$，所以 Fubini 的绝对可积条件不成立。迭代计算各自有结果，并不能赋予不存在的二维期望一个确定值。
 :::
 
-**证明.** 
+## 尾积分公式与矩的存在条件
 
-若 $E(|X Y|)=0$,欲证不等式显然成立. 若 $E(|X Y|)>0$,则必有 $E(|X|)>0$ 和 $E(|Y|)>0$. 另一方面,如若不然, 则 $P(X=0)=1$ 或 $P(Y=0)=1$,从而 $P(X Y=0)=1$,与 $E(|X Y|)>0$ 矛盾. 根据对数函数的凹性,对 $x, y>0$ 有: $\dfrac{1}{p} \ln x+\dfrac{1}{q} \ln y \leqslant \ln \left(\dfrac{x}{p}+\dfrac{y}{q}\right).$. 因此,对任何 $x, y \geqslant 0$ 有: $x^{1 / p} y^{1 / q} \leqslant \dfrac{x}{p}+\dfrac{y}{q}$. 最后,在上式中令 $x=|X|^{p} / E\left(|X|^{p}\right)$ 和 $y=|Y|^{q} / E\left(|Y|^{q}\right)$, 并对所得不等式取期望即得结论.
+::: {#thm-ch3-theorem-4-2-5}
+## 尾积分公式
 
-### 一个推论 {#一个推论 .unnumbered}
-
-::: {#prp-ch3-002}
-对任何随机变量 $X$ ,函数 $r \mapsto\left[\mathrm{E}\left(|X|^{r}\right)\right]^{1 / r}$ 在 $(0, \infty)$ 上不降.
+若 $X\ge0$，则
+$$
+EX=\int_0^\infty P(X>t)\,dt.
+$$
+对一般实随机变量，
+$$
+EX^+=\int_0^\infty P(X>t)\,dt,\qquad
+EX^-=\int_0^\infty P(X<-t)\,dt.
+$$
+只有当右边两个积分不同时无穷时，才能相减得到 $EX$。
 :::
 
-**证明.** 
+**证明。** 逐点有 $X=\int_0^\infty\mathbf1_{\{X>t\}}dt$。被积函数非负，Tonelli 定理允许交换期望与积分。对 $X^+$、$X^-$ 分别应用即可。证毕。
 
-首先,取 $r>q>0$ 并注意 $$\dfrac{1}{\frac{r}{q}}+\dfrac{1}{\frac{r}{r-q}}=q / r+(r-q) / r=1.$$ 接着,对 $X=|X|^{q}$ 和 $Y=1$ 应用上面定理即知 $$E\left(|X|^{q}\right)=E(|X|^{q} Y) \leqslant\left[E\left((|X|^q)^{\frac{r}{q}}\right)\right]^{q / r}\left[E\left(1^{\frac{r}{r-q}}\right)\right]^{(r-q) / r}=\left[E\left(|X|^{r}\right)\right]^{q / r}.$$ 故 $$\left[E\left(|X|^{q}\right)\right]^{1 / q} \leqslant\left[E\left(|X|^{r}\right)\right]^{1 / r}.$$
+用 $P(X\le -t)$ 代替 $P(X<-t)$ 不改变最后一个积分，因为分布的原子至多可数，改变可数个 $t$ 上的函数值不影响 Lebesgue 积分。
 
-### 随机变量方差的定义 {#随机变量方差的定义 .unnumbered}
-
-::: {#def-ch3-008}
-若 $X\in L^2$, 则称
-
+同理，对任意 $p>0$，由 $x^p=\int_0^xp t^{p-1}dt$ 得到
 $$
-\begin{aligned}
-D(X):=E\big[(X-EX)^2\big]
-\end{aligned}
+E|X|^p=p\int_0^\infty t^{p-1}P(|X|>t)\,dt.
 $$
+它把“某阶矩是否有限”转化为尾概率衰减是否足够快的问题。
 
- 为随机变量 $X$ 的方差, 有时我们也用 $Var (X)$ 来表示 $X$ 的方差. 称方差 $D (X)$ 的正平方根 $\sqrt{D (X)}$ 为随机变量 $X$ 的标准差,记为 $\sigma (X)$ 或 $\sigma_X$.
+::: {#exm-ch3-pareto}
+## 幂尾分布
+
+设 $X$ 的密度为 $f(x)=\alpha x^{-\alpha-1}\mathbf1_{\{x\ge1\}}$，$\alpha>0$。于是 $P(X>t)=t^{-\alpha}$（$t\ge1$）。对 $p>0$，
+$$
+EX^p=1+p\int_1^\infty t^{p-\alpha-1}\,dt
+=\frac{\alpha}{\alpha-p},\qquad p<\alpha,
+$$
+而 $p\ge\alpha$ 时该矩为无穷。因此 $1<\alpha\le2$ 时均值有限、二阶矩却无穷；有限均值并不保证有限方差。
 :::
 
-::: {#thm-ch3-015}
-假设随机变量 $X$ 的方差存在,则
-
+若 $N$ 取非负整数值，尾积分还可写成
 $$
-\begin{aligned}
-D(X)&=&E[(X-EX)^2]= \int_{-\infty}^{+\infty}(x-EX)^2dF(x)\\
-                &=& \left\{
-                \begin{array}{l}
-                    \sum_{i}(x_i-EX)^2[F(x_i)-F(x_{i-1})]=\sum_{i}(x_i-EX)^2P(X=x_i)\\
-                    \\
-                    \int_{-\infty}^{+\infty}(x-EX)^2p(x)dx  \end{array}
-                \right.
-\end{aligned}
+EN=\sum_{k=1}^\infty P(N\ge k).
 $$
+因为逐点有 $N=\sum_{k\ge1}\mathbf1_{\{N\ge k\}}$。例如，$N$ 是成功概率 $p$ 的首次成功次数，取值 $1,2,\ldots$，则 $P(N\ge k)=(1-p)^{k-1}$，从而 $EN=1/p$。
 
+## 本节习题
 
-:::
+1. 对开头的尖峰序列，证明不存在一个可积 $Y$ 同时控制所有 $X_n$。提示：若存在，控制收敛定理会导致什么？
+2. 设 $Y_n$ 可积且 $\sum_nE|Y_n|<\infty$，给出 $\sum_nY_n$ 几乎处处绝对收敛及在 $L^1$ 中收敛的完整证明。
+3. 对上面的二重积分反例，证明 $\int_0^1\int_0^1|h(x,y)|\,dxdy=\infty$。可在原点附近改用极坐标，并选取 $|\cos2\theta|$ 有正下界的角区间。
+4. 若 $X\ge0$ 且 $EX<\infty$，证明 $tP(X>t)\to0$。这比直接使用 Markov 不等式得到的有界性更强。
 
-### 方差的性质 {#方差的性质 .unnumbered}
-
-1.  $D (X)=E[(X-EX)^2]\ge 0$, $D (X)=0$ 当且仅当 $P (X=EX)=1$;
-
-2.  常数的方差为 $0$ 即 $D (c)=0$, 其中 $c$ 为常数;
-
-3.  $D (X)=E (X^2)-(EX)^2$: 事实上,根据方差的定义及期望的线性性质,我们有
-
-$$
-\begin{aligned}
-D(X)&=& E[(X-EX)^2]= E[X^2-2X\cdot EX+(EX)^2]\\
-                    &=& E(X^2)-2EX\cdot EX+(EX)^2\\
-                    &=& E(X^2)-(EX)^2
-\end{aligned}
-$$
-
-
-### 方差的性质 (续) {#方差的性质-续 .unnumbered}
-
-1.  若 $E (X^2)=0$, 则 $E (X)=0, D (X)=0$. 事实上
-
-$$
-\begin{aligned}
-0\le D(X)=E(X^2)-(EX)^2=-(EX)^2\le 0
-\end{aligned}
-$$
-
-
-2.  若 $a,b$ 为常数,则 $D (aX+b)=a^2D (X)$, 事实上,
-
-$$
-\begin{aligned}
-D(aX+b)&=&E(aX+b-E(aX+b))^2=E(aX-aEX)^2
-                    \\ &=& E[a^2(X-EX)^2]= a^2E[(X-EX)^2]=a^2D(X)
-\end{aligned}
-$$
-
-
-3.  $f (c):=E (X-c)^2$ 当且仅当 $c=E (X)$ 时取到最小值: 由
-
-$$
-\begin{aligned}
-f(c)=E(X-EX+EX-c)^2=E(X-EX)^2+[EX-c]^2
-\end{aligned}
-$$
-
- 可得.
-
-### 切比雪夫 (Chebyshev) 不等式 {#切比雪夫-chebyshev-不等式 .unnumbered}
-
-::: {#thm-ch3-016}
-设随机变量 $X$ 的期望与方差均存在,则对任意的 $\epsilon>0$ 有
-
-$$
-\begin{aligned}
-P(|X-EX|\ge \epsilon)\le \dfrac{D(X)}{\epsilon^2}
-\end{aligned}
-$$
-
-
-:::
-
-**证明.** 记 $a=EX$, 则
-
-$$
-\begin{aligned}
-P(|X-a|\ge \epsilon)&=&\int_{\{x:|x-a|\ge \epsilon\}}dF(x)\le \int_{\{x:|x-a|\ge \epsilon\}}\dfrac{(x-a)^2}{\epsilon^2}dF(x)\\
-            &\le& \dfrac{1}{\epsilon^2}\int_{-\infty}^{+\infty}(x-a)^2dF(x)= \dfrac{D(X)}{\epsilon^2}
-\end{aligned}
-$$
-
-
-### $D(X)=0\Leftrightarrow P(X=EX)=1$ {#dx0leftrightarrow-pxex1 .unnumbered}
-
-::: {#thm-sec-ch3-var0}
-若随机变量 $X$ 的方差存在,则
-
-$$
-\begin{aligned}
-D(X)=0\Leftrightarrow P(X=EX)=1.
-\end{aligned}
-$$
-
- 特别的,如果 $E (X^2)=0$, 则 $E (X)=0,D (X)=0$, 从而 $P (X=0)=1$.
-:::
-
-**证明.** 充分性显然,下面证必要性.设 $D (X)=0$, 此时 $EX$ 存在.注意到
-
-$$
-\begin{aligned}
-\{|X-EX|>0\}= \cup_{n=1}^\infty \{|X-EX|\ge \dfrac{1}{n}\}
-\end{aligned}
-$$
-
- 故
-
-$$
-\begin{aligned}
-P(|X-EX|>0)&=& P(\cup_{n=1}^\infty \{|X-EX|\ge \dfrac{1}{n}\})\\
-            &\le & \sum_{n=1}^{\infty}P(|X-EX|\ge \dfrac{1}{n})\le  \sum_{n=1}^{\infty}\dfrac{D(X)}{(1/n)^2}=0
-\end{aligned}
-$$
-
- 从而
-
-$$
-\begin{aligned}
-P(X=EX)=1-P(|X-EX|>0)=1-0=1
-\end{aligned}
-$$
-
-
-## 常见随机变量的期望与方差
-
-### 二项分布 $B (n,p)$ 的期望:$P (X=k)=C_n^kp^k (1-p)^{n-k}$ {#二项分布-b-np-的期望p-xkc_nkpk-1-pn-k .unnumbered}
-
-
-$$
-\begin{aligned}
-E(X)&=& \sum_{k=0}^nkP(X=k)= \sum_{k=0}^n\dfrac{k\cdot n!}{k!(n-k)!}p^k(1-p)^{n-k}\\
-                &=& \sum_{k=1}^{n}\dfrac{n!}{(k-1)!(n-k)!}p^k(1-p)^{n-k}\\
-                &=& \sum_{k=1}^{n}\dfrac{n\cdot \textcolor{red}{(n-1)!}}{\textcolor{red}{(k-1)!(n-1-(k-1))!}}p \textcolor{red}{p^{k-1}(1-p)^{n-1-(k-1)}}\\
-                &=& np\sum_{k=1}^nC_{n-1}^{k-1}p^{k-1}(1-p)^{n-1-(k-1)}\\
-                &=& np
-\end{aligned}
-$$
-
- 特别的,对于两点分布 ($B (1,p)$) 随机变量 $X$, 有 $E (X)=p$. 事实上对于两点分布其期望为: $E (X)=0\cdot P (X=0)+1\cdot P (X=1)=p$.
-
-### 计算二项分布期望的另一方法 {#计算二项分布期望的另一方法 .unnumbered}
-
-前面在讲二项分布时,我们知道:
-
-$$
-\begin{aligned}
-X=X_1+X_2+\cdots+X_n
-\end{aligned}
-$$
-
- 其中 $X_k, k=1,\cdots, n$ 为第 k 次伯努利试验成功的次数,显然服从两点分布.故
-
-$$
-\begin{aligned}
-EX_i&=&0\cdot P(X_i=0)+1\cdot P(X_i=1)=p\\
-            EX_i^2&=&0^2\cdot P(X_i=0)+1^2\cdot P(X_i=1)=p\\
-            D(X_i)&=&EX_i^2-(EX_i)^2=p-p^2=p(1-p)
-\end{aligned}
-$$
-
-
-再由期望的线性性知
-
-$$
-\begin{aligned}
-E(X)= E(X_1+X_2+\cdots+X_n)= E(X_1)+E(X_2)+\cdots +E(X_n)= np
-\end{aligned}
-$$
-
-
-### 二项分布的方差 $D (X)$ {#二项分布的方差-d-x .unnumbered}
-
-
-$$
-\begin{aligned}
-E(X^2)&=& \sum_{k=0}^nk^2P(X=k)= \sum_{k=1}^nk(k-1+1)C_n^kp^k(1-p)^{n-k}\\
-            &=& \sum_{k=1}^{n}k(k-1)C_n^kp^k(1-p)^{n-k}+\sum_{k=1}^{n}kC_n^kp^k(1-p)^{n-k}\\
-            &=& \sum_{k=2}^{n}k(k-1)C_n^kp^k(1-p)^{n-k}+np\\
-            &=& n(n-1)p^2\sum_{k=2}^nC_{n-2}^{k-2}p^{k-2}(1-p)^{(n-2)-(k-2)}+np\\
-            &=& n(n-1)p^2+np
-\end{aligned}
-$$
-
- 故
-
-$$
-\begin{aligned}
-D(X)=E(X^2)-(EX)^2=n(n-1)p^2+np-(np)^2=np(1-p)
-\end{aligned}
-$$
-
- 特别的,两点分布的方差为 $p (1-p)$.
-
-### 泊松分布的期望与方差: $P (X=k)=\dfrac{\lambda^k}{k!} e^{-\lambda}$ {#泊松分布的期望与方差-p-xkdfraclambdakk-e-lambda .unnumbered}
-
-
-$$
-\begin{aligned}
-E(X)&=& \sum_{k=0}^\infty k P(X=k)=\sum_{k=0}^\infty k \dfrac{\lambda^k}{k!}e^{-\lambda}= \sum_{k=1}^\infty  \lambda\dfrac{\lambda^{k-1}}{(k-1)!}e^{-\lambda}= \lambda\\
-            E(X^2)&=& \sum_{k=0}^\infty k^2 P(X=k)=\sum_{k=1}^\infty k^2 \dfrac{\lambda^k}{k!}e^{-\lambda}= \sum_{k=1}^\infty[(k-1)+1]\dfrac{\lambda^{k}}{(k-1)!}e^{-\lambda}\\
-            &=& \lambda^2e^{-\lambda}\sum_{k=2}^\infty \dfrac{\lambda^{k-2}}{(k-2)!}+\lambda e^{-\lambda}\sum_{k=1}^\infty  \dfrac{\lambda^{k-1}}{(k-1)!}= \lambda^2+\lambda\\
-            D(X)&=& E(X^2)-(EX)^2=\lambda^2+\lambda-\lambda^2=\lambda
-\end{aligned}
-$$
-
-
-### 几何分布的期望与方差:$P (X=k)=(1-p)^{k-1} p$ {#几何分布的期望与方差p-xk1-pk-1-p .unnumbered}
-
-
-$$
-\begin{aligned}
-E(X)&=& \sum_{k=1}^\infty k (1-p)^{k-1}p= p\sum_{k=1}^\infty \sum_{n=1}^k(1-p)^{k-1}= p\sum_{n=1}^\infty\sum_{k=n}^\infty (1-p)^{k-1}\\
-                &=& p\sum_{n=1}^\infty (1-p)^{n-1}\dfrac{1}{1-(1-p)}=\sum_{n=1}^\infty (1-p)^{n-1}=  \dfrac{1}{p}\\
-                E(X^2)&=& \sum_{k=1}^\infty k^2 (1-p)^{k-1}p= p\bigg[\sum_{k=1}^\infty k(k+1)(1-p)^{k-1}-\sum_{k=1}^\infty k(1-p)^{k-1}\bigg]\\
-                &=& 2p\sum_{k=1}^\infty\sum_{n=1}^kn (1-p)^{k-1}-p\sum_{k=1}^\infty k (1-p)^{k-1}\\
-                &=& 2p\sum_{n=1}^\infty n\sum_{k=n}^\infty (1-p)^{k-1}-\dfrac{1}{p}= 2p\sum_{n=1}^\infty n(1-p)^{n-1}/p-\dfrac{1}{p}\\
-                &=& \dfrac{2}{p^2}-\dfrac{1}{p}\\
-                D(X)&=& E(X^2)-(EX)^2= \dfrac{2}{p^2}-\dfrac{1}{p}-\dfrac{1}{p^2}= \dfrac{1-p}{p^2}
-\end{aligned}
-$$
-
-
-### 负二项分布的期望与方差: $P (X=k)=C_{k-1}^{r-1} p^r (1-p)^{k-r}$ {#负二项分布的期望与方差-p-xkc_k-1r-1-pr-1-pk-r .unnumbered}
-
-
-$$
-\begin{aligned}
-E(X)&=& \sum_{k=r}^\infty k C_{k-1}^{r-1}p^r(1-p)^{k-r}= \sum_{k=r}^\infty\dfrac{r}{p} \dfrac{k\cdot (k-1)!}{r\cdot (r-1)!(k-r)!}p^{r+1}(1-p)^{k-r}\\
-                &=&\sum_{k=r}^\infty\dfrac{r}{p} C_{k+1-1}^{r+1-1}p^{r+1}(1-p)^{k-r}= \dfrac{r}{p}\sum_{l=r+1}^\infty C_{l-1}^{r+1-1}p^{r+1}(1-p)^{l-(r+1)}= \dfrac{r}{p}\\
-                E(X^2)&=& \sum_{k=r}^\infty k^2 C_{k-1}^{r-1}p^r(1-p)^{k-r}= \sum_{k=r}^\infty k(k+1-1) C_{k-1}^{r-1}p^r(1-p)^{k-r}\\
-                &=&\sum_{k=r}^\infty k(k+1) C_{k-1}^{r-1}p^r(1-p)^{k-r}-\sum_{k=r}^\infty k C_{k-1}^{r-1}p^r(1-p)^{k-r}\\
-                &=&\sum_{k=r}^\infty\dfrac{r(r+1)}{p^2} C_{k+2-1}^{r+2-1}p^{r+2}(1-p)^{(k+2)-(r+2)}-\dfrac{r}{p}\\
-                &=& \dfrac{r(r+1)}{p^2}-\dfrac{r}{p}\\
-                D(X)&=& E(X^2)-(EX)^2= \dfrac{r(r+1)}{p^2}-\dfrac{r}{p}-\big(\dfrac{r}{p}\big)^2= \dfrac{r(1-p)}{p^2}
-\end{aligned}
-$$
-
-
-### 均匀分布的期望与方差:$X\sim U (a,b)$ {#均匀分布的期望与方差xsim-u-ab .unnumbered}
-
-若 $X\sim U (a,b)$, 即 $p (x)=\left\{\begin{array}{ll}
-                \dfrac{1}{b-a}, & x\in (a,b)\\
-                \\
-                0, & \text{其他}
-            \end{array}\right.$, 故
-
-$$
-\begin{aligned}
-E(X)&=& \int_{-\infty}^{+\infty}xp(x)dx= \int_a^bx\dfrac{1}{b-a}dx= \dfrac{a+b}{2}\\
-                E(X^2)&=& \int_{-\infty}^{+\infty}x^2p(x)dx= \int_a^bx^2\dfrac{1}{b-a}dx= \dfrac{a^2+ab+b^2}{3}\\
-                D(X)&=& E(X^2)-(EX)^2= \dfrac{a^2+ab+b^2}{3}-\dfrac{(a+b)^2}{4}= \dfrac{(b-a)^2}{12}
-\end{aligned}
-$$
-
-
-### 标准正态分布的期望与方差:$X\sim N (0,1)$ {#标准正态分布的期望与方差xsim-n-01 .unnumbered}
-
-若 $X\sim N (0,1)$ 即 $p (x)=\dfrac{1}{\sqrt{2\pi}} e^{-\dfrac{x^2}{2}}$ 则
-
-$$
-\begin{aligned}
-E(X)&=& \int_{-\infty}^{+\infty}xp(x)dx= \int_{-\infty}^{+\infty}x\dfrac{1}{\sqrt{2\pi}}e^{-\dfrac{x^2}{2}}dx= 0\\
-                D(X)&=& E[(X-EX)^2]= E(X^2)= \int_{-\infty}^{+\infty}x^2p(x)dx\\
-                &=& \int_{-\infty}^{+\infty}x^2\dfrac{1}{\sqrt{2\pi}}e^{-\dfrac{x^2}{2}}dx= \dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}xd(-e^{-\frac{x^2}{2}})\\
-                &=&\dfrac{1}{\sqrt{2\pi}}\left(-xe^{-\frac{x^2}{2}}\bigg|_{-\infty}^{+\infty}+\int_{-\infty}^{+\infty}e^{-\frac{x^2}{2}}dx\right)\\
-                &=& 1
-\end{aligned}
-$$
-
-
-### 正态分布的期望与方差:$X\sim N (\mu,\sigma^2)$ {#正态分布的期望与方差xsim-n-musigma2 .unnumbered}
-
-若 $X\sim N (\mu,\sigma^2)$, 则易知 $\dfrac{X-\mu}{\sigma}\sim N (0,1)$, 故
-
-$$
-\begin{aligned}
-E(X)&=& E(\sigma \cdot \dfrac{X-\mu}{\sigma}+\mu )= \sigma E(\dfrac{X-\mu}{\sigma})+\mu= \mu\\
-                D(X)&=& D(\sigma \cdot \dfrac{X-\mu}{\sigma}+\mu )= \sigma^2 D(\dfrac{X-\mu}{\sigma})= \sigma^2
-\end{aligned}
-$$
-
-
-### Gamma 分布的期望 {#gamma-分布的期望 .unnumbered}
-
-若 $X\sim \Gamma (\alpha,\lambda)$ 即 $p (x)=\left\{\begin{array}{ll}
-                \dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}, & x\ge 0\\
-                \\
-                0, &x<0
-            \end{array}\right.$, 故
-
-$$
-\begin{aligned}
-E(X)&=& \int_{-\infty}^{+\infty}xp(x)dx= \int_0^{+\infty}x\dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}dx\\
-                    &=& \int_0^{+\infty}\dfrac{\Gamma(\alpha+1)}{\lambda\Gamma(\alpha)}\dfrac{\lambda^{\alpha+1}}{\Gamma(\alpha+1)}x^{\alpha+1-1}e^{-\lambda x}dx= \dfrac{\Gamma(\alpha+1)}{\lambda\Gamma(\alpha)}=\dfrac{\alpha}{\lambda};\\
-                    E(X^2)&=& \int_{-\infty}^{+\infty}x^2p(x)dx= \int_0^{+\infty}x^2\dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}dx\\
-                    &=& \int_0^{+\infty}\dfrac{\Gamma(\alpha+2)}{\lambda^2\Gamma(\alpha)}\dfrac{\lambda^{\alpha+2}}{\Gamma(\alpha+2)}x^{\alpha+2-1}e^{-\lambda x}dx= \dfrac{\Gamma(\alpha+2)}{\lambda^2\Gamma(\alpha)}= \dfrac{\alpha(\alpha+1)}{\lambda^2}\\
-                    D(X)&=& E(X^2)-(EX)^2= \dfrac{\alpha(\alpha+1)}{\lambda^2}-\big(\dfrac{\alpha}{\lambda}\big)^2= \dfrac{\alpha}{\lambda^2}
-\end{aligned}
-$$
-
-
-### 指数分布与 $\chi^2$ 分布的期望与方差 {#指数分布与-chi2-分布的期望与方差 .unnumbered}
-
-若 $X\sim \Gamma (1,\lambda)$ 分布即 $X$ 服从指数分布,此时 $\alpha=1$
-
-$$
-\begin{aligned}
-E(X)&=& \dfrac{\alpha}{\lambda}= \dfrac{1}{\lambda}\\
-                E(X^2)&=& \dfrac{\alpha(\alpha+1)}{\lambda^2}= \dfrac{2}{\lambda^2}\\
-                D(X)&=& \dfrac{\alpha}{\lambda^2}= \dfrac{1}{\lambda^2}
-\end{aligned}
-$$
-
- 若 $X\sim \Gamma (\frac{n}{2},\frac{1}{2})$ 即 $X$ 服从 $\chi^2 (n)$ 分布,此时 $\alpha=n/2, \lambda=1/2$
-
-$$
-\begin{aligned}
-E(X)&=& \dfrac{\alpha}{\lambda}= n\\
-                E(X^2)&=& \dfrac{\alpha(\alpha+1)}{\lambda^2}= n(n+2)\\
-                D(X)&=& \dfrac{\alpha}{\lambda^2}= 2n
-\end{aligned}
-$$
+**提示。** 第 4 题先写 $t\mathbf1_{\{X>t\}}\le X\mathbf1_{\{X>t\}}$，再对右端使用控制收敛定理。

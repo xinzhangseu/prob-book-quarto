@@ -1,0 +1,221 @@
+---
+number-sections: false
+---
+
+# 特征函数与分布的刻画 {#sec-ch3-lecture-20 .unnumbered .book-section}
+
+## 总能存在的分布变换
+
+概率母函数要求变量取非负整数值；矩母函数虽然适用于一般实变量，却可能只在 $t=0$ 附近很小甚至没有正长度的区间内有限。特征函数把指数中的实参数换成纯虚参数，利用复指数模长为一的性质，消除了存在性的障碍。
+
+对复随机变量 $Z=A+iB$，若 $E|Z|<\infty$，定义 $EZ=EA+iEB$。实随机变量的线性、控制收敛和 Fubini 结论可分别用于实部与虚部；并有 $|EZ|\le E|Z|$。
+
+::: {#def-ch3-020}
+## 特征函数
+
+实随机变量 $X$ 的特征函数定义为
+$$
+\varphi_X(t)=Ee^{itX}=\int_{\mathbb R}e^{itx}\,P_X(dx),\qquad t\in\mathbb R.
+$$
+:::
+
+由于 $|e^{itX}|=1$，特征函数对每个实数 $t$ 都存在，既不要求有限均值，也不要求任何正阶矩。
+
+## 基本性质及其证明
+
+::: {#thm-ch3-cf-properties}
+## 特征函数的基本性质
+
+对任意实随机变量 $X$，有：
+
+1. $\varphi_X(0)=1$，$|\varphi_X(t)|\le1$；
+2. $\varphi_X(-t)=\overline{\varphi_X(t)}$；
+3. $\varphi_X$ 在整个实轴上一致连续；
+4. $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$；
+5. 若 $X_1,\ldots,X_n$ 独立，则
+$$
+\varphi_{X_1+\cdots+X_n}(t)=\prod_{j=1}^n\varphi_{X_j}(t).
+$$
+:::
+
+**证明。** 前两条来自复指数的模长与共轭运算。对连续性，注意
+$$
+|\varphi_X(t+h)-\varphi_X(t)|\le E|e^{ihX}-1|.
+$$
+右端与 $t$ 无关，且被积变量随 $h\to0$ 逐点趋于零、由常数 $2$ 控制，所以控制收敛给出一致连续性。平移缩放公式直接代入定义。最后由 $e^{it\sum_jX_j}=\prod_je^{itX_j}$，再用独立性。证毕。
+
+最后一条使特征函数成为研究独立和的主要工具。但仅对同一参数 $t$ 验证 $E[e^{it(X+Y)}]=Ee^{itX}Ee^{itY}$，并不足以一般性地判定 $X,Y$ 独立。独立性的变换判别需要整个联合特征函数关于各参数的分解，而不是只知道和的分布。
+
+## 特征函数的导数与矩
+
+::: {#thm-ch3-cf-moments}
+## 矩给出可微性
+
+若 $E|X|^k<\infty$，$k$ 为正整数，则 $\varphi_X$ 有 $k$ 阶连续导数，且对 $0\le j\le k$，
+$$
+\varphi_X^{(j)}(t)=E[(iX)^je^{itX}],
+\qquad EX^j=\frac{\varphi_X^{(j)}(0)}{i^j}.
+$$
+:::
+
+**证明。** 对一阶导数使用
+$$
+\left|\frac{e^{ihX}-1}{h}\right|\le|X|.
+$$
+由控制收敛可把差商极限移入期望，得到 $\varphi_X'(t)=E(iXe^{itX})$。继续对高阶导数迭代，相应控制变量为 $|X|^j$；其可积性由高阶矩存在得到。导数连续性也由控制收敛得到。证毕。
+
+这是一个从矩的存在推出可微性的充分条件。对奇数阶导数，不能未经额外论证就把推理方向倒过来；“特征函数在零点有某个导数”不应直接替代“相应绝对矩有限”。
+
+若 $EX=\mu$、$EX^2<\infty$，还有零点附近的展开
+$$
+\varphi_X(t)=1+i\mu t-\frac12EX^2t^2+o(t^2).
+$$
+**理由。** 写 $r(u)=e^{iu}-1-iu+u^2/2$。则 $r(u)/u^2\to0$，且 $|r(u)|\le C u^2$，可由 Taylor 余项和 $|e^{iu}|=1$ 得到。于是 $r(tX)/t^2\to0$，并被 $CX^2$ 控制，故期望的余项为 $o(t^2)$。
+
+## 常见分布与计算例子
+
+| 分布 | 特征函数 |
+|---|---|
+| Bernoulli$(p)$ | $1-p+pe^{it}$ |
+| Binomial$(n,p)$ | $(1-p+pe^{it})^n$ |
+| Poisson$(\lambda)$ | $\exp\{\lambda(e^{it}-1)\}$ |
+| Exponential$(\lambda)$，率参数 | $\lambda/(\lambda-it)$ |
+| Gamma$(\alpha,\lambda)$，形状–率参数 | $(1-it/\lambda)^{-\alpha}$ |
+| Uniform$(a,b)$，$a<b$ | $e^{it(a+b)/2}\dfrac{\sin[t(b-a)/2]}{t(b-a)/2}$，$t=0$ 时取 $1$ |
+| Normal$(\mu,\sigma^2)$ | $\exp(i\mu t-\sigma^2t^2/2)$ |
+| Cauchy$(0,\gamma)$，尺度 $\gamma>0$ | $\exp(-\gamma|t|)$ |
+
+离散分布的前三行直接对概率列求和。指数分布由 $\int_0^\infty\lambda e^{-(\lambda-it)x}dx$ 得到；均匀分布对有限区间积分即可。Gamma 公式中的复幂取在 $t=0$ 等于 $1$ 的连续分支；由于 $1-it/\lambda$ 始终处于右半平面，也可使用主值对数定义。
+
+Gamma 公式还可直接验证而不把实参数的矩母函数形式代入复数。对其密度积分求导，再对 $x^\alpha e^{-\lambda x}$ 分部积分，边界项在 $0$ 和无穷处均为零，得到
+$$
+\varphi_X'(t)=\frac{i\alpha}{\lambda-it}\varphi_X(t),\qquad \varphi_X(0)=1.
+$$
+解这个方程即得表中表达式。下面证明正态公式；Cauchy 公式将在反演定理后推导。
+
+::: {#exm-ch3-normal-cf}
+## 标准正态特征函数
+
+设 $Z\sim N(0,1)$，密度为 $f(x)=(2\pi)^{-1/2}e^{-x^2/2}$。因为 $E|Z|<\infty$，可以求导。再由 $f'(x)=-xf(x)$ 和分部积分，
+$$
+\begin{aligned}
+\varphi_Z'(t)
+&=i\int_{\mathbb R}xe^{itx}f(x)\,dx
+=-i\int_{\mathbb R}e^{itx}f'(x)\,dx\\
+&=-t\int_{\mathbb R}e^{itx}f(x)\,dx=-t\varphi_Z(t).
+\end{aligned}
+$$
+边界项因高斯密度衰减而为零。结合 $\varphi_Z(0)=1$，解得 $\varphi_Z(t)=e^{-t^2/2}$。一般正态公式再由平移缩放得到。
+:::
+
+例如，独立正态变量的线性组合仍为正态：把各特征函数相乘，得到均值为线性组合的均值、方差为平方系数加权方差之和的正态特征函数；下面的唯一性定理保证这确实识别了分布。
+
+## 反演与唯一性
+
+特征函数之所以称为分布的“刻画”，关键不仅在于它易于计算，还在于它没有丢失分布信息。先给出可直接使用的反演公式；后面标为进阶的证明说明端点和极限交换条件从哪里来。
+
+::: {#thm-ch3-035}
+## 区间反演公式
+
+设 $F$ 为 $X$ 的分布函数，$a<b$。则
+$$
+\begin{aligned}
+&\lim_{T\to\infty}\frac1{2\pi}\int_{-T}^T
+\frac{e^{-ita}-e^{-itb}}{it}\varphi_X(t)\,dt\\
+&\qquad=P(a<X<b)+\frac12P(X=a)+\frac12P(X=b).
+\end{aligned}
+$$
+在 $t=0$ 处把商解释为连续延拓值 $b-a$。若 $a,b$ 都是 $F$ 的连续点，右边等于 $F(b)-F(a)$。
+:::
+
+::: {#thm-ch3-036}
+## 特征函数唯一决定分布
+
+若对所有 $t\in\mathbb R$，$\varphi_X(t)=\varphi_Y(t)$，则 $X\overset d=Y$。
+:::
+
+**证明。** 两个分布函数的不连续点分别至多可数，故它们的共同连续点稠密。对共同连续的端点 $a<b$，区间反演公式给出相同的增量。先令共同连续点 $a\to-\infty$，得到在每个共同连续点 $b$ 上 $F_X(b)=F_Y(b)$；再从右侧用共同连续点逼近任意 $x$，由右连续性得到处处相等。证毕。
+
+### 进阶：区间反演公式的证明
+
+所需的分析事实是 Dirichlet 积分
+$$
+D_T(u)=\int_0^T\frac{\sin(tu)}{t}\,dt
+\longrightarrow\frac\pi2\operatorname{sgn}(u).
+$$
+并且 $|D_T(u)|$ 对所有 $u,T$ 有统一常数上界。证明如下：当 $u\ne0$ 时换元，把积分化为带符号的 $\int_0^{T|u|}\sin v/v\,dv$。在 $[1,R]$ 上分部积分可证明尾积分收敛并一致有界。为确定极限值，引入 $\varepsilon>0$：
+$$
+A(\varepsilon)=\int_0^\infty e^{-\varepsilon v}\frac{\sin v}{v}\,dv.
+$$
+可合法对 $\varepsilon$ 求导，得 $A'(\varepsilon)=-1/(1+\varepsilon^2)$，而 $A(\varepsilon)\to0$（$\varepsilon\to\infty$），所以 $A(\varepsilon)=\arctan(1/\varepsilon)$。若 $S(R)=\int_0^R\sin v/v\,dv$，分部积分又给出
+$$
+A(\varepsilon)=\varepsilon\int_0^\infty e^{-\varepsilon v}S(v)\,dv.
+$$
+因为 $S(v)$ 已经知道收敛且有界，分割有限区间与尾部，可见右边在 $\varepsilon\downarrow0$ 时趋于 $\lim_{R\to\infty}S(R)$。由 $\arctan(1/\varepsilon)\to\pi/2$，得到所需积分值。
+
+现在把反演式中固定 $T$ 的积分记为 $I_T$。由于
+$$
+\frac{e^{-ita}-e^{-itb}}{it}=\int_a^b e^{-ity}\,dy,
+$$
+其模不超过 $b-a$，因此在有限区间 $[-T,T]$ 上可以用 Fubini 定理与期望交换。代入 $\varphi_X(t)=Ee^{itX}$ 并合并正负 $t$，得到
+$$
+I_T=E\left[\frac1\pi\{D_T(X-a)-D_T(X-b)\}\right].
+$$
+括号内的函数有与 $T,X$ 无关的统一界，逐点极限是
+$$
+\mathbf1_{\{a<X<b\}}+\tfrac12\mathbf1_{\{X=a\}}+\tfrac12\mathbf1_{\{X=b\}}.
+$$
+因而由控制收敛定理得到区间反演公式。注意，不能只写“把极限移入积分”：恰恰是 Dirichlet 积分的一致有界性使这一步成立。
+
+## 可积特征函数给出连续密度
+
+::: {#thm-ch3-038}
+## 密度反演公式
+
+若 $\int_{\mathbb R}|\varphi_X(t)|dt<\infty$，则 $X$ 的分布有一个有界连续密度版本
+$$
+f(x)=\frac1{2\pi}\int_{\mathbb R}e^{-itx}\varphi_X(t)\,dt.
+$$
+:::
+
+**证明。** 绝对可积性与控制收敛保证右边定义一个有界连续函数；共轭对称性保证它为实值。对 $F_X$ 的任意两个连续点 $a<b$，由 Fubini 及区间反演公式，
+$$
+\int_a^bf(x)\,dx=F_X(b)-F_X(a).
+$$
+若某点 $f(x_0)<0$，由连续性可在其附近选取两个分布连续点，使左边为负，矛盾。所以 $f\ge0$。再令连续端点分别趋向正负无穷，得到 $\int f=1$。由这些连续端点区间上的积分相同及分布函数右连续性，$f$ 所定义的分布就是 $P_X$。证毕。
+
+这一定理不仅对“已经有密度的分布”有效，还保证密度的存在。结论给出的是一个连续版本；同一分布的密度若在零测集上任意改动，当然不能要求被改动后的每一点仍满足反演等式。
+
+### Cauchy 特征函数的推导
+
+先考虑密度 $g(x)=e^{-|x|}/2$ 的对称 Laplace 分布。直接分段积分给出特征函数 $\psi(t)=1/(1+t^2)$。它在实轴绝对可积，故由密度反演公式，
+$$
+\frac12e^{-|x|}=\frac1{2\pi}\int_{\mathbb R}\frac{e^{-itx}}{1+t^2}\,dt.
+$$
+交换积分变量的名称，并利用偶对称性，得到标准 Cauchy 密度 $1/[\pi(1+x^2)]$ 的特征函数为 $e^{-|t|}$。缩放变量给出尺度为 $\gamma$ 的情形 $e^{-\gamma|t|}$。
+
+特征函数在所有 $t$ 上存在，而 Cauchy 均值不存在；在零点出现的尖角正提示了矩与光滑性之间的关系。矩母函数没有原点邻域的有限性时，特征函数仍然可用。
+
+## 通向下一章：独立和为什么出现正态极限
+
+设 $X_1,X_2,\ldots$ 独立同分布，$EX_1=0$、$EX_1^2=1$。对固定 $t$，零点展开和独立性给出
+$$
+\begin{aligned}
+\varphi_{n^{-1/2}\sum_{j=1}^nX_j}(t)
+&=[\varphi_{X_1}(t/\sqrt n)]^n\\
+&=\left[1-\frac{t^2}{2n}+o(n^{-1})\right]^n\longrightarrow e^{-t^2/2}.
+\end{aligned}
+$$
+右边是标准正态特征函数。但到这里还只是证明了变换函数逐点收敛；要把它转化为随机变量的分布收敛，还需要下一章的特征函数连续性定理。把这两步区分开，才能理解中心极限定理的完整证明结构。
+
+## 本节习题
+
+1. 从定义推导均匀分布与指数分布的特征函数，并验证在 $t=0$ 处的取值。
+2. 若 $X,Y$ 独立同分布，证明 $X-Y$ 的分布关于零对称，且其特征函数为 $|\varphi_X(t)|^2$。说明“对称分布的特征函数是实数”不等于“特征函数处处非负”。
+3. 若 $X_1,\ldots,X_n$ 独立、具有相同尺度 $\gamma$ 的中心 Cauchy 分布，证明样本平均仍有同一个 Cauchy 分布。这为什么不与下一章有限均值条件下的大数定律冲突？
+4. 设 $P(X\in\mathbb Z)=1$。证明对每个整数 $k$，
+$$
+P(X=k)=\frac1{2\pi}\int_{-\pi}^{\pi}e^{-itk}\varphi_X(t)\,dt.
+$$
+
+**提示。** 第 2 题用共轭对称性和唯一性；可用对称两点分布 $\varphi(t)=\cos t$ 检验最后一句。第 4 题把期望移入有限区间积分，利用整数频率的正交性。

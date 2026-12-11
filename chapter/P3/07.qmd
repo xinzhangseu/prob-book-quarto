@@ -1,0 +1,207 @@
+---
+number-sections: false
+---
+
+# 条件期望的应用：预测、方差分解与随机和 {#sec-ch3-conditional-applications .unnumbered .book-section}
+
+## 条件期望是最佳平方误差预测
+
+设要预测的量为 $X$，已知信息为 $\mathcal G$。允许的预测必须 $\mathcal G$-可测，否则就使用了尚未获得的信息。若用平均平方误差衡量预测质量，自然在 $L^2$ 中比较这些预测。
+
+::: {#thm-ch3-027}
+## 最优预测与正交分解
+
+设 $X\in L^2$，$M=E(X\mid\mathcal G)$。则 $M\in L^2$，对任意 $Z\in L^2$ 且 $Z$ 为 $\mathcal G$-可测，
+$$
+E(X-Z)^2=E(X-M)^2+E(M-Z)^2.
+$$
+因此 $M$ 是所有 $L^2$ 的 $\mathcal G$-可测预测中，使均方误差最小的预测；最优预测在几乎处处意义下唯一。
+:::
+
+**证明。** 条件 Jensen 不等式给出 $EM^2\le EX^2$，所以 $M\in L^2$。由条件期望的定义，对每个有界 $\mathcal G$-可测变量 $H$，有 $E[(X-M)H]=0$。该正交关系也对任意 $H\in L^2(\mathcal G)$ 成立：用有界截断 $H_n$ 逼近，Cauchy–Schwarz 不等式保证
+$$
+|E[(X-M)(H-H_n)]|\le\|X-M\|_2\|H-H_n\|_2\to0.
+$$
+取 $H=M-Z$，展开 $X-Z=(X-M)+(M-Z)$ 的平方，交叉项的期望为零，即得恒等式。等号达到最小值当且仅当 $E(M-Z)^2=0$，即 $Z=M$ 几乎处处。证毕。
+
+平方可积假设不可省略。只知道 $X\in L^1$ 时，相关的平方误差可能全部为无穷，便不能通过“无穷减无穷”建立最小二乘解释。
+
+对骰子的奇偶信息，最佳预测是上一节的 $3$ 或 $4$；对三角形分布，观察 $Y$ 后预测 $X$ 的最佳值是 $Y/2$。如果只允许线性预测，得到第 3.5 节的回归直线；允许所有可测函数时才得到一般条件期望。联合正态时条件均值恰好是线性函数，而一般情形未必如此。
+
+### 信息更多，最小预测误差不会更大
+
+若 $\mathcal H\subseteq\mathcal G$，则 $L^2(\mathcal H)\subseteq L^2(\mathcal G)$，因此
+$$
+E[X-E(X\mid\mathcal G)]^2\le E[X-E(X\mid\mathcal H)]^2.
+$$
+还可由正交分解与塔式性质得到精确差值：
+$$
+\begin{aligned}
+E[X-E(X\mid\mathcal H)]^2
+={}&E[X-E(X\mid\mathcal G)]^2\\
+&+E[E(X\mid\mathcal G)-E(X\mid\mathcal H)]^2.
+\end{aligned}
+$$
+这是“增加信息改善预测”的数学表达。它比较的是嵌套的信息，而不是任意两个不相关的数据来源。
+
+## 条件方差与全方差公式
+
+::: {#def-ch3-013}
+## 条件方差
+
+对 $X\in L^2$，定义
+$$
+\operatorname{Var}(X\mid\mathcal G)
+=E\bigl[(X-E(X\mid\mathcal G))^2\mid\mathcal G\bigr].
+$$
+它是一个非负可积的 $\mathcal G$-可测随机变量，且
+$$
+\operatorname{Var}(X\mid\mathcal G)
+=E(X^2\mid\mathcal G)-[E(X\mid\mathcal G)]^2.
+$$
+:::
+
+计算公式由展开平方和提出已知因子的性质得到；所有乘积都因平方可积而可积。给定不同信息结果，条件方差可以有不同的值，所以它一般不是常数。
+
+::: {#thm-ch3-total-variance}
+## 全方差公式
+
+若 $X\in L^2$，则
+$$
+\operatorname{Var}(X)
+=E[\operatorname{Var}(X\mid\mathcal G)]
++\operatorname{Var}(E(X\mid\mathcal G)).
+$$
+:::
+
+**证明。** 在 @thm-ch3-027 中取常数预测 $Z=EX$，再用全期望公式：第一项 $E(X-M)^2=E[\operatorname{Var}(X\mid\mathcal G)]$，第二项 $E(M-EX)^2=\operatorname{Var}(M)$，因为 $EM=EX$。证毕。
+
+第一项描述同一信息组内尚未解释的波动，第二项描述不同信息组的平均值之间的波动。因此，总波动分为“组内波动的平均”和“组间均值的波动”。这是一条精确恒等式，不只是直观比喻。
+
+::: {#exm-ch3-triangle-variance}
+## 再看三角形分布
+
+在 $f_{X,Y}(x,y)=2\mathbf1_{\{0<x<y<1\}}$ 的例子中，$X\mid Y=y$ 均匀分布于 $(0,y)$，故
+$$
+E(X\mid Y)=\frac Y2,\qquad\operatorname{Var}(X\mid Y)=\frac{Y^2}{12}.
+$$
+由 $f_Y(y)=2y$ 可得 $EY=2/3$、$EY^2=1/2$、$\operatorname{Var}(Y)=1/18$。于是
+$$
+\operatorname{Var}(X)=\frac{EY^2}{12}+\frac{\operatorname{Var}(Y)}4
+=\frac1{24}+\frac1{72}=\frac1{18}.
+$$
+直接由 $f_X(x)=2(1-x)$ 计算也有 $EX=1/3$、$EX^2=1/6$，结果一致。这种双重计算是检查条件公式的好方法。
+:::
+
+### 联合正态变量的条件预测
+
+设 $(X,Y)$ 联合正态，$\operatorname{Var}(Y)=\sigma_Y^2>0$。记
+$$
+a=\frac{\operatorname{Cov}(X,Y)}{\sigma_Y^2},\qquad
+R=X-EX-a(Y-EY).
+$$
+$R$ 与 $Y$ 仍联合正态，且 $\operatorname{Cov}(R,Y)=0$，所以由 @thm-ch3-021，二者独立。因此
+$$
+E(X\mid Y)=EX+a(Y-EY),
+$$
+$$
+\operatorname{Var}(X\mid Y)
+=\operatorname{Var}(X)-\frac{\operatorname{Cov}(X,Y)^2}{\sigma_Y^2}.
+$$
+最后一个条件方差是常数，等于独立残差 $R$ 的方差。若 $\sigma_X>0$，也可写成 $\sigma_X^2(1-\rho^2)$。这个推导同时说明：联合正态时最优线性预测已经达到所有可测预测中的最优值；对于一般分布，它们不必相同。
+
+::: {#exm-ch3-poisson-thinning-moments}
+## 泊松数量中的随机筛选
+
+设 $N\sim\operatorname{Poisson}(\lambda)$，在给定 $N=n$ 后，$X\mid N=n\sim\operatorname{Binomial}(n,p)$。则
+$$
+E(X\mid N)=Np,\qquad\operatorname{Var}(X\mid N)=Np(1-p).
+$$
+全期望与全方差给出
+$$
+EX=\lambda p,
+\qquad\operatorname{Var}(X)=\lambda p(1-p)+\lambda p^2=\lambda p.
+$$
+筛选后的均值和方差相等。但这一步还没有证明 $X$ 服从泊松分布；要识别整个分布，需要直接求概率或使用第 3.8 节的母函数。
+:::
+
+## 独立随机项数的和
+
+在保险、库存或服务系统中，总量往往是随机个单项的和。令
+$$
+S_N=\sum_{j=1}^NX_j,\qquad S_0=0.
+$$
+其中 $N$ 取非负整数值。首先要问 $N$ 与各 $X_j$ 的关系；仅仅知道它们各自的分布是不够的。
+
+::: {#thm-ch3-030}
+## 独立随机项数的期望与方差
+
+设 $X_1,X_2,\ldots$ 独立同分布，且整列变量与 $N$ 独立。
+
+1. 若 $E|X_1|<\infty$、$EN<\infty$，则 $S_N\in L^1$，并且
+$$
+ES_N=EN\,EX_1.
+$$
+2. 若 $X_1\in L^2$、$N\in L^2$，记 $EX_1=\mu$、$\operatorname{Var}(X_1)=\sigma^2$，则
+$$
+\operatorname{Var}(S_N)=\sigma^2EN+\mu^2\operatorname{Var}(N).
+$$
+:::
+
+**证明。** 先验证可积性。由独立性、非负求和交换及 $N=\sum_{j\ge1}\mathbf1_{\{N\ge j\}}$，
+$$
+E\sum_{j=1}^N|X_j|
+=\sum_{j=1}^\infty E[|X_j|\mathbf1_{\{N\ge j\}}]
+=E|X_1|\sum_{j=1}^\infty P(N\ge j)
+=E|X_1|EN<\infty.
+$$
+给定 $N=n$ 后，因为 $N$ 与整列变量独立，和中各项的联合分布仍是原来的独立同分布分布，所以
+$$
+E(S_N\mid N=n)=n\mu,\qquad
+\operatorname{Var}(S_N\mid N=n)=n\sigma^2.
+$$
+第一式再取期望得到第 1 条。在第 2 条的假设下，对非负变量 $S_N^2$ 按 $N$ 分组，得到
+$$
+ES_N^2=\sigma^2EN+\mu^2EN^2<\infty,
+$$
+所以可合法使用全方差公式，得到所求结论。证毕。
+
+如果 $N\sim\operatorname{Poisson}(\lambda)$，上述结果化为
+$$
+ES_N=\lambda\mu,\qquad
+\operatorname{Var}(S_N)=\lambda(\sigma^2+\mu^2)=\lambda EX_1^2.
+$$
+比固定项数的和多出来的波动来自项数 $N$ 本身的随机性。
+
+### 不检查独立性的后果
+
+令 $X_1,X_2$ 独立、等概率取 $-1,1$，规定 $N=1$ 当 $X_2=1$，$N=2$ 当 $X_2=-1$。则
+$$
+S_N=X_1+X_2\mathbf1_{\{X_2=-1\}},\qquad ES_N=-\frac12.
+$$
+但 $EN\,EX_1=0$，所以简单乘法公式失败。这里 $N$ 取决于第二项的值，给定 $N$ 后，$X_2$ 的条件分布已经改变。某些满足适当条件的停止时刻也有 Wald 公式，但那是另一条具有自身假设的定理，不能作为本结论的无条件推广。
+
+## 递推计算之前先检查期望有限
+
+::: {#exm-ch3-retry}
+## 带不同耗时的重试
+
+一项程序每次尝试有三种等可能结果：用时 $2$ 分钟成功退出；用时 $3$ 分钟失败后回到起点；用时 $5$ 分钟失败后回到起点。每次重新开始后的结果独立且分布相同。求总完成时间 $T$ 的期望。
+:::
+
+**解。** 令 $K$ 为首次成功的尝试次数。它是成功概率 $1/3$、取值从 $1$ 开始的几何变量。每次最多用时 $5$ 分钟，所以 $T\le5K$，从而 $ET\le15<\infty$。在已经确认有限之后，才令 $m=ET$ 并按首次结果条件化：
+$$
+m=\frac13\,2+\frac13(3+m)+\frac13(5+m).
+$$
+解得 $m=10$ 分钟。
+
+若不先证明有限，这个递推式在扩展实数中也容许 $m=\infty$，不能仅凭移项就宣称求得有限期望。这个例子中的每次耗时还与本次是否成功有关，因此直接套用“独立随机项数的和”的公式也不合适。
+
+## 本节习题
+
+1. 对公平骰子的奇偶信息，求最佳预测的均方误差，并验证全方差公式。
+2. 设 $N\sim\operatorname{Poisson}(\lambda)$，$X_j$ 独立同分布于率参数为 $\beta$ 的指数分布，且与 $N$ 独立。求 $S_N$ 的均值和方差。
+3. 若 $X\in L^2$、$\mathcal H\subseteq\mathcal G$，证明 $\operatorname{Var}(E(X\mid\mathcal H))\le\operatorname{Var}(E(X\mid\mathcal G))$。何时等号成立？
+4. 把重试例子的三种概率改为 $p,q,r$，$p+q+r=1$、$p>0$，相应用时为 $a,b,c>0$。证明完成时间可积，并求其期望。再说明当 $p=0$ 时，形式移项出了什么问题。
+
+**提示。** 第 3 题把塔式性质与最优预测的正交分解结合；等号要求两个条件均值几乎处处相等。第 4 题先用最大单次耗时乘几何尝试次数控制总时间。

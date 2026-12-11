@@ -1,0 +1,216 @@
+---
+number-sections: false
+---
+
+# 条件期望：从条件分布到信息 {#sec-ch3-lecture-19 .unnumbered .book-section}
+
+## 从给定事件的平均开始
+
+设 $X\in L^1$，$P(B)>0$。给定事件 $B$ 后的平均定义为
+$$
+E(X\mid B)=\frac{E(X\mathbf1_B)}{P(B)}.
+$$
+这是一个数。如果 $X$ 离散，便是对条件分布加权求和；有条件密度时则是对条件密度积分。给定事件的平均已经熟悉，新的问题是：如果我们知道的信息不是某个固定事件，而是已经观察到一个随机结果，平均应怎样随观察结果变化？
+
+::: {#exm-ch3-parity}
+## 只知道骰子的奇偶性
+
+掷一颗公平骰子，点数为 $X$。若只知道点数为奇数，则平均点数是 $3$；若知道点数为偶数，则平均点数是 $4$。在观察奇偶性之前，“根据奇偶信息给出的平均”本身是随机变量：
+$$
+Z=3\mathbf1_{\{X\text{ 为奇数}\}}+4\mathbf1_{\{X\text{ 为偶数}\}}.
+$$
+它只能区分奇偶，不能区分奇数中的 $1,3,5$。而且在奇数、偶数这两类事件上，$Z$ 与原变量 $X$ 的总平均贡献分别相同。
+:::
+
+## 可测性表示允许使用的信息
+
+设 $B_1,B_2,\ldots$ 是有限或可数的可测划分，$\mathcal G=\sigma(B_1,B_2,\ldots)$。一个 $\mathcal G$-可测实函数在每个划分块上必须为常数；否则它能区分块内的结果，使用了超出 $\mathcal G$ 的信息。
+
+对 $P(B_j)>0$ 的块定义
+$$
+Z=\sum_{j:P(B_j)>0}E(X\mid B_j)\mathbf1_{B_j},
+$$
+在零概率块上任意赋值，例如赋零。由于
+$$
+E|Z|\le\sum_jE(|X|\mathbf1_{B_j})=E|X|<\infty,
+$$
+它可积。并且对每个 $G\in\mathcal G$，把 $G$ 写成划分块的并，便有
+$$
+\int_GZ\,dP=\int_GX\,dP.
+$$
+于是我们得到一般定义的两个要求：只能使用已有信息，并在所有可用事件上保持积分。
+
+::: {#def-ch3-015}
+## 给定子 $\sigma$-代数的条件期望
+
+设 $\mathcal G\subseteq\mathcal F$，$X\in L^1$。若随机变量 $Z$ 满足
+
+1. $Z$ 是 $\mathcal G$-可测的，并且 $Z\in L^1$；
+2. 对每个 $G\in\mathcal G$，都有
+$$
+\int_GZ\,dP=\int_GX\,dP,
+$$
+
+则称 $Z$ 为 $X$ 关于 $\mathcal G$ 的条件期望，记为 $E(X\mid\mathcal G)$。
+:::
+
+条件期望一般不是一个常数，而是只由已有信息决定的随机变量。其值的唯一性只能要求到几乎处处：改动零概率集合上的值不会改变上面的条件。满足定义的不同代表称为不同的**版本**。
+
+::: {#thm-ch3-ce-unique}
+## 唯一性
+
+若 $Z_1,Z_2$ 都满足条件期望的定义，则 $Z_1=Z_2$ 几乎处处。
+:::
+
+**证明。** 事件 $A=\{Z_1>Z_2\}$ 属于 $\mathcal G$，且
+$$
+E[(Z_1-Z_2)\mathbf1_A]=0.
+$$
+被积变量非负，因此由 @thm-ch3-001，它几乎处处为零，从而 $P(A)=0$。交换二者，再排除 $\{Z_2>Z_1\}$。证毕。
+
+### 进阶：一般存在性
+
+有限或可数划分时，我们已经直接构造了条件期望。一般子 $\sigma$-代数未必由可数划分生成，不能用同一个求和式代替一般证明。
+
+这里使用测度论的 **Radon–Nikodym 定理**：在有限测度空间上，若有限正测度 $\nu$ 对 $P$ 绝对连续，即 $P(A)=0$ 蕴含 $\nu(A)=0$，则存在非负可积可测函数 $g$，使 $\nu(A)=\int_Ag\,dP$，且 $g$ 几乎处处唯一。该基础定理的证明超出本章的本科主线，可进一步阅读 @billingsley1995measure 或 @durrett2019probability 的测度论部分。
+
+在 $(\Omega,\mathcal G)$ 上定义
+$$
+\nu_+(G)=E(X^+\mathbf1_G),\qquad
+\nu_-(G)=E(X^-\mathbf1_G).
+$$
+二者都是有限正测度，并对 $P|_{\mathcal G}$ 绝对连续。分别取 Radon–Nikodym 密度 $Z_+,Z_-$，令 $Z=Z_+-Z_-$，就得到满足定义的可积 $\mathcal G$-可测变量。结合唯一性，说明每个 $X\in L^1$ 的条件期望都存在且几乎处处唯一。这里把所用的基础定理明确列出，而不是把存在性隐藏在符号定义中。
+
+## 从定义推出的基本性质
+
+::: {#thm-ch3-ce-properties}
+## 条件期望的基本运算
+
+设 $X,Y\in L^1$，$a,b\in\mathbb R$，$\mathcal G\subseteq\mathcal F$。以下关系均在几乎处处意义下成立：
+
+1. **线性：** $E(aX+bY\mid\mathcal G)=aE(X\mid\mathcal G)+bE(Y\mid\mathcal G)$。
+2. **保序：** 若 $X\le Y$，则 $E(X\mid\mathcal G)\le E(Y\mid\mathcal G)$。
+3. **绝对值估计：** $|E(X\mid\mathcal G)|\le E(|X|\mid\mathcal G)$，从而 $E|E(X\mid\mathcal G)|\le E|X|$。
+4. **已知量保持不变：** 若 $X$ 是 $\mathcal G$-可测的，则 $E(X\mid\mathcal G)=X$。
+5. **全期望公式：** $E[E(X\mid\mathcal G)]=EX$。
+6. **独立信息：** 若 $\sigma(X)$ 与 $\mathcal G$ 独立，则 $E(X\mid\mathcal G)=EX$。
+:::
+
+**证明。** 对线性关系，右端可积、$\mathcal G$-可测，并满足定义中的每个积分等式，故由唯一性成立。若 $X\ge0$，在 $A=\{E(X\mid\mathcal G)<0\}$ 上的积分一方面非正，另一方面等于 $E(X\mathbf1_A)\ge0$，因而负部在该事件上几乎处处为零。由线性即得保序；再对 $-|X|\le X\le|X|$ 使用保序，得到绝对值估计。已知量保持不变直接满足定义。令 $G=\Omega$ 得全期望公式。最后，独立时对任意 $G\in\mathcal G$，由乘积期望公式有 $E(X\mathbf1_G)=EX\,P(G)$，常数 $EX$ 因而满足定义。证毕。
+
+对可积性的检查在证明中不可省略。特别是，不能仅说某变量“关于 $\mathcal G$ 可测”，就把它作为任意乘法因子提出条件期望之外。
+
+::: {#thm-ch3-pullout}
+## 提出已知因子
+
+若 $X\in L^1$，$H$ 为有界 $\mathcal G$-可测变量，则
+$$
+E(HX\mid\mathcal G)=H\,E(X\mid\mathcal G).
+$$
+若 $H$ 不一定有界，但 $HX\in L^1$，同一公式仍成立，并且右边可积。
+:::
+
+**证明。** 先取 $H=\mathbf1_A$、$A\in\mathcal G$，对任意 $G\in\mathcal G$ 检验积分等式即可；再用线性推广到简单 $H$，用有界简单逼近和控制收敛推广到有界 $H$。
+
+一般情形令 $H_m=H\mathbf1_{\{|H|\le m\}}$。由有界情形与绝对值估计，
+$$
+E\bigl[|H_m|\,|E(X\mid\mathcal G)|\bigr]
+=E\bigl|E(H_mX\mid\mathcal G)\bigr|\le E|HX|.
+$$
+单调收敛给出 $HE(X\mid\mathcal G)\in L^1$。再由控制收敛，$H_mX\to HX$ 和 $H_mE(X\mid\mathcal G)\to HE(X\mid\mathcal G)$ 都在 $L^1$ 中成立。取条件期望时的 $L^1$ 收缩估计保证可取极限。证毕。
+
+::: {#thm-ch3-029}
+## 塔式性质
+
+若 $\mathcal H\subseteq\mathcal G\subseteq\mathcal F$，$X\in L^1$，则
+$$
+E[E(X\mid\mathcal G)\mid\mathcal H]=E(X\mid\mathcal H),
+$$
+并且
+$$
+E[E(X\mid\mathcal H)\mid\mathcal G]=E(X\mid\mathcal H).
+$$
+:::
+
+**证明。** 记第一式左边为 $W$。它可积、$\mathcal H$-可测；对每个 $H\in\mathcal H$，由于 $H\in\mathcal G$，
+$$
+\int_HW\,dP=\int_HE(X\mid\mathcal G)\,dP=\int_HX\,dP.
+$$
+唯一性给出第一式。第二式因为内部变量已经是 $\mathcal H$-可测，当然也 $\mathcal G$-可测，故条件化不再改变它。证毕。
+
+塔式性质表达“先使用较多信息，再退回较少信息”的相容性。两组信息若不嵌套，不能仅凭外层符号就写出同样的公式。
+
+## 给定随机变量与条件密度
+
+定义
+$$
+E(X\mid Y)=E(X\mid\sigma(Y)).
+$$
+对实值 $Y$，可测函数的因子分解引理说明存在 Borel 函数 $m$，使 $E(X\mid Y)=m(Y)$。其含义是：只用观察值 $Y$ 就能计算这个随机变量。$m$ 只在 $P_Y$-几乎处处意义下确定。
+
+若 $Y$ 离散，对 $P(Y=y)>0$ 的取值，
+$$
+m(y)=\sum_xxP(X=x\mid Y=y)
+$$
+（离散 $X$ 时）。若 $(X,Y)$ 有联合密度 $f_{X,Y}$，则在 $f_Y(y)>0$ 且条件一阶绝对矩有限的几乎所有 $y$ 上，
+$$
+m(y)=\frac{\int_{\mathbb R}xf_{X,Y}(x,y)\,dx}{f_Y(y)}.
+$$
+因为 $E|X|<\infty$，不满足有限条件绝对矩的 $y$ 集合具有 $P_Y$-测度零；在这样的例外集合及 $f_Y(y)=0$ 处，可以任意定义版本的值。
+
+**验证。** 对任意 Borel 集合 $B$，Fubini 定理给出
+$$
+E[m(Y)\mathbf1_{\{Y\in B\}}]
+=\int_B\int_{\mathbb R}xf_{X,Y}(x,y)\,dxdy
+=E[X\mathbf1_{\{Y\in B\}}].
+$$
+这正是条件期望的定义。连续情形下，$E(X\mid Y=y)$ 应理解为这个函数版本在 $y$ 处的值，而不是对零概率事件直接相除。
+
+::: {#exm-ch3-triangle}
+## 三角形上的均匀分布
+
+设 $f_{X,Y}(x,y)=2\mathbf1_{\{0<x<y<1\}}$。则 $f_Y(y)=2y$，$0<y<1$，所以
+$$
+f_{X\mid Y}(x\mid y)=\frac1y\mathbf1_{\{0<x<y\}},\qquad
+E(X\mid Y=y)=\frac y2.
+$$
+于是 $E(X\mid Y)=Y/2$，再由全期望公式，
+$$
+EX=\frac12EY=\frac12\int_0^1y\cdot2y\,dy=\frac13.
+$$
+在这里，条件期望随已知的 $Y$ 变化；它不是固定的 $1/3$。
+:::
+
+## 条件 Jensen 不等式
+
+::: {#thm-ch3-conditional-jensen}
+## 条件 Jensen 不等式
+
+设 $X\in L^1$，$\varphi$ 为实轴上有限值的凸函数，且 $\varphi(X)\in L^1$。则
+$$
+\varphi(E(X\mid\mathcal G))\le E(\varphi(X)\mid\mathcal G)
+\quad\text{几乎处处}.
+$$
+特别地，对 $1\le p<\infty$ 与 $X\in L^p$，
+$$
+|E(X\mid\mathcal G)|^p\le E(|X|^p\mid\mathcal G),\qquad
+\|E(X\mid\mathcal G)\|_p\le\|X\|_p.
+$$
+:::
+
+**证明。** 有限值凸函数可以表示为可数条仿射支撑函数的上确界：$\varphi(x)=\sup_k(a_kx+b_k)$。具体可在有理点取支撑线，再利用凸函数的连续性得到这一表示。对每个 $k$，由保序性，
+$$
+a_kE(X\mid\mathcal G)+b_k\le E(\varphi(X)\mid\mathcal G).
+$$
+排除可数个例外零概率集合后，这些不等式同时成立，取上确界即得。对 $\varphi(x)=|x|^p$ 应用并再取期望，便得最后的估计。证毕。
+
+这个证明解释了为何不能对每个样本点任意选择一条支撑线后立即取条件期望：其系数将随样本点变化，必须控制可测性与例外集合。可数条确定性支撑线避免了这一问题。
+
+## 本节习题
+
+1. 在公平骰子的奇偶信息例子中，直接验证 $Z$ 满足条件期望定义，并计算 $EZ$ 与 $E(XZ)$。
+2. 若 $X\in L^1$、$\mathcal G\subseteq\mathcal F$，证明 $E(X\mid\mathcal G)=0$ 当且仅当对每个有界 $\mathcal G$-可测 $H$ 都有 $E(XH)=0$。
+3. 在三角形分布例子中求 $E(Y\mid X=x)$，并验证两种计算给出的 $EY$ 一致。
+4. 设 $U,V$ 为独立 Bernoulli$(1/2)$ 变量，$X=U$、$\mathcal G=\sigma(U+V)$、$\mathcal H=\sigma(U)$。计算 $E[E(X\mid\mathcal G)\mid\mathcal H]$，说明它为何不等于 $E(X\mid\mathcal H)$。指出这不与塔式性质矛盾。
+
+**提示。** 第 3 题给定 $X=x$ 后，$Y$ 在 $(x,1)$ 上均匀。第 4 题先列出四个等可能结果，再按 $U+V$ 和 $U$ 分组。
