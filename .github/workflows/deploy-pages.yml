@@ -82,13 +82,10 @@ jobs:
       - name: Build continuous PDF
         run: |
           python3 scripts/build_pdf_sources.py
-          # Keep the checked-in template out of the published files if Quarto stops generating TeX.
-          if [ -f ElegantBook-PDF-Template.tex ]; then
-            mv ElegantBook-PDF-Template.tex "$RUNNER_TEMP/"
-          fi
           quarto render --profile pdf --to elegantbook-pdf
           find _book-pdf -maxdepth 1 -type f -name '*.pdf' -exec cp {} _book/ \;
-          cp ElegantBook-PDF-Template.tex _book/
+          test -s ElegantBook-PDF-Template.tex
+          mv ElegantBook-PDF-Template.tex _book/
 
       - name: Deploy to gh-pages
         if: github.event_name != 'pull_request'
@@ -97,3 +94,16 @@ jobs:
           branch: gh-pages
           folder: _book
           clean: true
+
+      - name: Save published TeX on main
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          tex=_book/ElegantBook-PDF-Template.tex
+          test -s "$tex"
+          git add -- "$tex"
+          if ! git diff --cached --quiet -- "$tex"; then
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m "Update published TeX for ${GITHUB_SHA::7}" --only -- "$tex"
+            git push origin HEAD:refs/heads/main
+          fi

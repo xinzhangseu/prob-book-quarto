@@ -66,10 +66,14 @@ if [[ "${pdf_count}" -eq 0 ]]; then
   exit 1
 fi
 
+test -s ElegantBook-PDF-Template.tex
+mv ElegantBook-PDF-Template.tex _book/
+
 printf '\nLocal GitHub-style build completed successfully.\n'
 html_output="${project_root}/_book/index.html"
 printf 'Website: %s\n' "${html_output}"
 printf 'PDF directory: %s/_book-pdf\n' "${project_root}"
+printf 'TeX: %s/_book/ElegantBook-PDF-Template.tex\n' "${project_root}"
 
 if [[ "${OPEN_BUILD_OUTPUT:-1}" != "0" ]]; then
   if command -v open >/dev/null 2>&1; then

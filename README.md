@@ -205,7 +205,7 @@ Actions 相同的顺序执行以下步骤：
 1. 使用 `html` profile 构建网站；
 2. 合并分节 QMD，重新生成 PDF profile；
 3. 使用 `pdf` profile 构建连续 PDF；
-4. 将 PDF 复制到 `_book`；
+4. 将 PDF 复制到 `_book/`，将本次编译生成的 TeX 源码移到同一目录；
 5. 构建成功后使用默认浏览器打开 `_book/index.html`。
 
 生成文件位于：
@@ -213,6 +213,12 @@ Actions 相同的顺序执行以下步骤：
 - HTML：`_book/index.html`
 - 连续 PDF：`_book-pdf/ElegantBook-PDF-Template.pdf`
 - 网站中提供下载的 PDF：`_book/ElegantBook-PDF-Template.pdf`
+- 对应的 TeX 源码：`_book/ElegantBook-PDF-Template.tex`
+
+从 `main` 成功发布到 `gh-pages` 后，GitHub Actions 会将有变化的 TeX 源码
+自动提交到 `main` 的 `_book/` 目录。本地构建不会自动提交。直接运行
+`quarto render --profile pdf --to elegantbook-pdf` 时，Quarto 将 TeX 写到
+仓库根目录，该临时文件由 Git 忽略。
 
 如果某次只想构建、不自动打开浏览器，可运行：
 
