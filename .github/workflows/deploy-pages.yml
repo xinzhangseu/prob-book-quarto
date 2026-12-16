@@ -82,8 +82,13 @@ jobs:
       - name: Build continuous PDF
         run: |
           python3 scripts/build_pdf_sources.py
+          # Keep the checked-in template out of the published files if Quarto stops generating TeX.
+          if [ -f ElegantBook-PDF-Template.tex ]; then
+            mv ElegantBook-PDF-Template.tex "$RUNNER_TEMP/"
+          fi
           quarto render --profile pdf --to elegantbook-pdf
           find _book-pdf -maxdepth 1 -type f -name '*.pdf' -exec cp {} _book/ \;
+          cp ElegantBook-PDF-Template.tex _book/
 
       - name: Deploy to gh-pages
         if: github.event_name != 'pull_request'
