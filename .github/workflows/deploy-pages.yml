@@ -83,8 +83,9 @@ jobs:
         run: |
           python3 scripts/build_pdf_sources.py
           quarto render --profile pdf --to elegantbook-pdf
-          find _book-pdf -maxdepth 1 -type f -name '*.pdf' -exec cp {} _book/ \;
+          test -s _book-pdf/ElegantBook-PDF-Template.pdf
           test -s ElegantBook-PDF-Template.tex
+          cp _book-pdf/ElegantBook-PDF-Template.pdf _book/
           mv ElegantBook-PDF-Template.tex _book/
 
       - name: Deploy to gh-pages
@@ -95,15 +96,16 @@ jobs:
           folder: _book
           clean: true
 
-      - name: Save published TeX on main
+      - name: Save published PDF and TeX on main
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash
         run: |
-          tex=_book/ElegantBook-PDF-Template.tex
-          test -s "$tex"
-          git add -- "$tex"
-          if ! git diff --cached --quiet -- "$tex"; then
+          files=(_book/ElegantBook-PDF-Template.{pdf,tex})
+          for file in "${files[@]}"; do test -s "$file"; done
+          git add -- "${files[@]}"
+          if ! git diff --cached --quiet -- "${files[@]}"; then
             git -c user.name='github-actions[bot]' \
                 -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-                commit -m "Update published TeX for ${GITHUB_SHA::7}" --only -- "$tex"
+                commit -m "Sync published PDF and TeX for ${GITHUB_SHA::7}" --only -- "${files[@]}"
             git push origin HEAD:refs/heads/main
           fi

@@ -215,8 +215,10 @@ Actions 相同的顺序执行以下步骤：
 - 网站中提供下载的 PDF：`_book/ElegantBook-PDF-Template.pdf`
 - 对应的 TeX 源码：`_book/ElegantBook-PDF-Template.tex`
 
-从 `main` 成功发布到 `gh-pages` 后，GitHub Actions 会将有变化的 TeX 源码
-自动提交到 `main` 的 `_book/` 目录。本地构建不会自动提交。直接运行
+从 `main` 成功发布到 `gh-pages` 后，GitHub Actions 会将同一次构建的 PDF
+和 TeX 同步到 `main` 的 `_book/` 目录。只要其中一个文件有变化，就会自动
+创建一次提交。下次编辑前可运行 `git pull --ff-only` 获取这次更新。
+本地构建不会自动提交。直接运行
 `quarto render --profile pdf --to elegantbook-pdf` 时，Quarto 将 TeX 写到
 仓库根目录，该临时文件由 Git 忽略。
 
